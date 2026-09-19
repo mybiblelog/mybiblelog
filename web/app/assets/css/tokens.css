@@ -17,7 +17,6 @@
   --z-index-modal: 40;
   --z-index-action-menu: 39;
   --z-index-floating-notice: 38;
-  --z-index-tab-bar: 34;
   --z-index-busy-bar: 29;
 
   --header-height: calc(1rem + 1.618rem + 3px);
@@ -130,13 +129,18 @@
   --mbl-text-lead: clamp(1rem, 0.89rem + 0.49vw, 1.125rem); /* 16 → 18px, marketing lead copy */
 
   /*
-   * Phone tab bar (MobileTabBar.vue). It is fixed to the bottom edge, so
-   * `body.has-mobile-tab-bar` (global.css) pads the page by
-   * --mbl-bottom-chrome, which is 0 wherever the bar isn't shown. Other fixed
-   * bottom-anchored UI offsets itself by --mbl-bottom-chrome to sit above it.
-   * Deliberately NOT fluid — it is a hard geometric requirement.
+   * Mobile bottom tab bar (SiteNav.vue), fixed to the viewport bottom below
+   * the `mbl-nav-mobile` breakpoint. `env(safe-area-inset-bottom)` keeps it
+   * clear of the home indicator on notched phones (0px elsewhere). Wherever
+   * the bar renders, global.css sets --mbl-bottom-chrome to its clearance and
+   * pads the body by it; other fixed bottom-anchored UI offsets itself by
+   * --mbl-bottom-chrome to sit above the bar.
    */
-  --mbl-tab-bar-height: 56px;
+  --mbl-bottom-nav-height: 3.75rem;
+  --mbl-bottom-nav-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --mbl-bottom-nav-clearance: calc(
+    var(--mbl-bottom-nav-height) + var(--mbl-bottom-nav-safe-bottom)
+  );
   --mbl-bottom-chrome: 0px;
   --mbl-page-bottom: var(--mbl-space-3xl);
 

@@ -18,24 +18,18 @@
               {{ $t("my_bible_log") }}
             </NuxtLink>
           </div>
-          <button
-            type="button"
-            class="site-nav__icon-btn site-nav__menu-btn"
-            :aria-expanded="navOpen ? 'true' : 'false'"
-            aria-controls="site-nav-drawer"
-            :aria-label="t('open_menu')"
-            @click="toggleNav"
-          >
-            <span
-              class="site-nav__menu-icon"
-              :class="{ 'site-nav__menu-icon--open': navOpen }"
-              aria-hidden="true"
-            >
-              <span />
-              <span />
-              <span />
-            </span>
-          </button>
+          <div class="site-nav__mobile-actions">
+            <template v-if="!authStore.loggedIn">
+              <NuxtLink class="site-nav__link" :to="localePath('register')">
+                {{ t("sign_up") }}
+              </NuxtLink>
+              <NuxtLink class="site-nav__link" :to="localePath('login')">
+                {{ t("sign_in") }}
+              </NuxtLink>
+            </template>
+            <LayoutThemeSwitcher variant="toolbar" class="site-nav__theme-mobile" />
+            <LayoutLanguageSwitcher variant="toolbar" class="site-nav__locale-mobile" />
+          </div>
         </div>
 
         <div class="site-nav__desktop">
@@ -162,98 +156,97 @@
       </div>
     </div>
 
-    <Transition
-      :css="false"
-      @before-enter="onDrawerBeforeEnter"
-      @enter="onDrawerEnter"
-      @after-enter="onDrawerAfterEnter"
-      @leave="onDrawerLeave"
-      @after-leave="onDrawerAfterLeave"
-    >
-      <div v-if="navOpen" class="site-nav__overlay">
-        <div class="site-nav__backdrop" aria-hidden="true" @click="closeNav" />
-        <aside
-          id="site-nav-drawer"
-          class="site-nav__drawer"
-          role="dialog"
-          aria-modal="true"
-          :aria-label="t('open_menu')"
-          tabindex="-1"
-        >
-          <div class="site-nav__drawer-scroll">
+    <!--
+      Mobile bottom tab bar: replaces the old hamburger drawer for wayfinding
+      below the `mbl-nav-mobile` breakpoint. Only rendered for signed-in users,
+      since every primary tab is an authenticated route (a signed-out visitor
+      has nothing to show here — see the sign-up/sign-in links in
+      `.site-nav__mobile-head` above instead).
+    -->
+    <div v-if="authStore.loggedIn" class="site-bottom-nav">
+      <NuxtLink
+        v-for="item in primaryMobileNavItems"
+        :key="'bottom-' + item.labelKey"
+        class="site-bottom-nav__tab"
+        :to="localePath(item.to)"
+      >
+        <component :is="item.icon" class="site-bottom-nav__icon" width="22px" height="22px" />
+        <span class="site-bottom-nav__label">{{ t(item.labelKey) }}</span>
+      </NuxtLink>
+      <button
+        type="button"
+        class="site-bottom-nav__tab site-bottom-nav__tab--more"
+        :class="{ 'site-bottom-nav__tab--active': moreSheetOpen }"
+        data-testid="bottom-nav-more"
+        :aria-expanded="moreSheetOpen ? 'true' : 'false'"
+        aria-controls="site-nav-more-sheet"
+        :aria-label="t('more')"
+        @click="toggleMoreSheet"
+      >
+        <more-icon class="site-bottom-nav__icon" width="22px" height="22px" />
+        <span class="site-bottom-nav__label" aria-hidden="true">{{ t('more') }}</span>
+      </button>
+    </div>
+
+    <Transition name="more-sheet-fade">
+      <div v-if="moreSheetOpen" class="more-sheet-overlay" aria-hidden="true" @click="closeMoreSheet" />
+    </Transition>
+    <Transition name="more-sheet-slide">
+      <aside
+        v-if="moreSheetOpen"
+        id="site-nav-more-sheet"
+        ref="moreSheetRef"
+        class="more-sheet"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="t('more')"
+        tabindex="-1"
+      >
+        <div class="more-sheet__scroll">
+          <NuxtLink
+            v-for="item in remainingMobileNavItems"
+            :key="'more-route-' + item.labelKey"
+            class="more-sheet__link"
+            :to="localePath(item.to)"
+          >
+            {{ t(item.labelKey) }}
+          </NuxtLink>
+          <template v-if="showAdminNav">
+            <div class="more-sheet__subhead">
+              {{ t("admin") }}
+            </div>
             <NuxtLink
-              v-for="item in visibleRouteNavItems"
-              :key="'drawer-route-' + item.labelKey"
-              class="site-nav__drawer-link"
+              v-for="item in ADMIN_CHILD_LINKS"
+              :key="'more-admin-' + item.labelKey"
+              class="more-sheet__link more-sheet__link--indent"
               :to="localePath(item.to)"
             >
               {{ t(item.labelKey) }}
             </NuxtLink>
-            <template v-if="showAdminNav">
-              <div class="site-nav__drawer-subhead">
-                {{ t("admin") }}
-              </div>
-              <NuxtLink
-                v-for="item in ADMIN_CHILD_LINKS"
-                :key="'drawer-admin-' + item.labelKey"
-                class="site-nav__drawer-link site-nav__drawer-link--indent"
-                :to="localePath(item.to)"
-              >
-                {{ t(item.labelKey) }}
-              </NuxtLink>
-            </template>
-            <template v-if="authStore.loggedIn">
-              <div class="site-nav__drawer-subhead">
-                {{ t("account") }}
-              </div>
-              <NuxtLink
-                class="site-nav__drawer-link site-nav__drawer-link--indent"
-                :to="localePath('settings')"
-              >
-                {{ t("settings") }}
-              </NuxtLink>
-              <NuxtLink
-                class="site-nav__drawer-link site-nav__drawer-link--indent"
-                :to="localePath('feedback')"
-              >
-                {{ t("give_feedback") }}
-              </NuxtLink>
-              <a
-                class="site-nav__drawer-link site-nav__drawer-link--indent"
-                href="#"
-                role="button"
-                @click.prevent="logout"
-              >{{ t("log_out") }}</a>
-            </template>
-            <template v-if="!authStore.loggedIn">
-              <span class="site-nav__auth-slot">
-                <NuxtLink
-                  class="site-nav__drawer-link"
-                  :to="localePath('register')"
-                >
-                  {{ t("sign_up") }}
-                </NuxtLink>
-              </span>
-              <span class="site-nav__auth-slot">
-                <NuxtLink
-                  class="site-nav__drawer-link"
-                  :to="localePath('login')"
-                >
-                  {{ t("sign_in") }}
-                </NuxtLink>
-              </span>
-            </template>
-            <LayoutThemeSwitcher
-              variant="drawer"
-              class="site-nav__theme-drawer"
-            />
-            <LayoutLanguageSwitcher
-              variant="drawer"
-              class="site-nav__locale-drawer"
-            />
+          </template>
+          <div class="more-sheet__subhead">
+            {{ t("account") }}
           </div>
-        </aside>
-      </div>
+          <NuxtLink
+            class="more-sheet__link more-sheet__link--indent"
+            :to="localePath('settings')"
+          >
+            {{ t("settings") }}
+          </NuxtLink>
+          <NuxtLink
+            class="more-sheet__link more-sheet__link--indent"
+            :to="localePath('feedback')"
+          >
+            {{ t("give_feedback") }}
+          </NuxtLink>
+          <a
+            class="more-sheet__link more-sheet__link--indent"
+            href="#"
+            role="button"
+            @click.prevent="logoutFromMoreSheet"
+          >{{ t("log_out") }}</a>
+        </div>
+      </aside>
     </Transition>
   </nav>
 </template>
@@ -264,7 +257,12 @@ import {
   filterVisibleNavItems,
   isAdminNavVisible,
 } from '~/helpers/site-nav-visibility';
-import { MBL_MEDIA_DESKTOP } from '~/helpers/breakpoints';
+import TodayIcon from '~/components/svg/TodayIcon.vue';
+import BookIcon from '~/components/svg/BookIcon.vue';
+import CalendarIcon from '~/components/svg/CalendarIcon.vue';
+import NotesIcon from '~/components/svg/NotesIcon.vue';
+import InsightsIcon from '~/components/svg/InsightsIcon.vue';
+import MoreIcon from '~/components/svg/MoreIcon.vue';
 
 const { t } = useI18n();
 
@@ -295,21 +293,42 @@ const ADMIN_CHILD_LINKS = [
   { labelKey: 'engagement', to: 'admin-engagement' },
 ] as const;
 
-const SITE_NAV_DRAWER_MS = 280;
+/*
+ * The 5 links a mobile user most immediately needs, shown directly as
+ * icon+label tabs in the bottom bar. Everything else in ORDERED_ROUTE_NAV
+ * (plus admin/account/log-out) is still reachable via the "More" tab's sheet
+ * — see `remainingMobileNavItems` below — so no destination is lost, only
+ * moved one tap deeper.
+ */
+const PRIMARY_MOBILE_NAV = [
+  { labelKey: 'today', to: 'today', icon: TodayIcon },
+  { labelKey: 'bible_books', to: 'books', icon: BookIcon },
+  { labelKey: 'calendar', to: 'calendar', icon: CalendarIcon },
+  { labelKey: 'notes', to: 'notes', icon: NotesIcon },
+  { labelKey: 'insights', to: 'insights', icon: InsightsIcon },
+] as const;
 
 const authStore = useAuthStore();
 const localePath = useLocalePath();
 const route = useRoute();
 
-const navOpen = ref(false);
 const adminDropdownOpen = ref(false);
 const accountDropdownOpen = ref(false);
+const moreSheetOpen = ref(false);
 const adminNavRef = ref<HTMLElement | null>(null);
 const accountNavRef = ref<HTMLElement | null>(null);
+const moreSheetRef = ref<HTMLElement | null>(null);
 
 const visibleRouteNavItems = computed(() =>
   filterVisibleNavItems(ORDERED_ROUTE_NAV, authStore.loggedIn),
 );
+
+const primaryMobileNavItems = PRIMARY_MOBILE_NAV;
+
+const remainingMobileNavItems = computed(() => {
+  const primaryKeys = new Set<string>(PRIMARY_MOBILE_NAV.map(item => item.labelKey));
+  return visibleRouteNavItems.value.filter(item => !primaryKeys.has(item.labelKey));
+});
 
 const showAdminNav = computed(() =>
   isAdminNavVisible(authStore.loggedIn, authStore.user?.isAdmin),
@@ -318,13 +337,13 @@ const showAdminNav = computed(() =>
 watch(
   () => route.fullPath,
   () => {
-    navOpen.value = false;
     adminDropdownOpen.value = false;
     accountDropdownOpen.value = false;
+    moreSheetOpen.value = false;
   },
 );
 
-watch(navOpen, (open) => {
+watch(moreSheetOpen, (open) => {
   if (typeof document === 'undefined') {
     return;
   }
@@ -345,8 +364,8 @@ useClickOutside(
   },
 );
 
-const anyDropdownOrDrawerOpen = computed(
-  () => adminDropdownOpen.value || accountDropdownOpen.value || navOpen.value,
+const anyMenuOpen = computed(
+  () => adminDropdownOpen.value || accountDropdownOpen.value || moreSheetOpen.value,
 );
 
 useEscapeKey(() => {
@@ -356,51 +375,17 @@ useEscapeKey(() => {
   if (accountDropdownOpen.value) {
     accountDropdownOpen.value = false;
   }
-  if (navOpen.value) {
-    closeNav();
+  if (moreSheetOpen.value) {
+    closeMoreSheet();
   }
-}, anyDropdownOrDrawerOpen);
-
-let desktopMq: MediaQueryList | null = null;
-let onDesktopMq: (() => void) | null = null;
-
-onMounted(() => {
-  if (window.matchMedia) {
-    desktopMq = window.matchMedia(MBL_MEDIA_DESKTOP);
-    onDesktopMq = () => {
-      if (desktopMq?.matches) {
-        navOpen.value = false;
-      }
-    };
-    if (desktopMq.addEventListener) {
-      desktopMq.addEventListener('change', onDesktopMq);
-    }
-    else if (desktopMq.addListener) {
-      desktopMq.addListener(onDesktopMq);
-    }
-  }
-});
+}, anyMenuOpen);
 
 onBeforeUnmount(() => {
-  if (desktopMq && onDesktopMq) {
-    if (desktopMq.removeEventListener) {
-      desktopMq.removeEventListener('change', onDesktopMq);
-    }
-    else if (desktopMq.removeListener) {
-      desktopMq.removeListener(onDesktopMq);
-    }
-  }
   if (typeof document !== 'undefined') {
     document.body.classList.remove('site-nav-drawer-open');
   }
 });
 
-const toggleNav = () => {
-  navOpen.value = !navOpen.value;
-};
-const closeNav = () => {
-  navOpen.value = false;
-};
 const toggleAdminDropdown = () => {
   adminDropdownOpen.value = !adminDropdownOpen.value;
   if (adminDropdownOpen.value) {
@@ -414,21 +399,21 @@ const toggleAccountDropdown = () => {
   }
 };
 
+const toggleMoreSheet = () => {
+  moreSheetOpen.value = !moreSheetOpen.value;
+};
+const closeMoreSheet = () => {
+  moreSheetOpen.value = false;
+};
+
 const logout = async () => {
   await authStore.logout();
 };
 
-const {
-  onBeforeEnter: onDrawerBeforeEnter,
-  onEnter: onDrawerEnter,
-  onAfterEnter: onDrawerAfterEnter,
-  onLeave: onDrawerLeave,
-  onAfterLeave: onDrawerAfterLeave,
-} = useSlideDrawerTransition({
-  drawerSelector: '.site-nav__drawer',
-  backdropSelector: '.site-nav__backdrop',
-  durationMs: SITE_NAV_DRAWER_MS,
-});
+const logoutFromMoreSheet = async () => {
+  closeMoreSheet();
+  await authStore.logout();
+};
 </script>
 
 <style scoped>
@@ -436,7 +421,6 @@ const {
   --site-nav-z-bar: 37;
   --site-nav-z-drawer: 36;
   --site-nav-z-backdrop: 35;
-  --site-nav-menu-icon-ms: 240ms;
 
   position: fixed;
   top: 0;
@@ -483,6 +467,13 @@ const {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.site-nav__mobile-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--mbl-space-3xs);
 }
 
 .site-nav__desktop {
@@ -655,16 +646,6 @@ const {
   display: contents;
 }
 
-.site-nav__locale-drawer {
-  margin-top: var(--mbl-space-xs);
-  padding: 0 var(--mbl-space-md);
-}
-
-.site-nav__theme-drawer {
-  margin-top: var(--mbl-space-xs);
-  padding: 0 var(--mbl-space-md);
-}
-
 .site-nav__icon-btn {
   display: inline-flex;
   align-items: center;
@@ -698,90 +679,105 @@ const {
   outline-offset: 2px;
 }
 
-.site-nav__menu-icon {
-  --site-nav-menu-bar-height: 2px;
-  --site-nav-menu-bar-gap: var(--mbl-space-2xs);
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--site-nav-menu-bar-gap);
-  width: 22px;
-}
-
-.site-nav__menu-icon span {
-  display: block;
-  height: var(--site-nav-menu-bar-height);
-  background: currentcolor;
-  border-radius: var(--mbl-radius-pill);
-  transition:
-    transform var(--site-nav-menu-icon-ms) ease,
-    opacity calc(var(--site-nav-menu-icon-ms) / 2) ease;
-}
-
 /*
- * Hamburger → X: the outer bars slide onto the middle line and cross, while the
- * middle bar collapses out of the way. The travel is the distance between bar
- * centers — one bar height plus one gap — so both strokes land on the same
- * center point and the X stays symmetrical.
+ * Mobile bottom tab bar: fixed to the viewport bottom, evenly spaced
+ * icon+label tabs styled like a native app's tab bar. Only mounted below the
+ * `mbl-nav-mobile` breakpoint (see the mixin at the bottom of this block) —
+ * the desktop top nav is untouched above it.
  */
-.site-nav__menu-icon--open span:nth-child(1) {
-  transform: translateY(
-      calc(var(--site-nav-menu-bar-height) + var(--site-nav-menu-bar-gap))
-    )
-    rotate(45deg);
-}
-
-.site-nav__menu-icon--open span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0.2);
-}
-
-.site-nav__menu-icon--open span:nth-child(3) {
-  transform: translateY(
-      calc(
-        -1 * (var(--site-nav-menu-bar-height) + var(--site-nav-menu-bar-gap))
-      )
-    )
-    rotate(-45deg);
-}
-
-.site-nav__overlay {
+.site-bottom-nav {
+  display: none;
   position: fixed;
-  inset: 0;
-  z-index: var(--site-nav-z-backdrop);
-  display: flex;
-  justify-content: flex-end;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--site-nav-z-bar);
   align-items: stretch;
-  padding-top: var(--site-nav-height);
-}
-
-.site-nav__backdrop {
-  position: absolute;
-  inset: var(--site-nav-height) 0 0 0;
-  background: var(--mbl-overlay-35);
-  opacity: 1;
-}
-
-.site-nav__drawer {
-  position: relative;
-  z-index: var(--site-nav-z-drawer);
-  width: min(20rem, 88vw);
-  max-height: 100%;
+  justify-content: space-between;
+  height: var(--mbl-bottom-nav-height);
+  padding-bottom: var(--mbl-bottom-nav-safe-bottom);
   background: var(--mbl-bg);
+  border-top: 1px solid var(--mbl-border);
   box-shadow: var(--mbl-shadow-panel);
+}
+
+.site-bottom-nav__tab {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mbl-space-3xs);
+  min-width: 0;
+  padding: var(--mbl-space-2xs) var(--mbl-space-3xs);
+  border: none;
+  background: none;
+  color: var(--mbl-text-subtle);
+  text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.site-bottom-nav__tab:hover,
+.site-bottom-nav__tab:focus-visible,
+.site-bottom-nav__tab.router-link-active,
+.site-bottom-nav__tab--active {
+  color: var(--mbl-link);
+}
+
+.site-bottom-nav__tab:focus {
   outline: none;
 }
 
-.site-nav__drawer-scroll {
+.site-bottom-nav__tab:focus-visible {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: -2px;
+  border-radius: var(--mbl-radius-sm);
+}
+
+.site-bottom-nav__icon {
+  flex-shrink: 0;
+}
+
+.site-bottom-nav__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.6875rem;
+  line-height: 1;
+}
+
+.more-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--site-nav-z-backdrop);
+  background: var(--mbl-overlay-35);
+}
+
+.more-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--mbl-bottom-nav-clearance);
+  z-index: var(--site-nav-z-drawer);
+  max-height: calc(100vh - var(--site-nav-height) - var(--mbl-bottom-nav-clearance));
+  background: var(--mbl-bg);
+  box-shadow: var(--mbl-shadow-panel);
+  border-top-left-radius: var(--mbl-radius-sheet);
+  border-top-right-radius: var(--mbl-radius-sheet);
+  outline: none;
+}
+
+.more-sheet__scroll {
   display: flex;
   flex-direction: column;
   padding: var(--mbl-space-md) 0 var(--mbl-space-lg);
-  max-height: calc(100vh - var(--site-nav-height));
+  max-height: calc(100vh - var(--site-nav-height) - var(--mbl-bottom-nav-clearance));
   overflow-y: auto;
 }
 
-.site-nav__drawer-link {
+.more-sheet__link {
   padding: var(--mbl-space-sm) var(--mbl-space-lg);
   font-size: 1rem;
   color: var(--mbl-text-strong);
@@ -794,30 +790,51 @@ const {
   cursor: pointer;
 }
 
-.site-nav__drawer-link:hover,
-.site-nav__drawer-link:focus-visible,
-.site-nav__drawer-link.router-link-active {
+.more-sheet__link:hover,
+.more-sheet__link:focus-visible,
+.more-sheet__link.router-link-active {
   background: var(--mbl-bg-hover-light);
   color: var(--mbl-text-stronger);
 }
 
-.site-nav__drawer-link:active {
+.more-sheet__link:active {
   background: var(--mbl-bg-hover-strong);
   color: var(--mbl-text-stronger);
 }
 
-.site-nav__drawer-link--indent {
+.more-sheet__link--indent {
   padding-left: var(--mbl-space-2xl);
   font-size: 0.9375rem;
 }
 
-.site-nav__drawer-subhead {
+.more-sheet__subhead {
   padding: var(--mbl-space-sm) var(--mbl-space-lg) var(--mbl-space-2xs);
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--mbl-text-subtle);
+}
+
+.more-sheet-fade-enter-active,
+.more-sheet-fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.more-sheet-fade-enter-from,
+.more-sheet-fade-leave-to {
+  opacity: 0;
+}
+
+.more-sheet-slide-enter-active,
+.more-sheet-slide-leave-active {
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+.more-sheet-slide-enter-from,
+.more-sheet-slide-leave-to {
+  transform: translateY(100%);
+  opacity: 0;
 }
 
 @mixin mbl-nav-mobile {
@@ -832,16 +849,28 @@ const {
   .site-nav__inner {
     padding: 0 var(--mbl-space-sm);
   }
+
+  .site-bottom-nav {
+    display: flex;
+  }
 }
 
 @mixin mbl-desktop {
-  .site-nav__overlay {
+  .site-bottom-nav {
+    display: none !important;
+  }
+
+  .more-sheet-overlay,
+  .more-sheet {
     display: none !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-nav__menu-icon span {
+  .more-sheet-fade-enter-active,
+  .more-sheet-fade-leave-active,
+  .more-sheet-slide-enter-active,
+  .more-sheet-slide-leave-active {
     transition: none;
   }
 }
@@ -868,7 +897,7 @@ const {
     "log_out": "Log Out",
     "sign_up": "Sign Up",
     "sign_in": "Sign In",
-    "open_menu": "Menu"
+    "more": "More"
   },
   "de": {
     "today": "Heute",
@@ -889,7 +918,7 @@ const {
     "log_out": "Abmelden",
     "sign_up": "Registrieren",
     "sign_in": "Anmelden",
-    "open_menu": "Menü"
+    "more": "Mehr"
   },
   "es": {
     "today": "Hoy",
@@ -910,7 +939,7 @@ const {
     "log_out": "Cerrar sesión",
     "sign_up": "Registrarse",
     "sign_in": "Iniciar sesión",
-    "open_menu": "Menú"
+    "more": "Más"
   },
   "fr": {
     "today": "Aujourd'hui",
@@ -931,7 +960,7 @@ const {
     "log_out": "Déconnexion",
     "sign_up": "S'inscrire",
     "sign_in": "Se connecter",
-    "open_menu": "Menu"
+    "more": "Plus"
   },
   "ko": {
     "today": "오늘의 성경",
@@ -952,7 +981,7 @@ const {
     "log_out": "로그아웃",
     "sign_up": "회원가입",
     "sign_in": "로그인",
-    "open_menu": "메뉴"
+    "more": "더보기"
   },
   "pt": {
     "today": "Hoje",
@@ -973,7 +1002,7 @@ const {
     "log_out": "Sair",
     "sign_up": "Inscrever-se",
     "sign_in": "Entrar",
-    "open_menu": "Menu"
+    "more": "Mais"
   },
   "uk": {
     "today": "Сьогодні",
@@ -994,7 +1023,7 @@ const {
     "log_out": "Вийти",
     "sign_up": "Зареєструватися",
     "sign_in": "Увійти",
-    "open_menu": "Меню"
+    "more": "Ще"
   }
 }
 </i18n>

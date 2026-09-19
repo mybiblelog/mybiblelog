@@ -34,20 +34,18 @@ test.describe('SiteNav — ThemeSwitcher', () => {
     await expect(page.getByTestId('modal')).not.toBeVisible();
   });
 
-  test('drawer theme button is visible in mobile nav and opens modal', async ({ page }) => {
+  test('toolbar theme button is visible in the slim mobile top bar and opens modal', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/today');
     await waitForHydration(page);
 
-    // Open mobile drawer
-    // exact: true — the reading-suggestion action toggles use aria-label "Open menu",
-    // which a substring match on "Menu" would also pick up.
-    await page.getByRole('button', { name: 'Menu', exact: true }).click();
+    // Mobile no longer hides chrome behind a hamburger drawer: the theme
+    // switcher's toolbar variant is visible directly in the slim mobile head,
+    // same as on desktop.
+    const btn = page.getByTestId('theme-switcher-toolbar-btn');
+    await expect(btn).toBeVisible();
 
-    const drawerBtn = page.getByTestId('theme-switcher-drawer-btn');
-    await expect(drawerBtn).toBeVisible();
-
-    await drawerBtn.click();
+    await btn.click();
     await expect(page.getByTestId('modal')).toBeVisible();
     await expect(page.getByTestId('modal').getByRole('button', { name: 'Light' })).toBeVisible();
   });
@@ -81,19 +79,15 @@ test.describe('SiteNav — LanguageSwitcher', () => {
     await expect(page.getByTestId('modal')).not.toBeVisible();
   });
 
-  test('drawer language button is visible in mobile nav and opens modal', async ({ page }) => {
+  test('toolbar language button is visible in the slim mobile top bar and opens modal', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/today');
     await waitForHydration(page);
 
-    // exact: true — the reading-suggestion action toggles use aria-label "Open menu",
-    // which a substring match on "Menu" would also pick up.
-    await page.getByRole('button', { name: 'Menu', exact: true }).click();
+    const btn = page.getByTestId('language-switcher-toolbar-btn');
+    await expect(btn).toBeVisible();
 
-    const drawerBtn = page.getByTestId('language-switcher-drawer-btn');
-    await expect(drawerBtn).toBeVisible();
-
-    await drawerBtn.click();
+    await btn.click();
     await expect(page.getByTestId('modal')).toBeVisible();
     await expect(page.getByTestId('modal').getByRole('button', { name: 'English' })).toBeVisible();
   });
@@ -116,58 +110,59 @@ test.describe('SiteNav — LanguageSwitcher', () => {
   });
 });
 
-test.describe('Mobile tab bar', () => {
-  test('shows on phones, navigates between sections and marks the active one', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
+test.describe('SiteNav — mobile bottom nav', () => {
+  test('shows the primary tabs and navigates between them', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/today');
     await waitForHydration(page);
 
-    const bar = page.getByTestId('mobile-tab-bar');
-    await expect(bar).toBeVisible();
-    await expect(page.getByTestId('mobile-tab-today')).toHaveAttribute('aria-current', 'page');
+    await expect(page.getByRole('link', { name: 'Today' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Bible Books' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Calendar' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Notes' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Insights' })).toBeVisible();
 
-    await page.getByTestId('mobile-tab-bible').click();
-    await expect(page).toHaveURL(/\/books$/);
-    await expect(page.getByTestId('mobile-tab-bible')).toHaveAttribute('aria-current', 'page');
-    await expect(page.getByTestId('mobile-tab-today')).not.toHaveAttribute('aria-current', 'page');
-
-    // Sub-pages keep their section's tab active
-    await page.goto('/settings/reading');
-    await expect(page.getByTestId('mobile-tab-settings')).toHaveAttribute('aria-current', 'page');
-    await page.goto('/tags');
-    await expect(page.getByTestId('mobile-tab-notes')).toHaveAttribute('aria-current', 'page');
+    await page.getByRole('link', { name: 'Calendar' }).click();
+    await expect(page).toHaveURL(/\/calendar$/);
   });
 
-  test('does not cover the end of a page', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
+  test('the More tab opens a sheet reaching every remaining link', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/today');
     await waitForHydration(page);
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
 
-    const barTop = (await page.getByTestId('mobile-tab-bar').boundingBox())!.y;
-    const content = (await page.locator('.content-column').first().boundingBox())!;
-    expect(content.y + content.height).toBeLessThanOrEqual(barTop + 1);
+    const moreBtn = page.getByTestId('bottom-nav-more');
+    await expect(moreBtn).toBeVisible();
+    await moreBtn.click();
+
+    const sheet = page.locator('#site-nav-more-sheet');
+    await expect(sheet).toBeVisible();
+
+    // Chapter Checklist isn't one of the 5 primary bottom-bar tabs, so it must
+    // still be reachable from the More sheet — same for account/settings/log out.
+    await expect(sheet.getByRole('link', { name: 'Chapter Checklist' })).toBeVisible();
+    await expect(sheet.getByRole('link', { name: 'Settings' })).toBeVisible();
+    await expect(sheet.getByRole('button', { name: 'Log Out' })).toBeVisible();
   });
 
-  test('is hidden on desktop', async ({ page }) => {
+  test('the More sheet closes on Escape', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/today');
+    await waitForHydration(page);
+
+    await page.getByTestId('bottom-nav-more').click();
+    const sheet = page.locator('#site-nav-more-sheet');
+    await expect(sheet).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(sheet).not.toBeVisible();
+  });
+
+  test('the bottom nav is hidden on desktop', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/today');
     await waitForHydration(page);
-    await expect(page.getByTestId('mobile-tab-bar')).toBeHidden();
-  });
 
-  test('is absent for anonymous visitors and during onboarding', async ({ page, browser }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/start');
-    await waitForHydration(page);
-    await expect(page.getByTestId('mobile-tab-bar')).toHaveCount(0);
-
-    const anonContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    await anonContext.addCookies([{ name: 'i18n_redirected', value: 'en', url: env.siteUrl }]);
-    const anonPage = await anonContext.newPage();
-    await anonPage.goto(env.siteUrl + '/');
-    await expect(anonPage.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(anonPage.getByTestId('mobile-tab-bar')).toHaveCount(0);
-    await anonContext.close();
+    await expect(page.getByTestId('bottom-nav-more')).toBeHidden();
   });
 });

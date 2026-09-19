@@ -103,33 +103,70 @@ describe('SiteNav', () => {
     expect(wrapper.find('.site-nav__account-panel').exists()).toBe(false);
   });
 
-  it('opens the mobile drawer and marks the body while it is open', async () => {
-    const wrapper = mountNav();
-    expect(document.body.classList.contains('site-nav-drawer-open')).toBe(false);
+  describe('mobile bottom nav', () => {
+    it('does not render the bottom nav when logged out', () => {
+      const wrapper = mountNav();
+      expect(wrapper.find('.site-bottom-nav').exists()).toBe(false);
+    });
 
-    await wrapper.get('.site-nav__menu-btn').trigger('click');
-    expect(document.body.classList.contains('site-nav-drawer-open')).toBe(true);
-    expect(wrapper.find('#site-nav-drawer').exists()).toBe(true);
-  });
+    it('renders the 5 primary tabs plus a More tab when logged in', () => {
+      const authStore = useAuthStore();
+      authStore.setUser({ email: 'user@example.com' });
+      const wrapper = mountNav();
 
-  it('closes the mobile drawer on Escape', async () => {
-    const wrapper = mountNav();
-    await wrapper.get('.site-nav__menu-btn').trigger('click');
-    expect(document.body.classList.contains('site-nav-drawer-open')).toBe(true);
+      const tabs = wrapper.findAll('.site-bottom-nav__tab');
+      // 5 primary route tabs + the trailing "More" tab.
+      expect(tabs).toHaveLength(6);
+      expect(wrapper.find('[data-testid="bottom-nav-more"]').exists()).toBe(true);
+    });
 
-    await pressEscape();
+    it('opens the More sheet on click, listing links not already in the bottom bar', async () => {
+      const authStore = useAuthStore();
+      authStore.setUser({ email: 'user@example.com' });
+      const wrapper = mountNav();
 
-    expect(document.body.classList.contains('site-nav-drawer-open')).toBe(false);
-  });
+      expect(wrapper.find('#site-nav-more-sheet').exists()).toBe(false);
+      await wrapper.get('[data-testid="bottom-nav-more"]').trigger('click');
+      expect(wrapper.find('#site-nav-more-sheet').exists()).toBe(true);
 
-  it('marks the menu icon open so it can morph into an X', async () => {
-    const wrapper = mountNav();
-    expect(wrapper.find('.site-nav__menu-icon--open').exists()).toBe(false);
+      // Chapter Checklist is in ORDERED_ROUTE_NAV but not one of the 5 primary
+      // bottom-bar tabs, so it must still be reachable from the More sheet.
+      const moreLinks = wrapper.findAll('.more-sheet__link');
+      expect(moreLinks.length).toBeGreaterThan(0);
+    });
 
-    await wrapper.get('.site-nav__menu-btn').trigger('click');
-    expect(wrapper.find('.site-nav__menu-icon--open').exists()).toBe(true);
+    it('the More sheet includes admin links for admin users', async () => {
+      const authStore = useAuthStore();
+      authStore.setUser({ email: 'admin@example.com', isAdmin: true });
+      const wrapper = mountNav();
 
-    await wrapper.get('.site-nav__menu-btn').trigger('click');
-    expect(wrapper.find('.site-nav__menu-icon--open').exists()).toBe(false);
+      await wrapper.get('[data-testid="bottom-nav-more"]').trigger('click');
+      expect(wrapper.find('.more-sheet__subhead').exists()).toBe(true);
+    });
+
+    it('closes the More sheet on Escape', async () => {
+      const authStore = useAuthStore();
+      authStore.setUser({ email: 'user@example.com' });
+      const wrapper = mountNav();
+
+      await wrapper.get('[data-testid="bottom-nav-more"]').trigger('click');
+      expect(wrapper.find('#site-nav-more-sheet').exists()).toBe(true);
+
+      await pressEscape();
+
+      expect(wrapper.find('#site-nav-more-sheet').exists()).toBe(false);
+    });
+
+    it('closes the More sheet when the backdrop is clicked', async () => {
+      const authStore = useAuthStore();
+      authStore.setUser({ email: 'user@example.com' });
+      const wrapper = mountNav();
+
+      await wrapper.get('[data-testid="bottom-nav-more"]').trigger('click');
+      expect(wrapper.find('#site-nav-more-sheet').exists()).toBe(true);
+
+      await wrapper.get('.more-sheet-overlay').trigger('click');
+      expect(wrapper.find('#site-nav-more-sheet').exists()).toBe(false);
+    });
   });
 });

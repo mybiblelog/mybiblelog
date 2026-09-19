@@ -229,9 +229,13 @@ body.has-site-nav-fixed {
   padding-top: var(--site-nav-height);
 }
 
+/*
+ * :has() rather than a JS-set body class, so the padding is right on the
+ * first SSR paint and follows SiteNav's own logged-in / auth-page logic.
+ */
 @mixin mbl-nav-mobile {
-  body.has-mobile-tab-bar {
-    --mbl-bottom-chrome: var(--mbl-tab-bar-height);
+  body:has(.site-bottom-nav) {
+    --mbl-bottom-chrome: var(--mbl-bottom-nav-clearance);
 
     padding-bottom: var(--mbl-bottom-chrome);
   }
