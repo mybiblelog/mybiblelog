@@ -26,7 +26,7 @@ const resolveAppVersion = (): string => {
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  compatibilityDate: '2025-01-01',
+  compatibilityDate: '2026-12-01',
   future: {
     compatibilityVersion: 5,
   },
@@ -212,9 +212,31 @@ export default defineNuxtConfig({
   },
 
   vite: {
-    // Pre-bundle CJS deps discovered at runtime to avoid dev-server page reloads
+    // Pre-bundle deps Vite would otherwise discover at runtime, which makes the
+    // dev server reload the page (and can fail an in-flight e2e step). The
+    // Shiki/MDC set comes from @nuxt/content's highlighter, imported on the
+    // first render after a fresh `.nuxt`.
     optimizeDeps: {
       include: [
+        '@shikijs/core',
+        '@shikijs/engine-javascript',
+        '@shikijs/engine-oniguruma',
+        '@shikijs/langs/css',
+        '@shikijs/langs/html',
+        '@shikijs/langs/javascript',
+        '@shikijs/langs/json',
+        '@shikijs/langs/jsx',
+        '@shikijs/langs/markdown',
+        '@shikijs/langs/mdc',
+        '@shikijs/langs/shellscript',
+        '@shikijs/langs/tsx',
+        '@shikijs/langs/typescript',
+        '@shikijs/langs/vue',
+        '@shikijs/langs/yaml',
+        '@shikijs/themes/github-dark',
+        '@shikijs/themes/github-light',
+        '@shikijs/transformers',
+        '@vite-pwa/workbox-window',
         'dayjs',
         'dayjs/locale/de',
         'dayjs/locale/es',
@@ -225,7 +247,8 @@ export default defineNuxtConfig({
         'dayjs/plugin/duration',
         'dayjs/plugin/relativeTime',
         'dayjs/plugin/weekday',
-        '@vite-pwa/workbox-window',
+        'remark-emoji',
+        'shiki/wasm',
       ],
     },
     build: {
