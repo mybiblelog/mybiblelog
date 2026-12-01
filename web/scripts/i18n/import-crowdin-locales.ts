@@ -1,6 +1,6 @@
 /**
- * Writes web/i18n/locales/locales.ts, api/services/email/locales/strings.json, and Vue <i18n> blocks
- * from web/i18n/locales/crowdin/<locale>.json
+ * Writes web/i18n/locales/locales.ts, api/services/email/locales/strings.json, and the component/page
+ * message files web/i18n/locales/<locale>.json from web/i18n/locales/crowdin/<locale>.json
  * (typically after `crowdin download`). To push local translation edits to Crowdin instead,
  * run `i18n:export-crowdin` then `crowdin upload translations` (and `upload sources` when English changed).
  *
@@ -12,11 +12,8 @@ import { fileURLToPath } from 'node:url';
 import { getLocaleCodes } from '@mybiblelog/shared';
 import {
   emailLocaleStringsPath,
-  escapeIrregularWhitespace,
-  findInlineI18nBodySpan,
-  isLegacySrcI18n,
   isPlainObject,
-  replaceInlineI18nBody,
+  writeComponentMessages,
 } from './crowdin-bundle-shared';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -112,66 +109,6 @@ async function writeEmailStringsFile(
   console.log(`Wrote ${path.relative(process.cwd(), emailPath)}`);
 }
 
-function keyToVueAbsPath(kind: 'components' | 'pages', key: string): string {
-  const base = path.join(NUXT_ROOT, 'app', kind);
-  return path.join(base, ...key.split('/')) + '.vue';
-}
-
-function collectAllKeys(bundles: Record<string, CrowdinBundle>, section: 'components' | 'pages'): Set<string> {
-  const keys = new Set<string>();
-  for (const b of Object.values(bundles)) {
-    const o = b[section];
-    for (const k of Object.keys(o)) {
-      keys.add(k);
-    }
-  }
-  return keys;
-}
-
-function getMessagesForKey(
-  bundles: Record<string, CrowdinBundle>,
-  locale: string,
-  section: 'components' | 'pages',
-  key: string,
-): Record<string, unknown> {
-  const part = bundles[locale][section][key];
-  return isPlainObject(part) ? part : {};
-}
-
-async function applyVueSection(
-  bundles: Record<string, CrowdinBundle>,
-  localeCodes: string[],
-  section: 'components' | 'pages',
-): Promise<void> {
-  const keys = collectAllKeys(bundles, section);
-  for (const key of [...keys].sort((a, b) => a.localeCompare(b))) {
-    const abs = keyToVueAbsPath(section, key);
-    let src: string;
-    try {
-      src = await fs.readFile(abs, 'utf8');
-    }
-    catch {
-      console.warn(`[import-crowdin] skip missing ${section} file: ${key} (${abs})`);
-      continue;
-    }
-    if (isLegacySrcI18n(src)) {
-      console.warn(`[import-crowdin] skip legacy src i18n: ${section}/${key}`);
-      continue;
-    }
-    if (!findInlineI18nBodySpan(src)) {
-      console.warn(`[import-crowdin] skip no inline <i18n> block: ${section}/${key}`);
-      continue;
-    }
-    const merged: Record<string, Record<string, unknown>> = {};
-    for (const loc of localeCodes) {
-      merged[loc] = getMessagesForKey(bundles, loc, section, key);
-    }
-    const newBody = `\n${escapeIrregularWhitespace(JSON.stringify(merged, null, 2))}\n`;
-    const updated = replaceInlineI18nBody(src, newBody);
-    await fs.writeFile(abs, updated, 'utf8');
-  }
-}
-
 async function main() {
   const localeCodes = getLocaleCodes();
   const missing: string[] = [];
@@ -208,9 +145,11 @@ async function main() {
 
   await writeEmailStringsFile(bundles, localeCodes);
 
-  await applyVueSection(bundles, localeCodes, 'components');
-  await applyVueSection(bundles, localeCodes, 'pages');
-  console.log('Updated Vue <i18n> blocks under components/ and pages/');
+  for (const loc of localeCodes) {
+    const { components, pages } = bundles[loc];
+    await writeComponentMessages(NUXT_ROOT, loc, { components, pages });
+  }
+  console.log(`Wrote component/page messages to ${path.relative(process.cwd(), path.dirname(LOCALES_TS))}/<locale>.json`);
 }
 
 main().catch((err) => {

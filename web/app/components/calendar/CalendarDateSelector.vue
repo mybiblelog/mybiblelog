@@ -13,7 +13,7 @@ import TriangleRightIcon from '~/components/svg/TriangleRightIcon.vue';
 
 const props = defineProps<{ currentDate: string; selectedDate: Dayjs }>();
 const emit = defineEmits<{ dateSelected: [date: Dayjs]; daySelected: [date: string | null] }>();
-const { t } = useI18n();
+const { t } = useComponentI18n('components/calendar/CalendarDateSelector');
 
 function selectPrevious() {
   emit('dateSelected', dayjs(props.selectedDate).subtract(1, 'month'));
@@ -42,29 +42,3 @@ function selectNext() {
 .prev, .next { display: flex; justify-content: center; align-items: center; padding: 0 var(--mbl-space-md); }
 .prev .icon, .next .icon { display: block; }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "today": "Today"
-  },
-  "de": {
-    "today": "Heute"
-  },
-  "es": {
-    "today": "Hoy"
-  },
-  "fr": {
-    "today": "Aujourd'hui"
-  },
-  "ko": {
-    "today": "오늘"
-  },
-  "pt": {
-    "today": "Hoje"
-  },
-  "uk": {
-    "today": "Сьогодні"
-  }
-}
-</i18n>

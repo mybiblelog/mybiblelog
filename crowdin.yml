@@ -15,11 +15,11 @@
 #
 #   crowdin upload sources        # push updated English (en.json) — new keys / changed source copy
 #   crowdin upload translations   # push updated non-English bundles (de.json, es.json, …).
-#                                 # Use after you change translations locally in locales.ts / Vue <i18n>
+#                                 # Use after you change translations locally in locales.ts / locales/<locale>.json
 #                                 # and run i18n:export-crowdin so crowdin/*.json reflects those edits.
 #
 #   crowdin download              # pull latest from Crowdin into crowdin/*.json
-#   npm run -w web i18n:import-crowdin  # merge into locales.ts, email strings.json, and Vue SFCs
+#   npm run -w web i18n:import-crowdin  # merge into locales.ts, email strings.json, and locales/<locale>.json
 #
 # Do not commit tokens.
 

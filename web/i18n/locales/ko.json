@@ -1,0 +1,1251 @@
+{
+  "components": {
+    "admin/AdminUserDetailModal": {
+      "title": "사용자 상세",
+      "platforms": "플랫폼",
+      "version_unknown": "버전 알 수 없음",
+      "last_active": "마지막 활동 {when}",
+      "email": "이메일",
+      "login_methods": "로그인 방법",
+      "login_google": "Google",
+      "login_password": "비밀번호",
+      "loading": "불러오는 중…",
+      "stats_error": "사용자 정보를 불러올 수 없습니다. 이 계정은 삭제된 것으로 보입니다.",
+      "join_date": "가입일",
+      "feedbacks": "피드백",
+      "last_log_entry": "최근 기록",
+      "log_entries": "기록 수",
+      "last_note": "최근 노트",
+      "notes": "노트 수",
+      "sign_in_as_user": "이 사용자로 로그인",
+      "delete_user": "사용자 삭제",
+      "close": "닫기",
+      "confirm_sign_in": "이 사용자로 로그인하시겠습니까? 현재 계정에서 로그아웃됩니다.",
+      "error_sign_in": "이 사용자로 로그인할 수 없습니다.",
+      "error_delete_self": "본인 계정은 삭제할 수 없습니다.",
+      "confirm_delete": "\"{email}\" 계정을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
+      "confirm_delete_final": "정말 확실합니까? \"{email}\" 계정이 시스템에서 완전히 삭제됩니다.",
+      "error_delete": "사용자를 삭제할 수 없습니다."
+    },
+    "admin/EngagementChart": {
+      "group_totals_title": "신규 및 활동 사용자",
+      "group_platforms_title": "플랫폼별 신규 사용자",
+      "series_new_users_total": "합계",
+      "series_new_users_web": "웹",
+      "series_new_users_android": "안드로이드",
+      "series_new_users_ios": "iOS",
+      "series_log_entry_users": "기록 작성 사용자",
+      "series_note_users": "노트 작성 사용자"
+    },
+    "bible/BibleReport": {
+      "bible_books": "성경 일람",
+      "progress": "진도",
+      "note": "노트 | 노트"
+    },
+    "bible/BookReport": {
+      "book_notes": "권별 노트",
+      "book_reading": "권별 기록"
+    },
+    "bible/BookSortToggle": {
+      "order": "책 순서",
+      "traditional": "성경 순서",
+      "alphabetical": "가나다순",
+      "alphabetical_short": "가나다"
+    },
+    "bible/ChapterReport": {
+      "open_bible": "성경 열기",
+      "log_reading": "기록 추가",
+      "take_note": "노트 작성",
+      "view_notes": "노트 보기",
+      "view_reading_log": "기록 보기"
+    },
+    "bible/TestamentToggle": {
+      "whole_bible": "성경 전체",
+      "whole_bible_short": "성경",
+      "old_testament": "구약",
+      "old_testament_short": "구약",
+      "new_testament": "신약",
+      "new_testament_short": "신약"
+    },
+    "calendar/CalendarDateSelector": {
+      "today": "오늘"
+    },
+    "content/ContentGooglePlayStoreLinkBanner": {
+      "title": "지금 Google Play에서 이용 가능",
+      "get_the_app": "앱 받기"
+    },
+    "content/PageFooter": {
+      "home": "홈페이지",
+      "faq": "자주 묻는 질문",
+      "guides": "기능 및 가이드",
+      "give_feedback": "피드백 보내기",
+      "contribute": "기여하기",
+      "android_app": "안드로이드 앱",
+      "code_on_github": "GitHub 코드",
+      "privacy_policy": "개인정보처리방침",
+      "terms_and_conditions": "이용약관"
+    },
+    "forms/GoogleLoginButton": {
+      "sign_in_with_google": "Google 계정으로 로그인"
+    },
+    "forms/LogEntryEditorForm": {
+      "preview_passage": "구절 미리보기",
+      "date": "일자",
+      "book": "책",
+      "choose_book": "책 선택",
+      "start_chapter": "시작 장",
+      "choose_start_chapter": "시작 장 선택",
+      "start_verse": "시작 절",
+      "choose_start_verse": "시작 절 선택",
+      "end_chapter": "끝 장",
+      "choose_end_chapter": "끝 장 선택",
+      "end_verse": "끝 절",
+      "choose_end_verse": "끝 절 선택",
+      "could_not_save": "항목을 저장할 수 없습니다."
+    },
+    "forms/PassageNoteTagSelector": {
+      "create_a_tag_to_select_it_here": "태그를 만든 뒤 여기서 선택할 수 있습니다."
+    },
+    "forms/PassageSelector": {
+      "select_book": "책 선택",
+      "select_chapters": "장 선택",
+      "select_end_chapter": "끝 장 선택",
+      "select_verses": "절 선택",
+      "select_start_verse": "시작 절 선택",
+      "select_end_verse": "끝 절 선택",
+      "old_testament": "구약",
+      "new_testament": "신약",
+      "select_chapters_note": "구절의 첫 장과 마지막 장을 선택하세요. 한 장만 선택하기 위해서는 같은 장을 두 번 누르세요.",
+      "select_verses_note": "장 안에서 첫 절과 마지막 절을 선택하세요. 한 절만 선택하기 위해서는 같은 절을 두 번 누르세요."
+    },
+    "forms/settings/CanonSelectionForm": {
+      "start_page": {
+        "canon": {
+          "title": "정경 선택",
+          "description": "성경의 어떤 책을 추적하시겠습니까? 이 선택은 표시되는 책과 진도를 측정하는 성경 전체 분량을 결정합니다.",
+          "total_verses": "전체 구절 수",
+          "common": {
+            "title": "공통 66권",
+            "description": "모든 기독교 성경에 공통으로 들어 있는 66권으로, 창세기부터 요한계시록까지입니다."
+          },
+          "deuterocanonical": {
+            "title": "제2경전 포함",
+            "description": "가톨릭 정경 순서에 따라 구약 책들 사이에 제2경전을 추가합니다."
+          },
+          "change_hint": "이 설정은 언제든지 바꿀 수 있습니다."
+        }
+      },
+      "messaging": {
+        "canon_saved_successfully": "정경이 저장되었습니다.",
+        "unable_to_save_canon": "저장할 수 없습니다."
+      }
+    },
+    "forms/settings/DailyVerseCountGoalForm": {
+      "start_page": {
+        "daily_verse_count_goal": {
+          "title": "일일 읽기 목표",
+          "description": "매일 몇 구절을 읽고 싶으신가요? My Bible Log는 이 목표를 향한 진도를 표시해줍니다.",
+          "i_want_to": "저는…",
+          "read_in_year": "1년 1독하고 싶어요",
+          "read_by_specific_date": "정해진 날짜까지 1독하고 싶어요",
+          "read_at_own_pace": "저만의 속도대로 읽고 싶어요",
+          "goal_finish_date": "목표달성일",
+          "finish_on": "완료일",
+          "daily_verse_count": "매일 읽어야 할 구절 수",
+          "change_hint": "이 설정은 언제든지 바꿀 수 있습니다."
+        }
+      },
+      "messaging": {
+        "daily_verse_count_goal_saved_successfully": "일일 구절 수 목표가 저장되었습니다.",
+        "unable_to_save_daily_verse_count_goal": "저장할 수 없습니다. 1~1111 사이의 숫자를 입력해 주세요."
+      }
+    },
+    "forms/settings/GetStartedStep": {
+      "start_page": {
+        "get_started": {
+          "title": "시작하기",
+          "description": "준비가 모두 끝났습니다! 이제 성경을 읽기 시작할 시간이에요.",
+          "button": "시작해볼까요?"
+        }
+      }
+    },
+    "forms/settings/PreferredBibleVersionForm": {
+      "start_page": {
+        "preferred_bible_version": {
+          "title": "성경 설정",
+          "translation_label": "My Bible Log에서 성경을 열 때, 이 번역본으로 읽고 싶습니다:",
+          "app_label": "My Bible Log에서 성경 구절을 열 때 이 앱 또는 성경 사이트에서 열고 싶습니다:",
+          "change_hint": "이 설정은 언제든지 바꿀 수 있습니다."
+        }
+      },
+      "select_an_option": "옵션 선택",
+      "messaging": {
+        "preferred_bible_settings_saved_successfully": "성경 설정이 저장되었습니다.",
+        "unable_to_save_preferred_bible_settings": "저장할 수 없습니다."
+      }
+    },
+    "forms/settings/WelcomeStep": {
+      "start_page": {
+        "welcome": {
+          "title": "My Bible Log 계정에 오신 것을 환영합니다!",
+          "description": "My Bible Log를 최대한 유용하게 활용할 수 있도록 개인화 설정을 도와드리겠습니다.",
+          "skip_personalization": "개인화 설정 건너뛰기"
+        }
+      }
+    },
+    "forms/VerseInput": {
+      "example_prefix": "예:",
+      "invalid_single": "“{example}”처럼 한 절만 입력해 주세요.",
+      "invalid_multi": "잘못된 참조입니다. “{example1}” 또는 “{example2}” 형식을 사용해 보세요.",
+      "select_book": "책 선택",
+      "select_chapter": "장 선택",
+      "select_verse": "절 선택",
+      "pick": "선택",
+      "aria_clear": "지우기",
+      "aria_pick": "절 선택",
+      "old_testament_short": "구약",
+      "new_testament_short": "신약"
+    },
+    "insights/BookFrequencyChart": {
+      "timeframe": "기간",
+      "metric": "지표",
+      "sort_by": "정렬 기준",
+      "last_n_days": "최근 {count}일",
+      "all_time": "전체 기간",
+      "raw_counts": "구절 수",
+      "proportional": "비율",
+      "bible_order": "성경 순서",
+      "alphabetical": "알파벳순",
+      "most_read": "많이 읽음",
+      "least_read": "적게 읽음"
+    },
+    "insights/BookRecencyList": {
+      "timeframe": "기간",
+      "last_n_days": "최근 {count}일",
+      "all_time": "전체 기간",
+      "books": "책",
+      "whole_bible": "성경 전체",
+      "old_testament": "구약",
+      "new_testament": "신약",
+      "sort_by": "정렬 기준",
+      "bible_order": "성경 순서",
+      "alphabetical": "알파벳순",
+      "most_recent": "최근 읽음",
+      "least_recent": "오래전 읽음",
+      "less_recent": "덜 최근",
+      "more_recent": "더 최근",
+      "not_read": "읽지 않음",
+      "not_read_in_timeframe": "기간 내 읽지 않음"
+    },
+    "insights/ContributionHeatmap": {
+      "less": "적음",
+      "more": "많음",
+      "verses_read": "{count}개 구절 읽음"
+    },
+    "insights/DailyVersesChart": {
+      "window": "기간",
+      "metric": "표시",
+      "metric_daily": "일일 읽기",
+      "metric_avg3": "3일 평균",
+      "metric_avg7": "7일 평균",
+      "chart_label_avg": "하루 평균 읽은 구절",
+      "avg_verses_per_day": "하루 평균 {count}개 구절",
+      "last_n_days": "최근 {count}일",
+      "chart_label": "하루에 읽은 구절",
+      "verses_read": "{count}개 구절 읽음"
+    },
+    "layout/LanguageSwitcher": {
+      "choose_language": "언어 선택"
+    },
+    "layout/SiteNav": {
+      "today": "오늘의 성경",
+      "bible_books": "성경 일람",
+      "chapter_checklist": "장별 체크",
+      "calendar": "달력",
+      "log": "기록",
+      "notes": "노트",
+      "insights": "통계",
+      "about": "소개",
+      "account": "계정",
+      "settings": "설정",
+      "admin": "관리자",
+      "users": "사용자",
+      "feedback": "피드백",
+      "engagement": "참여",
+      "log_out": "로그아웃",
+      "sign_up": "회원가입",
+      "sign_in": "로그인",
+      "open_menu": "메뉴"
+    },
+    "layout/ThemeSwitcher": {
+      "theme": "테마",
+      "choose_theme": "테마 선택",
+      "light": "라이트",
+      "dark": "다크",
+      "system": "시스템"
+    },
+    "log/LogEntriesQueryManager": {
+      "title": "보기 옵션",
+      "reset": "초기화",
+      "reset_confirm": "검색·필터·정렬 설정을 초기화할까요?",
+      "first_date": "시작 일자",
+      "last_date": "종료 일자",
+      "passage": "범위 필터",
+      "sort": "정렬",
+      "sort_newest_first": "최신순",
+      "sort_oldest_first": "오래된순",
+      "page_size": "페이지 크기",
+      "page_size_option": "{n}+",
+      "apply": "적용",
+      "cancel": "취소"
+    },
+    "log/LogEntry": {
+      "verse": "절 | 절",
+      "all": "전부 | 전부",
+      "new": "새 분량 | 새 분량"
+    },
+    "notes/PassageNotesQueryManager": {
+      "search_text": "검색어",
+      "search_placeholder": "텍스트 입력…",
+      "tag_filters": "태그 필터",
+      "tag_select": {
+        "choose": "태그 선택…",
+        "clear": "태그 지우기"
+      },
+      "tag_only_untagged": "태그 없는 노트만",
+      "tag_match": "일치 옵션",
+      "tag_match_any": "하나라도 일치",
+      "tag_match_all": "모두 일치",
+      "tag_match_exact": "정확히 일치",
+      "passage": "범위 필터",
+      "passage_match": "일치 옵션",
+      "passage_match_inclusive": "포함",
+      "passage_match_exclusive": "제외",
+      "passage_match_inclusive_description": "필터 구절과 한 절이라도 겹치는 노트를 찾습니다.",
+      "passage_match_exclusive_description": "필터 구절 범위 내 노트를 찾습니다.",
+      "sort": "정렬",
+      "sort_passage_order": "본문 순서",
+      "sort_newest_first": "최신순",
+      "sort_oldest_first": "오래된순",
+      "page_size": "페이지 크기",
+      "done": "완료",
+      "apply": "적용",
+      "cancel": "취소"
+    },
+    "popups/AppAchievements": {
+      "ok": "확인",
+      "achievement": {
+        "book_complete": {
+          "title": "한 권을 다 읽으셨네요!",
+          "message": "축하드립니다! {bookName}을(를) 모두 읽으셨군요!"
+        },
+        "bible_complete": {
+          "title": "성경을 다 읽으셨네요!",
+          "message": "🎉 대단합니다! 성경 전체를 1독하셨군요! 🎉"
+        }
+      }
+    },
+    "popups/AppDialog": {
+      "ok": "확인",
+      "confirm": "확인",
+      "cancel": "취소"
+    },
+    "popups/AuthCodeModal": {
+      "title_verify_email": "이메일 인증",
+      "title_reset_password": "비밀번호 재설정",
+      "title_change_email": "새 이메일 확인",
+      "instructions": "이메일에 있는 코드를 입력하거나, 이메일의 링크를 클릭하면 즉시 인증됩니다.",
+      "verified_reset": "코드가 확인되었습니다. 새 비밀번호를 입력하세요.",
+      "verified_verify": "코드가 확인되었습니다. 로그인 중…",
+      "verified_change": "코드가 확인되었습니다. 이메일을 업데이트하는 중…",
+      "reset_email_prompt": "계정 이메일을 입력하시면 비밀번호 재설정 코드를 보내드립니다.",
+      "email_label": "이메일",
+      "email_required": "이메일 주소를 입력해 주세요.",
+      "send_code": "코드 보내기",
+      "code_label": "인증 코드",
+      "verifying": "인증 중…",
+      "continue": "계속",
+      "submit": "제출",
+      "close": "닫기",
+      "new_password": "새 비밀번호",
+      "confirm_new_password": "새 비밀번호 확인",
+      "passwords_must_match": "비밀번호가 일치해야 합니다.",
+      "code_invalid": "코드가 유효하지 않거나 만료되었습니다. 이메일을 확인하거나 새 코드를 요청하세요.",
+      "change_email_success": "이메일 주소가 성공적으로 변경되었습니다."
+    },
+    "popups/GetStartedModal": {
+      "start_page": {
+        "back": "뒤로"
+      }
+    },
+    "popups/JustOpenedModal": {
+      "just_opened": "방금 열었습니다",
+      "you_opened": "{passage}을(를) 읽기 위해 열었습니다.",
+      "log_reading": "기록 추가",
+      "take_note": "노트 작성",
+      "dismiss": "닫기"
+    },
+    "popups/LogEntryEditorModal": {
+      "add_entry": "기록 추가",
+      "edit_entry": "기록 수정",
+      "save": "저장",
+      "add": "추가",
+      "close": "닫기",
+      "messaging": {
+        "are_you_sure_close_editor": "편집창을 닫을까요? 저장하지 않은 변경 내용이 사라집니다.",
+        "entry_before_tracker_start_date": "이 기록은 추적기 시작일 이전의 날짜로, 읽기 진도에 포함되지 않습니다."
+      }
+    },
+    "popups/PassageNoteEditorModal": {
+      "new_note": "새 노트",
+      "edit_note": "노트 편집",
+      "passages": "구절",
+      "add_passage": "구절 추가",
+      "done": "완료",
+      "cancel": "취소",
+      "remove": "삭제",
+      "no_passages": "아직 추가된 구절이 없습니다",
+      "content": "내용",
+      "characters": "자",
+      "tags": "태그",
+      "manage_tags": "태그 선택",
+      "no_tags_selected": "선택된 태그 없음",
+      "loading": "불러오는 중",
+      "save": "저장",
+      "add": "저장",
+      "close": "닫기",
+      "could_not_save": "노트를 저장할 수 없습니다.",
+      "are_you_sure": "해당 구절을 삭제할까요?"
+    },
+    "popups/PassageNoteManageTagsModal": {
+      "manage_tags": "태그 선택",
+      "new": "태그 생성",
+      "done": "완료",
+      "close": "닫기"
+    },
+    "popups/PassageNoteTagEditorModal": {
+      "label": "태그 이름",
+      "color": "색상",
+      "description": "설명",
+      "save": "저장",
+      "close": "닫기",
+      "edit_tag": "편집",
+      "add_tag": "추가",
+      "unknown_error": "오류."
+    },
+    "ui/ActionMenu": {
+      "open_menu": "메뉴 열기"
+    },
+    "ui/FloatingFeedbackButton": {
+      "give_feedback": "피드백 보내기",
+      "feedback_form": "피드백 양식",
+      "intro_p1": "이 양식을 통해 My Bible Log에 대한 피드백을 보내주세요.",
+      "intro_p2": "버그 신고, 기능 제안, 일반 의견 모두 환영합니다.",
+      "your_email": "이메일",
+      "what_kind": "어떤 종류의 피드백인가요?",
+      "bug_report": "버그 신고",
+      "feature_request": "기능 제안",
+      "general_comment": "일반 의견",
+      "feedback_details": "피드백 내용",
+      "submit_feedback": "피드백 제출하기",
+      "feedback_submitted": "피드백이 성공적으로 제출되었습니다. 감사합니다!",
+      "are_you_sure_close": "피드백 양식을 닫을까요? 저장하지 않은 변경 내용이 사라집니다.",
+      "message_required": "피드백 내용을 입력해 주세요.",
+      "email_required": "이메일을 입력해 주세요.",
+      "email_not_valid": "올바른 이메일 주소를 입력해 주세요."
+    },
+    "ui/PwaPrompt": {
+      "new_version": "새 버전이 있습니다.",
+      "reload": "새로고침",
+      "dismiss": "닫기",
+      "offline_ready": "앱이 오프라인에서 사용할 준비가 되었습니다.",
+      "install_prompt": "기기에 My Bible Log를 설치하세요.",
+      "install": "설치"
+    },
+    "ui/ReadingTrackerResetCard": {
+      "header": "성경을 다 읽으셨네요!",
+      "message": "처음부터 다시 시작하시겠어요? 추적기 시작일을 오늘로 설정하면 새로 시작할 수 있습니다.",
+      "start_fresh": "새로 시작",
+      "dismiss": "닫기",
+      "error_saving": "추적기 시작일을 재설정할 수 없습니다. 다시 시도해 주세요.",
+      "success_message": "추적기 시작 날짜가 오늘로 설정되었습니다. 이제 처음부터 성경 읽기를 추적하고 있습니다."
+    },
+    "ui/ResendVerificationEmail": {
+      "resend_verification_email": "인증 이메일 다시 보내기",
+      "resend_available_in": "{time} 후에 다시 보낼 수 있습니다",
+      "verification_email_sent": "인증 이메일을 보냈습니다.",
+      "verification_email_failed": "인증 이메일을 다시 보낼 수 없습니다. 나중에 다시 시도해 주세요."
+    },
+    "ui/SkeletonLoader": {
+      "loading": "불러오는 중…"
+    }
+  },
+  "pages": {
+    "about/[slug]": {
+      "back": "My Bible Log 소개 페이지로 이동",
+      "breadcrumb_home": "홈",
+      "breadcrumb_about": "기능 및 가이드"
+    },
+    "admin/engagement": {
+      "title": "지난 주 참여",
+      "loading": "불러오는 중…",
+      "column_date": "날짜",
+      "column_new": "신규 사용자",
+      "column_web": "신규 웹",
+      "column_android": "신규 안드로이드",
+      "column_ios": "신규 iOS",
+      "column_logged": "기록 작성 사용자",
+      "column_notes": "노트 작성 사용자",
+      "error_loading": "참여 데이터를 불러오지 못했습니다."
+    },
+    "admin/feedback": {
+      "title": "피드백 검토",
+      "tab_open": "미처리",
+      "tab_resolved": "처리됨",
+      "tab_archived": "보관됨",
+      "empty_open": "미처리 피드백이 없습니다.",
+      "empty_resolved": "처리된 피드백이 없습니다.",
+      "empty_archived": "보관된 피드백이 없습니다.",
+      "summary_none": "피드백 없음",
+      "summary_all": "전체 {total}건 표시 중",
+      "summary_range": "{total}건 중 {first}–{last}건 표시 중",
+      "aria_pagination": "페이지 매기기",
+      "aria_previous_page": "이전 페이지",
+      "aria_next_page": "다음 페이지",
+      "aria_page": "페이지",
+      "page_number": "{page} 페이지",
+      "kind_bug": "버그",
+      "kind_feature": "기능",
+      "kind_comment": "의견",
+      "kind_question": "질문",
+      "badge_user": "회원",
+      "badge_guest": "비회원",
+      "resolve": "처리",
+      "reopen": "다시 열기",
+      "archive": "보관",
+      "unarchive": "보관 해제",
+      "delete": "삭제",
+      "confirm_delete": "이 피드백을 영구적으로 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
+      "error_update": "피드백을 업데이트할 수 없습니다.",
+      "error_delete": "피드백을 삭제할 수 없습니다."
+    },
+    "admin/users/index": {
+      "title": "사용자 관리",
+      "search_by_email": "이메일로 검색",
+      "sort": "정렬:",
+      "sort_user": "사용자",
+      "sort_join_date": "가입일",
+      "per_page": "페이지당:",
+      "error_loading": "사용자를 불러오는 중 오류가 발생했습니다.",
+      "no_users": "사용자가 없습니다.",
+      "summary_none": "사용자 없음",
+      "summary_all": "전체 {total}명 표시 중",
+      "summary_range": "{total}명 중 {first}–{last}명 표시 중",
+      "aria_pagination": "페이지 매기기",
+      "aria_previous_page": "이전 페이지",
+      "aria_next_page": "다음 페이지",
+      "aria_page": "페이지",
+      "page_number": "{page} 페이지",
+      "details": "상세"
+    },
+    "books-of-the-bible/[book]": {
+      "breadcrumb_label": "현재 위치",
+      "hub": "성경 66권",
+      "h1": "{book}: 장 수, 절 수, 읽는 시간",
+      "meta_line": "{testament} · {section} · 66권 중 {n}번째 책",
+      "meta_line_dc": "{testament} · {section}",
+      "testament_old": "구약",
+      "testament_new": "신약",
+      "section": {
+        "law": "율법서",
+        "history": "역사서",
+        "poetry_wisdom": "시가서",
+        "major_prophets": "대예언서",
+        "minor_prophets": "소예언서",
+        "gospels": "복음서",
+        "letters_of_paul": "바울 서신",
+        "general_letters": "일반 서신",
+        "prophecy": "예언서",
+        "deuterocanonical": "제2경전"
+      },
+      "stat": {
+        "chapters": "장",
+        "verses": "절",
+        "words": "단어 수*",
+        "reading_time": "읽는 시간*"
+      },
+      "about_heading": "{book} 소개",
+      "well_known": "잘 알려진 구절:",
+      "how_long_heading": "{book} 읽는 데 얼마나 걸릴까요?",
+      "how_long_text": "{book}의 분량은 {chapters}, {verses}입니다. 성인 평균 읽기 속도인 분당 {wpm}단어로 계산하면 {book} 전체를 읽는 데 약 {time}이 걸립니다.",
+      "one_sitting": "한 번에 편하게 읽을 수 있는 분량입니다.",
+      "chapters_count": "{n}장",
+      "chapters_title": "{n}장",
+      "verses_count": "{n}절",
+      "days_count": "{n}일",
+      "pace": {
+        "header_1": "이렇게 읽으면",
+        "header_2": "{book} 완독까지 걸리는 기간",
+        "chapters_per_day": "하루 {n}장",
+        "minutes_per_day": "하루 {n}분"
+      },
+      "callout": {
+        "title": "{book} 읽기 기록하기",
+        "description": "My Bible Log는 무료 성경읽기 기록 서비스입니다. 읽은 장을 순서에 관계없이 체크하고, 진도가 쌓이는 모습을 확인해 보세요.",
+        "dc_settings": "제2경전은 선택 사항입니다. 읽기 설정에서 켤 수 있습니다.",
+        "item_1": "{book}에서 어느 장을 읽었는지 바로 확인할 수 있습니다",
+        "item_2": "하루 목표를 정하고 완독 예상 날짜를 확인할 수 있습니다",
+        "item_3": "공부하면서 메모를 남기고 구절에 태그를 붙일 수 있습니다",
+        "item_4": "어떤 읽기 계획과도 함께 쓸 수 있고, 계획이 없어도 됩니다",
+        "image_alt": "성경 한 권의 각 장별 읽기 진도를 보여 주는 My Bible Log 화면",
+        "button": "무료로 시작하기",
+        "note": "완전 무료입니다. 광고가 없습니다. 이메일 또는 Google로 가입하세요."
+      },
+      "chapters_heading": "{book}의 장별 구성",
+      "chapters_intro": "{book}의 각 장에 담긴 절 수입니다.",
+      "chapter_label": "{book} {n}장",
+      "keep_reading": {
+        "heading": "이어서 읽기",
+        "previous": "이전 책:",
+        "next": "다음 책:",
+        "all_books": "성경 66권 전체 보기",
+        "how_long_guide": "성경을 다 읽는 데 얼마나 걸릴까요?",
+        "plans_guide": "성경 읽기 계획 비교"
+      },
+      "footnote": "* 단어 수는 영어 번역본인 Berean Standard Bible(퍼블릭 도메인)을 기준으로 한 것입니다. 읽는 시간은 영어 비문학 텍스트를 읽는 성인의 평균 묵독 속도인 분당 {wpm}단어를 기준으로 계산했으며, 읽는 속도와 언어, 번역본에 따라 달라질 수 있습니다. 절 수는 My Bible Log가 진도 기록에 사용하는 절 구분을 따릅니다.",
+      "footnote_dc": "* 단어 수는 영어 번역본인 1611년 킹제임스 성경 외경(퍼블릭 도메인)을 기준으로 한 것입니다. 읽는 시간은 영어 비문학 텍스트를 읽는 성인의 평균 묵독 속도인 분당 {wpm}단어를 기준으로 계산했으며, 읽는 속도와 언어, 번역본에 따라 달라질 수 있습니다. 절 수는 My Bible Log가 진도 기록에 사용하는 절 구분을 따릅니다.",
+      "units": {
+        "hour": "시간",
+        "minute": "분"
+      },
+      "seo": {
+        "title": "{book}: {chapters}, 줄거리와 읽는 시간",
+        "description": "{book}의 장 수와 절 수, 읽는 데 걸리는 시간, 책의 간단한 소개를 확인하고, My Bible Log로 {book} 읽기를 무료로 기록해 보세요."
+      },
+      "home": "홈"
+    },
+    "books-of-the-bible/index": {
+      "h1": "성경 66권과 제2경전: 장 수, 절 수, 읽는 시간 한눈에 보기",
+      "intro_1": "기독교 성경은 공통으로 구약 {ot}과 신약 {nt}, 모두 {books}을 담고 있습니다. 전체 분량은 {chapters}, {verses}이며, 성인 평균 읽기 속도로 66권 전체를 읽는 데 약 {hours}이 걸립니다.",
+      "intro_2": "아래에서 책을 선택하면 장 수와 절 수, 읽는 시간, 간단한 소개를 볼 수 있습니다. 또는 읽는 속도별로 {link}도 확인해 보세요.",
+      "intro_2_link": "성경을 다 읽는 데 얼마나 걸리는지",
+      "books_count": "{n}권",
+      "chapters_count": "{n}장",
+      "verses_count": "{n}절",
+      "hours_count": "{n}시간",
+      "testament_old": "구약",
+      "testament_new": "신약",
+      "testament_heading": "{testament} ({books})",
+      "table": {
+        "book": "책",
+        "chapters": "장 수",
+        "verses": "절 수",
+        "reading_time": "읽는 시간*"
+      },
+      "callout": {
+        "title": "읽은 책을 모두 기록하세요",
+        "description": "My Bible Log는 무료 성경읽기 기록 서비스입니다. 어떤 읽기 계획이든, 설교나 소그룹에서 읽은 내용이든 장별로 기록하고, 66권 전체(성경에 포함된 경우 제2경전까지)의 진도를 확인해 보세요.",
+        "item_1": "읽은 장을 순서에 상관없이 체크할 수 있습니다",
+        "item_2": "하루 목표를 정하고 완독 시점을 확인할 수 있습니다",
+        "item_3": "메모를 남기고 태그로 정리할 수 있습니다",
+        "image_alt": "성경 모든 책의 읽기 진도를 보여 주는 My Bible Log 화면",
+        "button": "무료로 시작하기",
+        "note": "완전 무료입니다. 광고가 없습니다. 이메일 또는 Google로 가입하세요."
+      },
+      "dc_heading": "제2경전 ({books})",
+      "dc_intro": "가톨릭과 정교회 성경에는 구약 책들 사이에 제2경전도 들어 있습니다. My Bible Log에서도 기록할 수 있습니다. 읽기 설정에서 켜 보세요.",
+      "paper_heading": "종이가 더 편하신가요?",
+      "paper_text": "성경 모든 장마다 체크 칸이 있는 무료 {link}를 내려받으세요.",
+      "paper_link": "인쇄용 성경 읽기 추적표",
+      "footnote": "* 읽는 시간은 영어 번역본인 Berean Standard Bible(퍼블릭 도메인)의 단어 수를 바탕으로, 영어 비문학 텍스트를 읽는 성인의 평균 묵독 속도인 분당 {wpm}단어로 계산한 추정치입니다. 제2경전의 단어 수는 1611년 킹제임스 성경 외경(퍼블릭 도메인)을 기준으로 했습니다. 읽는 속도와 언어, 번역본에 따라 달라질 수 있습니다.",
+      "units": {
+        "hour": "시간",
+        "minute": "분"
+      },
+      "seo": {
+        "title": "성경 66권과 제2경전: 장 수와 읽는 시간 한눈에 보기",
+        "description": "성경 66권과 가톨릭·정교회 성경의 제2경전을 순서대로 정리한 전체 목록입니다. 각 책의 장 수와 절 수, 예상 읽는 시간, 간단한 소개를 확인해 보세요."
+      },
+      "list_name": "성경 66권",
+      "home": "홈",
+      "section": {
+        "law": "율법서",
+        "history": "역사서",
+        "poetry_wisdom": "시가서",
+        "major_prophets": "대예언서",
+        "minor_prophets": "소예언서",
+        "gospels": "복음서",
+        "letters_of_paul": "바울 서신",
+        "general_letters": "일반 서신",
+        "prophecy": "예언서"
+      }
+    },
+    "books/index": {
+      "page_title": "성경 일람"
+    },
+    "calendar": {
+      "page_title": "달력",
+      "add_entry": "기록 추가",
+      "verse": "절 | 절",
+      "open_bible": "성경 열기",
+      "continue_reading": "이어서 읽기",
+      "take_note": "노트 작성",
+      "view_notes": "노트 보기",
+      "edit": "편집",
+      "delete": "삭제",
+      "no_entries": "항목 없음",
+      "are_you_sure": "해당 기록을 삭제할까요?",
+      "could_not_delete": "해당 기록을 삭제할 수 없습니다.",
+      "tracker_start_date_message": "이 날짜는 추적기 시작일입니다. 이 날짜 이전의 기록은 진도에 포함되지 않습니다."
+    },
+    "change-email": {
+      "change_email": "이메일 변경",
+      "confirming_your_new_email_address": "새 이메일 주소를 확인하는 중…",
+      "your_email_change_request_has_expired": "이메일 변경 요청이 만료되었습니다.",
+      "please_go_to_your_settings_and_try_changing_your_email_address_again": "설정에서 이메일 변경을 다시 시도해 주세요.",
+      "there_was_an_error_changing_your_email_address": "이메일 주소를 변경하는 과정에서 오류가 발생했습니다.",
+      "your_email_address_was_updated_successfully": "이메일 주소가 성공적으로 변경되었습니다."
+    },
+    "checklist": {
+      "chapter_checklist": "장별 체크",
+      "reading_log": "읽기 일지",
+      "loading": "불러오는 중…",
+      "logged_before_today": "이 장은 오늘 이전에 기록되었습니다. 달력 페이지에서 이전 기록을 수정할 수 있습니다.",
+      "logged_in_longer_passage": "이 장은 더 긴 본문의 일부로 기록되어 여기서 선택을 해제할 수 없습니다. 달력 페이지에서 해당 기록을 수정할 수 있습니다.",
+      "unable_to_mark_complete": "해당 장을 읽기 완료로 표시할 수 없습니다.",
+      "unable_to_mark_incomplete": "해당 장을 읽지 않음으로 표시할 수 없습니다."
+    },
+    "daily-reminder-unsubscribe": {
+      "unsubscribe": "수신 거부",
+      "success": "수신 거부가 완료되었습니다! {email} 주소는 매일 알림 목록에서 삭제되었습니다.",
+      "update_preferences": "설정 변경",
+      "client_error": {
+        "title": "수신 거부 처리 중 오류가 발생했습니다.",
+        "p1": "이 페이지로 연결되는 링크가 만료되었을 수 있습니다.",
+        "p2": "수신 거부 이후 재구독시, 구독이 새로 생성되어 링크가 변경됩니다.",
+        "p3": "가장 최근 수신된 이메일에 포함된 수신 거부 링크를 클릭하거나 설정을 변경해 주세요."
+      },
+      "server_error": {
+        "p1": "이 페이지로 연결되는 링크가 만료되었습니다.",
+        "p2": "수신 거부 이후 재구독시, 구독이 새로 생성되어 링크가 변경됩니다.",
+        "p3": "가장 최근 수신된 이메일에 포함된 수신 거부 링크를 클릭하거나 로그인 후 설정에서 변경해 주세요."
+      },
+      "unsubscribing_you": "매일 알림 목록에서 삭제하는 중…",
+      "there_was_an_error": "수신 거부 처리 과정에서 오류가 발생했습니다."
+    },
+    "feedback": {
+      "feedback_form": "피드백 양식",
+      "intro_p1": "이 양식을 통해 My Bible Log에 대한 피드백을 보내주세요.",
+      "intro_p2": "버그 신고, 기능 제안, 일반 의견 모두 환영합니다.",
+      "your_email": "이메일",
+      "what_kind": "어떤 종류의 피드백인가요?",
+      "bug_report": "버그 신고",
+      "feature_request": "기능 제안",
+      "general_comment": "일반 의견",
+      "feedback_details": "피드백 내용",
+      "submit_feedback": "피드백 제출하기",
+      "feedback_submitted": "피드백이 성공적으로 제출되었습니다. 감사합니다!",
+      "message_required": "피드백 내용을 입력해 주세요.",
+      "email_required": "이메일을 입력해 주세요.",
+      "email_not_valid": "올바른 이메일 주소를 입력해 주세요."
+    },
+    "google-login": {
+      "page_title": "Google 계정으로 로그인",
+      "signing_in_with_google": "Google로 로그인하는 중…"
+    },
+    "insights": {
+      "insights": "통계",
+      "menu": "메뉴",
+      "activity": "활동",
+      "books": "책",
+      "frequency": "빈도",
+      "trend": "추세"
+    },
+    "insights/books": {
+      "books": "책",
+      "description": "성경 각 권을 마지막으로 읽은 지 얼마나 되었는지 보여줍니다.",
+      "loading": "읽기 기록을 불러오는 중…"
+    },
+    "insights/frequency": {
+      "frequency": "빈도",
+      "description": "특정 기간 동안 각 책을 얼마나 읽었는지 보여줍니다.",
+      "loading": "읽기 기록을 불러오는 중…"
+    },
+    "insights/index": {
+      "activity": "활동",
+      "description": "각 칸은 지난 1년간의 하루입니다. 더 진한 초록색은 더 많은 구절을 읽었음을 의미합니다.",
+      "loading": "읽기 기록을 불러오는 중…"
+    },
+    "insights/trend": {
+      "trend": "추세",
+      "description": "선택한 기간 동안 매일 읽은 구절 수입니다.",
+      "loading": "읽기 기록을 불러오는 중…"
+    },
+    "log": {
+      "log": "읽기 일지",
+      "add_entry": "추가",
+      "pagination": {
+        "label": "페이지 이동",
+        "prev": "이전",
+        "next": "다음",
+        "page": "페이지"
+      },
+      "query_manager": {
+        "open": "검색 | 필터 | 정렬",
+        "title": "보기 옵션",
+        "reset": "초기화",
+        "reset_button": "보기 옵션 초기화"
+      },
+      "results": {
+        "loading": "불러오는 중...",
+        "no_results": "결과 없음"
+      },
+      "open_bible": "성경 열기",
+      "take_note": "노트 작성",
+      "view_notes": "노트 보기",
+      "edit": "편집",
+      "delete": "삭제",
+      "messaging": {
+        "are_you_sure_delete_entry": "이 항목을 삭제하시겠습니까?",
+        "log_entry_could_not_be_deleted": "일지 항목을 삭제할 수 없습니다."
+      },
+      "query_summary": {
+        "none": {
+          "entries": "일지 항목 없음",
+          "results": "결과 없음"
+        },
+        "showing_all": {
+          "entries": "{total}개 항목 표시",
+          "results": "{total}개 결과 표시"
+        },
+        "showing_range": {
+          "entries": "{total}개 중 {first}–{last} 표시",
+          "results": "{total}개 중 {first}–{last} 표시"
+        }
+      }
+    },
+    "login": {
+      "sign_in": "로그인",
+      "need_an_account": "계정이 없으신가요?",
+      "email": "이메일",
+      "password": "비밀번호",
+      "forgot_your_password": "비밀번호를 잊어버렸어요",
+      "session_expired": "세션이 만료되었습니다. 다시 로그인해 주세요."
+    },
+    "notes": {
+      "notes": "노트",
+      "tags": "태그",
+      "new": "새 노트",
+      "loading": "불러오는 중…",
+      "no_results": "결과 없음",
+      "edit": "편집",
+      "delete": "삭제",
+      "are_you_sure_delete": "이 노트를 삭제할까요?",
+      "could_not_delete": "노트를 삭제할 수 없습니다.",
+      "query_manager": {
+        "title": "보기 옵션",
+        "open": "검색 · 필터 · 정렬",
+        "reset": "초기화",
+        "reset_button": "초기화"
+      },
+      "pagination": {
+        "label": "페이지",
+        "prev": "이전",
+        "next": "다음",
+        "page": "페이지"
+      },
+      "query_summary": {
+        "none": {
+          "notes": "노트 없음",
+          "results": "결과 없음"
+        },
+        "showing_all": {
+          "notes": "노트 {total}개 표시 | 노트 {total}개 표시",
+          "results": "결과 {total}개 표시 | 결과 {total}개 표시"
+        },
+        "showing_range": {
+          "notes": "전체 {total}개 중 {first}–{last} | 전체 {total}개 중 {first}–{last}",
+          "results": "전체 {total}개 중 {first}–{last} | 전체 {total}개 중 {first}–{last}"
+        }
+      }
+    },
+    "progress": {
+      "progress": "진도",
+      "bible_books": "성경 일람",
+      "your_reading_settings": {
+        "title": "나의 읽기 설정",
+        "description": "아래 설정에 기반해 읽기 진도를 계산 및 표시합니다.",
+        "update_settings": "설정 변경",
+        "tracker_start_date": "추적기 시작일",
+        "start_date": "시작일",
+        "daily_verse_count_goal": "일일 구절 목표"
+      },
+      "your_progress_so_far": {
+        "title": "현재까지의 진도",
+        "total_bible_verses": "성경 전체 구절 수",
+        "verses_read": "읽은 구절 수",
+        "verses_remaining": "남은 구절 수",
+        "percent_complete": "완료율"
+      },
+      "your_outlook": {
+        "historical": {
+          "title": "전체 기간 전망",
+          "description": "{startDate} 이후 읽기 습관을 바탕으로, 성경을 완독하는 데 얼마나 걸릴까요?"
+        },
+        "30_day": {
+          "title": "최근 30일 전망",
+          "description": "지난 30일간의 읽기 습관을 바탕으로, 성경을 완독하는 데 얼마나 걸릴까요?"
+        },
+        "7_day": {
+          "title": "최근 7일 전망",
+          "description": "지난 7일간의 읽기 습관을 바탕으로, 성경을 완독하는 데 얼마나 걸릴까요?"
+        },
+        "today": {
+          "title": "오늘의 전망",
+          "description": "오늘 읽은 분량을 바탕으로, 성경을 완독하는 데 얼마나 걸릴까요?"
+        },
+        "days_since_start_date": "{startDate} 이후 경과일",
+        "verses_read": "읽은 구절 수",
+        "average_daily_verses_read": "일일 평균 읽은 구절 수",
+        "days_to_finish_at_this_rate": "현재 속도로 완독까지 남은 일수",
+        "date_to_finish_at_this_rate": "현재 속도로 완독 예상일"
+      },
+      "set_a_goal": {
+        "title": "목표 설정",
+        "description": "성경 완독 목표일을 선택하면 매일 몇 구절을 읽어야 하는지 역산하여 표시해줍니다.",
+        "goal_finish_date": "목표달성일",
+        "goal_finish_date_error": "목표 일자는 미래여야 합니다.",
+        "days_to_finish_by_goal": "목표까지 남은 일수",
+        "verses_required_each_day": "매일 읽어야 할 구절 수"
+      },
+      "never": "해당 없음"
+    },
+    "register": {
+      "sign_up": "회원가입",
+      "have_an_account": "이미 계정이 있으신가요?",
+      "registration_submitted": "계정 생성 요청이 접수되었습니다. 이메일로 발송된 인증 링크를 확인해 주세요.",
+      "email": "이메일",
+      "password": "비밀번호"
+    },
+    "reset-password": {
+      "reset_password": "비밀번호 재설정",
+      "once_you_set_a_new_password_you_will_be_automatically_logged_in": "새 비밀번호를 설정하면 자동으로 로그인됩니다.",
+      "new_password": "새 비밀번호",
+      "confirm_new_password": "새 비밀번호 확인",
+      "submit": "제출",
+      "this_password_reset_link_is_expired": "본 비밀번호 재설정 링크는 만료되었습니다.",
+      "you_can_send_a_new_password_reset_email_from_the_sign_in_page": "로그인 페이지에서 비밀번호 재설정 이메일을 새로 보낼 수 있습니다.",
+      "sign_in": "로그인",
+      "passwords_must_match": "비밀번호가 일치해야 합니다."
+    },
+    "resources/printable-bible-reading-tracker": {
+      "meta": {
+        "title": "인쇄용 성경읽기표",
+        "description": "성경 각 장 옆 체크박스가 있는 무료 인쇄용 성경읽기표입니다."
+      },
+      "print": "인쇄",
+      "include_dc": "제2경전 포함",
+      "site_title": "My Bible Log",
+      "site_description": "무료 성경 읽기표",
+      "content": {
+        "this_is": "성경 각 장별 체크박스가 있는 무료 인쇄용 성경읽기표입니다.",
+        "printer_friendly": "이 페이지는 인쇄에 최적화되어 있습니다.",
+        "download_directly": "PDF 파일은 {link}을 눌러 직접 다운로드 받을 수 있습니다.",
+        "download_pdf_href": "/downloads/인쇄용 성경 읽기 추적표.pdf",
+        "download_pdf_text": "이곳",
+        "chapters_in_the_bible": "성경 장 수",
+        "there_are_66_books": "성경에는 66권의 책과 총 1,189개의 장이 있습니다.",
+        "dc_note": "가톨릭과 정교회 성경에는 {books}권의 제2경전, {chapters}개의 장이 더 들어 있습니다. 위의 '제2경전 포함'을 선택하면 읽기표에 추가됩니다.",
+        "track_your_progress_online": "온라인으로 진도 기록하기",
+        "if_you_would_like": "무료 {appLink} 앱과 웹사이트를 확인해 보세요!",
+        "app_href": "/ko"
+      }
+    },
+    "settings": {
+      "settings": "설정",
+      "menu": "메뉴",
+      "account": "계정",
+      "start_page": "시작 페이지",
+      "reading": "읽기",
+      "reminder": "알림",
+      "export": "내보내기",
+      "import": "불러오기"
+    },
+    "settings/delete-account": {
+      "title": "계정 삭제",
+      "description": "여러분의 데이터는 여러분이 관리할 수 있습니다. 계정 및 모든 관련 데이터를 삭제할 수 있습니다:",
+      "list": {
+        "account": "계정과 개인 설정이 영구 삭제됩니다.",
+        "log_entries": "읽기 기록이 영구 삭제됩니다.",
+        "notes": "노트 및 사용자 정의 태그가 영구 삭제됩니다.",
+        "export": "기록을 보관하기 위해서는 계정 삭제 전에 읽기 기록을 내보내기 해야 합니다.",
+        "permanent": "이 작업은 되돌릴 수 없습니다."
+      },
+      "understand": {
+        "log_entries": "모든 읽기 기록 데이터가 삭제된다는 것을 이해했습니다.",
+        "export": "지금은 읽기 기록을 내보내기 할 수 있지만, 계정 삭제 이후에는 내보내기가 불가능하다는 점을 이해했습니다.",
+        "notes": "모든 노트와 태그가 삭제된다는 것을 이해했습니다.",
+        "permanent": "이 작업은 영구적이며 되돌릴 수 없다는 것을 이해했습니다."
+      },
+      "delete_my_account": "나의 계정 삭제",
+      "unable_to_delete": "계정을 삭제할 수 없습니다. 나중에 다시 시도해 주세요."
+    },
+    "settings/email": {
+      "change_email": "이메일 변경",
+      "checking_current_email_settings": "현재 이메일 설정을 확인하는 중…",
+      "your_current_email_is": "현재 이메일 주소:",
+      "your_requested_email_is": "다음 주소로 변경을 요청하셨습니다:",
+      "check_your_new_email": "변경을 완료하려면 새 이메일 주소로 보낸 메일을 확인하세요. 이후 이 페이지를 새로고침해야 할 수 있습니다.",
+      "you_can_cancel": "이메일 변경 요청을 취소하고 현재 이메일을 유지할 수도 있습니다.",
+      "cancel_request": "요청 취소",
+      "enter_new_email": "새 이메일과 현재 비밀번호를 입력하세요.",
+      "you_will_receive_an_email": "새로운 주소로 확인 메일이 발송됩니다.",
+      "no_password_message": "귀하의 계정은 Google로 생성되었으며 비밀번호가 없습니다.",
+      "must_set_password": "이메일 주소를 변경하려면 먼저 비밀번호를 만들어야 합니다.",
+      "set_password_new_password": "새 비밀번호",
+      "confirm_new_password": "비밀번호 확인",
+      "set_password": "비밀번호 설정",
+      "please_enter_a_password": "비밀번호를 입력하세요.",
+      "passwords_must_match": "비밀번호가 일치해야 합니다.",
+      "new_email": "새 이메일",
+      "current_password": "현재 비밀번호",
+      "enter_your_current_password": "현재 비밀번호를 입력하세요.",
+      "confirmation_link_sent": "새로운 이메일 주소로 확인 링크가 발송되었습니다. 해당 링크를 눌러 이메일 변경을 완료하세요.",
+      "your_request_was_cancelled": "이메일 변경 요청이 취소되었습니다.",
+      "unable_to_cancel_request": "요청을 취소할 수 없습니다. 이미 처리 완료되었을 수 있습니다.",
+      "something_went_wrong": "문제가 발생했습니다. 다시 시도해 주세요."
+    },
+    "settings/export": {
+      "export": "내보내기",
+      "you_can_download": "데이터를 여러 형식으로 다운로드 할 수 있습니다.",
+      "reading_log_title": "읽기 기록",
+      "reading_log_info_1": "읽기 기록을 스프레드시트(CSV)로 내보낼 수 있습니다.",
+      "reading_log_info_2": "이 파일은 My Bible Log로 다시 불러오거나 스프레드시트 프로그램에서 열 수 있습니다.",
+      "reading_log_cta": "CSV로 읽기 기록 내보내기",
+      "reading_log_filename": "My_Bible_Log_Reading_Log_Export_{today}.csv",
+      "notes_title": "노트",
+      "notes_info": "내보내기한 노트를 My Bible Log로 자동으로 불러올 수는 없지만, 노트와 태그는 언제든 수동으로 재생성 할 수 있습니다.",
+      "notes_text_title": "노트 텍스트 파일",
+      "notes_text_info": "노트를 텍스트 파일로 내보낼 수 있습니다.",
+      "notes_text_cta": "텍스트 파일로 노트 내보내기",
+      "notes_text_filename": "My_Bible_Log_Notes_Export_{today}.txt",
+      "notes_json_title": "노트 JSON 파일",
+      "notes_json_info": "노트를 JSON 파일로도 내보낼 수 있습니다.",
+      "notes_json_cta": "JSON으로 노트 내보내기",
+      "notes_json_filename": "My_Bible_Log_Notes_Export_{today}.json",
+      "notes_export_title": "My Bible Log 노트 내보내기",
+      "notes_export_heading_notes": "노트",
+      "notes_export_heading_tags": "태그",
+      "notes_export_heading_passages": "구절"
+    },
+    "settings/import": {
+      "import": "불러오기",
+      "you_can_import": "CSV 파일을 불러올 수 있습니다.",
+      "choose_a_file": "파일 선택…",
+      "import_progress": "불러오기 진행률",
+      "date": "일자",
+      "passage": "구절",
+      "status": "비고",
+      "no_entries": "표시할 기록이 없습니다.",
+      "status_invalid": "올바르지 않음",
+      "status_todo": "대기",
+      "status_checking": "확인 중",
+      "status_already_exists": "중복값 존재",
+      "status_importing": "불러오는 중",
+      "status_imported": "불러오기 완료",
+      "file_not_csv": "{filename}은 CSV 형식이 아닙니다.",
+      "unable_to_parse": "{filename}을 해석할 수 없습니다.",
+      "unable_to_parse_any": "읽기 기록을 찾을 수 없습니다.",
+      "too_many_rows": "파일에 {count}개의 행이 있어 최대 {max}개를 초과합니다. 파일을 더 작게 나누어 다시 시도해 주세요.",
+      "success": "{count}개 처리되었습니다.",
+      "error_creating": "문제가 발생했습니다.",
+      "tracker_start_message_1": "추적기 시작일 이전 기록이 포함되어 있습니다.",
+      "tracker_start_message_2": "추적기 시작일을 {startDate}로 바꿀까요?",
+      "update_tracker_start_date": "추적기 시작일 업데이트",
+      "keep_tracker_start_date": "유지",
+      "tracker_start_updated": "업데이트되었습니다."
+    },
+    "settings/index": {
+      "account": "계정",
+      "change_email": "이메일 변경",
+      "password": "비밀번호",
+      "you_can_change_your_password_below": "아래에서 비밀번호를 변경할 수 있습니다.",
+      "change_password": "비밀번호 변경",
+      "delete_account": "계정 삭제",
+      "you_are_in_control": "여러분의 데이터는 여러분이 관리할 수 있습니다. 계정 및 모든 관련 데이터를 삭제할 수 있습니다.",
+      "learn_more": "자세히 보기",
+      "sessions": "세션",
+      "log_out_all_description": "다른 모든 기기에서 My Bible Log 로그아웃합니다. 현재 기기는 로그인 상태로 유지됩니다. 공용 컴퓨터를 사용했거나 다른 사람이 계정에 접근했을 수 있다고 생각되면 이 기능을 사용하세요.",
+      "log_out_all": "모든 세션 로그아웃",
+      "log_out_all_confirm": "다른 모든 기기에서 My Bible Log 로그아웃됩니다. 이 기기에서는 로그인 상태가 유지됩니다.",
+      "log_out_all_confirm_button": "모든 세션 로그아웃",
+      "cancel": "취소",
+      "log_out_all_success": "다른 모든 세션이 로그아웃되었습니다.",
+      "log_out_all_error": "다른 세션을 로그아웃할 수 없습니다. 나중에 다시 시도해 주세요."
+    },
+    "settings/password": {
+      "change_password": "비밀번호 변경",
+      "current_password": "현재 비밀번호",
+      "new_password": "새 비밀번호",
+      "confirm_new_password": "새 비밀번호 확인",
+      "change_password_button": "비밀번호 변경",
+      "passwords_must_match": "비밀번호가 일치해야 합니다.",
+      "password_changed_successfully": "비밀번호가 변경되었습니다."
+    },
+    "settings/reading": {
+      "reading": "읽기",
+      "save": "저장",
+      "select_an_option": "옵션 선택",
+      "canon": {
+        "title": "정경",
+        "option": {
+          "common": "공통 66권",
+          "deuterocanonical": "제2경전 포함"
+        },
+        "info": {
+          "1": "추적할 책을 선택하세요. 제2경전은 가톨릭 정경 순서에 따라 구약 책들 사이에 추가되며 읽기 진도에 포함됩니다."
+        }
+      },
+      "daily_verse_count_goal": {
+        "title": "일일 구절 목표",
+        "info": {
+          "1": "매일 읽고자 하는 구절 수입니다.",
+          "2": "하루에 {dailyVerseCountGoal}절을 읽으면 {bibleReadingDays}일 만에 성경 전체를 완독할 수 있습니다."
+        }
+      },
+      "look_back_date": {
+        "title": "추적기 시작일",
+        "early_entries_alert": "가장 오래된 기록은 {date}입니다. 추적기 시작일 이전의 기록은 진도에 포함되지 않습니다.",
+        "info": {
+          "1": "My Bible Log가 진도를 계산할 때 위 날짜 이전 기록을 무시합니다.",
+          "2": "해당 날짜 이전 기록도 삭제되지 않으며, 언제든 조회하거나 수정할 수 있습니다.",
+          "3": "이를 통해 언제든지 성경읽기 진도를 새로 시작할 수 있습니다.",
+          "4": "예를 들어 성경 전체를 완독한 이후, 추적기 시작일을 오늘로 설정해 읽기를 다시 시작할 수 있습니다."
+        }
+      },
+      "preferred_bible_version": {
+        "title": "선호 성경 번역본",
+        "info": {
+          "1": "외부 읽기 링크를 누를 때 선택한 번역본이 선호하는 성경 앱에서 열립니다."
+        }
+      },
+      "preferred_bible_app": {
+        "title": "선호 성경 앱",
+        "info": {
+          "1": "외부 읽기 링크가 이 홈페이지 또는 앱에서 열립니다."
+        },
+        "callout": {
+          "1": "이 설정은 계정이 아닌 이 기기에 저장됩니다.",
+          "2": "각 기기마다 서로 다른 앱이나 웹사이트를 사용할 수 있습니다."
+        }
+      },
+      "messaging": {
+        "canon_saved_successfully": "정경이 저장되었습니다.",
+        "unable_to_save_canon": "저장할 수 없습니다.",
+        "daily_verse_count_goal_saved_successfully": "일일 구절 수 목표가 저장되었습니다.",
+        "unable_to_save_daily_verse_count_goal": "저장할 수 없습니다. 1~1111 사이의 숫자를 입력해 주세요.",
+        "look_back_date_saved_successfully": "추적기 시작일이 저장되었습니다.",
+        "unable_to_save_look_back_date": "저장할 수 없습니다. 내일 안쪽의 날짜를 입력해 주세요.",
+        "preferred_bible_version_saved_successfully": "선호 성경 번역본이 저장되었습니다.",
+        "unable_to_save_preferred_bible_version": "저장할 수 없습니다.",
+        "preferred_bible_app_saved_successfully": "선호 성경 앱이 이 기기에 저장되었습니다.",
+        "unable_to_save_preferred_bible_app": "저장할 수 없습니다."
+      }
+    },
+    "settings/reminder": {
+      "reminder": "알림",
+      "info": {
+        "p1a": "매일 알림 이메일을 받을 시간을 설정할 수 있습니다.",
+        "p1b": "이메일을 수신하기 위해서는 아래 확인란을 체크하고 설정을 저장해야 합니다.",
+        "p2a": "더 이상 메일을 수신하지 않기 위해서는 아래 확인란을 해제하고 설정을 저장하세요.",
+        "p2b": "이메일에 포함된 \"수신 거부\" 링크를 눌러 처리할 수도 있습니다.",
+        "p3": "이 이메일의 링크를 3일 연속 클릭하지 않으면, 원치 않는 이메일을 보내지 않도록 매일 알림이 자동으로 비활성화됩니다."
+      },
+      "form": {
+        "i_want_to_receive_a_daily_reminder_email": "매일 알림 이메일을 받고 싶습니다.",
+        "reminder_time": "알림 시간",
+        "save_preferences": "설정 저장"
+      },
+      "messaging": {
+        "please_choose_a_time": "알림을 받을 시간을 선택해 주세요",
+        "reminder_settings_updated_successfully": "알림 설정이 업데이트되었습니다.",
+        "an_unknown_error_occurred": "알 수 없는 오류가 발생했습니다."
+      }
+    },
+    "settings/start": {
+      "start_page": "시작 페이지",
+      "today": "오늘의 성경",
+      "bible_books": "성경 일람",
+      "chapter_checklist": "장별 체크",
+      "calendar": "달력",
+      "notes": "노트",
+      "save": "저장",
+      "select_an_option": "옵션 선택",
+      "start_page_saved": "선호 초기 화면이 저장되었습니다.",
+      "unable_to_save_start_page": "저장할 수 없습니다.",
+      "start_page_info": "My Bible Log에 처음 로그인할 때 이 페이지가 표시됩니다."
+    },
+    "start": {
+      "start_page": {
+        "save_and_continue": "저장 및 계속",
+        "save_and_finish": "저장 및 완료",
+        "back": "뒤로",
+        "welcome": {
+          "title": "My Bible Log 계정에 오신 것을 환영합니다!",
+          "button": "내 설정 개인화"
+        }
+      }
+    },
+    "tags": {
+      "note_tags": "노트 태그",
+      "notes": "노트",
+      "new": "추가",
+      "edit": "편집",
+      "delete": "삭제",
+      "no_tags": "태그 없음",
+      "search_placeholder": "태그 검색",
+      "no_matching_tags": "일치하는 태그 없음",
+      "sort_by": "정렬",
+      "sort_az": "가나다순",
+      "sort_newest_first": "최신순",
+      "sort_oldest_first": "오래된순",
+      "sort_most_notes": "노트 많은 순",
+      "sort_fewest_notes": "노트 적은 순",
+      "sort_color": "색상",
+      "notes_count": "노트: {count}",
+      "confirm_delete_tag": "삭제?",
+      "cannot_delete_tag_in_use": "사용 중입니다.",
+      "tag_not_deleted": "삭제 불가."
+    },
+    "today": {
+      "today": "오늘의 성경",
+      "add_entry": "기록 추가",
+      "new_verses_read": "새로 읽은 구절 {0} / {1}",
+      "loading": "불러오는 중…",
+      "edit": "편집",
+      "delete": "삭제",
+      "take_note": "노트 작성",
+      "view_notes": "노트 보기",
+      "no_entries": "항목 없음",
+      "view_all_reading": "모든 기록 보기",
+      "reading_suggestions": "읽기 제안",
+      "open_bible": "성경 열기",
+      "continue_reading": "이어서 읽기",
+      "log_reading": "기록 추가",
+      "no_suggestions": "제안 없음",
+      "are_you_sure_you_want_to_delete_this_entry": "해당 항목을 삭제할까요?",
+      "the_log_entry_could_not_be_deleted": "읽기 기록을 삭제할 수 없습니다.",
+      "are_you_sure_you_want_to_delete_this_note": "이 노트를 삭제할까요?",
+      "the_note_could_not_be_deleted": "노트를 삭제할 수 없습니다.",
+      "recent_notes": "최근 노트",
+      "no_recent_notes": "노트 없음",
+      "new_note": "노트 작성",
+      "view_all_notes": "모든 노트 보기"
+    },
+    "verify-email": {
+      "verify_email": "이메일 인증",
+      "verifying_email": "이메일 인증 진행 중",
+      "one_moment_please": "잠시만 기다려주세요..."
+    }
+  }
+}

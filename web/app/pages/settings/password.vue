@@ -57,7 +57,7 @@ useHead({ meta: [{ name: 'robots', content: 'noindex' }] });
 const mounted = ref(false);
 onMounted(() => { mounted.value = true; });
 
-const { t } = useI18n();
+const { t } = useComponentI18n('pages/settings/password');
 const toastStore = useToastStore();
 
 const { $http, $terr } = useNuxtApp();
@@ -113,71 +113,3 @@ async function submitChangePassword() {
   }
 }
 </script>
-
-<i18n lang="json">
-{
-  "en": {
-    "change_password": "Change Password",
-    "current_password": "Current Password",
-    "new_password": "New Password",
-    "confirm_new_password": "Confirm New Password",
-    "change_password_button": "Change Password",
-    "passwords_must_match": "Passwords must match.",
-    "password_changed_successfully": "Password changed successfully."
-  },
-  "de": {
-    "change_password": "Passwort ändern",
-    "current_password": "Aktuelles Passwort",
-    "new_password": "Neues Passwort",
-    "confirm_new_password": "Neues Passwort bestätigen",
-    "change_password_button": "Passwort ändern",
-    "passwords_must_match": "Passwörter müssen übereinstimmen.",
-    "password_changed_successfully": "Passwort erfolgreich geändert."
-  },
-  "es": {
-    "change_password": "Cambiar contraseña",
-    "current_password": "Contraseña actual",
-    "new_password": "Nueva contraseña",
-    "confirm_new_password": "Confirmar nueva contraseña",
-    "change_password_button": "Cambiar contraseña",
-    "passwords_must_match": "Las contraseñas deben coincidir.",
-    "password_changed_successfully": "Contraseña cambiada con éxito."
-  },
-  "fr": {
-    "change_password": "Modifier le mot de passe",
-    "current_password": "Mot de passe actuel",
-    "new_password": "Nouveau mot de passe",
-    "confirm_new_password": "Confirmer le nouveau mot de passe",
-    "change_password_button": "Modifier le mot de passe",
-    "passwords_must_match": "Les mots de passe doivent correspondre.",
-    "password_changed_successfully": "Mot de passe modifié avec succès."
-  },
-  "ko": {
-    "change_password": "비밀번호 변경",
-    "current_password": "현재 비밀번호",
-    "new_password": "새 비밀번호",
-    "confirm_new_password": "새 비밀번호 확인",
-    "change_password_button": "비밀번호 변경",
-    "passwords_must_match": "비밀번호가 일치해야 합니다.",
-    "password_changed_successfully": "비밀번호가 변경되었습니다."
-  },
-  "pt": {
-    "change_password": "Alterar Senha",
-    "current_password": "Senha Atual",
-    "new_password": "Nova Senha",
-    "confirm_new_password": "Confirmar Nova Senha",
-    "change_password_button": "Alterar Senha",
-    "passwords_must_match": "As senhas devem corresponder.",
-    "password_changed_successfully": "Senha alterada com sucesso."
-  },
-  "uk": {
-    "change_password": "Змінити пароль",
-    "current_password": "Поточний пароль",
-    "new_password": "Новий пароль",
-    "confirm_new_password": "Підтвердіть новий пароль",
-    "change_password_button": "Змінити пароль",
-    "passwords_must_match": "Паролі повинні збігатися.",
-    "password_changed_successfully": "Пароль успішно змінено."
-  }
-}
-</i18n>

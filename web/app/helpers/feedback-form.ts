@@ -37,7 +37,7 @@ export const validateFeedbackForm = (form: FeedbackInput): Record<string, ApiErr
 /**
  * Prefers the form's own wording for field errors it knows about (e.g.
  * `message_required`), falling back to the generic API error translation.
- * `t`/`te` must come from the calling component's local i18n scope.
+ * `t`/`te` must come from the calling component's `useComponentI18n`.
  */
 export const makeFeedbackFieldError = (
   t: (key: string) => string,

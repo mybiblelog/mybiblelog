@@ -75,7 +75,7 @@ import { useAuthCodeStore } from '~/stores/auth-code';
 
 definePageMeta({ middleware: ['auth'], auth: 'guest' });
 
-const { t } = useI18n();
+const { t } = useComponentI18n('pages/login');
 
 useHead({ title: () => t('sign_in'), meta: [{ name: 'robots', content: 'noindex' }] });
 const localePath = useLocalePath();
@@ -158,64 +158,3 @@ const openPasswordReset = () => {
   margin-top: var(--mbl-space-xl);
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "sign_in": "Sign In",
-    "need_an_account": "Need an account?",
-    "email": "Email",
-    "password": "Password",
-    "forgot_your_password": "I forgot my password",
-    "session_expired": "Your session has expired. Please sign in again."
-  },
-  "de": {
-    "sign_in": "Anmelden",
-    "need_an_account": "Benötigen Sie ein Konto?",
-    "email": "E-Mail",
-    "password": "Passwort",
-    "forgot_your_password": "Ich habe mein Passwort vergessen",
-    "session_expired": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an."
-  },
-  "es": {
-    "sign_in": "Iniciar sesión",
-    "need_an_account": "¿Necesitas una cuenta?",
-    "email": "Correo electrónico",
-    "password": "Contraseña",
-    "forgot_your_password": "Olvidé mi contraseña",
-    "session_expired": "Tu sesión ha expirado. Por favor, inicia sesión de nuevo."
-  },
-  "fr": {
-    "sign_in": "Se connecter",
-    "need_an_account": "Besoin d'un compte?",
-    "email": "Email",
-    "password": "Mot de passe",
-    "forgot_your_password": "J'ai oublié mon mot de passe",
-    "session_expired": "Votre session a expiré. Veuillez vous reconnecter."
-  },
-  "ko": {
-    "sign_in": "로그인",
-    "need_an_account": "계정이 없으신가요?",
-    "email": "이메일",
-    "password": "비밀번호",
-    "forgot_your_password": "비밀번호를 잊어버렸어요",
-    "session_expired": "세션이 만료되었습니다. 다시 로그인해 주세요."
-  },
-  "pt": {
-    "sign_in": "Entrar",
-    "need_an_account": "Precisa de uma conta?",
-    "email": "E-mail",
-    "password": "Senha",
-    "forgot_your_password": "Esqueci minha senha",
-    "session_expired": "Sua sessão expirou. Por favor, faça login novamente."
-  },
-  "uk": {
-    "sign_in": "Увійти",
-    "need_an_account": "Потрібен обліковий запис?",
-    "email": "Електронна пошта",
-    "password": "Пароль",
-    "forgot_your_password": "Я забув пароль",
-    "session_expired": "Термін дії вашого сеансу закінчився. Будь ласка, увійдіть знову."
-  }
-}
-</i18n>

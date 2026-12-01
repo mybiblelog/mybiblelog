@@ -28,6 +28,13 @@ for (const name of vueGlobals) {
 
 // --- Default Nuxt composable stubs (reinstalled fresh before each test) ---
 function installNuxtDefaults() {
+  // Delegates to whatever `useI18n` stub is current, so tests that override
+  // `useI18n` also cover components that call `useComponentI18n`.
+  vi.stubGlobal('useComponentI18n', () => ({
+    scopedKey: (key: string) => key,
+    ...(globalThis as unknown as { useI18n: () => object }).useI18n(),
+  }));
+
   vi.stubGlobal('useI18n', () => ({
     t: (key: string) => key,
     te: () => true,

@@ -51,7 +51,7 @@ withDefaults(defineProps<{ variant?: 'toolbar' | 'drawer' }>(), {
   variant: 'toolbar',
 });
 
-const { t, locale, locales, setLocale } = useI18n();
+const { t, locale, locales, setLocale } = useComponentI18n('components/layout/LanguageSwitcher');
 const authStore = useAuthStore();
 const userSettingsStore = useUserSettingsStore();
 const modalOpen = ref(false);
@@ -195,29 +195,3 @@ const selectLocale = async (code: LocaleCode) => {
   outline-offset: 2px;
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "choose_language": "Choose Language"
-  },
-  "de": {
-    "choose_language": "Sprache wählen"
-  },
-  "es": {
-    "choose_language": "Elige idioma"
-  },
-  "fr": {
-    "choose_language": "Choisissez la langue"
-  },
-  "ko": {
-    "choose_language": "언어 선택"
-  },
-  "pt": {
-    "choose_language": "Escolha o Idioma"
-  },
-  "uk": {
-    "choose_language": "Виберіть мову"
-  }
-}
-</i18n>

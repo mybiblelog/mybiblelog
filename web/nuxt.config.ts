@@ -130,9 +130,16 @@ export default defineNuxtConfig({
 
   i18n: {
     baseUrl: process.env.SITE_URL,
-    locales: sharedLocales.map(({ code, name }) => ({ code, name })),
+    // Component/page messages, one file per locale under i18n/locales/, so the
+    // client loads only the active locale (see app/composables/useComponentI18n.ts).
+    locales: sharedLocales.map(({ code, name }) => ({ code, name, file: `${code}.json` })),
     defaultLocale: 'en',
     strategy: 'prefix_except_default',
+    experimental: {
+      // The messages URL (/_i18n/<hash>/<locale>/messages.json) changes whenever a
+      // locale file does, so browsers can keep it as long as hashed JS chunks.
+      httpCacheDuration: 60 * 60 * 24 * 365,
+    },
     detectBrowserLanguage: {
       useCookie: true,
       cookieKey: 'i18n_redirected',

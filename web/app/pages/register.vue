@@ -61,7 +61,7 @@ import { useAuthCodeStore } from '~/stores/auth-code';
 
 definePageMeta({ middleware: ['auth'], auth: 'guest' });
 
-const { t, locale } = useI18n();
+const { t, locale } = useComponentI18n('pages/register');
 useHead({ title: () => t('sign_up'), meta: [{ name: 'robots', content: 'noindex' }] });
 
 const localePath = useLocalePath();
@@ -142,57 +142,3 @@ const onSubmit = async () => {
   margin-top: var(--mbl-space-xl);
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "sign_up": "Sign Up",
-    "have_an_account": "Have an account?",
-    "registration_submitted": "Registration submitted! Please check your email for a verification link.",
-    "email": "Email",
-    "password": "Password"
-  },
-  "de": {
-    "sign_up": "Registrieren",
-    "have_an_account": "Haben Sie bereits ein Konto?",
-    "registration_submitted": "Registrierung erfolgreich! Bitte überprüfen Sie Ihre E-Mail für einen Bestätigungslink.",
-    "email": "E-Mail",
-    "password": "Passwort"
-  },
-  "es": {
-    "sign_up": "Registrarse",
-    "have_an_account": "¿Ya tienes una cuenta?",
-    "registration_submitted": "¡Registro enviado! Por favor, revisa tu correo electrónico para obtener el enlace de verificación.",
-    "email": "Correo electrónico",
-    "password": "Contraseña"
-  },
-  "fr": {
-    "sign_up": "S'inscrire",
-    "have_an_account": "Vous avez un compte?",
-    "registration_submitted": "Inscription soumise! Veuillez vérifier votre e-mail pour un lien de vérification.",
-    "email": "E-mail",
-    "password": "Mot de passe"
-  },
-  "ko": {
-    "sign_up": "회원가입",
-    "have_an_account": "이미 계정이 있으신가요?",
-    "registration_submitted": "계정 생성 요청이 접수되었습니다. 이메일로 발송된 인증 링크를 확인해 주세요.",
-    "email": "이메일",
-    "password": "비밀번호"
-  },
-  "pt": {
-    "sign_up": "Inscrever-se",
-    "have_an_account": "Já tem uma conta?",
-    "registration_submitted": "Inscrição enviada! Por favor, verifique seu e-mail para um link de verificação.",
-    "email": "E-mail",
-    "password": "Senha"
-  },
-  "uk": {
-    "sign_up": "Зареєструватися",
-    "have_an_account": "Вже маєте обліковий запис?",
-    "registration_submitted": "Реєстрація надіслана! Будь ласка, перевірте свою електронну пошту на наявність посилання для підтвердження.",
-    "email": "Електронна пошта",
-    "password": "Пароль"
-  }
-}
-</i18n>

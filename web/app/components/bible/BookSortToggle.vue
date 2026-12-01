@@ -20,7 +20,7 @@ import SortIcon from '~/components/svg/SortIcon.vue';
 
 const modelValue = defineModel<BookSortOrder>({ required: true });
 
-const { t } = useI18n();
+const { t } = useComponentI18n('components/bible/BookSortToggle');
 const hydrated = useHydrated();
 
 const current = computed(() =>
@@ -83,50 +83,3 @@ const next = computed<BookSortOrder>(() => (modelValue.value === 'alphabetical' 
   }
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "order": "Book order",
-    "traditional": "Traditional",
-    "alphabetical": "Alphabetical",
-    "alphabetical_short": "ABC"
-  },
-  "de": {
-    "order": "Buchreihenfolge",
-    "traditional": "Traditionell",
-    "alphabetical": "Alphabetisch",
-    "alphabetical_short": "ABC"
-  },
-  "es": {
-    "order": "Orden de los libros",
-    "traditional": "Tradicional",
-    "alphabetical": "Alfabético",
-    "alphabetical_short": "ABC"
-  },
-  "fr": {
-    "order": "Ordre des livres",
-    "traditional": "Traditionnel",
-    "alphabetical": "Alphabétique",
-    "alphabetical_short": "ABC"
-  },
-  "ko": {
-    "order": "책 순서",
-    "traditional": "성경 순서",
-    "alphabetical": "가나다순",
-    "alphabetical_short": "가나다"
-  },
-  "pt": {
-    "order": "Ordem dos livros",
-    "traditional": "Tradicional",
-    "alphabetical": "Alfabética",
-    "alphabetical_short": "ABC"
-  },
-  "uk": {
-    "order": "Порядок книг",
-    "traditional": "Традиційний",
-    "alphabetical": "За алфавітом",
-    "alphabetical_short": "АБВ"
-  }
-}
-</i18n>

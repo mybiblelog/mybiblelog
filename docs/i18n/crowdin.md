@@ -6,14 +6,14 @@ How maintainers **add keys**, **sync translations**, and keep the repo and Crowd
 
 1. **Edit English only** when introducing a new key or changing source copy:
    - Global: the `en` object in [`web/i18n/locales/locales.ts`](../../web/i18n/locales/locales.ts)
-   - Page- / component-scoped: the `"en"` object inside the `<i18n lang="json">` block in the relevant `.vue` file
+   - Page- / component-scoped: the file's entry in [`web/i18n/locales/en.json`](../../web/i18n/locales/en.json) (under `components` or `pages`, keyed by the `.vue` file's path). Add the same key to the other locale files (English placeholder values are fine) so `i18n:verify-keys` passes; `i18n:import-crowdin` overwrites them with Crowdin's translations
    - Mobile: [`mobile/src/i18n/en.ts`](../../mobile/src/i18n/en.ts). Add the same key to the other locale files (English placeholder values are fine) so TypeScript passes; `i18n:import-crowdin-mobile` overwrites them with Crowdin's translations
-2. Keep JSON (in Vue blocks) and TypeScript **valid**; preserve placeholders exactly: vue-i18n `{field}` on web, i18n-js `%{count}` on mobile. Do not rename keys unless you update every locale and every `$t(...)` usage.
+2. Keep JSON and TypeScript **valid**; preserve placeholders exactly: vue-i18n `{field}` on web, i18n-js `%{count}` on mobile. Do not rename keys unless you update every locale and every `$t(...)` usage.
 3. Run **`npm run -w web build`** (or dev) to catch breakage.
 4. Run **`npm run -w web i18n:export-crowdin`**, then **`crowdin upload sources`** so Crowdin receives the updated English bundle (see [Typical CLI workflow](#typical-cli-workflow)).
 5. If you also changed **non-English** strings in the repo, run **`crowdin upload translations`** after export so target-language bundles (`de.json`, `es.json`, …) are pushed to Crowdin.
 
-After **`crowdin download`**, run **`npm run -w web i18n:import-crowdin`** to write translations into `locales.ts`, email `strings.json`, and Vue files, then commit those sources. The files under `web/i18n/locales/crowdin/` are **gitignored** by default; they only need to exist on disk for the CLI.
+After **`crowdin download`**, run **`npm run -w web i18n:import-crowdin`** to write translations into `locales.ts`, email `strings.json`, and `web/i18n/locales/<locale>.json`, then commit those sources. The files under `web/i18n/locales/crowdin/` are **gitignored** by default; they only need to exist on disk for the CLI.
 
 ## Two flows: web and mobile
 
@@ -21,7 +21,7 @@ The Crowdin free plan can't host web and mobile strings at the same time, so eac
 
 | Flow | Config | Export | Import | Repo files written |
 |------|--------|--------|--------|--------------------|
-| Web + email | [`crowdin.yml`](../../crowdin.yml) | `npm run -w web i18n:export-crowdin` | `npm run -w web i18n:import-crowdin` | `locales.ts`, email `strings.json`, Vue `<i18n>` |
+| Web + email | [`crowdin.yml`](../../crowdin.yml) | `npm run -w web i18n:export-crowdin` | `npm run -w web i18n:import-crowdin` | `locales.ts`, email `strings.json`, `web/i18n/locales/<locale>.json` |
 | Mobile | [`crowdin.mobile.yml`](../../crowdin.mobile.yml) | `npm run -w web i18n:export-crowdin-mobile` | `npm run -w web i18n:import-crowdin-mobile` | non-English `mobile/src/i18n/*.ts` |
 
 Run one flow at a time:
@@ -86,17 +86,17 @@ npm run -w web i18n:export-crowdin
 # Push updated English source strings to Crowdin (new keys, changed copy in en)
 crowdin upload sources
 
-# Optional: push local non-English edits from crowdin/*.json (after editing locales.ts / Vue and re-exporting)
+# Optional: push local non-English edits from crowdin/*.json (after editing locales.ts / locale JSON and re-exporting)
 crowdin upload translations
 
 # Pull translated bundles (writes web/i18n/locales/crowdin/<code>.json)
 crowdin download
 
-# Merge downloaded strings back into locales.ts, email strings, and Vue SFCs (then commit those)
+# Merge downloaded strings back into locales.ts, email strings, and web/i18n/locales/<locale>.json (then commit those)
 npm run -w web i18n:import-crowdin
 ```
 
-**`crowdin upload translations`** updates target languages in Crowdin from the JSON files on disk. Typical use: you changed `de`, `es`, … in [`locales.ts`](../../web/i18n/locales/locales.ts) or in Vue `<i18n>` blocks, ran **`i18n:export-crowdin`** to refresh `web/i18n/locales/crowdin/de.json` (etc.), then run **`crowdin upload translations`** so translators and TM in Crowdin see your edits. You still use **`crowdin upload sources`** when only English (structure or copy) changed.
+**`crowdin upload translations`** updates target languages in Crowdin from the JSON files on disk. Typical use: you changed `de`, `es`, … in [`locales.ts`](../../web/i18n/locales/locales.ts) or in `web/i18n/locales/<locale>.json`, ran **`i18n:export-crowdin`** to refresh `web/i18n/locales/crowdin/de.json` (etc.), then run **`crowdin upload translations`** so translators and TM in Crowdin see your edits. You still use **`crowdin upload sources`** when only English (structure or copy) changed.
 
 If you did not install globally, prefix with `npx @crowdin/cli` instead of `crowdin`.
 
@@ -125,7 +125,7 @@ If downloads would otherwise create `pt-BR.json`, use **language mapping** so th
 2. Add target languages aligned with [`shared/platform/i18n.ts`](../../shared/platform/i18n.ts).
 3. Prefer file format **JSON**; preserve **nested keys** (do not flatten keys in Crowdin if it would break `api_error.validation_error`-style paths).
 4. Connect the repo (integration) or install [`@crowdin/cli`](https://www.npmjs.com/package/@crowdin/cli) and use `crowdin.yml` as above.
-5. Run **`i18n:export-crowdin`**, **`crowdin upload sources`**, then invite translators; use **`crowdin upload translations`** when you want local non-English fixes in the repo reflected in Crowdin. After work is done, **`crowdin download`**, **`i18n:import-crowdin`**, and open a PR with the updated `locales.ts` / Vue files.
+5. Run **`i18n:export-crowdin`**, **`crowdin upload sources`**, then invite translators; use **`crowdin upload translations`** when you want local non-English fixes in the repo reflected in Crowdin. After work is done, **`crowdin download`**, **`i18n:import-crowdin`**, and open a PR with the updated `locales.ts` / locale JSON files.
 
 Optional: use Crowdin **translation memory**, **glossary**, and **screenshots** for context; they are project settings, not repo files.
 
@@ -136,8 +136,8 @@ Optional: use Crowdin **translation memory**, **glossary**, and **screenshots** 
 | Missing translation at runtime | Key exists under `en` for that scope; other locales have the same key path; typos in `$t('...')`. |
 | Wrong or missing file after `crowdin download` | `crowdin.yml` paths under `web/i18n/locales/crowdin/`; **language mapping** for `pt` vs `pt-BR`. |
 | Crowdin missing your local translation edits | Run **`i18n:export-crowdin`**, then **`crowdin upload translations`** (not only `upload sources`). |
-| Build fails after pull | Invalid JSON in `<i18n>` blocks; invalid `locales.ts` after import; run `i18n:verify-keys`. |
-| Merge conflicts | Resolve in `locales.ts` / Vue sources; re-export or re-import if needed. |
+| Build fails after pull | Invalid JSON in `web/i18n/locales/<locale>.json`; invalid `locales.ts` after import; run `i18n:verify-keys`. |
+| Merge conflicts | Resolve in `locales.ts` / locale JSON sources; re-export or re-import if needed. |
 | Global strings not updating in dev | Restart Nuxt after changing `web/i18n/locales/locales.ts` if hot reload misses updates. |
 | `crowdin: command not found` | Run `npm install -g @crowdin/cli` or use `npx @crowdin/cli …` instead of `crowdin`. |
 

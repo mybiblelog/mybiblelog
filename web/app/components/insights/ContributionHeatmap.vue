@@ -93,7 +93,7 @@ const props = defineProps({
   },
 });
 
-const { locale, t } = useI18n();
+const { locale, t } = useComponentI18n('components/insights/ContributionHeatmap');
 
 const calendar = computed(() => buildContributionCalendar(props.entries as InsightsLogEntry[]));
 
@@ -342,43 +342,3 @@ function hideTooltip(): void {
   margin: 0 var(--mbl-space-2xs);
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "less": "Less",
-    "more": "More",
-    "verses_read": "{count} verse read | {count} verses read"
-  },
-  "de": {
-    "less": "Weniger",
-    "more": "Mehr",
-    "verses_read": "{count} Vers gelesen | {count} Verse gelesen"
-  },
-  "es": {
-    "less": "Menos",
-    "more": "Más",
-    "verses_read": "{count} versículo leído | {count} versículos leídos"
-  },
-  "fr": {
-    "less": "Moins",
-    "more": "Plus",
-    "verses_read": "{count} verset lu | {count} versets lus"
-  },
-  "ko": {
-    "less": "적음",
-    "more": "많음",
-    "verses_read": "{count}개 구절 읽음"
-  },
-  "pt": {
-    "less": "Menos",
-    "more": "Mais",
-    "verses_read": "{count} versículo lido | {count} versículos lidos"
-  },
-  "uk": {
-    "less": "Менше",
-    "more": "Більше",
-    "verses_read": "{count} вірш прочитано | {count} віршів прочитано"
-  }
-}
-</i18n>

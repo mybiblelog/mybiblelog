@@ -41,7 +41,7 @@
 </template>
 
 <script setup lang="ts">
-const { t } = useI18n();
+const { t } = useComponentI18n('components/ui/SkeletonLoader');
 
 withDefaults(defineProps<{
   // mimics the card being loaded: a LogEntry, a PassageNote, or a tag line
@@ -155,29 +155,3 @@ withDefaults(defineProps<{
   }
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "loading": "Loading..."
-  },
-  "de": {
-    "loading": "Lädt..."
-  },
-  "es": {
-    "loading": "Cargando..."
-  },
-  "fr": {
-    "loading": "Chargement..."
-  },
-  "ko": {
-    "loading": "불러오는 중…"
-  },
-  "pt": {
-    "loading": "Carregando..."
-  },
-  "uk": {
-    "loading": "Завантаження..."
-  }
-}
-</i18n>

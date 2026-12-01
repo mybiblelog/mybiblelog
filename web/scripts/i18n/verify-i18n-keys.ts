@@ -2,7 +2,11 @@
  * Verifies that every non-English locale has the same dot-notation leaf keys as English for:
  * - Global messages in web/i18n/locales/locales.ts
  * - api/services/email/locales/strings.json (per locale)
- * - Each inline i18n JSON block in app/components, app/pages, and app/layouts (recursive .vue scan)
+ * - Component/page messages in web/i18n/locales/<locale>.json (per file-path scope)
+ *
+ * It also checks that each `useComponentI18n('<section>/<path>')` call names its own file and has
+ * messages, that every message scope belongs to a file that uses it, and that no .vue file has an
+ * inline <i18n> block (those would ship every locale to every visitor).
  *
  * Locales come from @mybiblelog/shared (same list as the app). Does not use web/i18n/locales/crowdin/
  * so CI works without running export-crowdin first.
@@ -16,11 +20,11 @@ import { fileURLToPath } from 'node:url';
 import { defaultLocale, getLocaleCodes } from '@mybiblelog/shared';
 import globalLocales from '../../i18n/locales/locales';
 import {
+  COMPONENT_MESSAGE_SECTIONS,
+  type ComponentMessages,
   emailLocaleStringsPath,
-  findInlineI18nBody,
-  isLegacySrcI18n,
   isPlainObject,
-  parseInlineI18nBlockJson,
+  readComponentMessages,
   toRelKey,
   walkVueFiles,
 } from './crowdin-bundle-shared';
@@ -77,46 +81,61 @@ function asMessageObject(v: unknown): Record<string, unknown> | null {
   return null;
 }
 
-async function verifySfcTree(
-  rootDir: string,
-  kind: 'components' | 'pages' | 'layouts',
-  otherLocales: string[],
-): Promise<{ checked: number; ok: boolean }> {
-  let checked = 0;
+const INLINE_I18N_BLOCK_RE = /^<i18n(?![-\w])/m;
+const SCOPE_CALL_RE = /useComponentI18n\(\s*['"]([^'"]+)['"]\s*\)/g;
+
+/** Scope calls and stray <i18n> blocks in app/components, app/pages, and app/layouts. */
+async function verifyVueFiles(en: ComponentMessages): Promise<{ used: Set<string>; ok: boolean }> {
+  const used = new Set<string>();
   let ok = true;
-  for await (const file of walkVueFiles(rootDir)) {
-    const src = await fs.readFile(file, 'utf8');
-    if (isLegacySrcI18n(src)) {
-      continue;
-    }
-    const body = findInlineI18nBody(src);
-    if (!body) {
-      continue;
-    }
-    let parsed: Record<string, unknown>;
-    try {
-      parsed = parseInlineI18nBlockJson(body, file);
-    }
-    catch (e) {
-      console.error(e);
-      ok = false;
-      continue;
-    }
-    const enObj = asMessageObject(parsed[defaultLocale]);
-    if (!enObj) {
-      console.error(
-        `\n${kind}/${toRelKey(file, rootDir)}.vue: missing or invalid "${defaultLocale}" message object in <i18n>`,
-      );
-      ok = false;
-      continue;
-    }
-    checked += 1;
-    const relLabel = `${kind}/${toRelKey(file, rootDir)}.vue`;
-    for (const loc of otherLocales) {
-      const otherObj = asMessageObject(parsed[loc]) ?? {};
-      if (!compareMessages(`${relLabel} (${loc})`, enObj, otherObj, loc)) {
+  for (const section of ['components', 'pages', 'layouts'] as const) {
+    const dir = path.join(NUXT_ROOT, 'app', section);
+    for await (const file of walkVueFiles(dir)) {
+      const src = await fs.readFile(file, 'utf8');
+      const own = `${section}/${toRelKey(file, dir)}`;
+      if (INLINE_I18N_BLOCK_RE.test(src)) {
+        console.error(`\n${own}.vue: inline <i18n> block; move its messages to web/i18n/locales/<locale>.json`);
         ok = false;
       }
+      for (const [, scope] of src.matchAll(SCOPE_CALL_RE)) {
+        used.add(scope);
+        if (scope !== own) {
+          console.error(`\n${own}.vue: useComponentI18n('${scope}') should be useComponentI18n('${own}')`);
+          ok = false;
+        }
+        const slash = scope.indexOf('/');
+        const sec = scope.slice(0, slash) as keyof ComponentMessages;
+        if (!COMPONENT_MESSAGE_SECTIONS.includes(sec) || !(scope.slice(slash + 1) in en[sec])) {
+          console.error(`\n${own}.vue: no messages for '${scope}' in en.json`);
+          ok = false;
+        }
+      }
+    }
+  }
+  return { used, ok };
+}
+
+async function verifyComponentMessages(otherLocales: string[]): Promise<{ checked: number; ok: boolean }> {
+  const en = await readComponentMessages(NUXT_ROOT, defaultLocale);
+  const { used, ok: vueOk } = await verifyVueFiles(en);
+  let ok = vueOk;
+  let checked = 0;
+  const others = await Promise.all(otherLocales.map(loc => readComponentMessages(NUXT_ROOT, loc)));
+  for (const section of COMPONENT_MESSAGE_SECTIONS) {
+    const scopes = new Set([...Object.keys(en[section]), ...others.flatMap(o => Object.keys(o[section]))]);
+    for (const rel of [...scopes].sort()) {
+      const scope = `${section}/${rel}`;
+      checked += 1;
+      if (!used.has(scope)) {
+        console.error(`\n${scope}: messages in web/i18n/locales/ but no file calls useComponentI18n('${scope}')`);
+        ok = false;
+      }
+      otherLocales.forEach((loc, i) => {
+        const label = `${scope} (${loc}.json)`;
+        if (!compareMessages(label, en[section][rel] ?? {}, others[i][section][rel] ?? {}, loc)) {
+          ok = false;
+        }
+      });
     }
   }
   return { checked, ok };
@@ -180,21 +199,15 @@ async function main() {
     }
   }
 
-  const layoutsDir = path.join(NUXT_ROOT, 'app', 'layouts');
-  const componentsDir = path.join(NUXT_ROOT, 'app', 'components');
-  const pagesDir = path.join(NUXT_ROOT, 'app', 'pages');
-  const r0 = await verifySfcTree(layoutsDir, 'layouts', otherLocales);
-  const r1 = await verifySfcTree(componentsDir, 'components', otherLocales);
-  const r2 = await verifySfcTree(pagesDir, 'pages', otherLocales);
-  ok = ok && r0.ok && r1.ok && r2.ok;
+  const components = await verifyComponentMessages(otherLocales);
+  ok = ok && components.ok;
 
-  const sfcChecked = r0.checked + r1.checked + r2.checked;
   if (!ok) {
     process.exitCode = 1;
   }
   else {
     console.log(
-      `OK: key parity en ↔ [${otherLocales.join(', ')}] (locales.ts + email/strings.json + ${sfcChecked} SFC file(s) with <i18n>).`,
+      `OK: key parity en ↔ [${otherLocales.join(', ')}] (locales.ts + email/strings.json + ${components.checked} component/page scope(s)).`,
     );
   }
 }

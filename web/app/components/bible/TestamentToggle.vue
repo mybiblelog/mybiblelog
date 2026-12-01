@@ -28,7 +28,7 @@ defineProps<{ modelValue: TestamentFilter }>();
 
 const emit = defineEmits<{ 'update:modelValue': [value: TestamentFilter] }>();
 
-const { t } = useI18n();
+const { t } = useComponentI18n('components/bible/TestamentToggle');
 
 const hydrated = useHydrated();
 
@@ -135,64 +135,3 @@ const options = computed<Array<{ value: TestamentFilter; label: string; shortLab
   }
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "whole_bible": "Whole Bible",
-    "whole_bible_short": "Bible",
-    "old_testament": "Old Testament",
-    "old_testament_short": "OT",
-    "new_testament": "New Testament",
-    "new_testament_short": "NT"
-  },
-  "de": {
-    "whole_bible": "Ganze Bibel",
-    "whole_bible_short": "Bibel",
-    "old_testament": "Altes Testament",
-    "old_testament_short": "AT",
-    "new_testament": "Neues Testament",
-    "new_testament_short": "NT"
-  },
-  "es": {
-    "whole_bible": "Toda la Biblia",
-    "whole_bible_short": "Biblia",
-    "old_testament": "Antiguo Testamento",
-    "old_testament_short": "AT",
-    "new_testament": "Nuevo Testamento",
-    "new_testament_short": "NT"
-  },
-  "fr": {
-    "whole_bible": "Toute la Bible",
-    "whole_bible_short": "Bible",
-    "old_testament": "Ancien Testament",
-    "old_testament_short": "AT",
-    "new_testament": "Nouveau Testament",
-    "new_testament_short": "NT"
-  },
-  "ko": {
-    "whole_bible": "성경 전체",
-    "whole_bible_short": "성경",
-    "old_testament": "구약",
-    "old_testament_short": "구약",
-    "new_testament": "신약",
-    "new_testament_short": "신약"
-  },
-  "pt": {
-    "whole_bible": "Bíblia inteira",
-    "whole_bible_short": "Bíblia",
-    "old_testament": "Antigo Testamento",
-    "old_testament_short": "AT",
-    "new_testament": "Novo Testamento",
-    "new_testament_short": "NT"
-  },
-  "uk": {
-    "whole_bible": "Уся Біблія",
-    "whole_bible_short": "Біблія",
-    "old_testament": "Старий Заповіт",
-    "old_testament_short": "СЗ",
-    "new_testament": "Новий Заповіт",
-    "new_testament_short": "НЗ"
-  }
-}
-</i18n>

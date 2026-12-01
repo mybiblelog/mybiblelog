@@ -15,7 +15,7 @@ import { useAppInitStore } from '~/stores/app-init';
 
 definePageMeta({ middleware: ['auth'] });
 
-const { t } = useI18n();
+const { t } = useComponentI18n('pages/books/index');
 const localePath = useLocalePath();
 const router = useRouter();
 
@@ -32,29 +32,3 @@ onMounted(async () => {
   await useAppInitStore().loadUserData();
 });
 </script>
-
-<i18n lang="json">
-{
-  "en": {
-    "page_title": "Bible Books"
-  },
-  "de": {
-    "page_title": "Bibelbücher"
-  },
-  "es": {
-    "page_title": "Libros de la Biblia"
-  },
-  "fr": {
-    "page_title": "Livres de la Bible"
-  },
-  "ko": {
-    "page_title": "성경 일람"
-  },
-  "pt": {
-    "page_title": "Livros da Bíblia"
-  },
-  "uk": {
-    "page_title": "Книги Біблії"
-  }
-}
-</i18n>

@@ -1,11 +1,11 @@
 /**
  * Builds one merged JSON per locale under web/i18n/locales/crowdin/ for Crowdin CLI uploads.
  * Sources: web/i18n/locales/locales.ts (global) + api/services/email/locales/strings.json (email) +
- * inline <i18n lang="json"> in app/components and app/pages.
+ * web/i18n/locales/<locale>.json (component and page messages).
  *
  * After editing strings in the repo, run this before:
  *   - crowdin upload sources (English / source copy)
- *   - crowdin upload translations (non-English bundles, after local fixes in locales.ts or Vue)
+ *   - crowdin upload translations (non-English bundles, after local fixes in the repo)
  *
  * Usage: npm run i18n:export-crowdin
  */
@@ -16,51 +16,12 @@ import { getLocaleCodes } from '@mybiblelog/shared';
 import globalLocales from '../../i18n/locales/locales';
 import {
   emailLocaleStringsPath,
-  findInlineI18nBody,
-  isLegacySrcI18n,
   isPlainObject,
-  parseInlineI18nBlockJson,
-  toRelKey,
-  walkVueFiles,
+  readComponentMessages,
 } from './crowdin-bundle-shared';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const NUXT_ROOT = path.resolve(SCRIPT_DIR, '../..');
-
-type ParsedSfc = Record<string, unknown>;
-
-async function collectSfcBlocks(
-  rootDir: string,
-): Promise<Map<string, ParsedSfc>> {
-  const byFile = new Map<string, ParsedSfc>();
-  for await (const file of walkVueFiles(rootDir)) {
-    const src = await fs.readFile(file, 'utf8');
-    if (isLegacySrcI18n(src)) {
-      continue;
-    }
-    const body = findInlineI18nBody(src);
-    if (!body) {
-      continue;
-    }
-    const parsed = parseInlineI18nBlockJson(body, file);
-    byFile.set(toRelKey(file, rootDir), parsed);
-  }
-  return byFile;
-}
-
-function messagesForLocale(
-  parsed: ParsedSfc,
-  locale: string,
-): Record<string, unknown> {
-  const msg = parsed[locale];
-  if (msg === undefined) {
-    return {};
-  }
-  if (msg === null || typeof msg !== 'object' || Array.isArray(msg)) {
-    return {};
-  }
-  return msg as Record<string, unknown>;
-}
 
 function sortRecordKeys<T extends Record<string, unknown>>(obj: T): T {
   const out = {} as T;
@@ -81,12 +42,7 @@ async function loadEmailStringsRoot(filePath: string): Promise<Record<string, un
 
 async function main() {
   const localeCodes = getLocaleCodes();
-  const componentsDir = path.join(NUXT_ROOT, 'app', 'components');
-  const pagesDir = path.join(NUXT_ROOT, 'app', 'pages');
   const outDir = path.join(NUXT_ROOT, 'i18n', 'locales', 'crowdin');
-
-  const componentBlocks = await collectSfcBlocks(componentsDir);
-  const pageBlocks = await collectSfcBlocks(pagesDir);
 
   const emailStringsPath = emailLocaleStringsPath(NUXT_ROOT);
   const emailRoot = await loadEmailStringsRoot(emailStringsPath);
@@ -99,15 +55,7 @@ async function main() {
       throw new Error(`Missing global locale "${locale}" in locales/locales.ts`);
     }
 
-    const components: Record<string, Record<string, unknown>> = {};
-    for (const [relKey, parsed] of componentBlocks) {
-      components[relKey] = messagesForLocale(parsed, locale);
-    }
-
-    const pages: Record<string, Record<string, unknown>> = {};
-    for (const [relKey, parsed] of pageBlocks) {
-      pages[relKey] = messagesForLocale(parsed, locale);
-    }
+    const { components, pages } = await readComponentMessages(NUXT_ROOT, locale);
 
     const emailRaw = emailRoot[locale];
     const emailMsg = isPlainObject(emailRaw) ? emailRaw : {};

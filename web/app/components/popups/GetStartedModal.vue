@@ -20,7 +20,7 @@ withDefaults(defineProps<{ isVisible?: boolean }>(), { isVisible: false });
 
 const emit = defineEmits<{ close: [] }>();
 
-const { t } = useI18n();
+const { t } = useComponentI18n('components/popups/GetStartedModal');
 
 function close() {
   emit('close');
@@ -54,43 +54,3 @@ function close() {
   padding: var(--mbl-space-2xl);
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "start_page": {
-      "back": "Back"
-    }
-  },
-  "de": {
-    "start_page": {
-      "back": "Zurück"
-    }
-  },
-  "es": {
-    "start_page": {
-      "back": "Atrás"
-    }
-  },
-  "fr": {
-    "start_page": {
-      "back": "Retour"
-    }
-  },
-  "ko": {
-    "start_page": {
-      "back": "뒤로"
-    }
-  },
-  "pt": {
-    "start_page": {
-      "back": "Voltar"
-    }
-  },
-  "uk": {
-    "start_page": {
-      "back": "Назад"
-    }
-  }
-}
-</i18n>

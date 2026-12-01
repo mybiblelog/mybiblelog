@@ -4,9 +4,9 @@ How My Bible Log stores UI strings, how the `$t` / `$terr` helpers resolve them,
 
 ## Source of truth
 
-- **The repository is authoritative.** After you merge a pull request, [`web/i18n/locales/locales.ts`](../../web/i18n/locales/locales.ts), the Vue `<i18n>` blocks, and `mobile/src/i18n/<locale>.ts` in git are what production builds use.
-- **English is the source language** for new keys and copy. Translators work in Crowdin; after **`crowdin download`**, run **`i18n:import-crowdin`** and commit the updated TypeScript / Vue sources (unless your team commits the bundle JSON under `web/i18n/locales/crowdin/` instead — see [.gitignore](../../.gitignore)).
-- **Local translation edits are normal.** You may add or fix non-English strings directly in `locales.ts` or Vue `<i18n>` blocks during development. Run **`i18n:export-crowdin`**, then **`crowdin upload translations`** to push those bundle files to Crowdin so the project stays in sync (see [crowdin.md](crowdin.md)).
+- **The repository is authoritative.** After you merge a pull request, [`web/i18n/locales/locales.ts`](../../web/i18n/locales/locales.ts), the per-locale component/page message files `web/i18n/locales/<locale>.json`, and `mobile/src/i18n/<locale>.ts` in git are what production builds use.
+- **English is the source language** for new keys and copy. Translators work in Crowdin; after **`crowdin download`**, run **`i18n:import-crowdin`** and commit the updated TypeScript / JSON sources (unless your team commits the bundle JSON under `web/i18n/locales/crowdin/` instead — see [.gitignore](../../.gitignore)).
+- **Local translation edits are normal.** You may add or fix non-English strings directly in `locales.ts` or `web/i18n/locales/<locale>.json` during development. Run **`i18n:export-crowdin`**, then **`crowdin upload translations`** to push those bundle files to Crowdin so the project stays in sync (see [crowdin.md](crowdin.md)).
 
 Crowdin is a collaboration layer: it helps translators work in context, reuse translations, and review changes. It does not replace git as the system of record.
 
@@ -14,7 +14,7 @@ Crowdin is a collaboration layer: it helps translators work in context, reuse tr
 
 The `$t` translation helper, provided by the i18n module, is used to translate messages.
 
-It will first look for the given message in the **component- or page-scoped** locale messages from that Vue file's `<i18n lang="json">` block (one JSON object with top-level keys per locale: `en`, `de`, `es`, …), then fall back to the **global** translations from [`web/i18n/locales/locales.ts`](../../web/i18n/locales/locales.ts) wired through [`web/app/i18n.config.ts`](../../web/app/i18n.config.ts) if the scoped messages do not define that key.
+Components and pages that have their own copy get `t` from [`useComponentI18n('<section>/<path>')`](../../web/app/composables/useComponentI18n.ts) instead of `useI18n()`. That `t` first looks for the key in the file's own messages (see [Component and page messages](#component-and-page-messages) below), then falls back to the **global** translations from [`web/i18n/locales/locales.ts`](../../web/i18n/locales/locales.ts) wired through [`web/i18n/i18n.config.ts`](../../web/i18n/i18n.config.ts). Components with no copy of their own just use `useI18n()`.
 
 Global messages are bundled from `locales.ts` (`lazy: false`). Restart the Nuxt dev server if changes to that file do not hot-reload.
 
@@ -26,27 +26,15 @@ The `$terr` helper is a custom function that unwraps server errors. It is define
 
 - **Path:** [`web/i18n/locales/locales.ts`](../../web/i18n/locales/locales.ts)
 - **Contents:** Keys shared across the app (for example `api_error.*` used by `$terr`, `reading_suggestion.*`, `my_bible_log`, etc.).
-- **Loading:** [`web/app/i18n.config.ts`](../../web/app/i18n.config.ts) passes all global messages from `locales.ts` via `vueI18n.messages` (`lazy: false`).
+- **Loading:** [`web/i18n/i18n.config.ts`](../../web/i18n/i18n.config.ts) passes all global messages from `locales.ts` via `vueI18n.messages` (`lazy: false`).
 
-### Component messages (SFC-scoped, co-located)
+### Component and page messages
 
-- **Where:** At the end of each `web/app/components/**/*.vue` file, a single **`<i18n lang="json">`** custom block holds **all locales** in one JSON object (top-level keys are locale codes: `en`, `de`, `es`, …).
-- **Example:**
-
-```vue
-<i18n lang="json">
-{
-  "en": { "aria": { "more_information": "More information" } },
-  "de": { "aria": { "more_information": "Weitere Informationen" } }
-}
-</i18n>
-```
-
-These messages are **scoped to that component**. For Crowdin, they are included in the merged per-locale bundles under `web/i18n/locales/crowdin/` (see [crowdin.md](crowdin.md)).
-
-### Page messages (SFC-scoped, co-located)
-
-- **Where:** At the end of each `web/app/pages/**/*.vue` file that defines page copy, the same pattern applies: one **`<i18n lang="json">`** block with **all locale codes** as top-level keys (`en`, `de`, `es`, …), same as components.
+- **Path:** `web/i18n/locales/<locale>.json`, one file per locale (`en.json`, `de.json`, …).
+- **Shape:** `{ "components": { "<path>": {…} }, "pages": { "<path>": {…} } }`, where `<path>` is the `.vue` file's path under `web/app/components/` or `web/app/pages/` without the extension (`log/LogEntry`, `about/[slug]`). This is the same shape as the `components` / `pages` sections of the Crowdin bundle.
+- **Usage:** the file calls `useComponentI18n('components/log/LogEntry')` (or `'pages/…'`) and uses the returned `t` / `te` with short keys, e.g. `t('verse', count)`. For `<i18n-t>`, pass `scope="global" :keypath="scopedKey('intro_2')"`, since that component resolves keys itself rather than through `t`.
+- **Why not SFC `<i18n>` blocks:** an inline block compiles every locale into the component's JS chunk, so every visitor downloaded all seven languages. The per-locale files are lazy-loaded by `@nuxtjs/i18n`, so the browser fetches only `/_i18n/<hash>/<locale>/messages.json` for the active locale (with the English fallback merged in). The hash changes whenever a locale file does, which is why that route is cached for a year (`experimental.httpCacheDuration` in `web/nuxt.config.ts`). `i18n:verify-keys` fails if an inline `<i18n>` block is added back.
+- **Moving or renaming a `.vue` file:** rename its key in every locale file and update its `useComponentI18n(...)` argument. `i18n:verify-keys` reports a path that doesn't match its file, and messages no file uses.
 
 ### Mobile messages
 
@@ -64,7 +52,7 @@ Other localized content still lives elsewhere, for example:
 - Bible book names and related data in `shared/`
 - Day.js locales in `shared/platform/date-helpers.ts`
 
-Those are **not** the UI strings in `locales.ts` / Vue `<i18n>` blocks. For the full "new locale" checklist that covers all of these, see [adding-a-locale.md](adding-a-locale.md).
+Those are **not** the UI strings in `locales.ts` / `web/i18n/locales/<locale>.json`. For the full "new locale" checklist that covers all of these, see [adding-a-locale.md](adding-a-locale.md).
 
 ## Supported locales and language tags
 
@@ -89,13 +77,14 @@ If a future feature needs a real BCP 47 tag at runtime (a `language` field for `
 | File | Role |
 |------|------|
 | [`shared/platform/i18n.ts`](../../shared/platform/i18n.ts) | Supported locale codes and display names (see [Supported locales and language tags](#supported-locales-and-language-tags) above for the BCP 47 tag behind each code — not stored in code) |
-| [`web/app/i18n.config.ts`](../../web/app/i18n.config.ts) | Global messages from `locales.ts`, `vueI18n` fallback, `numberFormats` |
+| [`web/i18n/i18n.config.ts`](../../web/i18n/i18n.config.ts) | Global messages from `locales.ts`, `vueI18n` fallback, `numberFormats` |
 | [`web/i18n/locales/locales.ts`](../../web/i18n/locales/locales.ts) | Shared (global) messages per locale in TypeScript |
-| `web/app/components/**`, `web/app/pages/**` (`.vue`) | Scoped messages in `<i18n lang="json">` blocks |
+| `web/i18n/locales/<locale>.json` | Component and page messages, one file per locale, loaded only for the active locale |
+| [`web/app/composables/useComponentI18n.ts`](../../web/app/composables/useComponentI18n.ts) | Scoped `t` / `te` for a component or page's messages |
 | `mobile/src/i18n/<locale>.ts` | Mobile app messages (non-English files regenerated by `i18n:import-crowdin-mobile`) |
 | `web/i18n/locales/crowdin/*.json` | Per-locale bundles for Crowdin CLI (`export-crowdin`, `upload sources` / `upload translations`, `download`; gitignored by default) |
 | [`web/app/plugins/translate-api.ts`](../../web/app/plugins/translate-api.ts) | `$terr` → `api_error.*` keys |
 | [`web/scripts/i18n/export-crowdin-locales.ts`](../../web/scripts/i18n/export-crowdin-locales.ts) | Repo (web, email) → `crowdin/*.json` |
-| [`web/scripts/i18n/import-crowdin-locales.ts`](../../web/scripts/i18n/import-crowdin-locales.ts) | `crowdin/*.json` → `locales.ts` + email `strings.json` + Vue `<i18n>` |
+| [`web/scripts/i18n/import-crowdin-locales.ts`](../../web/scripts/i18n/import-crowdin-locales.ts) | `crowdin/*.json` → `locales.ts` + email `strings.json` + `web/i18n/locales/<locale>.json` |
 | [`web/scripts/i18n/export-crowdin-mobile.ts`](../../web/scripts/i18n/export-crowdin-mobile.ts) / [`import-crowdin-mobile.ts`](../../web/scripts/i18n/import-crowdin-mobile.ts) | `mobile/src/i18n/<locale>.ts` ↔ `crowdin/mobile/*.json` (flow: [`crowdin.mobile.yml`](../../crowdin.mobile.yml)) |
-| [`web/scripts/i18n/verify-i18n-keys.ts`](../../web/scripts/i18n/verify-i18n-keys.ts) | CI-friendly check: `locales.ts` + Vue `<i18n>` key parity vs English (no `crowdin/` required) |
+| [`web/scripts/i18n/verify-i18n-keys.ts`](../../web/scripts/i18n/verify-i18n-keys.ts) | CI-friendly check: key parity vs English for `locales.ts`, email strings, and component/page messages, plus `useComponentI18n` paths (no `crowdin/` required) |

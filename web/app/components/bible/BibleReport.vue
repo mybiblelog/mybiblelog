@@ -60,7 +60,7 @@ const props = withDefaults(defineProps<{
 
 const emit = defineEmits<{ 'view-book-report': [bookIndex: number] }>();
 
-const { t, n, locale } = useI18n();
+const { t, n, locale } = useComponentI18n('components/bible/BibleReport');
 const localePath = useLocalePath();
 const router = useRouter();
 
@@ -214,43 +214,3 @@ onMounted(() => {
 
 .progress-list .progress-card-progress { grid-area: bar; }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "bible_books": "Bible Books",
-    "progress": "Progress",
-    "note": "Note | Notes"
-  },
-  "de": {
-    "bible_books": "Bücher der Bibel",
-    "progress": "Fortschritt",
-    "note": "Notiz | Notizen"
-  },
-  "es": {
-    "bible_books": "Libros de la Biblia",
-    "progress": "Progreso",
-    "note": "Nota | Notas"
-  },
-  "fr": {
-    "bible_books": "Livres de la Bible",
-    "progress": "Progrès",
-    "note": "Note | Notes"
-  },
-  "ko": {
-    "bible_books": "성경 일람",
-    "progress": "진도",
-    "note": "노트 | 노트"
-  },
-  "pt": {
-    "bible_books": "Livros da Bíblia",
-    "progress": "Progresso",
-    "note": "Nota | Notas"
-  },
-  "uk": {
-    "bible_books": "Книги Біблії",
-    "progress": "Прогрес",
-    "note": "Примітка | Примітки"
-  }
-}
-</i18n>

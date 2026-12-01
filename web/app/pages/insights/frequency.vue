@@ -17,7 +17,7 @@
 import BookFrequencyChart from '~/components/insights/BookFrequencyChart.vue';
 import { useLogEntriesStore } from '~/stores/log-entries';
 
-const { t } = useI18n();
+const { t } = useComponentI18n('pages/insights/frequency');
 const store = useLogEntriesStore();
 const entries = computed(() => store.logEntries);
 const loading = ref(false);
@@ -45,43 +45,3 @@ onMounted(async () => {
   color: var(--mbl-text-muted);
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "frequency": "Frequency",
-    "description": "How much you've read from each book within a timeframe.",
-    "loading": "Loading your reading history…"
-  },
-  "de": {
-    "frequency": "Häufigkeit",
-    "description": "Wie viel Sie in einem Zeitraum aus jedem Buch gelesen haben.",
-    "loading": "Ihr Leseverlauf wird geladen…"
-  },
-  "es": {
-    "frequency": "Frecuencia",
-    "description": "Cuánto has leído de cada libro dentro de un período.",
-    "loading": "Cargando tu historial de lectura…"
-  },
-  "fr": {
-    "frequency": "Fréquence",
-    "description": "Combien vous avez lu de chaque livre sur une période donnée.",
-    "loading": "Chargement de votre historique de lecture…"
-  },
-  "ko": {
-    "frequency": "빈도",
-    "description": "특정 기간 동안 각 책을 얼마나 읽었는지 보여줍니다.",
-    "loading": "읽기 기록을 불러오는 중…"
-  },
-  "pt": {
-    "frequency": "Frequência",
-    "description": "Quanto você leu de cada livro dentro de um período.",
-    "loading": "Carregando seu histórico de leitura…"
-  },
-  "uk": {
-    "frequency": "Частота",
-    "description": "Скільки ви прочитали з кожної книги за певний період.",
-    "loading": "Завантаження історії читання…"
-  }
-}
-</i18n>

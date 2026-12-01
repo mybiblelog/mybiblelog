@@ -1,0 +1,1251 @@
+{
+  "components": {
+    "admin/AdminUserDetailModal": {
+      "title": "Detalhes do Usuário",
+      "platforms": "Plataformas",
+      "version_unknown": "versão desconhecida",
+      "last_active": "última atividade {when}",
+      "email": "E-mail",
+      "login_methods": "Métodos de Login",
+      "login_google": "Google",
+      "login_password": "Senha",
+      "loading": "Carregando...",
+      "stats_error": "Não foi possível carregar os detalhes do usuário. Esta conta provavelmente foi excluída.",
+      "join_date": "Data de Cadastro",
+      "feedbacks": "Feedbacks",
+      "last_log_entry": "Último Registro",
+      "log_entries": "Registros",
+      "last_note": "Última Nota",
+      "notes": "Notas",
+      "sign_in_as_user": "Entrar Como Usuário",
+      "delete_user": "Excluir Usuário",
+      "close": "Fechar",
+      "confirm_sign_in": "Tem certeza de que deseja entrar como este usuário? Você sairá da sua própria conta.",
+      "error_sign_in": "Não foi possível entrar como este usuário.",
+      "error_delete_self": "Você não pode excluir sua própria conta.",
+      "confirm_delete": "Tem certeza de que deseja excluir a conta \"{email}\"? Esta ação não pode ser desfeita.",
+      "confirm_delete_final": "Tem absoluta certeza? A conta \"{email}\" será completamente removida do sistema.",
+      "error_delete": "Não foi possível excluir o usuário."
+    },
+    "admin/EngagementChart": {
+      "group_totals_title": "Usuários novos e engajados",
+      "group_platforms_title": "Novos usuários por plataforma",
+      "series_new_users_total": "Total",
+      "series_new_users_web": "Web",
+      "series_new_users_android": "Android",
+      "series_new_users_ios": "iOS",
+      "series_log_entry_users": "Usuários com Registro",
+      "series_note_users": "Usuários com Nota"
+    },
+    "bible/BibleReport": {
+      "bible_books": "Livros da Bíblia",
+      "progress": "Progresso",
+      "note": "Nota | Notas"
+    },
+    "bible/BookReport": {
+      "book_notes": "Notas do livro",
+      "book_reading": "Leitura do livro"
+    },
+    "bible/BookSortToggle": {
+      "order": "Ordem dos livros",
+      "traditional": "Tradicional",
+      "alphabetical": "Alfabética",
+      "alphabetical_short": "ABC"
+    },
+    "bible/ChapterReport": {
+      "open_bible": "Ler na Biblia",
+      "log_reading": "Adicionar leitura a registro",
+      "take_note": "Tomar nota",
+      "view_notes": "Ver notas",
+      "view_reading_log": "Ver registro de leitura"
+    },
+    "bible/TestamentToggle": {
+      "whole_bible": "Bíblia inteira",
+      "whole_bible_short": "Bíblia",
+      "old_testament": "Antigo Testamento",
+      "old_testament_short": "AT",
+      "new_testament": "Novo Testamento",
+      "new_testament_short": "NT"
+    },
+    "calendar/CalendarDateSelector": {
+      "today": "Hoje"
+    },
+    "content/ContentGooglePlayStoreLinkBanner": {
+      "title": "Já disponível no Google Play",
+      "get_the_app": "Baixar o app"
+    },
+    "content/PageFooter": {
+      "home": "Início",
+      "faq": "FAQ",
+      "guides": "Recursos e guias",
+      "give_feedback": "Enviar feedback",
+      "contribute": "Contribuir",
+      "android_app": "App para Android",
+      "code_on_github": "Código em GitHub",
+      "privacy_policy": "Política de privacidade",
+      "terms_and_conditions": "Termos e condições"
+    },
+    "forms/GoogleLoginButton": {
+      "sign_in_with_google": "Entrar com o Google"
+    },
+    "forms/LogEntryEditorForm": {
+      "preview_passage": "visualização do trecho",
+      "date": "Data",
+      "book": "Livro",
+      "choose_book": "Escolher Livro",
+      "start_chapter": "Iniciar Capítulo",
+      "choose_start_chapter": "Escolher Capítulo",
+      "start_verse": "Versículo Inicial",
+      "choose_start_verse": "Escolher Versículo",
+      "end_chapter": "Capítulo Final",
+      "choose_end_chapter": "Escolher Capítulo",
+      "end_verse": "Versículo Final",
+      "choose_end_verse": "Escolher Versículo",
+      "could_not_save": "A entrada não pôde ser salva."
+    },
+    "forms/PassageNoteTagSelector": {
+      "create_a_tag_to_select_it_here": "Crie uma tag para selecioná-la aqui."
+    },
+    "forms/PassageSelector": {
+      "select_book": "Selecionar Livro",
+      "select_chapters": "Selecionar Capítulo(s)",
+      "select_end_chapter": "Selecionar Capítulo Final",
+      "select_verses": "Selecionar Versículo(s)",
+      "select_start_verse": "Selecionar Versículo Inicial",
+      "select_end_verse": "Selecionar Versículo Final",
+      "old_testament": "Antigo Testamento",
+      "new_testament": "Novo Testamento",
+      "select_chapters_note": "Selecione o primeiro e o último capítulo da passagem, ou para um único capítulo, selecione-o duas vezes.",
+      "select_verses_note": "Selecione o primeiro e o último versículo do capítulo, ou para um único versículo, selecione-o duas vezes."
+    },
+    "forms/settings/CanonSelectionForm": {
+      "start_page": {
+        "canon": {
+          "title": "Escolha Seu Cânon",
+          "description": "Quais livros da Bíblia você gostaria de acompanhar? Isso determina os livros exibidos e a quantidade total de Escritura com a qual seu progresso é medido.",
+          "total_verses": "Total de versículos",
+          "common": {
+            "title": "Os 66 livros comuns",
+            "description": "Os 66 livros comuns a todas as Bíblias cristãs, de Gênesis a Apocalipse."
+          },
+          "deuterocanonical": {
+            "title": "Incluir livros deuterocanônicos",
+            "description": "Adiciona os livros deuterocanônicos entre os livros do Antigo Testamento, seguindo a ordem canônica católica."
+          },
+          "change_hint": "Você pode alterar esta configuração a qualquer momento."
+        }
+      },
+      "messaging": {
+        "canon_saved_successfully": "Cânon salvo com sucesso.",
+        "unable_to_save_canon": "Não foi possível salvar."
+      }
+    },
+    "forms/settings/DailyVerseCountGoalForm": {
+      "start_page": {
+        "daily_verse_count_goal": {
+          "title": "Meta Diária de Leitura",
+          "description": "Quantos versículos você quer ler cada dia? My Bible Log mostrará seu progresso em direção a este objetivo.",
+          "i_want_to": "Eu quero...",
+          "read_in_year": "Ler a Bíblia em um ano",
+          "read_by_specific_date": "Ler a Bíblia até uma data específica",
+          "read_at_own_pace": "Ler no meu próprio ritmo",
+          "goal_finish_date": "Data de Conclusão do Objetivo",
+          "finish_on": "Terminar em",
+          "daily_verse_count": "Versículos para ler cada dia",
+          "change_hint": "Você pode alterar esta configuração a qualquer momento."
+        }
+      },
+      "messaging": {
+        "daily_verse_count_goal_saved_successfully": "Meta de versículos diários salva com sucesso.",
+        "unable_to_save_daily_verse_count_goal": "Não foi possível salvar. Por favor, insira um número entre 1 e 1111."
+      }
+    },
+    "forms/settings/GetStartedStep": {
+      "start_page": {
+        "get_started": {
+          "title": "Começar",
+          "description": "Tudo está pronto! É hora de começar a ler.",
+          "button": "Vamos lá"
+        }
+      }
+    },
+    "forms/settings/PreferredBibleVersionForm": {
+      "start_page": {
+        "preferred_bible_version": {
+          "title": "Configurações da Bíblia",
+          "translation_label": "Quando abro a Bíblia do My Bible Log, quero ler esta tradução:",
+          "app_label": "Quando abro uma passagem do My Bible Log, quero que ela abra neste aplicativo ou site:",
+          "change_hint": "Você pode alterar essas configurações a qualquer momento."
+        }
+      },
+      "select_an_option": "Selecionar uma Opção",
+      "messaging": {
+        "preferred_bible_settings_saved_successfully": "Configurações da Bíblia salvas com sucesso.",
+        "unable_to_save_preferred_bible_settings": "Não é possível salvar."
+      }
+    },
+    "forms/settings/WelcomeStep": {
+      "start_page": {
+        "welcome": {
+          "title": "Bem-vindo à sua nova conta My Bible Log!",
+          "description": "Vamos personalizar suas configurações para que você possa aproveitar ao máximo o aplicativo.",
+          "skip_personalization": "Pular personalização"
+        }
+      }
+    },
+    "forms/VerseInput": {
+      "example_prefix": "ex.",
+      "invalid_single": "Digite um único versículo, por exemplo “{example}”.",
+      "invalid_multi": "Referência inválida. Tente “{example1}” ou “{example2}”.",
+      "select_book": "Selecionar Livro",
+      "select_chapter": "Selecionar Capítulo",
+      "select_verse": "Selecionar Versículo",
+      "pick": "Selecionar",
+      "aria_clear": "Limpar",
+      "aria_pick": "Selecionar versículo",
+      "old_testament_short": "AT",
+      "new_testament_short": "NT"
+    },
+    "insights/BookFrequencyChart": {
+      "timeframe": "Período",
+      "metric": "Métrica",
+      "sort_by": "Ordenar por",
+      "last_n_days": "Últimos {count} dias",
+      "all_time": "Todo o período",
+      "raw_counts": "Contagem de versículos",
+      "proportional": "Proporcional",
+      "bible_order": "Ordem bíblica",
+      "alphabetical": "Alfabético",
+      "most_read": "Mais lidos",
+      "least_read": "Menos lidos"
+    },
+    "insights/BookRecencyList": {
+      "timeframe": "Período",
+      "last_n_days": "Últimos {count} dias",
+      "all_time": "Todo o período",
+      "books": "Livros",
+      "whole_bible": "Bíblia inteira",
+      "old_testament": "Antigo Testamento",
+      "new_testament": "Novo Testamento",
+      "sort_by": "Ordenar por",
+      "bible_order": "Ordem bíblica",
+      "alphabetical": "Alfabético",
+      "most_recent": "Mais recente",
+      "least_recent": "Menos recente",
+      "less_recent": "Menos recente",
+      "more_recent": "Mais recente",
+      "not_read": "Não lido",
+      "not_read_in_timeframe": "Não lido no período"
+    },
+    "insights/ContributionHeatmap": {
+      "less": "Menos",
+      "more": "Mais",
+      "verses_read": "{count} versículo lido | {count} versículos lidos"
+    },
+    "insights/DailyVersesChart": {
+      "window": "Janela de tempo",
+      "metric": "Mostrar",
+      "metric_daily": "Leitura diária",
+      "metric_avg3": "Média de 3 dias",
+      "metric_avg7": "Média de 7 dias",
+      "chart_label_avg": "Média de versículos lidos por dia",
+      "avg_verses_per_day": "{count} versículos/dia (média)",
+      "last_n_days": "Últimos {count} dias",
+      "chart_label": "Versículos lidos por dia",
+      "verses_read": "{count} versículo lido | {count} versículos lidos"
+    },
+    "layout/LanguageSwitcher": {
+      "choose_language": "Escolha o Idioma"
+    },
+    "layout/SiteNav": {
+      "today": "Hoje",
+      "bible_books": "Livros da Bíblia",
+      "chapter_checklist": "Lista de Capítulos",
+      "calendar": "Calendário",
+      "log": "Registro",
+      "notes": "Notas",
+      "insights": "Estatísticas",
+      "about": "Sobre",
+      "account": "Conta",
+      "settings": "Configurações",
+      "admin": "Administrador",
+      "users": "Usuários",
+      "feedback": "Feedback",
+      "engagement": "Engajamento",
+      "log_out": "Sair",
+      "sign_up": "Inscrever-se",
+      "sign_in": "Entrar",
+      "open_menu": "Menu"
+    },
+    "layout/ThemeSwitcher": {
+      "theme": "Tema",
+      "choose_theme": "Escolher tema",
+      "light": "Claro",
+      "dark": "Escuro",
+      "system": "Sistema"
+    },
+    "log/LogEntriesQueryManager": {
+      "title": "Opções de visualização",
+      "reset": "Reiniciar",
+      "reset_confirm": "Tem certeza de que deseja reiniciar as configurações de busca / filtro / ordenação?",
+      "first_date": "Primeira data",
+      "last_date": "Última data",
+      "passage": "Filtrar por passagem",
+      "sort": "Ordenar",
+      "sort_newest_first": "Mais Recentes Primeiro",
+      "sort_oldest_first": "Mais Antigos Primeiro",
+      "page_size": "Tamanho da página",
+      "page_size_option": "{n}+",
+      "apply": "Aplicar",
+      "cancel": "Cancelar"
+    },
+    "log/LogEntry": {
+      "verse": "versículo | versículos",
+      "all": "todas | todas",
+      "new": "novos | novos"
+    },
+    "notes/PassageNotesQueryManager": {
+      "search_text": "Pesquisar Texto",
+      "search_placeholder": "Digite o texto…",
+      "tag_filters": "Filtrar por tags",
+      "tag_select": {
+        "choose": "Escolher tags…",
+        "clear": "Limpar tags"
+      },
+      "tag_only_untagged": "Apenas notas sem tags",
+      "tag_match": "Corresponder",
+      "tag_match_any": "Qualquer",
+      "tag_match_all": "Tudo",
+      "tag_match_exact": "Exato",
+      "passage": "Filtrar por passagem",
+      "passage_match": "Corresponder",
+      "passage_match_inclusive": "Inclusivo",
+      "passage_match_exclusive": "Exclusivo",
+      "passage_match_inclusive_description": "Corresponde se algum de seus versículos se sobrepõe à sua passagem de filtro.",
+      "passage_match_exclusive_description": "Corresponde se algum de seus versículos está dentro da sua passagem de filtro.",
+      "sort": "Ordenar",
+      "sort_passage_order": "Ordem da passagem",
+      "sort_newest_first": "Mais Recentes Primeiro",
+      "sort_oldest_first": "Mais Antigos Primeiro",
+      "page_size": "Tamanho da página",
+      "done": "Concluído",
+      "apply": "Aplicar",
+      "cancel": "Cancelar"
+    },
+    "popups/AppAchievements": {
+      "ok": "OK",
+      "achievement": {
+        "book_complete": {
+          "title": "Livro completo!",
+          "message": "Parabéns! Você completou {bookName}!"
+        },
+        "bible_complete": {
+          "title": "Bíblia completa!",
+          "message": "🎉 Incrível! Você completou a leitura de toda a Bíblia! 🎉"
+        }
+      }
+    },
+    "popups/AppDialog": {
+      "ok": "OK",
+      "confirm": "Confirmar",
+      "cancel": "Cancelar"
+    },
+    "popups/AuthCodeModal": {
+      "title_verify_email": "Verifique seu e-mail",
+      "title_reset_password": "Redefina sua senha",
+      "title_change_email": "Confirme seu novo e-mail",
+      "instructions": "Insira o código do seu e-mail ou clique no link no e-mail para verificar instantaneamente.",
+      "verified_reset": "Código verificado. Escolha sua nova senha.",
+      "verified_verify": "Código verificado. Entrando…",
+      "verified_change": "Código verificado. Atualizando seu e-mail…",
+      "reset_email_prompt": "Digite o e-mail da sua conta e enviaremos um código para redefinir sua senha.",
+      "email_label": "E-mail",
+      "email_required": "Seu endereço de e-mail é obrigatório.",
+      "send_code": "Enviar código",
+      "code_label": "Código de verificação",
+      "verifying": "Verificando…",
+      "continue": "Continuar",
+      "submit": "Enviar",
+      "close": "Fechar",
+      "new_password": "Nova Senha",
+      "confirm_new_password": "Confirmar Nova Senha",
+      "passwords_must_match": "As senhas devem coincidir.",
+      "code_invalid": "Esse código é inválido ou expirou. Verifique seu e-mail ou solicite um novo código.",
+      "change_email_success": "Seu endereço de e-mail foi atualizado com sucesso."
+    },
+    "popups/GetStartedModal": {
+      "start_page": {
+        "back": "Voltar"
+      }
+    },
+    "popups/JustOpenedModal": {
+      "just_opened": "Aberto agora",
+      "you_opened": "Você abriu {passage} para ler.",
+      "log_reading": "Adicionar leitura a registro",
+      "take_note": "Tomar nota",
+      "dismiss": "Dispensar"
+    },
+    "popups/LogEntryEditorModal": {
+      "add_entry": "Adicionar Entrada",
+      "edit_entry": "Editar Entrada",
+      "save": "Salvar",
+      "add": "Adicionar",
+      "close": "Fechar",
+      "messaging": {
+        "are_you_sure_close_editor": "Tem certeza de que deseja fechar o editor? Todas as modificações não salvas serão perdidas.",
+        "entry_before_tracker_start_date": "Esta entrada é anterior à sua Data de Início do Rastreador e não será contada no seu progresso de leitura."
+      }
+    },
+    "popups/PassageNoteEditorModal": {
+      "new_note": "Nova nota",
+      "edit_note": "Editar nota",
+      "passages": "Passagens",
+      "add_passage": "Adicionar Passagem",
+      "done": "Concluído",
+      "cancel": "Cancelar",
+      "remove": "Remover",
+      "no_passages": "Nenhuma passagem adicionada ainda",
+      "content": "Conteúdo",
+      "characters": "caracteres",
+      "tags": "Tags",
+      "manage_tags": "Escolher tags",
+      "no_tags_selected": "Nenhuma tag selecionada",
+      "loading": "Carregando",
+      "save": "Salvar",
+      "add": "Salvar",
+      "close": "Fechar",
+      "could_not_save": "A nota não pôde ser salva.",
+      "are_you_sure": "Tem certeza de que deseja remover esta passagem?"
+    },
+    "popups/PassageNoteManageTagsModal": {
+      "manage_tags": "Escolher Tags",
+      "new": "Criar tag",
+      "done": "Concluído",
+      "close": "Fechar"
+    },
+    "popups/PassageNoteTagEditorModal": {
+      "label": "Nome",
+      "color": "Cor",
+      "description": "Descrição",
+      "save": "Salvar",
+      "close": "Fechar",
+      "edit_tag": "Editar",
+      "add_tag": "Adicionar",
+      "unknown_error": "Erro desconhecido."
+    },
+    "ui/ActionMenu": {
+      "open_menu": "Abrir menu"
+    },
+    "ui/FloatingFeedbackButton": {
+      "give_feedback": "Dar Feedback",
+      "feedback_form": "Formulário de Feedback",
+      "intro_p1": "Use este formulário para enviar feedback para My Bible Log.",
+      "intro_p2": "Relatórios de bugs, solicitações de recursos e comentários gerais são bem-vindos.",
+      "your_email": "Seu Email",
+      "what_kind": "Que tipo de feedback você está enviando?",
+      "bug_report": "Relatório de Bug",
+      "feature_request": "Solicitação de Recurso",
+      "general_comment": "Comentário Geral",
+      "feedback_details": "Detalhes do Feedback",
+      "submit_feedback": "Enviar Feedback",
+      "feedback_submitted": "Feedback enviado com sucesso. Obrigado!",
+      "are_you_sure_close": "Tem certeza de que deseja fechar o formulário de feedback? Todas as modificações não salvas serão perdidas.",
+      "message_required": "Por favor, escreva seu feedback.",
+      "email_required": "Por favor, insira seu email.",
+      "email_not_valid": "Por favor, insira um email válido."
+    },
+    "ui/PwaPrompt": {
+      "new_version": "Uma nova versão está disponível.",
+      "reload": "Recarregar",
+      "dismiss": "Dispensar",
+      "offline_ready": "O aplicativo está pronto para funcionar offline.",
+      "install_prompt": "Instale o My Bible Log no seu dispositivo.",
+      "install": "Instalar"
+    },
+    "ui/ReadingTrackerResetCard": {
+      "header": "Você leu toda a Bíblia!",
+      "message": "Quer começar de novo? Defina sua Data de Início do Rastreador para hoje para começar a rastrear do zero.",
+      "start_fresh": "Começar do zero",
+      "dismiss": "Dispensar",
+      "error_saving": "Não foi possível redefinir sua Data de Início do Rastreador. Por favor, tente novamente.",
+      "success_message": "Sua data de início do rastreador foi definida para a data atual. Agora você está rastreando sua leitura da Bíblia desde o começo."
+    },
+    "ui/ResendVerificationEmail": {
+      "resend_verification_email": "Reenviar e-mail de verificação",
+      "resend_available_in": "Reenvio disponível em {time}",
+      "verification_email_sent": "E-mail de verificação enviado.",
+      "verification_email_failed": "Não foi possível reenviar o e-mail de verificação. Tente novamente mais tarde."
+    },
+    "ui/SkeletonLoader": {
+      "loading": "Carregando..."
+    }
+  },
+  "pages": {
+    "about/[slug]": {
+      "back": "Ir para a visão geral do My Bible Log",
+      "breadcrumb_home": "Início",
+      "breadcrumb_about": "Recursos e guias"
+    },
+    "admin/engagement": {
+      "title": "Engajamento da Última Semana",
+      "loading": "Carregando...",
+      "column_date": "Data",
+      "column_new": "Novos Usuários",
+      "column_web": "Novos Web",
+      "column_android": "Novos Android",
+      "column_ios": "Novos iOS",
+      "column_logged": "Usuários com Registro",
+      "column_notes": "Usuários com Nota",
+      "error_loading": "Erro ao carregar os dados de engajamento."
+    },
+    "admin/feedback": {
+      "title": "Revisão de Feedback",
+      "tab_open": "Abertos",
+      "tab_resolved": "Resolvidos",
+      "tab_archived": "Arquivados",
+      "empty_open": "Não há feedback aberto.",
+      "empty_resolved": "Não há feedback resolvido.",
+      "empty_archived": "Não há feedback arquivado.",
+      "summary_none": "Nenhum feedback",
+      "summary_all": "Mostrando todos os {total}",
+      "summary_range": "Mostrando {first}–{last} de {total}",
+      "aria_pagination": "Paginação",
+      "aria_previous_page": "Página anterior",
+      "aria_next_page": "Próxima página",
+      "aria_page": "Página",
+      "page_number": "Página {page}",
+      "kind_bug": "Erro",
+      "kind_feature": "Recurso",
+      "kind_comment": "Comentário",
+      "kind_question": "Pergunta",
+      "badge_user": "usuário",
+      "badge_guest": "visitante",
+      "resolve": "Resolver",
+      "reopen": "Reabrir",
+      "archive": "Arquivar",
+      "unarchive": "Desarquivar",
+      "delete": "Excluir",
+      "confirm_delete": "Tem certeza de que deseja excluir permanentemente este feedback? Esta ação não pode ser desfeita.",
+      "error_update": "Não foi possível atualizar o feedback.",
+      "error_delete": "Não foi possível excluir o feedback."
+    },
+    "admin/users/index": {
+      "title": "Administração de Usuários",
+      "search_by_email": "Buscar por e-mail",
+      "sort": "Ordenar:",
+      "sort_user": "Usuário",
+      "sort_join_date": "Data de Cadastro",
+      "per_page": "Por página:",
+      "error_loading": "Ocorreu um erro ao carregar os usuários.",
+      "no_users": "Não há usuários.",
+      "summary_none": "Nenhum usuário",
+      "summary_all": "Mostrando todos os {total}",
+      "summary_range": "Mostrando {first}–{last} de {total}",
+      "aria_pagination": "Paginação",
+      "aria_previous_page": "Página anterior",
+      "aria_next_page": "Próxima página",
+      "aria_page": "Página",
+      "page_number": "Página {page}",
+      "details": "Detalhes"
+    },
+    "books-of-the-bible/[book]": {
+      "breadcrumb_label": "Trilha de navegação",
+      "hub": "Livros da Bíblia",
+      "h1": "{book}: capítulos, versículos e tempo de leitura",
+      "meta_line": "{testament} · {section} · Livro {n} de 66",
+      "meta_line_dc": "{testament} · {section}",
+      "testament_old": "Antigo Testamento",
+      "testament_new": "Novo Testamento",
+      "section": {
+        "law": "A Lei",
+        "history": "Livros históricos",
+        "poetry_wisdom": "Poesia e sabedoria",
+        "major_prophets": "Profetas maiores",
+        "minor_prophets": "Profetas menores",
+        "gospels": "Evangelhos",
+        "letters_of_paul": "Cartas de Paulo",
+        "general_letters": "Cartas gerais",
+        "prophecy": "Profecia",
+        "deuterocanonical": "Livros deuterocanônicos"
+      },
+      "stat": {
+        "chapters": "Capítulos",
+        "verses": "Versículos",
+        "words": "Palavras*",
+        "reading_time": "Tempo de leitura*"
+      },
+      "about_heading": "Sobre {book}",
+      "well_known": "Passagens conhecidas:",
+      "how_long_heading": "Quanto tempo leva para ler {book}?",
+      "how_long_text": "{book} tem {chapters} e {verses}. Com a velocidade média de leitura de um adulto, de {wpm} palavras por minuto, ler {book} inteiro leva cerca de {time}.",
+      "one_sitting": "Dá para ler tranquilamente de uma só vez.",
+      "chapters_count": "{n} capítulo | {n} capítulos",
+      "chapters_title": "{n} capítulo | {n} capítulos",
+      "verses_count": "{n} versículo | {n} versículos",
+      "days_count": "{n} dia | {n} dias",
+      "pace": {
+        "header_1": "Se você ler…",
+        "header_2": "Você termina {book} em",
+        "chapters_per_day": "{n} capítulo por dia | {n} capítulos por dia",
+        "minutes_per_day": "{n} minutos por dia"
+      },
+      "callout": {
+        "title": "Registre sua leitura de {book}",
+        "description": "O My Bible Log é um registro gratuito de leitura da Bíblia. Marque os capítulos conforme você lê, na ordem que quiser, e veja seu progresso crescer.",
+        "dc_settings": "Os livros deuterocanônicos são opcionais: ative-os nas suas configurações de leitura.",
+        "item_1": "Veja exatamente quais capítulos de {book} você já leu",
+        "item_2": "Defina uma meta diária e receba uma data prevista de conclusão",
+        "item_3": "Faça anotações e marque passagens com etiquetas enquanto estuda",
+        "item_4": "Funciona com qualquer plano de leitura, ou sem plano nenhum",
+        "image_alt": "My Bible Log mostrando o progresso de leitura em cada capítulo de um livro da Bíblia",
+        "button": "Comece grátis",
+        "note": "Totalmente grátis. Sem anúncios. Cadastre-se com e-mail ou Google."
+      },
+      "chapters_heading": "Os capítulos de {book}",
+      "chapters_intro": "Número de versículos em cada capítulo de {book}:",
+      "chapter_label": "{book} {n}",
+      "keep_reading": {
+        "heading": "Continue lendo",
+        "previous": "Livro anterior:",
+        "next": "Próximo livro:",
+        "all_books": "Os 66 livros da Bíblia",
+        "how_long_guide": "Quanto tempo leva para ler a Bíblia?",
+        "plans_guide": "Planos de leitura da Bíblia comparados"
+      },
+      "footnote": "* A contagem de palavras vem da Berean Standard Bible (domínio público), uma tradução em inglês. O tempo de leitura considera {wpm} palavras por minuto, a velocidade média de leitura silenciosa de um adulto em textos não literários em inglês; seu ritmo, seu idioma e sua tradução podem variar. A contagem de versículos segue a versificação que o My Bible Log usa no acompanhamento.",
+      "footnote_dc": "* A contagem de palavras vem dos apócrifos da King James Version de 1611 (domínio público), uma tradução em inglês. O tempo de leitura considera {wpm} palavras por minuto, a velocidade média de leitura silenciosa de um adulto em textos não literários em inglês; seu ritmo, seu idioma e sua tradução podem variar. A contagem de versículos segue a versificação que o My Bible Log usa no acompanhamento.",
+      "units": {
+        "hour": "h",
+        "minute": "min"
+      },
+      "seo": {
+        "title": "{book}: {chapters}, resumo e tempo de leitura",
+        "description": "Quantos capítulos e versículos tem {book}, quanto tempo leva para ler e um resumo breve do livro. Registre grátis sua leitura de {book} com o My Bible Log."
+      },
+      "home": "Início"
+    },
+    "books-of-the-bible/index": {
+      "h1": "Livros da Bíblia: os 66 livros e os deuterocanônicos, com capítulos, versículos e tempo de leitura",
+      "intro_1": "As Bíblias cristãs compartilham um núcleo comum de {books}: {ot} no Antigo Testamento e {nt} no Novo Testamento. Juntos, somam {chapters} e {verses}. Em uma velocidade média de leitura, ler os 66 leva cerca de {hours}.",
+      "intro_2": "Escolha um livro abaixo para ver seus capítulos, o número de versículos, o tempo de leitura e um breve resumo. Ou descubra {link} em diferentes ritmos.",
+      "intro_2_link": "quanto tempo leva para ler a Bíblia",
+      "books_count": "{n} livro | {n} livros",
+      "chapters_count": "{n} capítulo | {n} capítulos",
+      "verses_count": "{n} versículo | {n} versículos",
+      "hours_count": "{n} hora | {n} horas",
+      "testament_old": "Antigo Testamento",
+      "testament_new": "Novo Testamento",
+      "testament_heading": "{testament} ({books})",
+      "table": {
+        "book": "Livro",
+        "chapters": "Capítulos",
+        "verses": "Versículos",
+        "reading_time": "Tempo de leitura*"
+      },
+      "callout": {
+        "title": "Registre cada livro que você lê",
+        "description": "O My Bible Log é um registro gratuito de leitura da Bíblia. Anote os capítulos que você lê, de qualquer plano, sermão ou pequeno grupo, e veja seu progresso pelos 66 livros, e pelos deuterocanônicos se a sua Bíblia os incluir.",
+        "item_1": "Marque capítulos na ordem que quiser",
+        "item_2": "Defina uma meta diária e veja quando você termina",
+        "item_3": "Faça anotações e organize-as com etiquetas",
+        "image_alt": "My Bible Log mostrando o progresso de leitura em todos os livros da Bíblia",
+        "button": "Comece grátis",
+        "note": "Totalmente grátis. Sem anúncios. Cadastre-se com e-mail ou Google."
+      },
+      "dc_heading": "Livros deuterocanônicos ({books})",
+      "dc_intro": "As Bíblias católicas e ortodoxas também incluem os livros deuterocanônicos, situados entre os livros do Antigo Testamento. O My Bible Log também pode acompanhá-los: ative-os nas suas configurações de leitura.",
+      "paper_heading": "Prefere papel?",
+      "paper_text": "Baixe grátis o {link} com uma caixinha para cada capítulo da Bíblia.",
+      "paper_link": "registro de leitura da Bíblia para imprimir",
+      "footnote": "* Os tempos de leitura são estimativas baseadas na contagem de palavras da Berean Standard Bible (domínio público), uma tradução em inglês, a {wpm} palavras por minuto, a velocidade média de leitura silenciosa de um adulto em textos não literários em inglês. Para os livros deuterocanônicos, a contagem vem dos apócrifos da King James Version de 1611 (domínio público). Seu ritmo, seu idioma e sua tradução podem variar.",
+      "units": {
+        "hour": "h",
+        "minute": "min"
+      },
+      "seo": {
+        "title": "Livros da Bíblia: 66 livros + deuterocanônicos, capítulos e tempo de leitura",
+        "description": "Lista completa dos 66 livros da Bíblia em ordem, além dos livros deuterocanônicos das Bíblias católicas e ortodoxas, com o número de capítulos e versículos de cada um, o tempo de leitura estimado e um breve resumo de cada livro."
+      },
+      "list_name": "Livros da Bíblia",
+      "home": "Início",
+      "section": {
+        "law": "A Lei",
+        "history": "Livros históricos",
+        "poetry_wisdom": "Poesia e sabedoria",
+        "major_prophets": "Profetas maiores",
+        "minor_prophets": "Profetas menores",
+        "gospels": "Evangelhos",
+        "letters_of_paul": "Cartas de Paulo",
+        "general_letters": "Cartas gerais",
+        "prophecy": "Profecia"
+      }
+    },
+    "books/index": {
+      "page_title": "Livros da Bíblia"
+    },
+    "calendar": {
+      "page_title": "Calendário",
+      "add_entry": "Adicionar Entrada",
+      "verse": "versículo | versículos",
+      "open_bible": "Ler na Biblia",
+      "continue_reading": "Continuar lendo",
+      "take_note": "Tomar nota",
+      "view_notes": "Ver anotações",
+      "edit": "Editar",
+      "delete": "Apagar",
+      "no_entries": "Nenhum registro",
+      "are_you_sure": "Tem certeza de que deseja apagar este registro?",
+      "could_not_delete": "O registro não pôde ser apagado.",
+      "tracker_start_date_message": "Esta é sua Data de Início do Rastreador. Entradas anteriores a esta data não são contadas no seu progresso."
+    },
+    "change-email": {
+      "change_email": "Alterar E-mail",
+      "confirming_your_new_email_address": "Confirmando seu novo endereço de e-mail...",
+      "your_email_change_request_has_expired": "Seu pedido de alteração de e-mail expirou.",
+      "please_go_to_your_settings_and_try_changing_your_email_address_again": "Por favor, acesse suas configurações e tente alterar seu endereço de e-mail novamente.",
+      "there_was_an_error_changing_your_email_address": "Houve um erro ao alterar seu endereço de e-mail.",
+      "your_email_address_was_updated_successfully": "Seu endereço de e-mail foi atualizado com sucesso."
+    },
+    "checklist": {
+      "chapter_checklist": "Lista de Capítulos",
+      "reading_log": "Diário",
+      "loading": "Carregando...",
+      "logged_before_today": "Este capítulo foi registrado antes de hoje. Você pode editar entradas de log anteriores na página do Calendário.",
+      "logged_in_longer_passage": "Este capítulo foi registrado como parte de uma passagem maior, portanto não pode ser desmarcado aqui. Você pode editar essa entrada na página do Calendário.",
+      "unable_to_mark_complete": "Não é possível marcar o capítulo como completo.",
+      "unable_to_mark_incomplete": "Não é possível marcar o capítulo como incompleto."
+    },
+    "daily-reminder-unsubscribe": {
+      "unsubscribe": "Cancelar a subscrição",
+      "success": "Sucesso! O endereço de e-mail {email} foi cancelado dos e-mails de lembrete diários.",
+      "update_preferences": "Atualizar Preferências",
+      "client_error": {
+        "title": "Erro encontrado ao tentar cancelar a subscrição.",
+        "p1": "O link de cancelamento usado para chegar a esta página provavelmente expirou.",
+        "p2": "Isso acontece quando alguém cancela a subscrição e depois se inscreve novamente, criando uma nova subscrição.",
+        "p3": "Por favor, siga o link de cancelamento no e-mail mais recente ou atualize suas preferências."
+      },
+      "server_error": {
+        "p1": "O link de cancelamento usado para chegar a esta página expirou.",
+        "p2": "Isso acontece quando alguém cancela a subscrição e depois se inscreve novamente, criando uma nova subscrição.",
+        "p3": "Por favor, siga o link de cancelamento no e-mail mais recente ou faça login para atualizar suas preferências."
+      },
+      "unsubscribing_you": "Cancelando a sua inscrição nos e-mails de lembrete diário...",
+      "there_was_an_error": "Ocorreu um erro durante o processo de cancelamento."
+    },
+    "feedback": {
+      "feedback_form": "Formulário de Feedback",
+      "intro_p1": "Use este formulário para enviar feedback para My Bible Log.",
+      "intro_p2": "Relatórios de bugs, solicitações de recursos e comentários gerais são bem-vindos.",
+      "your_email": "Seu Email",
+      "what_kind": "Que tipo de feedback você está enviando?",
+      "bug_report": "Relatório de Bug",
+      "feature_request": "Solicitação de Recurso",
+      "general_comment": "Comentário Geral",
+      "feedback_details": "Detalhes do Feedback",
+      "submit_feedback": "Enviar Feedback",
+      "feedback_submitted": "Feedback enviado com sucesso. Obrigado!",
+      "message_required": "Por favor, escreva seu feedback.",
+      "email_required": "Por favor, insira seu email.",
+      "email_not_valid": "Por favor, insira um email válido."
+    },
+    "google-login": {
+      "page_title": "Entrar - Google",
+      "signing_in_with_google": "Entrando com Google..."
+    },
+    "insights": {
+      "insights": "Estatísticas",
+      "menu": "Menu",
+      "activity": "Atividade",
+      "books": "Livros",
+      "frequency": "Frequência",
+      "trend": "Tendência"
+    },
+    "insights/books": {
+      "books": "Livros",
+      "description": "Há quanto tempo você leu cada livro da Bíblia pela última vez.",
+      "loading": "Carregando seu histórico de leitura…"
+    },
+    "insights/frequency": {
+      "frequency": "Frequência",
+      "description": "Quanto você leu de cada livro dentro de um período.",
+      "loading": "Carregando seu histórico de leitura…"
+    },
+    "insights/index": {
+      "activity": "Atividade",
+      "description": "Cada quadrado é um dia no último ano. Quadrados mais verdes significam mais versículos lidos.",
+      "loading": "Carregando seu histórico de leitura…"
+    },
+    "insights/trend": {
+      "trend": "Tendência",
+      "description": "Versículos lidos a cada dia no período escolhido.",
+      "loading": "Carregando seu histórico de leitura…"
+    },
+    "log": {
+      "log": "Diário de Leitura",
+      "add_entry": "Adicionar",
+      "pagination": {
+        "label": "Paginação",
+        "prev": "Anterior",
+        "next": "Próximo",
+        "page": "Página"
+      },
+      "query_manager": {
+        "open": "Buscar | Filtrar | Ordenar",
+        "title": "Opções de visualização",
+        "reset": "Reiniciar",
+        "reset_button": "Reiniciar opções de visualização"
+      },
+      "results": {
+        "loading": "Carregando...",
+        "no_results": "Nenhum resultado"
+      },
+      "open_bible": "Abrir Bíblia",
+      "take_note": "Fazer anotação",
+      "view_notes": "Ver anotações",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "messaging": {
+        "are_you_sure_delete_entry": "Tem certeza de que deseja excluir esta entrada?",
+        "log_entry_could_not_be_deleted": "A entrada do diário não pôde ser excluída."
+      },
+      "query_summary": {
+        "none": {
+          "entries": "Nenhuma entrada",
+          "results": "Nenhum resultado"
+        },
+        "showing_all": {
+          "entries": "Exibindo {total} entrada | Exibindo {total} entradas",
+          "results": "Exibindo {total} resultado | Exibindo {total} resultados"
+        },
+        "showing_range": {
+          "entries": "Exibindo {first}–{last} de {total} entrada | Exibindo {first}–{last} de {total} entradas",
+          "results": "Exibindo {first}–{last} de {total} resultado | Exibindo {first}–{last} de {total} resultados"
+        }
+      }
+    },
+    "login": {
+      "sign_in": "Entrar",
+      "need_an_account": "Precisa de uma conta?",
+      "email": "E-mail",
+      "password": "Senha",
+      "forgot_your_password": "Esqueci minha senha",
+      "session_expired": "Sua sessão expirou. Por favor, faça login novamente."
+    },
+    "notes": {
+      "notes": "Notas",
+      "tags": "Tags",
+      "new": "Novo",
+      "loading": "Carregando...",
+      "no_results": "Sem resultados",
+      "edit": "Editar",
+      "delete": "Apagar",
+      "are_you_sure_delete": "Tem certeza de que deseja excluir esta nota?",
+      "could_not_delete": "A nota não pôde ser excluída.",
+      "query_manager": {
+        "title": "Opções de visualização",
+        "open": "Buscar · Filtrar · Ordenar",
+        "reset": "Reiniciar",
+        "reset_button": "Reiniciar"
+      },
+      "pagination": {
+        "label": "Paginação",
+        "prev": "Anterior",
+        "next": "Próximo",
+        "page": "Página"
+      },
+      "query_summary": {
+        "none": {
+          "notes": "Nenhuma nota",
+          "results": "Nenhum resultado"
+        },
+        "showing_all": {
+          "notes": "Mostrando {total} nota | Mostrando {total} notas",
+          "results": "Mostrando {total} resultado | Mostrando {total} resultados"
+        },
+        "showing_range": {
+          "notes": "Mostrando {first}–{last} de {total} nota no total | Mostrando {first}–{last} de {total} notas no total",
+          "results": "Mostrando {first}–{last} de {total} resultado no total | Mostrando {first}–{last} de {total} resultados no total"
+        }
+      }
+    },
+    "progress": {
+      "progress": "Progress",
+      "bible_books": "Bible Books",
+      "your_reading_settings": {
+        "title": "Suas Configurações de Leitura",
+        "description": "Essas configurações são usadas para calcular e exibir seu progresso.",
+        "update_settings": "Atualizar Configurações",
+        "tracker_start_date": "Data de Início do Rastreador",
+        "start_date": "Data de Início",
+        "daily_verse_count_goal": "Meta Diária de Versículos"
+      },
+      "your_progress_so_far": {
+        "title": "Seu Progresso Até Agora",
+        "total_bible_verses": "Total de Versículos da Bíblia",
+        "verses_read": "Versículos Lidos",
+        "verses_remaining": "Versículos Restantes",
+        "percent_complete": "Percentual Concluído"
+      },
+      "your_outlook": {
+        "historical": {
+          "title": "Seu Histórico de Progresso",
+          "description": "Com base nos seus hábitos de leitura desde sua {startDate}, quanto tempo levará para você terminar a Bíblia?"
+        },
+        "30_day": {
+          "title": "Seu Progresso em 30 Dias",
+          "description": "Com base nos seus hábitos de leitura nos últimos 30 dias, quanto tempo levará para você terminar a Bíblia?"
+        },
+        "7_day": {
+          "title": "Seu Progresso em 7 Dias",
+          "description": "Com base nos seus hábitos de leitura nos últimos 7 dias, quanto tempo levará para você terminar a Bíblia?"
+        },
+        "today": {
+          "title": "Progresso de Hoje",
+          "description": "Com base na sua leitura hoje, quanto tempo levará para você terminar a Bíblia?"
+        },
+        "days_since_start_date": "Dias Desde a {startDate}",
+        "verses_read": "Versículos Lidos",
+        "average_daily_verses_read": "Média Diária de Versículos Lidos",
+        "days_to_finish_at_this_rate": "Dias para Terminar a Este Ritmo",
+        "date_to_finish_at_this_rate": "Data de Conclusão a Este Ritmo"
+      },
+      "set_a_goal": {
+        "title": "Definir um Objetivo",
+        "description": "Escolha uma data alvo para terminar a leitura da Bíblia e trabalhe retroativamente para ver quantos versículos você precisará ler a cada dia.",
+        "goal_finish_date": "Data de Conclusão do Objetivo",
+        "goal_finish_date_error": "A data do objetivo deve estar no futuro.",
+        "days_to_finish_by_goal": "Dias para Concluir até o Objetivo",
+        "verses_required_each_day": "Versículos Requeridos por Dia"
+      },
+      "never": "Nunca"
+    },
+    "register": {
+      "sign_up": "Inscrever-se",
+      "have_an_account": "Já tem uma conta?",
+      "registration_submitted": "Inscrição enviada! Por favor, verifique seu e-mail para um link de verificação.",
+      "email": "E-mail",
+      "password": "Senha"
+    },
+    "reset-password": {
+      "reset_password": "Redefinir Senha",
+      "once_you_set_a_new_password_you_will_be_automatically_logged_in": "Assim que definir uma nova senha, você será automaticamente conectado.",
+      "new_password": "Nova Senha",
+      "confirm_new_password": "Confirmar Nova Senha",
+      "submit": "Enviar",
+      "this_password_reset_link_is_expired": "Este link de redefinição de senha expirou.",
+      "you_can_send_a_new_password_reset_email_from_the_sign_in_page": "Você pode enviar um novo e-mail de redefinição de senha a partir da página de login.",
+      "sign_in": "Entrar",
+      "passwords_must_match": "As senhas devem coincidir."
+    },
+    "resources/printable-bible-reading-tracker": {
+      "meta": {
+        "title": "Rastreador de Leitura da Bíblia para Imprimir",
+        "description": "Rastreador de leitura da Bíblia para imprimir gratuitamente com caixas de seleção para cada capítulo da Bíblia."
+      },
+      "print": "Imprimir",
+      "include_dc": "Incluir os livros deuterocanônicos",
+      "site_title": "My Bible Log",
+      "site_description": "Rastreador de Leitura da Bíblia Gratuito",
+      "content": {
+        "this_is": "Este é um rastreador de leitura da Bíblia para imprimir gratuitamente com caixas de seleção para cada capítulo da Bíblia.",
+        "printer_friendly": "Esta página é amigável para impressão.",
+        "download_directly": "Você também pode baixar a versão em PDF diretamente {link}.",
+        "download_pdf_href": "/downloads/rastreador-de-leitura-da-biblia-para-imprimir.pdf",
+        "download_pdf_text": "aqui",
+        "chapters_in_the_bible": "Capítulos na Bíblia",
+        "there_are_66_books": "Existem 66 livros na Bíblia e um total de 1.189 capítulos.",
+        "dc_note": "As Bíblias católicas e ortodoxas também incluem os {books} livros deuterocanônicos, com mais {chapters} capítulos. Marque \"Incluir os livros deuterocanônicos\" acima para adicioná-los ao rastreador.",
+        "track_your_progress_online": "Acompanhe seu progresso online",
+        "if_you_would_like": "Confira o aplicativo e site gratuito {appLink}!",
+        "app_href": "/pt"
+      }
+    },
+    "settings": {
+      "settings": "Configurações",
+      "menu": "Menu",
+      "account": "Conta",
+      "start_page": "Página de início",
+      "reading": "Leitura",
+      "reminder": "Lembrete",
+      "export": "Exportar",
+      "import": "Importar"
+    },
+    "settings/delete-account": {
+      "title": "Apagar Conta",
+      "description": "Você está no controle dos seus dados. Você pode apagar sua conta e todos os dados associados a ela:",
+      "list": {
+        "account": "Isso irá apagar permanentemente sua conta e configurações pessoais.",
+        "log_entries": "Isso irá apagar permanentemente suas entradas de log.",
+        "notes": "Isso irá apagar permanentemente suas notas e tags personalizadas.",
+        "export": "Você precisa exportar suas entradas de log antes de apagar sua conta se deseja mantê-las.",
+        "permanent": "Essa ação não pode ser revertida."
+      },
+      "understand": {
+        "log_entries": "Eu entendo que isso irá apagar todos os dados de minhas entradas de log.",
+        "export": "Eu entendo que posso atualmente exportar meus dados de entrada de log para meu próprio uso, o que não posso fazer após apagar minha conta.",
+        "notes": "Eu entendo que isso irá apagar todas as minhas notas e tags.",
+        "permanent": "Eu entendo que esta ação é permanente e não pode ser revertida."
+      },
+      "delete_my_account": "Excluir Minha Conta",
+      "unable_to_delete": "Não foi possível excluir a conta. Por favor, tente novamente mais tarde."
+    },
+    "settings/email": {
+      "change_email": "Alterar Email",
+      "checking_current_email_settings": "Verificando as configurações de email atuais...",
+      "your_current_email_is": "Seu endereço de email atual é:",
+      "your_requested_email_is": "Você solicitou a alteração do seu endereço de email para:",
+      "check_your_new_email": "Por favor, verifique seu novo endereço de email para confirmar a alteração. Você pode precisar atualizar esta página depois.",
+      "you_can_cancel": "Você também pode cancelar sua solicitação de alteração de email para manter seu email atual.",
+      "cancel_request": "Cancelar Solicitação",
+      "enter_new_email": "Insira seu novo email juntamente com sua senha atual.",
+      "you_will_receive_an_email": "Você receberá um email no novo endereço para confirmar a alteração.",
+      "no_password_message": "Sua conta foi criada com o Google e não possui senha.",
+      "must_set_password": "Para alterar seu endereço de email, você primeiro precisa criar uma senha.",
+      "set_password_new_password": "Nova Senha",
+      "confirm_new_password": "Confirmar Senha",
+      "set_password": "Definir Senha",
+      "please_enter_a_password": "Por favor insira uma senha.",
+      "passwords_must_match": "As senhas devem ser iguais.",
+      "new_email": "Novo E-mail",
+      "current_password": "Senha Atual",
+      "enter_your_current_password": "Digite sua senha atual.",
+      "confirmation_link_sent": "Um link de confirmação foi enviado para o seu novo endereço de e-mail. Clique no link para concluir a alteração do seu e-mail.",
+      "your_request_was_cancelled": "Seu pedido de alteração de e-mail foi cancelado.",
+      "unable_to_cancel_request": "Não foi possível cancelar o pedido. Pode já ter sido concluído.",
+      "something_went_wrong": "Algo deu errado. Por favor, tente novamente."
+    },
+    "settings/export": {
+      "export": "Exportar",
+      "you_can_download": "Você pode baixar seus dados em diferentes formatos.",
+      "reading_log_title": "Registro de Leitura",
+      "reading_log_info_1": "Você pode exportar suas entradas de registro como uma planilha (CSV).",
+      "reading_log_info_2": "Este arquivo pode ser importado para My Bible Log ou aberto em um programa de planilha.",
+      "reading_log_cta": "Exportar Registro de Leitura CSV",
+      "reading_log_filename": "My_Bible_Log_Reading_Log_Export_{today}.csv",
+      "notes_title": "Notas",
+      "notes_info": "Embora as notas exportadas não possam ser importadas automaticamente para My Bible Log, você sempre pode recriar as notas e etiquetas manualmente.",
+      "notes_text_title": "Arquivo de Texto das Notas",
+      "notes_text_info": "Você pode exportar suas notas em um arquivo de texto.",
+      "notes_text_cta": "Exportar Notas de Texto",
+      "notes_text_filename": "My_Bible_Log_Notes_Export_{today}.txt",
+      "notes_json_title": "Arquivo JSON de Notas",
+      "notes_json_info": "Você também tem a opção de exportar suas notas como um arquivo JSON.",
+      "notes_json_cta": "Exportar Notas JSON",
+      "notes_json_filename": "My_Bible_Log_Notes_Export_{today}.json",
+      "notes_export_title": "Exportação de Notas do My Bible Log",
+      "notes_export_heading_notes": "NOTAS",
+      "notes_export_heading_tags": "TAGS",
+      "notes_export_heading_passages": "PASSAGENS"
+    },
+    "settings/import": {
+      "import": "Import",
+      "you_can_import": "Você pode importar um arquivo CSV.",
+      "choose_a_file": "Escolha um arquivo...",
+      "import_progress": "Progresso da importação",
+      "date": "Data",
+      "passage": "Passagem",
+      "status": "Status",
+      "no_entries": "Nenhum registro.",
+      "status_invalid": "Inválido",
+      "status_todo": "A fazer",
+      "status_checking": "Verificando",
+      "status_already_exists": "Já Existe",
+      "status_importing": "Importando",
+      "status_imported": "Importado",
+      "file_not_csv": "Arquivo {filename} não é CSV.",
+      "unable_to_parse": "Não é possível analisar {filename}.",
+      "unable_to_parse_any": "Nenhuma entrada encontrada.",
+      "too_many_rows": "Seu arquivo tem {count} linhas, mais do que o máximo de {max}. Divida-o em arquivos menores e tente novamente.",
+      "success": "{count} entradas processadas.",
+      "error_creating": "Houve um problema.",
+      "tracker_start_message_1": "O arquivo inclui entradas antes da Data de Início do Rastreador.",
+      "tracker_start_message_2": "Atualizar Data de Início do Rastreador para {startDate}?",
+      "update_tracker_start_date": "Atualizar Data de Início do Rastreador",
+      "keep_tracker_start_date": "Manter",
+      "tracker_start_updated": "Data atualizada."
+    },
+    "settings/index": {
+      "account": "Conta",
+      "change_email": "Alterar Email",
+      "password": "Senha",
+      "you_can_change_your_password_below": "Você pode alterar sua senha abaixo.",
+      "change_password": "Alterar Senha",
+      "delete_account": "Excluir Conta",
+      "you_are_in_control": "Você está no controle dos seus dados. Você pode excluir sua conta e todos os dados associados a ela.",
+      "learn_more": "Saiba Mais",
+      "sessions": "Sessões",
+      "log_out_all_description": "Saia do My Bible Log em todos os outros dispositivos. O seu dispositivo atual permanece conectado. Faça isso se você usou um computador compartilhado ou acha que outra pessoa pode ter acesso à sua conta.",
+      "log_out_all": "Encerrar todas as sessões",
+      "log_out_all_confirm": "Isso encerrará sua sessão do My Bible Log em todos os outros dispositivos. Você permanecerá conectado aqui.",
+      "log_out_all_confirm_button": "Encerrar todas as sessões",
+      "cancel": "Cancelar",
+      "log_out_all_success": "Todas as outras sessões foram encerradas.",
+      "log_out_all_error": "Não foi possível encerrar as outras sessões. Por favor, tente novamente mais tarde."
+    },
+    "settings/password": {
+      "change_password": "Alterar Senha",
+      "current_password": "Senha Atual",
+      "new_password": "Nova Senha",
+      "confirm_new_password": "Confirmar Nova Senha",
+      "change_password_button": "Alterar Senha",
+      "passwords_must_match": "As senhas devem corresponder.",
+      "password_changed_successfully": "Senha alterada com sucesso."
+    },
+    "settings/reading": {
+      "reading": "Leitura",
+      "save": "Salvar",
+      "select_an_option": "Selecionar uma Opção",
+      "canon": {
+        "title": "Cânon",
+        "option": {
+          "common": "Os 66 livros comuns",
+          "deuterocanonical": "Incluir livros deuterocanônicos"
+        },
+        "info": {
+          "1": "Escolha quais livros acompanhar. Os livros deuterocanônicos são adicionados entre os livros do Antigo Testamento, seguindo a ordem canônica católica, e são contados no seu progresso de leitura."
+        }
+      },
+      "daily_verse_count_goal": {
+        "title": "Meta Diária de Versículos",
+        "info": {
+          "1": "Este é o número de versículos que deseja ler a cada dia.",
+          "2": "Se você ler {dailyVerseCountGoal} versículos por dia, você lerá toda a Bíblia em {bibleReadingDays} dias."
+        }
+      },
+      "look_back_date": {
+        "title": "Data de Início do Rastreador",
+        "early_entries_alert": "Sua entrada de registro mais antiga é em {date}. Entradas anteriores à sua Data de Início do Rastreador não são contadas no seu progresso.",
+        "info": {
+          "1": "Meu registro da Bíblia ignorará suas entradas de log antes desta data ao contar seu progresso.",
+          "2": "As entradas de log antes desta data ainda existem e podem ser visualizadas e atualizadas a qualquer momento.",
+          "3": "Isso permite que você reinicie seu progresso na leitura da Bíblia a qualquer momento.",
+          "4": "Por exemplo, se você acabou de ler a Bíblia inteira uma vez, pode definir sua Data de Início do Rastreador como hoje para começar a lê-la novamente."
+        }
+      },
+      "preferred_bible_version": {
+        "title": "Versão da Bíblia Preferida",
+        "info": {
+          "1": "Links externos de leitura abrirão esta tradução da Bíblia em seu aplicativo de leitura preferido."
+        }
+      },
+      "preferred_bible_app": {
+        "title": "Aplicativo da Bíblia Preferido",
+        "info": {
+          "1": "Links externos de leitura abrirão este site ou aplicativo."
+        },
+        "callout": {
+          "1": "Esta configuração é salva neste dispositivo em vez de em sua conta.",
+          "2": "Isso significa que você pode usar aplicativos ou sites diferentes para dispositivos diferentes."
+        }
+      },
+      "messaging": {
+        "canon_saved_successfully": "Cânon salvo com sucesso.",
+        "unable_to_save_canon": "Não foi possível salvar.",
+        "daily_verse_count_goal_saved_successfully": "Meta de versículos diários salva com sucesso.",
+        "unable_to_save_daily_verse_count_goal": "Não foi possível salvar. Por favor, insira um número entre 1 e 1111.",
+        "look_back_date_saved_successfully": "Data de início do rastreador salva com sucesso.",
+        "unable_to_save_look_back_date": "Não é possível salvar. Por favor, insira uma data até amanhã no máximo.",
+        "preferred_bible_version_saved_successfully": "Versão preferida da Bíblia salva com sucesso.",
+        "unable_to_save_preferred_bible_version": "Não é possível salvar.",
+        "preferred_bible_app_saved_successfully": "Aplicativo preferido da Bíblia salvo com sucesso para este dispositivo.",
+        "unable_to_save_preferred_bible_app": "Não é possível salvar."
+      }
+    },
+    "settings/reminder": {
+      "reminder": "Lembrete",
+      "info": {
+        "p1a": "Você pode definir um horário para receber um e-mail de lembrete diário.",
+        "p1b": "Você deve marcar a caixa abaixo e salvar suas preferências para começar a receber e-mails.",
+        "p2a": "Se você não deseja mais receber esses e-mails, basta desmarcar a caixa abaixo e salvar suas preferências.",
+        "p2b": "Você também pode clicar no link \"cancelar inscrição\" em um e-mail para cancelar.",
+        "p3": "Se você não clicar em nenhum link nesses e-mails por 3 dias seguidos, seu lembrete diário será desativado automaticamente para garantir que não enviemos e-mails indesejados."
+      },
+      "form": {
+        "i_want_to_receive_a_daily_reminder_email": "Desejo receber um e-mail de lembrete diário.",
+        "reminder_time": "Horário do Lembrete",
+        "save_preferences": "Salvar Preferências"
+      },
+      "messaging": {
+        "please_choose_a_time": "Por favor, escolha um horário para receber um lembrete",
+        "reminder_settings_updated_successfully": "Configurações de lembrete atualizadas com sucesso.",
+        "an_unknown_error_occurred": "Ocorreu um erro desconhecido."
+      }
+    },
+    "settings/start": {
+      "start_page": "Página de início",
+      "today": "Hoje",
+      "bible_books": "Livros da Bíblia",
+      "chapter_checklist": "Lista de Capítulos",
+      "calendar": "Calendário",
+      "notes": "Notas",
+      "save": "Salvar",
+      "select_an_option": "Selecionar uma Opção",
+      "start_page_saved": "Página de início preferida salva com sucesso.",
+      "unable_to_save_start_page": "Não é possível salvar.",
+      "start_page_info": "Esta página será exibida quando você fizer login pela primeira vez no My Bible Log."
+    },
+    "start": {
+      "start_page": {
+        "save_and_continue": "Salvar e Continuar",
+        "save_and_finish": "Salvar e Finalizar",
+        "back": "Voltar",
+        "welcome": {
+          "title": "Bem-vindo à sua nova conta My Bible Log!",
+          "button": "Personalizar Minhas Configurações"
+        }
+      }
+    },
+    "tags": {
+      "note_tags": "Marcadores",
+      "notes": "Notas",
+      "new": "Novo",
+      "edit": "Editar",
+      "delete": "Apagar",
+      "no_tags": "Sem marcadores",
+      "search_placeholder": "Pesquisar marcadores",
+      "no_matching_tags": "Sem correspondências",
+      "sort_by": "Ordenar",
+      "sort_az": "A-Z",
+      "sort_newest_first": "Mais recentes",
+      "sort_oldest_first": "Mais antigas",
+      "sort_most_notes": "Mais notas",
+      "sort_fewest_notes": "Menos notas",
+      "sort_color": "Cor",
+      "notes_count": "Notas: {count}",
+      "confirm_delete_tag": "Confirmar?",
+      "cannot_delete_tag_in_use": "Tag em uso.",
+      "tag_not_deleted": "Não excluído."
+    },
+    "today": {
+      "today": "Hoje",
+      "add_entry": "Adicionar Entrada",
+      "new_verses_read": "{0} / {1} novos versículos",
+      "loading": "Carregando...",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "take_note": "Tomar nota",
+      "view_notes": "Ver notas",
+      "no_entries": "Sem Entradas",
+      "view_all_reading": "Ver toda a leitura",
+      "reading_suggestions": "Sugestões de Leitura",
+      "open_bible": "Ler na Biblia",
+      "continue_reading": "Continuar lendo",
+      "log_reading": "Adicionar uma leitura",
+      "no_suggestions": "Sem sugestões",
+      "are_you_sure_you_want_to_delete_this_entry": "Tem certeza de que deseja excluir esta entrada?",
+      "the_log_entry_could_not_be_deleted": "A entrada do registro não pôde ser excluída.",
+      "are_you_sure_you_want_to_delete_this_note": "Tem certeza de que deseja excluir esta nota?",
+      "the_note_could_not_be_deleted": "A nota não pôde ser excluída.",
+      "recent_notes": "Notas Recentes",
+      "no_recent_notes": "Sem Notas",
+      "new_note": "Nova Nota",
+      "view_all_notes": "Ver Todas as Notas"
+    },
+    "verify-email": {
+      "verify_email": "Verificar Email",
+      "verifying_email": "Verificando Email",
+      "one_moment_please": "Por favor, aguarde um momento..."
+    }
+  }
+}

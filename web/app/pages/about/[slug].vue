@@ -19,7 +19,7 @@ import ContentPageFooter from '~/components/content/PageFooter.vue';
 definePageMeta({ contentPage: true });
 
 const route = useRoute();
-const { t, locale } = useI18n();
+const { t, locale } = useComponentI18n('pages/about/[slug]');
 const localePath = useLocalePath();
 
 const slug = route.params.slug as string;
@@ -126,43 +126,3 @@ h1, h2, h3, h4, h5, h6 { clear: both; }
   }
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "back": "Go to My Bible Log overview",
-    "breadcrumb_home": "Home",
-    "breadcrumb_about": "Features & Guides"
-  },
-  "de": {
-    "back": "Zurück zur Übersicht von My Bible Log",
-    "breadcrumb_home": "Startseite",
-    "breadcrumb_about": "Funktionen & Anleitungen"
-  },
-  "es": {
-    "back": "Volver a la página de My Bible Log",
-    "breadcrumb_home": "Inicio",
-    "breadcrumb_about": "Funciones y guías"
-  },
-  "fr": {
-    "back": "Retour à la page d'accueil de My Bible Log",
-    "breadcrumb_home": "Accueil",
-    "breadcrumb_about": "Fonctionnalités et guides"
-  },
-  "ko": {
-    "back": "My Bible Log 소개 페이지로 이동",
-    "breadcrumb_home": "홈",
-    "breadcrumb_about": "기능 및 가이드"
-  },
-  "pt": {
-    "back": "Ir para a visão geral do My Bible Log",
-    "breadcrumb_home": "Início",
-    "breadcrumb_about": "Recursos e guias"
-  },
-  "uk": {
-    "back": "Перейти до огляду My Bible Log",
-    "breadcrumb_home": "Головна",
-    "breadcrumb_about": "Функції та посібники"
-  }
-}
-</i18n>

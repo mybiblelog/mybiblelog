@@ -80,7 +80,7 @@
 <script setup lang="ts">
 import { useAuthStore } from '~/stores/auth';
 
-const { t } = useI18n();
+const { t } = useComponentI18n('components/ui/PwaPrompt');
 const route = useRoute();
 const authStore = useAuthStore();
 
@@ -141,64 +141,3 @@ const promptKind = computed<PwaPromptKind>(() => {
   flex-shrink: 0;
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "new_version": "A new version is available.",
-    "reload": "Reload",
-    "dismiss": "Dismiss",
-    "offline_ready": "App ready to work offline.",
-    "install_prompt": "Install My Bible Log on your device.",
-    "install": "Install"
-  },
-  "de": {
-    "new_version": "Eine neue Version ist verfügbar.",
-    "reload": "Neu laden",
-    "dismiss": "Schließen",
-    "offline_ready": "App ist offline einsatzbereit.",
-    "install_prompt": "Installieren Sie My Bible Log auf Ihrem Gerät.",
-    "install": "Installieren"
-  },
-  "es": {
-    "new_version": "Hay una nueva versión disponible.",
-    "reload": "Recargar",
-    "dismiss": "Descartar",
-    "offline_ready": "La aplicación está lista para funcionar sin conexión.",
-    "install_prompt": "Instala My Bible Log en tu dispositivo.",
-    "install": "Instalar"
-  },
-  "fr": {
-    "new_version": "Une nouvelle version est disponible.",
-    "reload": "Recharger",
-    "dismiss": "Ignorer",
-    "offline_ready": "L'application est prête à fonctionner hors ligne.",
-    "install_prompt": "Installez My Bible Log sur votre appareil.",
-    "install": "Installer"
-  },
-  "ko": {
-    "new_version": "새 버전이 있습니다.",
-    "reload": "새로고침",
-    "dismiss": "닫기",
-    "offline_ready": "앱이 오프라인에서 사용할 준비가 되었습니다.",
-    "install_prompt": "기기에 My Bible Log를 설치하세요.",
-    "install": "설치"
-  },
-  "pt": {
-    "new_version": "Uma nova versão está disponível.",
-    "reload": "Recarregar",
-    "dismiss": "Dispensar",
-    "offline_ready": "O aplicativo está pronto para funcionar offline.",
-    "install_prompt": "Instale o My Bible Log no seu dispositivo.",
-    "install": "Instalar"
-  },
-  "uk": {
-    "new_version": "Доступна нова версія.",
-    "reload": "Перезавантажити",
-    "dismiss": "Закрити",
-    "offline_ready": "Застосунок готовий до роботи офлайн.",
-    "install_prompt": "Встановіть My Bible Log на свій пристрій.",
-    "install": "Встановити"
-  }
-}
-</i18n>

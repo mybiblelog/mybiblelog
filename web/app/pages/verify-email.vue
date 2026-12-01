@@ -24,7 +24,7 @@ import { postAuthEvent } from '~/composables/auth-channel';
 
 definePageMeta({ middleware: ['auth'], auth: 'guest' });
 
-const { t } = useI18n();
+const { t } = useComponentI18n('pages/verify-email');
 useHead({ title: () => t('verify_email'), meta: [{ name: 'robots', content: 'noindex' }] });
 
 const localePath = useLocalePath();
@@ -59,43 +59,3 @@ onMounted(async () => {
   }
 });
 </script>
-
-<i18n lang="json">
-{
-  "en": {
-    "verify_email": "Verify Email",
-    "verifying_email": "Verifying Email",
-    "one_moment_please": "One moment please..."
-  },
-  "de": {
-    "verify_email": "E-Mail bestätigen",
-    "verifying_email": "E-Mail wird bestätigt",
-    "one_moment_please": "Einen Moment bitte..."
-  },
-  "es": {
-    "verify_email": "Verificar correo electrónico",
-    "verifying_email": "Verificando correo electrónico",
-    "one_moment_please": "Un momento por favor..."
-  },
-  "fr": {
-    "verify_email": "Vérifier l'email",
-    "verifying_email": "Vérification de l'email",
-    "one_moment_please": "Un instant s'il vous plaît..."
-  },
-  "ko": {
-    "verify_email": "이메일 인증",
-    "verifying_email": "이메일 인증 진행 중",
-    "one_moment_please": "잠시만 기다려주세요..."
-  },
-  "pt": {
-    "verify_email": "Verificar Email",
-    "verifying_email": "Verificando Email",
-    "one_moment_please": "Por favor, aguarde um momento..."
-  },
-  "uk": {
-    "verify_email": "Підтвердити електронну пошту",
-    "verifying_email": "Підтвердження електронної пошти",
-    "one_moment_please": "Зачекайте хвилинку..."
-  }
-}
-</i18n>

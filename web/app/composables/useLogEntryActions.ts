@@ -18,8 +18,8 @@ export type LogEntryAction = { label: string; callback: () => void };
  * Take Note / View Notes / Edit / Delete), used by the log, today, and calendar
  * pages.
  *
- * `t` is the caller's own `useI18n().t`, so the action labels and the
- * `deleteMessageKeys` resolve against that page's message block.
+ * `t` is the caller's own `useComponentI18n(...).t`, so the action labels and the
+ * `deleteMessageKeys` resolve against that page's own messages.
  */
 export function useLogEntryActions(
   t: (key: string) => string,
