@@ -39,6 +39,7 @@
     "vue": "^3.5.46"
   },
   "devDependencies": {
+    "@nuxt/devtools": "^4.2.2",
     "@nuxt/eslint-config": "^1.17.0",
     "@pinia/testing": "^2.0.1",
     "@vite-pwa/assets-generator": "^1.0.4",

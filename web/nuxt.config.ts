@@ -262,6 +262,12 @@ export default defineNuxtConfig({
   // Disable telemetry
   telemetry: false,
 
+  // Since Nuxt 4.7, DevTools is a separate install (`@nuxt/devtools`, a web
+  // devDependency). Without it, Nuxt injects `@nuxt/devtools-onboard` in dev,
+  // whose hidden `role="dialog"` panel makes e2e `getByRole('dialog')` lookups
+  // match two elements. Keep the package installed, or set `enabled: false`.
+  devtools: { enabled: true },
+
   // Exactly one copy of `vue` must be installed. With two (e.g. Nuxt requiring a
   // newer Vue than the hoisted one, so npm nests a second copy under nuxt/), the
   // Nitro trace splits them into .nitro/vue@x and leaves a top-level `vue/`
