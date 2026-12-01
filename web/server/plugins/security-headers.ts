@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { getResponseHeader, setResponseHeaders } from 'h3';
+import { setResponseHeaders } from 'h3';
 import { defineNitroPlugin, useRuntimeConfig } from 'nitropack/runtime';
 import { buildCsp, injectScriptNonce } from '../utils/security-headers';
 
@@ -14,7 +14,20 @@ import { buildCsp, injectScriptNonce } from '../utils/security-headers';
 // production-strength CSP would block, and there is no attacker-facing
 // surface to protect on a local dev server.
 export default defineNitroPlugin((nitroApp) => {
-  nitroApp.hooks.hook('beforeResponse', (event, response) => {
+  // Nonce the rendered document's inline scripts. Since Nuxt 4.7 the renderer
+  // hands `beforeResponse` the page as encoded bytes, so this has to happen in
+  // `render:document`, which receives the HTML as a string before encoding.
+  // The nonce is kept on the event for the CSP header below.
+  nitroApp.hooks.hook('render:document', (document, { event }) => {
+    if (import.meta.dev) {
+      return;
+    }
+    const nonce = randomBytes(16).toString('base64');
+    event.context.cspNonce = nonce;
+    document.html = injectScriptNonce(document.html, nonce);
+  });
+
+  nitroApp.hooks.hook('beforeResponse', (event) => {
     setResponseHeaders(event, {
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'DENY',
@@ -25,13 +38,9 @@ export default defineNitroPlugin((nitroApp) => {
       return;
     }
 
-    const nonce = randomBytes(16).toString('base64');
-    const contentType = getResponseHeader(event, 'content-type');
-    const isHtml = typeof contentType === 'string' && contentType.includes('text/html');
-    if (isHtml && typeof response.body === 'string') {
-      response.body = injectScriptNonce(response.body, nonce);
-    }
-
+    // Responses that aren't rendered documents have no inline scripts to
+    // match, so any fresh nonce will do.
+    const nonce: string = event.context.cspNonce ?? randomBytes(16).toString('base64');
     const analyticsEnabled = Boolean(useRuntimeConfig(event).public.gtag?.id);
     setResponseHeaders(event, {
       'Content-Security-Policy': buildCsp(nonce, analyticsEnabled),

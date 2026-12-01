@@ -38,21 +38,19 @@ export const buildCsp = (nonce: string, analyticsEnabled = false): string => [
   "base-uri 'self'",
 ].join('; ');
 
-// Nuxt's SSR renderer always emits one bare `<script>window.__NUXT__=...`
-// hydration-payload tag with no `src`/`type` attribute (see
-// renderPayloadJsonScript in Nuxt's nitro renderer) and this Nuxt version
-// has no built-in nonce support for it, so it's patched in here rather than
-// widening the CSP to a blanket 'unsafe-inline'.
+// Every inline script that executes needs the request's nonce, or CSP blocks
+// it (nonce-aware browsers ignore the 'unsafe-inline' fallback). Nuxt has no
+// built-in nonce support, so the rendered document is patched here rather than
+// widening the CSP. Known inline scripts: Nuxt's bare
+// `<script>window.__NUXT__=...` payload tag, its entry `<script type="importmap">`
+// (without which every chunk importing `#entry` fails to load), and
+// @vite-pwa/nuxt's `<script data-hid="vite-pwa-install-prompt">`.
 //
-// Nuxt 4.5's entry import map (`<script type="importmap">` mapping `#entry`
-// to the hashed entry chunk) is also inline script under CSP. Without the
-// nonce the browser drops it and every chunk importing `#entry` fails to
-// load. Other typed inline scripts (application/json payloads) are data
-// blocks that CSP doesn't govern, so they're left alone.
-const INLINE_SCRIPT_OPEN_TAG = /<script(?![^>]*\bsrc=)(?![^>]*\btype=)>/g;
-const IMPORTMAP_OPEN_TAG = /<script(?![^>]*\bsrc=)(?![^>]*\bnonce=)(?=[^>]*\btype="importmap")/g;
+// Matches `<script` tags with no `src` or `nonce`, whose `type` is absent or
+// executable. Typed data blocks (application/json, application/ld+json) aren't
+// governed by CSP and are left alone.
+const EXECUTABLE_INLINE_SCRIPT_OPEN_TAG
+  = /<script(?=[\s>])(?![^>]*\b(?:src|nonce)=)(?![^>]*\btype="(?!(?:module|importmap|text\/javascript|application\/javascript)")[^"]*")/g;
 
 export const injectScriptNonce = (html: string, nonce: string): string =>
-  html
-    .replace(INLINE_SCRIPT_OPEN_TAG, `<script nonce="${nonce}">`)
-    .replace(IMPORTMAP_OPEN_TAG, `<script nonce="${nonce}"`);
+  html.replace(EXECUTABLE_INLINE_SCRIPT_OPEN_TAG, `<script nonce="${nonce}"`);
