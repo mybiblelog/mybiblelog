@@ -68,5 +68,19 @@
     "sharp": "^0.35.5",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.73.0"
+  },
+  "overrides": {
+    "editorconfig": {
+      "minimatch": "^11.0.1"
+    },
+    "js-beautify": {
+      "glob": "^14.0.6"
+    },
+    "nodemon": {
+      "minimatch": "^11.0.1"
+    },
+    "readdir-glob": {
+      "minimatch": "^11.0.1"
+    }
   }
 }

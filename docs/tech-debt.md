@@ -54,6 +54,15 @@ Permanent design decisions and constraints don't belong here, even when they're 
 - **Tracking:** none filed yet.
 - **Added:** 2026-12-01
 
+### audit-transitive-overrides
+
+- **Where:** root `package.json` (`overrides`)
+- **Why:** these packages pin `minimatch` or `glob` ranges that exclude fixes for GHSA-g3hv-75wg-m249 (minimatch < 11.0.1) and GHSA-3g3m-2fjr-6pw4 / GHSA-qxr8-q827-836c (glob 9.0.0 to 14.0.5): `editorconfig` and `js-beautify` (via `@vue/test-utils`), `nodemon` (api), and `readdir-glob` (via nitropack's `archiver`). Each one only uses minimatch's named exports and glob's `globSync`, which the newer majors keep. The overrides are scoped to those parents because `npm-run-all` still needs minimatch 3.
+- **Remove when:** each parent's own range allows the fixed version.
+- **Check:** delete an override, run `npm install` then `npm audit`. If the advisory doesn't come back, the override can go.
+- **Tracking:** none.
+- **Added:** 2026-12-01
+
 ### mobile-eslint-9
 
 - **Where:** `mobile/package.json` (`eslint ^9`)
