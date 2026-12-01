@@ -140,6 +140,13 @@ export default defineNuxtConfig({
       alwaysRedirect: true,
       redirectOn: 'root',
     },
+    experimental: {
+      // One regex route per page for the six prefixed locales
+      // (`/:locale(de|es|...)/faq`) instead of a copy per locale. That shrinks
+      // the client route table from ~210 records to ~65. App code never reads
+      // locale-suffixed route names (`faq___de`), which these routes don't have.
+      compactRoutes: true,
+    },
   },
 
   pwa: {
