@@ -3,6 +3,9 @@ import { setResponseHeaders } from 'h3';
 import { defineNitroPlugin, useRuntimeConfig } from 'nitropack/runtime';
 import { buildCsp, injectScriptNonce } from '../utils/security-headers';
 
+// TECH-DEBT(nitro-v3-migration): Nitro plugins have no portable `nuxt/server`
+// form yet; port these imports when moving to Nitro v3.
+
 // Security response headers for Nuxt-served pages (HTML documents, page JS/CSS).
 // The API sets its own Helmet/CSP (api/app.ts) but that only covers /api/**
 // responses proxied through Nitro — everything Nitro renders/serves directly

@@ -90,6 +90,8 @@ export default defineNuxtConfig({
   // node-listener doesn't enable static asset serving (unlike node-server,
   // which sets it in the preset) — without serveStatic, /_nuxt/* falls through
   // to the SSR renderer and 404s.
+  // TECH-DEBT(nitro-v3-migration): Nitro v3 has no node-listener; its
+  // node-middleware preset exports `middleware` instead.
   $production: {
     nitro: {
       preset: 'node-listener',

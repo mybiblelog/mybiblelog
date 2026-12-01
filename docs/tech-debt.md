@@ -101,6 +101,15 @@ Permanent design decisions and constraints don't belong here, even when they're 
 - **Tracking:** none.
 - **Added:** 2026-11-16
 
+### nitro-v3-migration
+
+- **Where:** `web/server/plugins/redirect-ssl.ts`, `web/server/plugins/security-headers.ts`, `web/nuxt.config.ts` (`$production.nitro.preset`), `scripts/start-single-process.mjs`, `scripts/start-web-standalone.mjs`
+- **Why:** Nuxt 4.7 can build with Nitro v3 (experimental). Route handlers use the portable `nuxt/server` API, but Nitro plugins have no portable form yet, so the two plugins import `nitropack/runtime` and h3 v1. Nitro v3 also has no `node-listener` preset. Its `node-middleware` preset exports `middleware`, not `listener`, which the launchers import.
+- **Remove when:** the app moves to Nitro v3. Port the plugins to `nitro/*` and `nuxt/server` (or a portable plugin API, if Nuxt adds one). Switch the preset to `node-middleware` and the launchers to its `middleware` export.
+- **Check:** `npm install -w web nitro` and `npm run build -w web`. The build lists the remaining v2-only files (`NUXT_B9005`, `NUXT_B9009`). Uninstall `nitro` afterwards to go back to v2.
+- **Tracking:** none.
+- **Added:** 2026-12-01
+
 ### usfm-client-migration
 
 - **Where:** `shared/log-entry/api.ts`, `shared/passage-notes/api.ts`
