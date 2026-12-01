@@ -125,7 +125,6 @@ definePageMeta({ contentPage: true });
 
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
-const config = useRuntimeConfig();
 
 // 'always' keeps the separator on 4-digit numbers (Spanish would otherwise print 1533, unlike the rest of the site)
 const formatNumber = (n: number) => n.toLocaleString(locale.value, { useGrouping: 'always' });
@@ -180,7 +179,7 @@ const totalChapters = books.reduce((sum, b) => sum + b.chapters, 0);
 const totalVerses = Bible.getTotalVerseCount();
 const totalHours = Math.round(getTotalWordCount() / WORDS_PER_MINUTE / 60);
 
-const siteUrl = config.public.siteUrl as string;
+const siteUrl = useSiteUrl();
 const localeSegment = locale.value === 'en' ? '' : `/${locale.value}`;
 const seoTitle = t('seo.title');
 const seoDescription = t('seo.description');

@@ -14,7 +14,6 @@ definePageMeta({ contentPage: true });
 const authStore = useAuthStore();
 const localePath = useLocalePath();
 const { locale } = useI18n();
-const config = useRuntimeConfig();
 
 if (authStore.loggedIn) {
   await navigateTo(localePath('start'));
@@ -30,7 +29,7 @@ if (!page.value) {
   throw createError({ statusCode: 404, message: 'Page not found' });
 }
 
-const siteUrl = config.public.siteUrl as string;
+const siteUrl = useSiteUrl();
 const ldJson = page.value?.ld_json as { name?: string; description?: string } | undefined;
 
 useContentSeo({

@@ -91,7 +91,7 @@ import {
 
 const { t, te } = useI18n();
 const { $http, $terr } = useNuxtApp();
-useHead({ title: () => t('feedback_form'), meta: [{ name: 'robots', content: 'noindex' }] });
+useHead({ title: () => t('feedback_form') });
 
 const authStore = useAuthStore();
 const dialogStore = useDialogStore();

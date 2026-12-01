@@ -58,7 +58,7 @@ import { useAuthStore } from '~/stores/auth';
 definePageMeta({ middleware: ['auth'] });
 
 const { t } = useI18n();
-useHead({ title: () => t('title'), meta: [{ name: 'robots', content: 'noindex' }] });
+useHead({ title: () => t('title') });
 
 const mounted = ref(false);
 onMounted(() => { mounted.value = true; });

@@ -21,4 +21,13 @@ useHead({
     return siteTitle;
   },
 });
+
+// Only content pages (`definePageMeta({ contentPage: true })`) are meant for
+// search engines. Everything else is account UI, an auth flow or an error page,
+// so it's kept out of the index here instead of page by page. A content page
+// can still opt out (policy pages do).
+const route = useRoute();
+useHead({
+  meta: () => (route.meta.contentPage ? [] : [{ name: 'robots', content: 'noindex' }]),
+});
 </script>
