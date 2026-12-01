@@ -48,8 +48,8 @@ test.describe('PWA', () => {
   test('registers the vite-pwa service worker, not the self-destroying stray', async ({ page }) => {
     await page.goto('/');
 
-    // The worker path differs between dev (/dev-sw.js) and prod (/sw.js), so
-    // read whatever the browser actually registered rather than a fixed URL.
+    // Read whatever the browser actually registered rather than a fixed URL, so
+    // the test doesn't depend on @vite-pwa/nuxt's worker filename.
     const scriptUrl = await page.evaluate(async () => {
       const registration = await navigator.serviceWorker.ready;
       const worker = registration.active ?? registration.installing ?? registration.waiting;

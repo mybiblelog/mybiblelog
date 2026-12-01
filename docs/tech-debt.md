@@ -45,14 +45,14 @@ Permanent design decisions and constraints don't belong here, even when they're 
 - **Tracking:** none filed yet.
 - **Added:** 2026-10-30
 
-### vite-pwa-dev-sw-route-markers
+### vite-pwa-payload-glob
 
-- **Where:** `web/nuxt.config.ts` (`hooks['vite:serverCreated']`)
-- **Why:** `@vite-pwa/nuxt` registers its dev-server route markers only when `vite:serverCreated` fires with `isServer: false`. Under `experimental.viteEnvironmentApi` (the default at `compatibilityVersion: 5`) the hook fires once with `isServer: true`, so `nuxt dev` serves no service worker. The hook re-adds the markers.
-- **Remove when:** `@vite-pwa/nuxt` drops or relaxes its `if (isServer) return` guard.
-- **Check:** `npm view @vite-pwa/nuxt version`, then remove the hook and confirm `/dev-sw.js?dev-sw` still registers in `nuxt dev`.
+- **Where:** `web/nuxt.config.ts` (`hooks['pwa:beforeBuildServiceWorker']`)
+- **Why:** `@vite-pwa/nuxt` adds `**/_payload.json` to the service worker's `globPatterns` whenever any route is prerendered. The only prerendered route here is `@nuxt/content`'s SQL dump, which produces no payload, so the glob matches nothing and workbox's strict glob check fails the web build (v1 only warned). The hook removes the pattern.
+- **Remove when:** `@vite-pwa/nuxt` adds the glob only when prerendered pages emit payloads.
+- **Check:** remove the hook and run `npm run build -w web`.
 - **Tracking:** none filed yet.
-- **Added:** 2026-10-30
+- **Added:** 2026-12-01
 
 ### mobile-eslint-9
 

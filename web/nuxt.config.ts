@@ -1,5 +1,4 @@
 import { execSync } from 'node:child_process';
-import type { IncomingMessage, ServerResponse } from 'node:http';
 import { resolve } from 'node:path';
 import { config as loadEnv } from 'dotenv';
 import { locales as sharedLocales, getLocaleCodes } from '../shared/platform/i18n.ts';
@@ -163,16 +162,15 @@ export default defineNuxtConfig({
     client: {
       installPrompt: true,
     },
-    // Serve the manifest + a (minimal) service worker in `nuxt dev` so the PWA
-    // is testable without a production build. The production workbox
-    // runtimeCaching below does not apply to the dev SW.
+    // Serve the manifest + service worker in `nuxt dev` so the PWA is testable
+    // without a production build. The dev worker is also /sw.js and gets the
+    // same runtimeCaching as production.
     devOptions: {
       enabled: true,
       suppressWarnings: true,
       navigateFallback: '/',
-      type: 'module',
     },
-    workbox: {
+    generateSW: {
       navigateFallback: null,
       globPatterns: [],
       runtimeCaching: [
@@ -202,36 +200,14 @@ export default defineNuxtConfig({
   },
 
   hooks: {
-    // Re-register @vite-pwa/nuxt's dev-server route markers. The module pushes them
-    // only when `vite:serverCreated` fires with `isServer: false`, but
-    // `experimental.viteEnvironmentApi` (on by default at compatibilityVersion 5)
-    // collapses the client and SSR Vite servers into one and fires the hook a single
-    // time with `isServer: true`, so all of them are skipped. Without a marker, Nuxt's
-    // Vite dev handler classifies the URL as a non-Vite route and diverts it past the
-    // transform middleware — and the dev worker, its workbox runtime, and the
-    // suppress-warnings stub are all virtual modules that only the transform middleware
-    // can serve, so `nuxt dev` registers no service worker at all. The handlers are
-    // never invoked (Connect matches on the pathname, and /dev-sw.js carries a query
-    // string) — only their presence in the stack matters. Production is unaffected: the
-    // built worker is a real /sw.js asset.
-    // TECH-DEBT(vite-pwa-dev-sw-route-markers): remove once @vite-pwa/nuxt relaxes its
-    // `if (isServer) return` guard.
-    'vite:serverCreated': (viteServer) => {
-      // app.baseURL is the default '/'; Vite's own `base` is /_nuxt/ in dev, so it
-      // cannot be used here.
-      const routes = [
-        '/manifest.webmanifest',
-        '/dev-sw.js?dev-sw',
-        '/workbox-',
-        '/suppress-warnings.js',
-      ];
-      for (const route of routes) {
-        if (viteServer.middlewares.stack.some(layer => layer.route === route)) { continue; }
-        viteServer.middlewares.stack.push({
-          route,
-          handle: (_req: IncomingMessage, _res: ServerResponse, next: () => void) => next(),
-        });
-      }
+    // @vite-pwa/nuxt appends `**/_payload.json` to globPatterns whenever any
+    // route is prerendered. Here the only one is @nuxt/content's SQL dump, which
+    // has no payload, so the glob never matches and the build fails on
+    // workbox's strict glob check. Precaching is off anyway (`globPatterns: []`).
+    // TECH-DEBT(vite-pwa-payload-glob): drop once the module adds the glob only
+    // for prerendered pages.
+    'pwa:beforeBuildServiceWorker': (options) => {
+      options.generateSW.globPatterns = options.generateSW.globPatterns?.filter(pattern => pattern !== '**/_payload.json');
     },
   },
 
@@ -249,7 +225,7 @@ export default defineNuxtConfig({
         'dayjs/plugin/duration',
         'dayjs/plugin/relativeTime',
         'dayjs/plugin/weekday',
-        'workbox-window',
+        '@vite-pwa/workbox-window',
       ],
     },
     build: {
@@ -281,8 +257,9 @@ export default defineNuxtConfig({
   // Two 4.5 features are settled as "no":
   //
   // `experimental.ssrStreaming` — streaming commits status and headers with the
-  // first byte, which breaks server/plugins/security-headers.ts: it generates the
-  // CSP nonce and rewrites `response.body` in `beforeResponse`, long after those
+  // first byte, which breaks server/plugins/security-headers.ts: it nonces the
+  // whole document in `render:document`, which never fires for a streamed
+  // response, and sets the CSP header in `beforeResponse`, long after those
   // bytes are gone. Un-nonced hydration scripts would then be blocked outright,
   // since nonce-aware browsers ignore the `'unsafe-inline'` fallback. Content
   // pages also redirect (index.vue) and throw 404s ([slug].vue) after an await,
