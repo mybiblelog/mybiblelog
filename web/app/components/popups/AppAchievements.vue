@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body">
-    <Transition name="fade">
+    <Transition name="fade" appear>
       <div v-if="achievement.open" class="mbl-popup-modal" data-testid="achievements-modal">
         <div class="mbl-popup-modal__card" role="dialog">
           <div class="star-container">

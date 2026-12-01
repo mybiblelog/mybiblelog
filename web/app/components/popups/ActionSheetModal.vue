@@ -1,9 +1,9 @@
 <template>
   <div>
-    <Transition name="fade">
+    <Transition name="fade" appear>
       <div v-if="store.open" class="action-sheet-overlay" @click="store.closeSheet()" />
     </Transition>
-    <Transition name="slide-up">
+    <Transition name="slide-up" appear>
       <div v-if="store.open" class="action-sheet" @click.stop>
         <div v-if="store.title" class="action-sheet-title">
           {{ store.title }}

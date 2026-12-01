@@ -202,6 +202,25 @@ export default defineNuxtConfig({
   },
 
   hooks: {
+    // The default layout loads its popups on first open and prefetches them
+    // itself for signed-in users (app/layouts/default.vue). Nuxt would otherwise
+    // add a <link rel="prefetch"> for every one, and anonymous visitors, who
+    // rarely open any, would download them all anyway.
+    // That covers the popups' shared chunks and CSS too, which have their own
+    // manifest entries. Pages are unaffected: <NuxtLink> prefetches their chunks
+    // at runtime, not through these hints.
+    'build:manifest': (manifest) => {
+      const queue = Object.keys(manifest).filter(key => manifest[key]?.src?.startsWith('components/popups/'));
+      const seen = new Set<string>();
+      while (queue.length) {
+        const key = queue.pop()!;
+        const chunk = manifest[key];
+        if (!chunk || seen.has(key) || chunk.isEntry) { continue; }
+        seen.add(key);
+        chunk.prefetch = false;
+        queue.push(...(chunk.imports ?? []), ...(chunk.css ?? []), ...(chunk.assets ?? []));
+      }
+    },
     // @vite-pwa/nuxt appends `**/_payload.json` to globPatterns whenever any
     // route is prerendered. Here the only one is @nuxt/content's SQL dump, which
     // has no payload, so the glob never matches and the build fails on
