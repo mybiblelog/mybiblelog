@@ -1,3 +1,6 @@
+import { defineEventHandler, getRequestURL, setResponseHeader } from 'h3';
+import { useRuntimeConfig } from 'nitropack/runtime';
+
 // Served dynamically (instead of from public/) because the Sitemap directive
 // must be an absolute URL, and the site origin comes from runtime config.
 export default defineEventHandler((event) => {

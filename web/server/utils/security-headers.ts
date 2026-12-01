@@ -1,7 +1,6 @@
 // Pure helpers for server/plugins/security-headers.ts, split out so they can
-// be unit tested without a running Nitro instance (defineNitroPlugin and the
-// h3 auto-imports the plugin itself relies on aren't available under plain
-// vitest).
+// be unit tested without a running Nitro instance (the Nitro runtime the
+// plugin itself imports isn't loadable under plain vitest).
 
 // `analyticsEnabled` only adds the GA4 script/beacon hosts when
 // runtimeConfig.public.googleAnalytics4MeasurementId is actually set, so

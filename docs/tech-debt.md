@@ -45,15 +45,6 @@ Permanent design decisions and constraints don't belong here, even when they're 
 - **Tracking:** none filed yet.
 - **Added:** 2026-10-30
 
-### nuxt-i18n-nitro-auto-imports
-
-- **Where:** `web/nuxt.config.ts` (`experimental.nitroAutoImports: true`)
-- **Why:** `compatibilityVersion: 5` turns Nitro auto-imports off, and since Nuxt 4.6.2 that also removes them from `#imports` in the server bundle. `@nuxtjs/i18n`'s server runtime still imports `useRuntimeConfig` from `#imports`, so without the flag the web build fails with `"useRuntimeConfig" is not exported by "virtual:#imports"`.
-- **Remove when:** `@nuxtjs/i18n` imports from `nitropack/runtime` instead.
-- **Check:** `npm view @nuxtjs/i18n version` against the linked issue, then remove the flag and run `npm run build -w web`.
-- **Tracking:** [nuxt-modules/i18n#4175](https://github.com/nuxt-modules/i18n/issues/4175)
-- **Added:** 2026-10-30
-
 ### vite-pwa-dev-sw-route-markers
 
 - **Where:** `web/nuxt.config.ts` (`hooks['vite:serverCreated']`)

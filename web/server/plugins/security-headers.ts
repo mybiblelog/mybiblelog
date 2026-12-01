@@ -1,4 +1,6 @@
 import { randomBytes } from 'node:crypto';
+import { getResponseHeader, setResponseHeaders } from 'h3';
+import { defineNitroPlugin, useRuntimeConfig } from 'nitropack/runtime';
 import { buildCsp, injectScriptNonce } from '../utils/security-headers';
 
 // Security response headers for Nuxt-served pages (HTML documents, page JS/CSS).

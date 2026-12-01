@@ -1,6 +1,6 @@
 /**
- * Generates canonical + hreflang + og head tags for content pages.
- * Mirrors the nuxt2 head() logic from pages/_slug.vue and about/_slug.vue.
+ * Generates canonical + hreflang + og head tags for content pages
+ * (pages/[slug].vue and pages/about/[slug].vue).
  */
 export function useContentSeo(options: {
   path: string; // canonical path segment e.g. '' or '/about/overview' or '/faq'

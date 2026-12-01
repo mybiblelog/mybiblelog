@@ -239,8 +239,6 @@ export default defineNuxtConfig({
     // Pre-bundle CJS deps discovered at runtime to avoid dev-server page reloads
     optimizeDeps: {
       include: [
-        '@vue/devtools-core',
-        '@vue/devtools-kit',
         'dayjs',
         'dayjs/locale/de',
         'dayjs/locale/es',
@@ -255,8 +253,8 @@ export default defineNuxtConfig({
       ],
     },
     build: {
-      // modulepreload is supported by 96%+ of browsers; polyfill not worth the
-      // sourcemap warning it generates in Vite 7
+      // modulepreload is supported by 96%+ of browsers; the polyfill isn't worth
+      // the sourcemap warning it generates
       modulePreload: { polyfill: false },
     },
   },
@@ -269,9 +267,10 @@ export default defineNuxtConfig({
   // Nitro trace splits them into .nitro/vue@x and leaves a top-level `vue/`
   // without index.mjs: every SSR route 500s with ERR_MODULE_NOT_FOUND, and with
   // `externalVue: false` Pinia lands on the other copy (`nuxtApp.$pinia`
-  // undefined). Only the built server shows it; `nuxt dev` is unaffected. The
-  // root package.json `overrides` keep vue/@vue/server-renderer on one version
-  // — bump that range together with Nuxt's own `vue` requirement.
+  // undefined). Only the built server shows it; `nuxt dev` is unaffected. When
+  // upgrading Nuxt, raise web/package.json's `vue` and `@vue/server-renderer`
+  // ranges to Nuxt's own `vue` requirement (`npm view nuxt dependencies.vue`)
+  // and check `npm ls vue` shows a single version.
   //
   // Two 4.5 features are settled as "no":
   //
@@ -292,12 +291,5 @@ export default defineNuxtConfig({
     // requests run concurrently (Playwright fullyParallel) because the synchronous
     // unctx context stack is a shared global that gets corrupted across async boundaries.
     asyncContext: true,
-    // compatibilityVersion 5 turns Nitro auto-imports off, and since Nuxt 4.6.2
-    // that also strips them from `#imports` in the server bundle. @nuxtjs/i18n's
-    // server runtime still imports `useRuntimeConfig` from `#imports`, so the
-    // build fails without this (nuxt-modules/i18n#4175).
-    // TECH-DEBT(nuxt-i18n-nitro-auto-imports): drop it once i18n imports from
-    // `nitropack/runtime` instead.
-    nitroAutoImports: true,
   },
 });
