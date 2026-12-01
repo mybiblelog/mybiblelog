@@ -28,11 +28,13 @@ import type { ActionSheetItem } from '~/stores/action-sheet';
 
 const store = useActionSheetStore();
 
+// Immediate because the layout mounts this sheet the first time it opens,
+// already open.
 watch(() => store.open, (open) => {
   if (import.meta.client) {
     document.body.style.overflow = open ? 'hidden' : '';
   }
-});
+}, { immediate: true });
 
 function handleAction(action: ActionSheetItem) {
   store.closeSheet();

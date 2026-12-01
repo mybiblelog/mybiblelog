@@ -359,13 +359,14 @@ watch(code, (value) => {
   }
 });
 
-// Reset and focus whenever the modal opens.
+// Reset and focus whenever the modal opens. Immediate because the layout
+// mounts this modal the first time it opens, already open.
 watch(() => store.isOpen, (isOpen) => {
   if (isOpen) {
     resetLocalState();
     focusInitial();
   }
-});
+}, { immediate: true });
 
 // Re-focus the active step's input when the tab regains focus — the user has
 // usually just switched to their email app to read the code.
