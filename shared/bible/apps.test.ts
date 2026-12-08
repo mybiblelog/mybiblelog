@@ -92,6 +92,24 @@ describe('getAppReadingUrl - Olive Tree', () => {
   });
 });
 
+describe('getAppReadingUrl - JW.org', () => {
+  it('builds a jw.org finder URL with zero-padded book and chapter', () => {
+    const url = getAppReadingUrl(BibleApps.JWORG, BibleVersions.NIV, 43, 3);
+    expect(url).toBe('https://www.jw.org/finder?wtlocale=E&pub=nwtsty&bible=43003000');
+  });
+
+  it('picks the language from the version\'s locale', () => {
+    expect(getAppReadingUrl(BibleApps.JWORG, BibleVersions.RVR1960, 1, 1)).toContain('wtlocale=S&');
+    expect(getAppReadingUrl(BibleApps.JWORG, BibleVersions.LUT, 1, 1)).toContain('wtlocale=X&');
+    expect(getAppReadingUrl(BibleApps.JWORG, BibleVersions.UKR, 1, 1)).toContain('wtlocale=K&');
+  });
+
+  it('falls back to English for an unknown version key', () => {
+    const url = getAppReadingUrl(BibleApps.JWORG, 'BOGUS' as keyof typeof BibleVersions, 19, 119);
+    expect(url).toBe('https://www.jw.org/finder?wtlocale=E&pub=nwtsty&bible=19119000');
+  });
+});
+
 describe('getAppReadingUrl - deuterocanonical books', () => {
   const tobit = 67;
   const sirach = 72;
@@ -127,10 +145,11 @@ describe('getAppReadingUrl - deuterocanonical books', () => {
       .toBe('https://www.biblegateway.com/passage/?version=NRSVA&search=Letter%20of%20Jeremiah%201');
   });
 
-  it('falls back to Bible Gateway for Blue Letter Bible and Olive Tree', () => {
+  it('falls back to Bible Gateway for Blue Letter Bible, Olive Tree and JW.org', () => {
     const gateway = 'https://www.biblegateway.com/passage/?version=NRSVA&search=Tobit%201';
     expect(getAppReadingUrl(BibleApps.BLUELETTERBIBLE, BibleVersions.KJV, tobit, 1)).toBe(gateway);
     expect(getAppReadingUrl(BibleApps.OLIVETREE, BibleVersions.KJV, tobit, 1)).toBe(gateway);
+    expect(getAppReadingUrl(BibleApps.JWORG, BibleVersions.KJV, tobit, 1)).toBe(gateway);
   });
 
   it('opens Logos in the NRSV', () => {

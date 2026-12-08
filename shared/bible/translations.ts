@@ -98,6 +98,9 @@ export const HELLOAO_DEUTEROCANONICAL_TRANSLATION_ID = 'eng_kja';
  * - Olive Tree (app: OLIVETREE): the olivetree:// URL scheme this repo uses
  *   doesn't take a version parameter (opens to book/chapter only), so no
  *   per-translation code applies.
+ * - JW.org (app: JWORG): offers only the New World Translation, so no
+ *   per-translation code applies; the version's locale picks the language
+ *   (jw.org's "wtlocale" code, mapped in apps.ts).
  * - HelloAO (api/'s live scripture-text provider, not a reading app):
  *   bible.helloao.org/api/available_translations.json is the authoritative
  *   machine-readable list (id, name, language, license) of every
