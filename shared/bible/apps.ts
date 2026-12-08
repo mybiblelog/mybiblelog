@@ -70,8 +70,7 @@ const getLogosReadingURL = (version: keyof typeof BibleVersions, bookIndex: numb
   return `https://ref.ly/${reference};${versionCode}`;
 };
 
-// jw.org language codes ("wtlocale") per site locale.
-const JW_ORG_LOCALES: Record<LocaleCode, string> = {
+const JW_ORG_WTLOCALE_BY_LOCALE: Record<LocaleCode, string> = {
   en: 'E',
   es: 'S',
   fr: 'F',
@@ -83,10 +82,8 @@ const JW_ORG_LOCALES: Record<LocaleCode, string> = {
 
 const getJwOrgReadingURL = (version: keyof typeof BibleVersions, bookIndex: number, chapterIndex: number) => {
   // Example: https://www.jw.org/finder?wtlocale=E&pub=nwtsty&bible=43003000
-  // jw.org only offers the New World Translation, so the version only picks the
-  // language: the finder link redirects to the Study Bible chapter in that language.
   const locale = bibleVersions[version]?.locale ?? 'en';
-  const wtlocale = JW_ORG_LOCALES[locale] ?? JW_ORG_LOCALES.en;
+  const wtlocale = JW_ORG_WTLOCALE_BY_LOCALE[locale];
   const book = String(bookIndex).padStart(2, '0');
   const chapter = String(chapterIndex).padStart(3, '0');
   return `https://www.jw.org/finder?wtlocale=${wtlocale}&pub=nwtsty&bible=${book}${chapter}000`;

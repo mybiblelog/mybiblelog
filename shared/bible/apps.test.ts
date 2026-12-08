@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BibleApps, BibleVersions, getAppReadingUrl } from './apps.js';
+import { defaultLocaleBibleVersions } from './translations.js';
 
 describe('getAppReadingUrl - Logos (ref.ly)', () => {
   // Book indices: Romans = 45, 1 Corinthians = 46, Song of Songs = 22.
@@ -98,10 +99,17 @@ describe('getAppReadingUrl - JW.org', () => {
     expect(url).toBe('https://www.jw.org/finder?wtlocale=E&pub=nwtsty&bible=43003000');
   });
 
-  it('picks the language from the version\'s locale', () => {
-    expect(getAppReadingUrl(BibleApps.JWORG, BibleVersions.RVR1960, 1, 1)).toContain('wtlocale=S&');
-    expect(getAppReadingUrl(BibleApps.JWORG, BibleVersions.LUT, 1, 1)).toContain('wtlocale=X&');
-    expect(getAppReadingUrl(BibleApps.JWORG, BibleVersions.UKR, 1, 1)).toContain('wtlocale=K&');
+  it.each([
+    ['en', 'E'],
+    ['es', 'S'],
+    ['fr', 'F'],
+    ['de', 'X'],
+    ['pt', 'T'],
+    ['ko', 'KO'],
+    ['uk', 'K'],
+  ] as const)('uses wtlocale for the %s default version', (locale, wtlocale) => {
+    const url = getAppReadingUrl(BibleApps.JWORG, defaultLocaleBibleVersions[locale], 1, 1);
+    expect(url).toContain(`wtlocale=${wtlocale}&`);
   });
 
   it('falls back to English for an unknown version key', () => {
