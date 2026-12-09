@@ -118,6 +118,18 @@ describe('getAppReadingUrl - JW.org', () => {
   });
 });
 
+describe('getAppReadingUrl - USCCB', () => {
+  it('builds a bible.usccb.org URL, ignoring the version', () => {
+    expect(getAppReadingUrl(BibleApps.USCCB, BibleVersions.NIV, 43, 3)).toBe('https://bible.usccb.org/bible/john/3');
+    expect(getAppReadingUrl(BibleApps.USCCB, BibleVersions.KJV, 43, 3)).toBe('https://bible.usccb.org/bible/john/3');
+  });
+
+  it('strips spaces from numbered and multi-word book names', () => {
+    expect(getAppReadingUrl(BibleApps.USCCB, BibleVersions.NIV, 9, 1)).toBe('https://bible.usccb.org/bible/1samuel/1');
+    expect(getAppReadingUrl(BibleApps.USCCB, BibleVersions.NIV, 22, 2)).toBe('https://bible.usccb.org/bible/songofsongs/2');
+  });
+});
+
 describe('getAppReadingUrl - deuterocanonical books', () => {
   const tobit = 67;
   const sirach = 72;
@@ -158,6 +170,18 @@ describe('getAppReadingUrl - deuterocanonical books', () => {
     expect(getAppReadingUrl(BibleApps.BLUELETTERBIBLE, BibleVersions.KJV, tobit, 1)).toBe(gateway);
     expect(getAppReadingUrl(BibleApps.OLIVETREE, BibleVersions.KJV, tobit, 1)).toBe(gateway);
     expect(getAppReadingUrl(BibleApps.JWORG, BibleVersions.KJV, tobit, 1)).toBe(gateway);
+  });
+
+  it('opens USCCB in the NABRE, with the Esther and Daniel additions in their chapters', () => {
+    expect(getAppReadingUrl(BibleApps.USCCB, BibleVersions.NIV, tobit, 3)).toBe('https://bible.usccb.org/bible/tobit/3');
+    expect(getAppReadingUrl(BibleApps.USCCB, BibleVersions.NIV, 69, 2)).toBe('https://bible.usccb.org/bible/1maccabees/2');
+    expect(getAppReadingUrl(BibleApps.USCCB, BibleVersions.NIV, baruch, 6)).toBe('https://bible.usccb.org/bible/baruch/6');
+    expect(getAppReadingUrl(BibleApps.USCCB, BibleVersions.NIV, additionsToEsther, 1)).toBe('https://bible.usccb.org/bible/esther/1');
+    expect(getAppReadingUrl(BibleApps.USCCB, BibleVersions.NIV, additionsToEsther, 4)).toBe('https://bible.usccb.org/bible/esther/5');
+    expect(getAppReadingUrl(BibleApps.USCCB, BibleVersions.NIV, additionsToEsther, 6)).toBe('https://bible.usccb.org/bible/esther/10');
+    expect(getAppReadingUrl(BibleApps.USCCB, BibleVersions.NIV, 75, 1)).toBe('https://bible.usccb.org/bible/daniel/3');
+    expect(getAppReadingUrl(BibleApps.USCCB, BibleVersions.NIV, susanna, 1)).toBe('https://bible.usccb.org/bible/daniel/13');
+    expect(getAppReadingUrl(BibleApps.USCCB, BibleVersions.NIV, 77, 1)).toBe('https://bible.usccb.org/bible/daniel/14');
   });
 
   it('opens Logos in the NRSV', () => {
