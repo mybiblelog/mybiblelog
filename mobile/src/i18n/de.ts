@@ -248,6 +248,12 @@ export const de = {
   auth_password: "Passwort",
   login_button: "Anmelden",
   login_sign_in_again_as: "Erneut anmelden als %{email}",
+  session_expired_banner:
+    "Du wurdest abgemeldet. Tippe hier, um dich erneut als %{email} anzumelden.",
+  auth_session_expired_title: "Sitzung abgelaufen",
+  auth_session_expired_body:
+    "Du warst als %{email} angemeldet. Melde dich erneut an, damit dein Leseprotokoll weiter synchronisiert wird.",
+  auth_sign_in_again: "Erneut anmelden",
   auth_invalid_credentials: "Ungültige E-Mail-Adresse oder ungültiges Passwort.",
   auth_generic_error: "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
   auth_email_required: "Geben Sie Ihre E-Mail-Adresse ein.",

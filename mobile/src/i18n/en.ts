@@ -238,6 +238,11 @@ export const en = {
   auth_password: "Password",
   login_button: "Login",
   login_sign_in_again_as: "Sign in again as %{email}",
+  session_expired_banner: "You’ve been signed out. Tap to sign in again as %{email}.",
+  auth_session_expired_title: "Session expired",
+  auth_session_expired_body:
+    "You were signed in as %{email}. Sign in again to keep syncing your reading log.",
+  auth_sign_in_again: "Sign in again",
   auth_invalid_credentials: "Invalid email or password.",
   auth_generic_error: "Something went wrong. Please try again.",
   auth_email_required: "Enter your email.",

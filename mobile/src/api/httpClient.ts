@@ -3,7 +3,7 @@ import { getApiOrigin } from "@/src/api/apiBase";
 import { getAppVersion, getPlatform } from "@/src/api/appSupportApi";
 import { ApiError, parseApiErrorBody } from "@/src/api/apiError";
 import { fetchWithTimeout } from "@/src/api/fetchWithTimeout";
-import { getAuthToken } from "@/src/stores/auth";
+import { getAuthToken, reportUnauthorized } from "@/src/stores/auth";
 import { reportApiReachability } from "@/src/stores/connectivity";
 
 /**
@@ -75,6 +75,8 @@ async function request<T>(
     { data?: unknown; meta?: unknown } | undefined;
 
   if (!res.ok) {
+    // The token may have expired mid-session; have the auth store verify it.
+    if (res.status === 401 && options.useSession) reportUnauthorized();
     throw new ApiError(parseApiErrorBody(json), res.status);
   }
 

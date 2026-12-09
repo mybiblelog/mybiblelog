@@ -37,9 +37,20 @@ import {
  * unreachable or broken server leaves the user signed in and schedules a retry.
  */
 
+/**
+ * `lastLoggedInEmail` is the account this device last signed in to, kept until
+ * the user logs out on purpose, so a session lost any other way (expired,
+ * revoked, keychain wiped) reads as "you were signed out", not "no account".
+ * `reason: "unavailable"` marks a keychain that refused the read: the session
+ * is probably still there, so the UI must not claim it ended.
+ */
 export type AuthState =
   | { status: "loading" }
-  | { status: "unauthenticated"; lastLoggedInEmail?: string | null }
+  | {
+      status: "unauthenticated";
+      lastLoggedInEmail?: string | null;
+      reason?: "unavailable";
+    }
   | { status: "authenticated"; session: AuthSession };
 
 type AuthStore = {
@@ -69,7 +80,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     // and a returned token is proof the API answered.
     reportApiReachability(true);
     const session: AuthSession = { token: result.token, user: { email: result.email } };
-    await clearLastLoggedInEmail();
+    await saveLastLoggedInEmail(session.user.email);
     await saveAuthSession(session);
     set({ state: { status: "authenticated", session } });
     return { ok: true };
@@ -80,7 +91,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     if (!result.ok) return { ok: false, error: result.error };
     reportApiReachability(true);
     const session: AuthSession = { token: result.token, user: { email: result.email } };
-    await clearLastLoggedInEmail();
+    await saveLastLoggedInEmail(session.user.email);
     await saveAuthSession(session);
     set({ state: { status: "authenticated", session } });
     return { ok: true };
@@ -90,7 +101,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     // Reached via the code-based flows, which have just had a token issued.
     reportApiReachability(true);
     const session: AuthSession = { token, user: { email } };
-    await clearLastLoggedInEmail();
+    await saveLastLoggedInEmail(session.user.email);
     await saveAuthSession(session);
     set({ state: { status: "authenticated", session } });
   },
@@ -230,7 +241,13 @@ async function hydrate(): Promise<void> {
       // We just can't use it yet; the foreground/online listeners will try again.
       sessionUnreadable = true;
       reportHandledError(new Error("auth_session_unreadable"), { op: "auth.hydrate" });
-      useAuthStore.setState({ state: { status: "unauthenticated" } });
+      useAuthStore.setState({
+        state: {
+          status: "unauthenticated",
+          reason: "unavailable",
+          lastLoggedInEmail: await loadLastLoggedInEmailSafely(),
+        },
+      });
       return;
     }
 
@@ -260,7 +277,17 @@ async function hydrate(): Promise<void> {
     // not become an unhandled rejection on this fire-and-forget path; fall
     // back to a safe unauthenticated state rather than leaving `loading` stuck.
     reportHandledError(err, { op: "auth.hydrate" });
-    useAuthStore.setState({ state: { status: "unauthenticated" } });
+    useAuthStore.setState({
+      state: { status: "unauthenticated", lastLoggedInEmail: await loadLastLoggedInEmailSafely() },
+    });
+  }
+}
+
+async function loadLastLoggedInEmailSafely(): Promise<string | null> {
+  try {
+    return await loadLastLoggedInEmail();
+  } catch {
+    return null;
   }
 }
 
@@ -333,7 +360,17 @@ function cancelRetry(): void {
   retryAttempt = 0;
 }
 
-function tryRevalidateNow(trigger: "timer" | "edge"): void {
+/**
+ * Called by the HTTP adapter when an authenticated request gets a 401, so an
+ * expired token is noticed while the app is open rather than at the next launch.
+ * It only triggers the probe: a 401 from a proxy or captive portal is not
+ * evidence about the token, and the probe alone may end a session.
+ */
+export function reportUnauthorized(): void {
+  tryRevalidateNow("unauthorized");
+}
+
+function tryRevalidateNow(trigger: "timer" | "edge" | "unauthorized"): void {
   const current = useAuthStore.getState().state;
   if (current.status !== "authenticated") {
     cancelRetry();
@@ -353,6 +390,18 @@ export function useAuth(): AuthStore {
 /** Subscribe only to the authenticated/unauthenticated boolean. */
 export function useIsAuthenticated(): boolean {
   return useAuthStore((s) => s.state.status === "authenticated");
+}
+
+/**
+ * The email of an account whose session ended without the user logging out, or
+ * null. Drives the "you've been signed out" messaging.
+ */
+export function useSignedOutEmail(): string | null {
+  return useAuthStore((s) =>
+    s.state.status === "unauthenticated" && s.state.reason !== "unavailable"
+      ? (s.state.lastLoggedInEmail ?? null)
+      : null
+  );
 }
 
 /** True once resolved as logged-out (false while the session is still loading). */

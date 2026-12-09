@@ -1,5 +1,5 @@
 import { mapFormErrors } from "@/src/api/apiError";
-import { useAuth } from "@/src/stores/auth";
+import { useAuth, useSignedOutEmail } from "@/src/stores/auth";
 import { useCanReachServer } from "@/src/stores/connectivity";
 import { signInWithGoogle } from "@/src/auth/googleSignIn";
 import { useLocale, useT } from "@/src/i18n/LocaleProvider";
@@ -25,10 +25,12 @@ export default function Login() {
   const { colors } = useTheme();
   const { state: authState, finishGoogleLogin, loginWithEmailPassword } = useAuth();
   const canReachServer = useCanReachServer();
-  const lastEmail =
+  // Set only when a session ended without a logout; drives the "expired" copy.
+  const lastEmail = useSignedOutEmail();
+  const rememberedEmail =
     authState.status === "unauthenticated" ? (authState.lastLoggedInEmail ?? null) : null;
 
-  const [email, setEmail] = useState(lastEmail ?? "");
+  const [email, setEmail] = useState(rememberedEmail ?? "");
   const [password, setPassword] = useState("");
   const [emailError, setEmailError] = useState<string | null>(null);
   const [passwordError, setPasswordError] = useState<string | null>(null);
@@ -138,7 +140,7 @@ export default function Login() {
       >
         <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
           <Text variant="title" style={styles.title}>
-            {t("login_title")}
+            {lastEmail ? t("auth_session_expired_title") : t("login_title")}
           </Text>
           <Text variant="body" color="mutedText" style={styles.subtitle}>
             {needsVerify
@@ -187,6 +189,9 @@ export default function Login() {
                   autoCorrect={false}
                   secureTextEntry
                   textContentType="password"
+                  // Returning after an expired session: the email is already
+                  // filled in, so the password is all that's left to type.
+                  autoFocus={!!lastEmail}
                   editable={!isSubmitting}
                   onSubmitEditing={onEmailLogin}
                   returnKeyType="go"
