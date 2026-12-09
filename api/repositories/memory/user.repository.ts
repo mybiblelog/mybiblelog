@@ -7,6 +7,7 @@ import { ALLOWED_PLATFORMS, type Platform } from '../../http/helpers/platform';
 import { hashPassword } from '../helpers/user-auth';
 import { buildDefaultUserSettings } from '../helpers/user-settings';
 import { CODE_TTL_MS, generateVerificationCode } from '../helpers/verification-codes';
+import { SIGNUP_PLATFORM_WINDOW_MS } from '../helpers/platform-expressions';
 import {
   DUMMY_PASSWORD_HASH,
   USER_SETTINGS_KEYS,
@@ -19,6 +20,7 @@ import {
 import type {
   AdminUserListItem,
   AdminUserListQuery,
+  AdminUserPlatformReport,
   UserCreateInput,
   UserRecord,
   UserSettingsRecord,
@@ -36,6 +38,41 @@ const ADMIN_LIST_EXCLUDED_FIELDS = new Set([
   'passwordResetCode',
   'passwordResetExpires',
 ]);
+
+/** JS twin of `recordedPlatformsExpr`. */
+const recordedPlatforms = (user: UserDocument): Platform[] =>
+  ALLOWED_PLATFORMS.filter((platform) => user.platforms?.[platform] !== undefined);
+
+/** JS twin of `signupPlatformExpr`. */
+const signupPlatform = (user: UserDocument): Platform | null => {
+  let earliest: { platform: Platform; firstSeenAt: Date } | null = null;
+  for (const platform of recordedPlatforms(user)) {
+    const { firstSeenAt } = user.platforms![platform]!;
+    if (!earliest || firstSeenAt < earliest.firstSeenAt) {
+      earliest = { platform, firstSeenAt };
+    }
+  }
+  return earliest && earliest.firstSeenAt.getTime() <= user.createdAt.getTime() + SIGNUP_PLATFORM_WINDOW_MS
+    ? earliest.platform
+    : null;
+};
+
+const matchesAdminFilters = (user: UserDocument, query: AdminUserListQuery): boolean => {
+  const recorded = recordedPlatforms(user);
+  if (!query.platforms.every((platform) => recorded.includes(platform))) {
+    return false;
+  }
+  if (query.platformsExact && recorded.some((platform) => !query.platforms.includes(platform))) {
+    return false;
+  }
+  if (query.locale && user.settings.locale !== query.locale) {
+    return false;
+  }
+  if (query.signupPlatform && signupPlatform(user) !== (query.signupPlatform === 'unknown' ? null : query.signupPlatform)) {
+    return false;
+  }
+  return true;
+};
 
 // Records must not alias the stored document's nested mutable objects.
 const toRecord = (user: UserDocument): UserRecord => {
@@ -339,23 +376,63 @@ export const createMemoryUserRepository = ({ users }: MemoryStore): UserReposito
 
     async listAdminUsers(query: AdminUserListQuery): Promise<{ users: AdminUserListItem[]; total: number }> {
       const search = query.searchText.toLowerCase();
-      const matching = users.filter((user) => !search || user.email.toLowerCase().includes(search));
+      const matching = users.filter((user) =>
+        (!search || user.email.toLowerCase().includes(search)) && matchesAdminFilters(user, query));
       const sortKey = query.sortOn as keyof UserDocument;
       const page = [...matching]
         .sort((a, b) => query.sortDirection * compareValues(a[sortKey] as Date | string, b[sortKey] as Date | string))
         .slice(query.offset, query.offset + query.limit);
 
       // Mirror the aggregation's $addFields/$project shape: every stored field
-      // except the excluded ones, plus `id` and `hasLocalAccount`.
+      // except the excluded ones, plus `id`, `hasLocalAccount` and `signupPlatform`.
       const items = page.map((user) => {
         const item = Object.fromEntries(
           Object.entries(structuredClone({ ...user, _id: undefined }))
             .filter(([key]) => !ADMIN_LIST_EXCLUDED_FIELDS.has(key)),
         );
-        return { ...item, id: user._id.toString(), hasLocalAccount: user.password !== null } as AdminUserListItem;
+        return {
+          ...item,
+          platforms: item.platforms ?? {},
+          id: user._id.toString(),
+          hasLocalAccount: user.password !== null,
+          signupPlatform: signupPlatform(user),
+        } as AdminUserListItem;
       });
 
       return { users: items, total: matching.length };
+    },
+
+    async getPlatformReport(): Promise<AdminUserPlatformReport> {
+      const byLocale = new Map<string, number>();
+      const byPlatform = Object.fromEntries(ALLOWED_PLATFORMS.map((p) => [p, 0])) as Record<Platform, number>;
+      let noPlatform = 0;
+      const combinations = new Map<string, AdminUserPlatformReport['byCombination'][number]>();
+      for (const user of users) {
+        const locale = user.settings?.locale ?? 'unknown';
+        byLocale.set(locale, (byLocale.get(locale) ?? 0) + 1);
+        const platforms = recordedPlatforms(user);
+        if (platforms.length === 0) {
+          noPlatform++;
+        }
+        for (const platform of platforms) {
+          byPlatform[platform]++;
+        }
+        const key = platforms.join('+');
+        const combo = combinations.get(key) ?? { platforms, count: 0, bySignupPlatform: {} };
+        const signup = signupPlatform(user) ?? 'unknown';
+        combo.count++;
+        combo.bySignupPlatform[signup] = (combo.bySignupPlatform[signup] ?? 0) + 1;
+        combinations.set(key, combo);
+      }
+      return {
+        generatedAt: new Date(),
+        totalUsers: users.length,
+        byLocale: [...byLocale].map(([locale, count]) => ({ locale, count }))
+          .sort((a, b) => b.count - a.count || a.locale.localeCompare(b.locale)),
+        byPlatform,
+        noPlatform,
+        byCombination: [...combinations.values()].sort((a, b) => b.count - a.count),
+      };
     },
 
     async listAdminEmails(): Promise<string[]> {
