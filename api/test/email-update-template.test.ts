@@ -25,4 +25,20 @@ describe('email-update template', () => {
       'https://example.test/change-email?code=ABC123&amp;email=current%2Buser%40example.com',
     );
   });
+
+  it('puts the code in the subject, text part and OTP-Token header', () => {
+    withEnvConfig({ SITE_URL: 'https://example.test' });
+
+    const { subject, text, headers } = render({
+      locale: 'en',
+      currentEmail: 'current@example.com',
+      newEmail: 'new@example.com',
+      newEmailVerificationCode: '987654',
+    });
+
+    expect(subject).toBe('987654 is your My Bible Log confirmation code');
+    expect(text).toContain('Your confirmation code is: 987654');
+    expect(text).toContain('to change their email address to new@example.com.');
+    expect(headers).toEqual({ 'OTP-Token': '"987654"; origin="https://example.test"' });
+  });
 });

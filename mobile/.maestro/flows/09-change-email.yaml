@@ -40,7 +40,7 @@ tags:
     file: ../scripts/fetch-email-code.js
     env:
       EMAIL_TO: ${output.newEmail}
-      EMAIL_SUBJECT: "Confirm New Email Address"
+      EMAIL_SUBJECT: "confirmation code"
 - assertTrue: ${output.code != null}
 - tapOn:
     id: "change-email.code.code"

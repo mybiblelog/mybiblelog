@@ -6,7 +6,7 @@
 //   E2E_BYPASS_SECRET   value for the x-test-bypass-secret header
 // And (passed via the runScript `env:` block):
 //   EMAIL_TO            recipient address to look up
-//   EMAIL_SUBJECT       subject substring to match (e.g. "Reset Password")
+//   EMAIL_SUBJECT       subject substring to match (e.g. "password reset code")
 //
 // Emails are recorded immediately in non-production, but off the send queue, so
 // a few rapid retries cover the tiny write race.
