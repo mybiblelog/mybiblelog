@@ -18,6 +18,23 @@
   display: inline-block;
 }
 
+.mbl-dropdown__trigger .mbl-button:not(.mbl-button--icon)::after {
+  border: 1px solid currentcolor;
+  border-right: 0;
+  border-top: 0;
+  content: '';
+  height: 0.5em;
+  margin-left: 0.625em;
+  margin-top: -0.25em;
+  transform: rotate(-45deg);
+  width: 0.5em;
+}
+
+.mbl-dropdown--active .mbl-dropdown__trigger .mbl-button:not(.mbl-button--icon)::after {
+  margin-top: 0.25em;
+  transform: rotate(135deg);
+}
+
 .mbl-dropdown__menu {
   display: none;
   left: 0;
