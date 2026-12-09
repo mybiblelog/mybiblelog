@@ -119,7 +119,7 @@ const BookCard = memo(function BookCard({
             size={18}
             color={book.complete ? "success" : "border"}
           />
-          <Text variant="bodyStrong" style={styles.bookName}>
+          <Text variant="bodyStrong" style={styles.bookName} numberOfLines={2}>
             {bookName}
           </Text>
         </View>
@@ -360,10 +360,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
   },
+  // flex: 1, not flexShrink: Android's self-measured text width can come up short and drop the last word.
   bookHeaderLeft: {
     flexDirection: "row",
     alignItems: "center",
-    flexShrink: 1,
+    flex: 1,
     paddingRight: spacing.sm,
     gap: spacing.sm,
   },
@@ -373,7 +374,7 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   bookName: {
-    flexShrink: 1,
+    flex: 1,
   },
   chevronUp: {
     transform: [{ rotate: "180deg" }],
