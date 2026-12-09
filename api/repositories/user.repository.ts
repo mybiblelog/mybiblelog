@@ -18,7 +18,7 @@ import {
   UserSettingsRecord,
 } from './helpers/types';
 
-const USER_SETTINGS_KEYS: (keyof UserSettingsRecord)[] = [
+export const USER_SETTINGS_KEYS: (keyof UserSettingsRecord)[] = [
   'dailyVerseCountGoal',
   'lookBackDate',
   'preferredBibleVersion',
@@ -28,7 +28,7 @@ const USER_SETTINGS_KEYS: (keyof UserSettingsRecord)[] = [
   'includeDeuterocanonical',
 ];
 
-const toUserSettingsRecord = (settings: UserSettingsDocument): UserSettingsRecord => {
+export const toUserSettingsRecord = (settings: UserSettingsDocument): UserSettingsRecord => {
   return {
     dailyVerseCountGoal: settings.dailyVerseCountGoal,
     lookBackDate: settings.lookBackDate,
@@ -41,7 +41,7 @@ const toUserSettingsRecord = (settings: UserSettingsDocument): UserSettingsRecor
   };
 };
 
-const toUserRecord = (user: UserDocument): UserRecord => {
+export const toUserRecord = (user: UserDocument): UserRecord => {
   return {
     id: user._id.toString(),
     email: user.email,
@@ -80,14 +80,14 @@ const toUserRecord = (user: UserDocument): UserRecord => {
 // (or its local password) is absent. Comparing every credential check against a
 // real hash keeps the work — and therefore the response time — identical
 // whether or not the email exists, defeating timing-based user enumeration.
-const DUMMY_PASSWORD_HASH = bcrypt.hashSync('mybiblelog-timing-safe-dummy-password', 10);
+export const DUMMY_PASSWORD_HASH = bcrypt.hashSync('mybiblelog-timing-safe-dummy-password', 10);
 
 // Wraps bcrypt.compare in a boolean promise, treating any comparison error as a
 // non-match rather than surfacing it.
-const comparePassword = (plain: string, hash: string): Promise<boolean> =>
+export const comparePassword = (plain: string, hash: string): Promise<boolean> =>
   bcrypt.compare(plain, hash).then((isMatch) => isMatch, () => false);
 
-const emailInUseError = () =>
+export const emailInUseError = () =>
   new ValidationError([{ code: ApiErrorDetailCode.EmailInUse, field: 'email' }]);
 
 export const createUserRepository = ({ users }: Collections) => {

@@ -38,6 +38,17 @@ $ npm run start
 
 [`.env.example`](../.env.example) lists every variable with comments. Its values run the app and both test suites locally against `docker-compose.yml`'s MongoDB, and CI uses it as-is. For the Google OAuth2 variables, see the [OAuth guide](oauth.md).
 
+## In-Memory Data Store
+
+Set `DATA_STORE=memory` to run the API with no MongoDB: every collection lives in a plain JS array inside the API process, and everything is lost on restart. Use it to try out a change or run tests where Mongo isn't available. Maintenance scripts (`script:migrate`, backup/restore, seed) still need Mongo.
+
+It works because all data access goes through `useRepositories()`. `api/repositories/memory/` re-implements that interface, reusing the Mongo repositories' exported validators and record mappers, so the two backends can't disagree on validation or response shapes. `npm run -w api test:repositories:memory` runs the same repository suite as `test:repositories` against it, and CI runs it to keep the two backends in step.
+
+Known differences:
+
+- Note search approximates Mongo's `$text`: case- and diacritic-insensitive whole words, `"phrases"` and `-negation`, but no stemming or stop words.
+- Data is per process, so test code can't write to a memory-backed API's database from its own process. The live-server tests promote admins through `POST /api/test/make-admin` instead. That route exists only with `NODE_ENV=development` and `DATA_STORE=memory`, also requires the `x-test-bypass-secret` header, and only promotes `@example.com` accounts. Run the API under test with `NODE_ENV=development` (the `dev:api` default) for `admin.test.ts` to pass.
+
 ## Running Multiple Worktrees Side by Side
 
 Each git worktree is a full checkout, but by default every one of them binds the same ports (web 3000, API 8080, Metro 8081) and talks to the same MongoDB database. To run a second worktree's dev servers next to the main checkout's, give it a **slot**:

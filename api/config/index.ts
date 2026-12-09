@@ -23,7 +23,9 @@ const envSchema = z.object({
   EMAIL_SENDING_DOMAIN: z.string(),
   EMAIL_UNSUBSCRIBE_ADDRESS: z.email(),
   RESEND_API_KEY: z.string(),
-  MONGODB_URI: z.string(),
+  // `memory` keeps all data in process memory (lost on restart); see docs/web-api.md.
+  DATA_STORE: z.enum(['mongo', 'memory']).default('mongo'),
+  MONGODB_URI: z.string().optional(),
   GOOGLE_CLIENT_ID: z.string(),
   GOOGLE_CLIENT_SECRET: z.string(),
   GOOGLE_REDIRECT: z.string(),
@@ -38,6 +40,10 @@ const envSchema = z.object({
   MOBILE_IOS_STORE_URL: z.string().optional(),
   MOBILE_ANDROID_STORE_URL: z.string().optional(),
   HELLOAO_API_BASE_URL: z.string().url().default('https://bible.helloao.org/api'),
+}).superRefine((env, ctx) => {
+  if (env.DATA_STORE === 'mongo' && !env.MONGODB_URI) {
+    ctx.addIssue({ code: 'custom', path: ['MONGODB_URI'], message: 'MONGODB_URI is required when DATA_STORE=mongo' });
+  }
 });
 
 const initConfig = () => {
@@ -58,7 +64,8 @@ const initConfig = () => {
     emailSendingDomain: result.data.EMAIL_SENDING_DOMAIN,
     emailUnsubscribeAddress: result.data.EMAIL_UNSUBSCRIBE_ADDRESS,
     resendApiKey: result.data.RESEND_API_KEY,
-    mongo: { uri: result.data.MONGODB_URI },
+    dataStore: result.data.DATA_STORE,
+    mongo: { uri: result.data.MONGODB_URI ?? '' },
     google: {
       clientId: result.data.GOOGLE_CLIENT_ID,
       clientSecret: result.data.GOOGLE_CLIENT_SECRET,

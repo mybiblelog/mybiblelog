@@ -13,6 +13,7 @@
     "test:unit": "vitest run -c vitest.unit.config.ts",
     "test:watch": "vitest",
     "test:repositories": "vitest run --config vitest.repositories.config.ts",
+    "test:repositories:memory": "vitest run --config vitest.repositories.memory.config.ts",
     "type-check": "tsc --noEmit",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

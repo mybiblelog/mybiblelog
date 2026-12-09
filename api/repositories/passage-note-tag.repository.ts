@@ -15,7 +15,7 @@ const DESCRIPTION_MAX_LENGTH = 1500;
  * Validates and normalizes tag fields. Replaces the field-level validators
  * (required, trim, length, hex color) that lived on the Mongoose schema.
  */
-const normalizeLabel = (label: string): string => {
+export const normalizeLabel = (label: string): string => {
   const trimmed = label.trim();
   if (trimmed.length < 1 || trimmed.length > LABEL_MAX_LENGTH) {
     throw new Error('Invalid tag label');
@@ -23,13 +23,13 @@ const normalizeLabel = (label: string): string => {
   return trimmed;
 };
 
-const validateColor = (color: string): void => {
+export const validateColor = (color: string): void => {
   if (!HEX_COLOR_PATTERN.test(color)) {
     throw new Error(`${color} is not a valid hexadecimal color`);
   }
 };
 
-const normalizeDescription = (description: string): string => {
+export const normalizeDescription = (description: string): string => {
   const trimmed = description.trim();
   if (trimmed.length > DESCRIPTION_MAX_LENGTH) {
     throw new Error('Tag description is too long');
@@ -37,7 +37,7 @@ const normalizeDescription = (description: string): string => {
   return trimmed;
 };
 
-const toPassageNoteTagRecord = (doc: PassageNoteTagDocument): PassageNoteTagRecord => {
+export const toPassageNoteTagRecord = (doc: PassageNoteTagDocument): PassageNoteTagRecord => {
   return {
     id: doc._id.toString(),
     ownerId: doc.owner.toString(),
@@ -51,7 +51,7 @@ const toPassageNoteTagRecord = (doc: PassageNoteTagDocument): PassageNoteTagReco
   };
 };
 
-const labelInUseError = () =>
+export const labelInUseError = () =>
   new ValidationError([{ field: 'label', code: ApiErrorDetailCode.Unique }]);
 
 export const createPassageNoteTagRepository = ({ passageNoteTags }: Collections) => {

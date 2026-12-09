@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { ObjectId } from 'mongodb';
 import { getNextOccurrence } from '../../repositories/helpers/reminder-schedule';
-import { getRepos, getCollections, clearCollections, makeOwner, expectObjectId } from './helpers';
+import { getRepos, findRawDoc, countRawDocs, clearCollections, makeOwner, expectObjectId } from './helpers';
 
 describe('daily-reminder.repository', () => {
   let ownerId: string;
@@ -29,21 +29,19 @@ describe('daily-reminder.repository', () => {
 
     it('is idempotent (returns the same reminder, never a second document)', async () => {
       const { dailyReminders } = await getRepos();
-      const { dailyReminders: dailyRemindersCollection } = await getCollections();
 
       const first = await dailyReminders.getOrCreateForOwner(ownerId);
       const second = await dailyReminders.getOrCreateForOwner(ownerId);
 
       expect(second.id).toBe(first.id);
-      expect(await dailyRemindersCollection.countDocuments({})).toBe(1);
+      expect(await countRawDocs('dailyReminders')).toBe(1);
     });
 
     it('records createdAt/updatedAt on the underlying document', async () => {
       const { dailyReminders } = await getRepos();
-      const { dailyReminders: dailyRemindersCollection } = await getCollections();
       const reminder = await dailyReminders.getOrCreateForOwner(ownerId);
 
-      const doc = await dailyRemindersCollection.findOne({ _id: new ObjectId(reminder.id) });
+      const doc = await findRawDoc('dailyReminders', reminder.id);
       expect(doc?.createdAt).toBeInstanceOf(Date);
       expect(doc?.updatedAt).toBeInstanceOf(Date);
     });
@@ -97,13 +95,12 @@ describe('daily-reminder.repository', () => {
 
     it('recordEngagement is a no-op for an unknown public token', async () => {
       const { dailyReminders } = await getRepos();
-      const { dailyReminders: dailyRemindersCollection } = await getCollections();
       const created = await dailyReminders.getOrCreateForOwner(ownerId);
-      const before = await dailyRemindersCollection.findOne({ _id: new ObjectId(created.id) });
+      const before = await findRawDoc('dailyReminders', created.id);
 
       await expect(dailyReminders.recordEngagement('unknown-token')).resolves.toBeUndefined();
 
-      const after = await dailyRemindersCollection.findOne({ _id: new ObjectId(created.id) });
+      const after = await findRawDoc('dailyReminders', created.id);
       expect(after).toEqual(before);
     });
 
@@ -164,10 +161,9 @@ describe('daily-reminder.repository', () => {
 
   it('deleteAllByOwner removes the owner reminder', async () => {
     const { dailyReminders } = await getRepos();
-    const { dailyReminders: dailyRemindersCollection } = await getCollections();
     await dailyReminders.getOrCreateForOwner(ownerId);
 
     await dailyReminders.deleteAllByOwner(ownerId);
-    expect(await dailyRemindersCollection.countDocuments({})).toBe(0);
+    expect(await countRawDocs('dailyReminders')).toBe(0);
   });
 });

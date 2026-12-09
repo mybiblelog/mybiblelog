@@ -17,7 +17,7 @@ const CONTENT_MAX_LENGTH = 3000; // an average single-spaced page
  * pre-validate hooks (per-passage verse range, and content-or-passages
  * required) plus the content max-length validator.
  */
-const assertValidPassageNote = (
+export const assertValidPassageNote = (
   passages: { startVerseId: number; endVerseId: number }[],
   content: string,
 ): void => {
@@ -35,7 +35,7 @@ const assertValidPassageNote = (
 };
 
 /** Builds passage subdocuments, giving each its own ObjectId (as Mongoose did). */
-const toPassageSubdocuments = (passages: { startVerseId: number; endVerseId: number }[]): PassageSubdocument[] => {
+export const toPassageSubdocuments = (passages: { startVerseId: number; endVerseId: number }[]): PassageSubdocument[] => {
   return passages.map((passage) => ({
     _id: new ObjectId(),
     startVerseId: passage.startVerseId,
@@ -43,7 +43,7 @@ const toPassageSubdocuments = (passages: { startVerseId: number; endVerseId: num
   }));
 };
 
-const toPassageRecords = (passages: { _id?: unknown; startVerseId: number; endVerseId: number }[]): PassageRecord[] => {
+export const toPassageRecords = (passages: { _id?: unknown; startVerseId: number; endVerseId: number }[]): PassageRecord[] => {
   return passages.map((passage) => ({
     _id: String(passage._id),
     startVerseId: passage.startVerseId,
@@ -51,7 +51,7 @@ const toPassageRecords = (passages: { _id?: unknown; startVerseId: number; endVe
   }));
 };
 
-const toPassageNoteRecord = (doc: PassageNoteDocument): PassageNoteRecord => {
+export const toPassageNoteRecord = (doc: PassageNoteDocument): PassageNoteRecord => {
   return {
     id: doc._id.toString(),
     ownerId: doc.owner.toString(),
@@ -104,7 +104,7 @@ const passageMatchExpression = (query: PassageNoteSearchQuery): unknown => {
 };
 
 /** Sorts above every real verse id, so notes with no matching passage land last. */
-const NO_PASSAGE_SORT_KEY = Number.MAX_SAFE_INTEGER;
+export const NO_PASSAGE_SORT_KEY = Number.MAX_SAFE_INTEGER;
 
 /**
  * Aggregation expression yielding the note's earliest matching passage, as the
