@@ -40,3 +40,7 @@ jobs:
       # Server-free suites only; see api/vitest.unit.config.ts.
       - name: Test
         run: npm run -w api test:unit
+
+      # The repository suite against the in-memory backend (no MongoDB needed).
+      - name: Test repositories (in-memory)
+        run: npm run -w api test:repositories:memory

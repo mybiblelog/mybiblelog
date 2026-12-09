@@ -8,7 +8,7 @@ const FEEDBACK_KINDS = ['bug', 'feature', 'comment'];
 const MESSAGE_MAX_LENGTH = 1500; // an average double-spaced page
 
 /** Replaces the Feedback `kind` enum and `message` length schema validators. */
-const validateFeedback = (input: FeedbackCreateInput): void => {
+export const validateFeedback = (input: FeedbackCreateInput): void => {
   if (!FEEDBACK_KINDS.includes(input.kind)) {
     throw new Error(`${input.kind} is not a valid feedback kind`);
   }
@@ -17,7 +17,7 @@ const validateFeedback = (input: FeedbackCreateInput): void => {
   }
 };
 
-const toFeedbackRecord = (doc: FeedbackDocument): FeedbackRecord => {
+export const toFeedbackRecord = (doc: FeedbackDocument): FeedbackRecord => {
   return {
     _id: doc._id.toString(),
     ip: doc.ip,

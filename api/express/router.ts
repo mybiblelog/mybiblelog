@@ -13,6 +13,8 @@ import { scriptureRoutes } from '../http/routes/scripture';
 import { sitemapRoutes } from '../http/routes/sitemap';
 import { mobileAppRoutes } from '../http/routes/mobile-app';
 import { testEmailRoutes } from '../http/routes/test-emails';
+import { testMakeAdminRoutes } from '../http/routes/test-make-admin';
+import { isTestAdminSeamEnabled } from '../http/helpers/test-admin-seam';
 
 /**
  * Express wiring for the API. The handlers are framework-agnostic
@@ -37,6 +39,8 @@ registerRoutes(apiRouter, [
   ...mobileAppRoutes,
   // Test-only seam; the handler returns 404 in production / without the bypass header.
   ...testEmailRoutes,
+  // Test-only seam that grants admin; absent unless development + in-memory store.
+  ...(isTestAdminSeamEnabled() ? testMakeAdminRoutes : []),
 ]);
 
 export default apiRouter;

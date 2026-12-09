@@ -9,7 +9,7 @@ import { DailyReminderPatch, DailyReminderRecord } from './helpers/types';
  * Recomputes a reminder's nextOccurrence from its schedule. The old schema
  * pre-save hook did this on every save, so callers invoke it before each save.
  */
-const recomputeNextOccurrence = (reminder: DailyReminderDocument): void => {
+export const recomputeNextOccurrence = (reminder: DailyReminderDocument): void => {
   reminder.nextOccurrence = getNextOccurrence({
     hour: reminder.hour,
     minute: reminder.minute,
@@ -18,7 +18,7 @@ const recomputeNextOccurrence = (reminder: DailyReminderDocument): void => {
 };
 
 /** Replaces the DailyReminder schema min/max validators on hour/minute/offset. */
-const assertValidSchedule = (reminder: Pick<DailyReminderDocument, 'hour' | 'minute' | 'timezoneOffset'>): void => {
+export const assertValidSchedule = (reminder: Pick<DailyReminderDocument, 'hour' | 'minute' | 'timezoneOffset'>): void => {
   if (reminder.hour < 0 || reminder.hour > 23) {
     throw new Error('hour must be between 0 and 23');
   }
@@ -30,7 +30,7 @@ const assertValidSchedule = (reminder: Pick<DailyReminderDocument, 'hour' | 'min
   }
 };
 
-const toDailyReminderRecord = (reminder: DailyReminderDocument): DailyReminderRecord => {
+export const toDailyReminderRecord = (reminder: DailyReminderDocument): DailyReminderRecord => {
   return {
     id: reminder._id.toString(),
     ownerId: reminder.owner.toString(),

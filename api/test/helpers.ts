@@ -36,6 +36,40 @@ interface CreateTestUserOptions {
 }
 
 /**
+ * Grants admin to a freshly registered test user. Tries the API's test-only
+ * seam first, which exists only when the API runs with NODE_ENV=development and
+ * DATA_STORE=memory (its data then lives in the API process, out of this
+ * process's reach). When the seam is absent (404) the API is on MongoDB, which
+ * this process shares, so promote through the repository directly.
+ */
+async function promoteToAdmin(email: string): Promise<void> {
+  const seamResponse = await api
+    .post('/api/test/make-admin')
+    .set('x-test-bypass-secret', process.env.TEST_BYPASS_SECRET!)
+    .send({ email });
+  if (seamResponse.status === 200) {
+    return;
+  }
+  if (seamResponse.status !== 404) {
+    throw new Error(`Admin promotion seam failed with ${seamResponse.status}: ${JSON.stringify(seamResponse.body)}`);
+  }
+  if (process.env.DATA_STORE === 'memory') {
+    // Falling back would promote the user in this process's own empty memory
+    // store, which the API never sees; fail loudly instead.
+    throw new Error(
+      'POST /api/test/make-admin returned 404 but DATA_STORE=memory: run the API under test '
+      + 'with NODE_ENV=development and DATA_STORE=memory, and the same TEST_BYPASS_SECRET as the tests.',
+    );
+  }
+  const { users } = await useRepositories();
+  const user = await users.findByEmail(email);
+  if (!user) {
+    throw new Error('Failed to load test user for admin promotion');
+  }
+  await users.setAdmin(user.id, true);
+}
+
+/**
  * Creates a test user and returns a token
  */
 async function createTestUser({ locale = 'en', isAdmin = false }: CreateTestUserOptions = {}): Promise<TestUser> {
@@ -56,15 +90,9 @@ async function createTestUser({ locale = 'en', isAdmin = false }: CreateTestUser
     throw new Error(`Failed to register test user: ${registerResponse.body.message}`);
   }
 
-  // Admin is no longer grantable through the register endpoint; promote directly
-  // via the repository (the test process shares the API's database).
+  // Admin is no longer grantable through the register endpoint.
   if (isAdmin) {
-    const { users } = await useRepositories();
-    const user = await users.findByEmail(email);
-    if (!user) {
-      throw new Error('Failed to load test user for admin promotion');
-    }
-    await users.setAdmin(user.id, true);
+    await promoteToAdmin(email);
   }
 
   // Login to get the token

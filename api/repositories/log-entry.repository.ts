@@ -6,20 +6,20 @@ import type { LogEntryDocument } from '../mongo/documents';
 import { LogEntryInput, LogEntryRecord } from './helpers/types';
 
 /** Replaces the LogEntry `date` schema validator. */
-const assertValidDate = (date: string): void => {
+export const assertValidDate = (date: string): void => {
   if (!dayjs(date, 'YYYY-MM-DD', true).isValid()) {
     throw new Error(`${date} is not a valid date string`);
   }
 };
 
 /** Replaces the LogEntry pre-validate hook and verse-existence validators. */
-const assertValidRange = (startVerseId: number, endVerseId: number): void => {
+export const assertValidRange = (startVerseId: number, endVerseId: number): void => {
   if (!Bible.validateRange(startVerseId, endVerseId)) {
     throw new Error('Invalid Verse Range');
   }
 };
 
-const toLogEntryRecord = (doc: LogEntryDocument): LogEntryRecord => {
+export const toLogEntryRecord = (doc: LogEntryDocument): LogEntryRecord => {
   return {
     id: doc._id.toString(),
     ownerId: doc.owner.toString(),

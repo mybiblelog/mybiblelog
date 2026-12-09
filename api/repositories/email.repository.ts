@@ -3,14 +3,14 @@ import type { Collections } from '../mongo/useCollections';
 import type { EmailDocument } from '../mongo/documents';
 import { EmailCreateInput, EmailRecord, EmailStatus } from './helpers/types';
 
-const EMAIL_STATUSES: EmailStatus[] = ['pending', 'sent', 'failed', 'log_only'];
+export const EMAIL_STATUSES: EmailStatus[] = ['pending', 'sent', 'failed', 'log_only'];
 
 /** Escapes a string so it can be used as a literal inside a RegExp. */
-const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-const DEFAULT_RECENT_LIMIT = 10;
+export const DEFAULT_RECENT_LIMIT = 10;
 
-const toEmailRecord = (doc: EmailDocument): EmailRecord => {
+export const toEmailRecord = (doc: EmailDocument): EmailRecord => {
   return {
     id: doc._id.toString(),
     from: doc.from,
