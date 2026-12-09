@@ -257,8 +257,11 @@ form label {
   pointer-events: none;
 }
 
+/* min-height, not height: the floating label's top padding leaves too little room for the line box, and Firefox/Safari clip the value. */
 form input {
+  flex-grow: 1;
   font-size: 16px;
+  line-height: 1.25;
   min-height: 3rem;
   padding: var(--mbl-space-xs);
   padding-top: var(--mbl-space-lg);
@@ -270,8 +273,10 @@ form input {
 }
 
 form select {
+  flex-grow: 1;
   font-size: 16px;
-  height: 3rem;
+  line-height: 1.25;
+  min-height: 3rem;
   padding: var(--mbl-space-xs);
   padding-top: var(--mbl-space-lg);
   border: 2px solid var(--mbl-border-strong);
@@ -285,6 +290,7 @@ form select {
   background-position: right 0.5rem center;
   padding-right: var(--mbl-space-2xl);
 }
+
 
 form select:focus, form input:focus {
   border-color: var(--primary-color);
