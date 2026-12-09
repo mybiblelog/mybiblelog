@@ -1,6 +1,7 @@
 import Bible from './index.js';
 import { bibleVersions, BibleVersions } from './translations.js';
 import { getMobileOperatingSystem, isMobileOperatingSystem } from '../platform/device.js';
+import type { LocaleCode } from '../platform/i18n.js';
 
 export {
   BibleVersions,
@@ -69,6 +70,25 @@ const getLogosReadingURL = (version: keyof typeof BibleVersions, bookIndex: numb
   return `https://ref.ly/${reference};${versionCode}`;
 };
 
+const JW_ORG_WTLOCALE_BY_LOCALE: Record<LocaleCode, string> = {
+  en: 'E',
+  es: 'S',
+  fr: 'F',
+  de: 'X',
+  pt: 'T',
+  ko: 'KO',
+  uk: 'K',
+};
+
+const getJwOrgReadingURL = (version: keyof typeof BibleVersions, bookIndex: number, chapterIndex: number) => {
+  // Example: https://www.jw.org/finder?wtlocale=E&pub=nwtsty&bible=43003000
+  const locale = bibleVersions[version]?.locale ?? 'en';
+  const wtlocale = JW_ORG_WTLOCALE_BY_LOCALE[locale];
+  const book = String(bookIndex).padStart(2, '0');
+  const chapter = String(chapterIndex).padStart(3, '0');
+  return `https://www.jw.org/finder?wtlocale=${wtlocale}&pub=nwtsty&bible=${book}${chapter}000`;
+};
+
 export const BibleApps = {
   YOUVERSIONAPP: 'YOUVERSIONAPP',
   BIBLECOM: 'BIBLECOM',
@@ -76,13 +96,15 @@ export const BibleApps = {
   BIBLEGATEWAY: 'BIBLEGATEWAY',
   OLIVETREE: 'OLIVETREE',
   LOGOS: 'LOGOS',
+  JWORG: 'JWORG',
 } as const;
 
 /*
  * The reader's version usually has no deuterocanonical books (NASB, NIV, ESV...),
  * so deuterocanonical passages open in a fixed edition that has all of them.
- * Blue Letter Bible has no deuterocanonical pages, and Olive Tree's book numbers
- * for them aren't known, so those apps fall back to Bible Gateway.
+ * Blue Letter Bible has no deuterocanonical pages, Olive Tree's book numbers
+ * for them aren't known, and jw.org's New World Translation has none, so those
+ * apps fall back to Bible Gateway.
  *
  * Additions to Esther is modelled as additions A-F (chapters 1-6); the other
  * editions number it differently, hence the per-addition chapter maps.
@@ -163,6 +185,8 @@ export const getAppReadingUrl = (app: keyof typeof BibleApps, version: keyof typ
     return getOliveTreeReadingUrl(version, bookIndex, chapterIndex);
   case BibleApps.LOGOS:
     return getLogosReadingURL(version, bookIndex, chapterIndex);
+  case BibleApps.JWORG:
+    return getJwOrgReadingURL(version, bookIndex, chapterIndex);
   case BibleApps.BIBLEGATEWAY:
   default:
     return getBibleGatewayReadingURL(version, bookIndex, chapterIndex);
@@ -187,6 +211,7 @@ export const bibleAppNames: Record<typeof BibleApps[keyof typeof BibleApps], str
   [BibleApps.BLUELETTERBIBLE]: 'Blue Letter Bible',
   [BibleApps.OLIVETREE]: 'Olive Tree App',
   [BibleApps.LOGOS]: 'Logos',
+  [BibleApps.JWORG]: 'JW.org (New World Translation)',
 };
 
 export const bibleAppOptions = Object.entries(bibleAppNames).map(([value, text]) => ({ text, value }));

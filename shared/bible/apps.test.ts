@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BibleApps, BibleVersions, getAppReadingUrl } from './apps.js';
+import { defaultLocaleBibleVersions } from './translations.js';
 
 describe('getAppReadingUrl - Logos (ref.ly)', () => {
   // Book indices: Romans = 45, 1 Corinthians = 46, Song of Songs = 22.
@@ -92,6 +93,31 @@ describe('getAppReadingUrl - Olive Tree', () => {
   });
 });
 
+describe('getAppReadingUrl - JW.org', () => {
+  it('builds a jw.org finder URL with zero-padded book and chapter', () => {
+    const url = getAppReadingUrl(BibleApps.JWORG, BibleVersions.NIV, 43, 3);
+    expect(url).toBe('https://www.jw.org/finder?wtlocale=E&pub=nwtsty&bible=43003000');
+  });
+
+  it.each([
+    ['en', 'E'],
+    ['es', 'S'],
+    ['fr', 'F'],
+    ['de', 'X'],
+    ['pt', 'T'],
+    ['ko', 'KO'],
+    ['uk', 'K'],
+  ] as const)('uses wtlocale for the %s default version', (locale, wtlocale) => {
+    const url = getAppReadingUrl(BibleApps.JWORG, defaultLocaleBibleVersions[locale], 1, 1);
+    expect(url).toContain(`wtlocale=${wtlocale}&`);
+  });
+
+  it('falls back to English for an unknown version key', () => {
+    const url = getAppReadingUrl(BibleApps.JWORG, 'BOGUS' as keyof typeof BibleVersions, 19, 119);
+    expect(url).toBe('https://www.jw.org/finder?wtlocale=E&pub=nwtsty&bible=19119000');
+  });
+});
+
 describe('getAppReadingUrl - deuterocanonical books', () => {
   const tobit = 67;
   const sirach = 72;
@@ -127,10 +153,11 @@ describe('getAppReadingUrl - deuterocanonical books', () => {
       .toBe('https://www.biblegateway.com/passage/?version=NRSVA&search=Letter%20of%20Jeremiah%201');
   });
 
-  it('falls back to Bible Gateway for Blue Letter Bible and Olive Tree', () => {
+  it('falls back to Bible Gateway for Blue Letter Bible, Olive Tree and JW.org', () => {
     const gateway = 'https://www.biblegateway.com/passage/?version=NRSVA&search=Tobit%201';
     expect(getAppReadingUrl(BibleApps.BLUELETTERBIBLE, BibleVersions.KJV, tobit, 1)).toBe(gateway);
     expect(getAppReadingUrl(BibleApps.OLIVETREE, BibleVersions.KJV, tobit, 1)).toBe(gateway);
+    expect(getAppReadingUrl(BibleApps.JWORG, BibleVersions.KJV, tobit, 1)).toBe(gateway);
   });
 
   it('opens Logos in the NRSV', () => {
