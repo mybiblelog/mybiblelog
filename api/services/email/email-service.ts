@@ -111,35 +111,41 @@ const init = async () => {
   };
 
   const queueUserEmailVerification = (email: string, emailVerificationCode: string, locale: LocaleCode = 'en'): void => {
-    const { subject, html } = renderEmailVerification({ locale, email, emailVerificationCode });
+    const { subject, html, text, headers } = renderEmailVerification({ locale, email, emailVerificationCode });
 
     queueEmail({
       from: defaultFromEmailAddress,
       to: email,
       subject,
       html,
+      text,
+      headers,
     });
   };
 
   const queuePasswordResetLink = (email: string, passwordResetCode: string, locale: LocaleCode = 'en'): void => {
-    const { subject, html } = renderPasswordResetLink({ locale, email, passwordResetCode });
+    const { subject, html, text, headers } = renderPasswordResetLink({ locale, email, passwordResetCode });
 
     queueEmail({
       from: defaultFromEmailAddress,
       to: email,
       subject,
       html,
+      text,
+      headers,
     });
   };
 
   const queueEmailUpdateLink = (currentEmail: string, newEmail: string, newEmailVerificationCode: string, locale: LocaleCode = 'en'): void => {
-    const { subject, html } = renderEmailUpdate({ locale, currentEmail, newEmail, newEmailVerificationCode });
+    const { subject, html, text, headers } = renderEmailUpdate({ locale, currentEmail, newEmail, newEmailVerificationCode });
 
     queueEmail({
       from: defaultFromEmailAddress,
       to: newEmail,
       subject,
       html,
+      text,
+      headers,
       attachments: [],
     });
   };

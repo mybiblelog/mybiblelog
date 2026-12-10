@@ -13,6 +13,8 @@ export type QueueEmailParams = {
   attachments?: Attachment[];
 } & ({
   html: string;
+  // Optional plain-text alternative sent alongside the HTML part.
+  text?: string;
 } | {
   text: string;
 });
@@ -26,6 +28,8 @@ export type SendEmailParams = {
   attachments?: Attachment[];
 } & ({
   html: string;
+  // Optional plain-text alternative sent alongside the HTML part.
+  text?: string;
 } | {
   text: string;
 });

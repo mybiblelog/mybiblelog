@@ -65,7 +65,7 @@ test.describe('Email verification (magic link)', () => {
   });
 
   test('user can confirm their email via the emailed code + email link', async ({ page }) => {
-    const emailMessage = await waitForEmail({ to: user.email, subject: 'Email Verification' });
+    const emailMessage = await waitForEmail({ to: user.email, subject: 'verification code' });
     const code = extractCode(emailMessage);
 
     // The link now carries both the code and the account email; the landing page
@@ -109,7 +109,7 @@ test.describe('Password reset (code modal)', () => {
 
     // Recover the real code and type it — the modal auto-submits and reveals the
     // new-password step.
-    const email = await waitForEmail({ to: user.email, subject: 'Reset Password', since: requestedAt });
+    const email = await waitForEmail({ to: user.email, subject: 'password reset code', since: requestedAt });
     const code = extractCode(email);
     const newPassword = generateRandomString(10);
 
@@ -160,7 +160,7 @@ test.describe('Email change (code modal)', () => {
 
     // The confirmation email goes to the NEW address; redeem its code in the modal
     // (the modal validates against the account's CURRENT email under the hood).
-    const email = await waitForEmail({ to: newEmail, subject: 'Confirm New Email Address' });
+    const email = await waitForEmail({ to: newEmail, subject: 'confirmation code' });
     const code = extractCode(email);
     await page.getByTestId('auth-code-input').fill(code);
 
@@ -195,7 +195,7 @@ test.describe('Cross-tab completion', () => {
     await page.getByTestId('auth-code-send-code').click();
     await expect(page.getByTestId('auth-code-input')).toBeVisible();
 
-    const email = await waitForEmail({ to: user.email, subject: 'Reset Password', since: requestedAt });
+    const email = await waitForEmail({ to: user.email, subject: 'password reset code', since: requestedAt });
     const code = extractCode(email);
     const newPassword = generateRandomString(10);
 

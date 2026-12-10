@@ -36,6 +36,15 @@ Permanent design decisions and constraints don't belong here, even when they're 
 
 ## Waiting on upstream
 
+### otp-token-email-header
+
+- **Where:** `api/services/email/email-templates/helpers.ts` (`buildOtpTokenHeader`)
+- **Why:** The code emails send an `OTP-Token: "<code>"; origin="<site origin>"` header from an early IETF draft (an email form of SMS origin-bound codes), so mail clients and browsers could offer the code without heuristics. No client reads it yet, and the draft's syntax may change or be dropped.
+- **Remove when:** the draft becomes an RFC (then match its final syntax) or is abandoned (then delete the header).
+- **Check:** look up the draft's status on datatracker.ietf.org, and whether WebOTP gained an `email` transport.
+- **Tracking:** none filed yet.
+- **Added:** 2026-12-08
+
 ### vue-i18n-ssr-devtools-leak
 
 - **Where:** `web/app/plugins/devtools-ssr-leak.server.ts`

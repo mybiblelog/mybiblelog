@@ -1,8 +1,7 @@
 import { LocaleCode } from '@mybiblelog/shared';
 import locales from '../locales/content';
 import { substitute } from '../locales/substitute';
-import { getLocaleBaseUrl, emailParagraphStyle, renderCodeBlock } from './helpers';
-import renderBrandedEmail from './branded-wrapper';
+import { getLocaleBaseUrl, renderCodeEmail } from './helpers';
 
 type RenderEmailUpdateParams = {
   locale: LocaleCode;
@@ -18,25 +17,22 @@ const render = ({
   newEmailVerificationCode,
 }: RenderEmailUpdateParams) => {
   const t = locales[locale].email_update;
-  const subject = t.subject;
   // Completion looks the account up by its CURRENT email (which holds the
   // pending code), so the link embeds currentEmail — not the new address.
   const link = getLocaleBaseUrl(locale)
     + '/change-email?code=' + newEmailVerificationCode
     + '&email=' + encodeURIComponent(currentEmail);
-  const p = (html: string) => `<p style="${emailParagraphStyle}">${html}</p>`;
-  const contentHtml = [
-    p(substitute(t.email_update_requested, { currentEmail, newEmail })),
-    p(t.code_intro),
-    renderCodeBlock(newEmailVerificationCode),
-    p(substitute(t.click_to_confirm, { link, newEmail })),
-    p(t.if_you_did_not_request),
-  ].join('');
 
-  return {
-    subject,
-    html: renderBrandedEmail({ title: subject, contentHtml }),
-  };
+  return renderCodeEmail({
+    subject: substitute(t.subject, { code: newEmailVerificationCode }),
+    code: newEmailVerificationCode,
+    codeIntro: t.code_intro,
+    before: [substitute(t.email_update_requested, { currentEmail, newEmail })],
+    after: [
+      substitute(t.click_to_confirm, { link, newEmail }),
+      t.if_you_did_not_request,
+    ],
+  });
 };
 
 export default render;

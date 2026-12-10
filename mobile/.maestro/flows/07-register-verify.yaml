@@ -49,7 +49,7 @@ tags:
           file: ../scripts/fetch-email-code.js
           env:
             EMAIL_TO: ${output.newEmail}
-            EMAIL_SUBJECT: "Email Verification"
+            EMAIL_SUBJECT: "verification code"
       - assertTrue: ${output.code != null}
       - tapOn:
           id: "register.code.code"
