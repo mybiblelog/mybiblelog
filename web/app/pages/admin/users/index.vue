@@ -20,8 +20,8 @@
           <button
             v-for="platform in PLATFORMS"
             :key="platform"
-            class="mbl-button mbl-button--sm mbl-button--light"
-            :class="{ 'mbl-button--primary': filter.platforms.includes(platform) }"
+            class="mbl-button mbl-button--sm"
+            :class="filter.platforms.includes(platform) ? 'mbl-button--primary' : 'mbl-button--light'"
             :aria-pressed="filter.platforms.includes(platform)"
             type="button"
             @click="togglePlatform(platform)"
@@ -71,8 +71,8 @@
         <div class="users-page__sort">
           <span class="mbl-text-small mbl-text-muted">{{ t('sort') }}</span>
           <button
-            class="mbl-button mbl-button--sm mbl-button--light"
-            :class="{ 'mbl-button--primary': sortOn === 'email' }"
+            class="mbl-button mbl-button--sm"
+            :class="sortOn === 'email' ? 'mbl-button--primary' : 'mbl-button--light'"
             type="button"
             @click="toggleSort('email')"
           >
@@ -83,8 +83,8 @@
             </template>
           </button>
           <button
-            class="mbl-button mbl-button--sm mbl-button--light"
-            :class="{ 'mbl-button--primary': sortOn === 'createdAt' }"
+            class="mbl-button mbl-button--sm"
+            :class="sortOn === 'createdAt' ? 'mbl-button--primary' : 'mbl-button--light'"
             type="button"
             @click="toggleSort('createdAt')"
           >
