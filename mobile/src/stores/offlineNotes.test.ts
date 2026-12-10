@@ -1,4 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { waitFor } from "@testing-library/react-native";
 
 jest.mock("@/src/api/notesApi", () => ({
   ...jest.requireActual("@/src/api/notesApi"),
@@ -12,12 +13,19 @@ jest.mock("@/src/stores/auth", () => ({
     subscribe: jest.fn(),
   },
 }));
+// Keep the listener the store registers, so tests can play connectivity changes
+// (`clearMocks` would wipe `mock.calls` between tests).
+const mockConnectivityListeners: ((s: object, prev: object) => void)[] = [];
 jest.mock("@/src/stores/connectivity", () => ({
   getIsOnline: jest.fn(),
-  useConnectivityStore: { subscribe: jest.fn() },
+  useConnectivityStore: {
+    subscribe: jest.fn((listener: (s: object, prev: object) => void) => {
+      mockConnectivityListeners.push(listener);
+    }),
+  },
 }));
 jest.mock("@/src/stores/passageNotes", () => ({
-  notesActions: { loadFirstPage: jest.fn() },
+  notesActions: { loadFirstPage: jest.fn(), notifyServerChanged: jest.fn() },
   useNotesStore: { getState: jest.fn(() => ({ state: { status: "idle" } })) },
 }));
 jest.mock("@/src/stores/passageNoteTags", () => ({
@@ -28,6 +36,7 @@ import { ApiError } from "@/src/api/apiError";
 import { consumeDroppedChanges } from "@/src/stores/syncNotices";
 import { createNote } from "@/src/api/notesApi";
 import { getIsOnline } from "@/src/stores/connectivity";
+import { notesActions } from "@/src/stores/passageNotes";
 import {
   loadLocalNotes,
   loadPendingNoteMutations,
@@ -105,6 +114,27 @@ describe("syncNow", () => {
     expect(await loadPendingNoteMutations()).toHaveLength(0);
   });
 
+  it("tells the online notes store the server changed once something synced", async () => {
+    (getIsOnline as jest.Mock).mockReturnValue(false);
+    await actions().createNote(input);
+    (getIsOnline as jest.Mock).mockReturnValue(true);
+    (createNote as jest.Mock).mockResolvedValue({ id: "server-1", ...input });
+
+    await actions().syncNow();
+
+    expect(notesActions.notifyServerChanged).toHaveBeenCalledTimes(1);
+  });
+
+  it("syncs immediately and notifies when created while the device is online", async () => {
+    (createNote as jest.Mock).mockResolvedValue({ id: "server-1", ...input });
+
+    await actions().createNote(input);
+    await actions().syncNow(); // joins the sync createNote started
+
+    expect(createNote).toHaveBeenCalledWith(input);
+    expect(notesActions.notifyServerChanged).toHaveBeenCalledTimes(1);
+  });
+
   it("keeps the note and mutation queued on a transient failure", async () => {
     consumeDroppedChanges();
     (getIsOnline as jest.Mock).mockReturnValue(false);
@@ -117,6 +147,7 @@ describe("syncNow", () => {
     expect(readyNotes()).toHaveLength(1);
     expect(await loadPendingNoteMutations()).toHaveLength(1);
     expect(consumeDroppedChanges()).toBe(0);
+    expect(notesActions.notifyServerChanged).not.toHaveBeenCalled();
   });
 
   it("drops the mutation but keeps the note on a permanent (4xx) failure", async () => {
@@ -133,6 +164,7 @@ describe("syncNow", () => {
     expect(readyNotes()).toHaveLength(1);
     expect(await loadPendingNoteMutations()).toHaveLength(0);
     expect(consumeDroppedChanges()).toBe(1);
+    expect(notesActions.notifyServerChanged).not.toHaveBeenCalled();
   });
 });
 
@@ -244,5 +276,56 @@ describe("rehydrating after a failed read", () => {
 
     expect(readyNotes()).toEqual([createdInMemory]);
     expect(isStorageDegraded()).toBe(true);
+  });
+});
+
+describe("draining the queue when the server comes back", () => {
+  const playConnectivity = (s: object, prev: object) =>
+    mockConnectivityListeners.forEach((listener) => listener(s, prev));
+
+  beforeAll(async () => {
+    initNotes(); // module-guarded; registers the listener if nothing has yet
+    await Promise.resolve();
+  });
+
+  beforeEach(async () => {
+    // The device is online but the server is down (settles the listener's
+    // device-online tracking first, so only the server edge is under test).
+    (getIsOnline as jest.Mock).mockReturnValue(true);
+    playConnectivity(
+      { isOnline: false, apiReachable: null },
+      { isOnline: null, apiReachable: null }
+    );
+    (createNote as jest.Mock).mockRejectedValue(new Error("server down"));
+    playConnectivity(
+      { isOnline: true, apiReachable: false },
+      { isOnline: false, apiReachable: null }
+    );
+    await actions().syncNow();
+    // Stage a note; its immediate sync attempt fails, leaving it queued.
+    await actions().createNote(input);
+    await actions().syncNow();
+    expect(await loadPendingNoteMutations()).toHaveLength(1);
+    (createNote as jest.Mock).mockReset().mockResolvedValue({ id: "server-1", ...input });
+  });
+
+  it("syncs once the API answers again on the same network", async () => {
+    playConnectivity(
+      { isOnline: true, apiReachable: true },
+      { isOnline: true, apiReachable: false }
+    );
+
+    await waitFor(() => expect(createNote).toHaveBeenCalledWith(input));
+    await waitFor(async () => expect(await loadPendingNoteMutations()).toHaveLength(0));
+  });
+
+  it("ignores the first reachability verdict at startup (null -> true)", async () => {
+    playConnectivity(
+      { isOnline: true, apiReachable: true },
+      { isOnline: true, apiReachable: null }
+    );
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(createNote).not.toHaveBeenCalled();
   });
 });
