@@ -101,6 +101,8 @@ export const HELLOAO_DEUTEROCANONICAL_TRANSLATION_ID = 'eng_kja';
  * - JW.org (app: JWORG): offers only the New World Translation, so no
  *   per-translation code applies; the version's locale picks the language
  *   (jw.org's "wtlocale" code, mapped in apps.ts).
+ * - USCCB (app: USCCB): bible.usccb.org offers only the New American Bible
+ *   Revised Edition, so no per-translation code applies.
  * - HelloAO (api/'s live scripture-text provider, not a reading app):
  *   bible.helloao.org/api/available_translations.json is the authoritative
  *   machine-readable list (id, name, language, license) of every

@@ -89,6 +89,16 @@ const getJwOrgReadingURL = (version: keyof typeof BibleVersions, bookIndex: numb
   return `https://www.jw.org/finder?wtlocale=${wtlocale}&pub=nwtsty&bible=${book}${chapter}000`;
 };
 
+// USCCB book slugs are the English book name, lowercased, with spaces and
+// punctuation removed: "Song of Songs" -> "songofsongs", "1 Samuel" -> "1samuel".
+const getUsccbBookSlug = (bookIndex: number) => Bible.getBookName(bookIndex, 'en').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+const getUsccbReadingURL = (version: keyof typeof BibleVersions, bookIndex: number, chapterIndex: number) => {
+  // Example: https://bible.usccb.org/bible/songofsongs/2
+  // The USCCB site offers only the New American Bible Revised Edition, so the version is ignored.
+  return `https://bible.usccb.org/bible/${getUsccbBookSlug(bookIndex)}/${chapterIndex}`;
+};
+
 export const BibleApps = {
   YOUVERSIONAPP: 'YOUVERSIONAPP',
   BIBLECOM: 'BIBLECOM',
@@ -97,6 +107,7 @@ export const BibleApps = {
   OLIVETREE: 'OLIVETREE',
   LOGOS: 'LOGOS',
   JWORG: 'JWORG',
+  USCCB: 'USCCB',
 } as const;
 
 /*
@@ -125,6 +136,26 @@ const KJVAAE_CHAPTER_CODES: Record<string, Record<number, string>> = {
 // resolves NRSV to) in chapter 5.
 const NRSVA_GREEK_ESTHER_ADDITION_CHAPTERS = [1, 3, 4, 4, 8, 10];
 const NRSVUE_GREEK_ESTHER_ADDITION_CHAPTERS = [1, 3, 5, 5, 8, 10];
+
+// The NABRE on the USCCB site is a Catholic edition: the Esther additions
+// A-F are printed inside the Hebrew chapters (A before 1:1, B after 3:13,
+// C after 4:17, D in place of 5:1-2, E after 8:12, F after 10:3), and the
+// Prayer of Azariah, Susanna and Bel and the Dragon are Daniel 3, 13 and 14.
+const NABRE_ESTHER_ADDITION_CHAPTERS = [1, 3, 4, 5, 8, 10];
+const NABRE_DANIEL_ADDITION_CHAPTERS: Record<string, number> = { S3Y: 3, SUS: 13, BEL: 14 };
+
+const getDeuterocanonicalUsccbReadingUrl = (bookIndex: number, chapterIndex: number) => {
+  const usfm = Bible.getBookUsfmCode(bookIndex);
+  if (usfm === 'ESG') {
+    return `https://bible.usccb.org/bible/esther/${NABRE_ESTHER_ADDITION_CHAPTERS[chapterIndex - 1] ?? 1}`;
+  }
+  const danielChapter = NABRE_DANIEL_ADDITION_CHAPTERS[usfm];
+  if (danielChapter) {
+    return `https://bible.usccb.org/bible/daniel/${danielChapter}`;
+  }
+  // Baruch 6 is the Letter of Jeremiah in the NABRE too, so the other books map directly.
+  return `https://bible.usccb.org/bible/${getUsccbBookSlug(bookIndex)}/${chapterIndex}`;
+};
 
 const getDeuterocanonicalYouVersionChapter = (bookIndex: number, chapterIndex: number): string => {
   const usfm = Bible.getBookUsfmCode(bookIndex);
@@ -157,6 +188,8 @@ const getDeuterocanonicalReadingUrl = (app: keyof typeof BibleApps, bookIndex: n
     return `youversion://bible?reference=${usfm}.${getDeuterocanonicalYouVersionChapter(bookIndex, chapterIndex)}.${code}`;
   case BibleApps.BIBLECOM:
     return `https://www.bible.com/bible/${id}/${usfm}.${getDeuterocanonicalYouVersionChapter(bookIndex, chapterIndex)}.${code}`;
+  case BibleApps.USCCB:
+    return getDeuterocanonicalUsccbReadingUrl(bookIndex, chapterIndex);
   case BibleApps.LOGOS: {
     const { book, chapter } = getDeuterocanonicalReference(bookIndex, chapterIndex, NRSVUE_GREEK_ESTHER_ADDITION_CHAPTERS);
     // ref.ly resolves the single-chapter Letter of Jeremiah only without a chapter number.
@@ -187,6 +220,8 @@ export const getAppReadingUrl = (app: keyof typeof BibleApps, version: keyof typ
     return getLogosReadingURL(version, bookIndex, chapterIndex);
   case BibleApps.JWORG:
     return getJwOrgReadingURL(version, bookIndex, chapterIndex);
+  case BibleApps.USCCB:
+    return getUsccbReadingURL(version, bookIndex, chapterIndex);
   case BibleApps.BIBLEGATEWAY:
   default:
     return getBibleGatewayReadingURL(version, bookIndex, chapterIndex);
@@ -212,6 +247,7 @@ export const bibleAppNames: Record<typeof BibleApps[keyof typeof BibleApps], str
   [BibleApps.OLIVETREE]: 'Olive Tree App',
   [BibleApps.LOGOS]: 'Logos',
   [BibleApps.JWORG]: 'JW.org (New World Translation)',
+  [BibleApps.USCCB]: 'USCCB (New American Bible Revised Edition)',
 };
 
 export const bibleAppOptions = Object.entries(bibleAppNames).map(([value, text]) => ({ text, value }));
