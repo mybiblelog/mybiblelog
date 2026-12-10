@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useAuth } from "@/src/stores/auth";
+import { useAuth, useSignedOutEmail } from "@/src/stores/auth";
 import {
   type ConnectionStatus,
   useCanReachServer,
@@ -33,6 +33,7 @@ export default function AccountSettings() {
   const t = useT();
   const { colors } = useTheme();
   const { state: authState, logout } = useAuth();
+  const signedOutEmail = useSignedOutEmail();
   const [logoutConfirmVisible, setLogoutConfirmVisible] = useState(false);
   const connectionStatus = useConnectionStatus();
   // `unknown` (no connectivity signal yet) keeps the sign-in actions available
@@ -91,6 +92,37 @@ export default function AccountSettings() {
                 onPress={() => setLogoutConfirmVisible(true)}
                 style={styles.authActionButtonSpacing}
               />
+            </>
+          ) : signedOutEmail ? (
+            // A session that ended without a logout: say so, and who they were,
+            // so it doesn't read as "you have no account".
+            <>
+              <View style={styles.authStatusRow}>
+                <Icon name="alert-circle-outline" size={22} color="destructive" />
+                <View style={styles.authStatusTextCol}>
+                  <Text variant="bodyStrong" color="destructive">
+                    {t("auth_session_expired_title")}
+                  </Text>
+                  <Text variant="caption" color="mutedText">
+                    {t("auth_session_expired_body", { email: signedOutEmail })}
+                  </Text>
+                </View>
+              </View>
+              {!canReachServer ? (
+                <ConnectionNotice
+                  offlineText={t("auth_login_requires_connection")}
+                  unreachableText={t("auth_login_requires_server")}
+                />
+              ) : (
+                <Button
+                  label={t("auth_sign_in_again")}
+                  testID="settings.sign-in-again"
+                  leftIcon="log-in-outline"
+                  fullWidth
+                  onPress={() => router.push("/login")}
+                  style={styles.authActionButtonSpacing}
+                />
+              )}
             </>
           ) : (
             <>

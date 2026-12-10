@@ -99,8 +99,11 @@ describe("Delete account screen", () => {
     expect(router.replace).not.toHaveBeenCalled();
 
     // isDeleting reset: the confirm button is interactive again (not stuck loading/disabled).
-    expect(getByRole("button", { name: CONFIRM_LABEL }).props.accessibilityState?.disabled).toBe(
-      false
-    );
+    // waitFor: the dialog's same-labelled button stays mounted until its close animation ends.
+    await waitFor(() => {
+      expect(getByRole("button", { name: CONFIRM_LABEL }).props.accessibilityState?.disabled).toBe(
+        false
+      );
+    });
   });
 });

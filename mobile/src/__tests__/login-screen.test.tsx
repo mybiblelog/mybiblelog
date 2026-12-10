@@ -41,6 +41,15 @@ describe("Login screen", () => {
     expect(queryByText("Logging in requires reaching the My Bible Log server.")).toBeNull();
   });
 
+  it("greets a user whose session expired by name, with the email filled in", async () => {
+    useAuthStore.setState({ state: { status: "unauthenticated", lastLoggedInEmail: "a@b.com" } });
+    const { getByText, getByTestId } = await renderWithProviders(<Login />);
+
+    expect(getByText("Session expired")).toBeTruthy();
+    expect(getByText("Sign in again as a@b.com")).toBeTruthy();
+    expect(getByTestId("login.email").props.value).toBe("a@b.com");
+  });
+
   it("disables submitting and says why while the device is offline", async () => {
     useConnectivityStore.setState({ isOnline: false, apiReachable: null });
 

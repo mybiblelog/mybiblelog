@@ -1,13 +1,13 @@
 import { ApiError } from "./apiError";
 
 // Control the auth token the client injects.
-jest.mock("@/src/stores/auth", () => ({ getAuthToken: jest.fn() }));
+jest.mock("@/src/stores/auth", () => ({ getAuthToken: jest.fn(), reportUnauthorized: jest.fn() }));
 jest.mock("@/src/stores/connectivity", () => ({ reportApiReachability: jest.fn() }));
 jest.mock("@/src/api/appSupportApi", () => ({
   getPlatform: () => "android",
   getAppVersion: () => "1.2.3",
 }));
-import { getAuthToken } from "@/src/stores/auth";
+import { getAuthToken, reportUnauthorized } from "@/src/stores/auth";
 import { reportApiReachability } from "@/src/stores/connectivity";
 import { createHttpClient, httpClient } from "./httpClient";
 
@@ -70,6 +70,21 @@ describe("httpClient", () => {
       data: { id: "1" },
       meta: { total: 1 },
     });
+  });
+
+  // An expired token on an in-app request should be noticed now, not at the
+  // next launch; the auth store's probe decides whether it really expired.
+  it("asks the auth store to verify the session on a 401", async () => {
+    mockFetchOnce({ error: { code: "unauthenticated", errors: [] } }, false, 401);
+    await expect(httpClient.get("/api/me")).rejects.toMatchObject({ name: "ApiError" });
+    expect(reportUnauthorized).toHaveBeenCalledTimes(1);
+  });
+
+  it("leaves the session alone on a 401 from a non-session client", async () => {
+    mockFetchOnce({ error: { code: "unauthenticated", errors: [] } }, false, 401);
+    const client = createHttpClient({ useSession: false, token: "t" });
+    await expect(client.get("/api/me")).rejects.toMatchObject({ name: "ApiError" });
+    expect(reportUnauthorized).not.toHaveBeenCalled();
   });
 
   it("throws an ApiError parsed from a non-OK body", async () => {

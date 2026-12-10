@@ -21,7 +21,12 @@ jest.mock("@/src/observability/sentry", () => ({ reportHandledError: jest.fn() }
 
 import { reportApiReachability, resetApiReachability } from "@/src/stores/connectivity";
 import { emailPasswordLogin, googleIdTokenLogin } from "@/src/api/authApi";
-import { clearAuthSession, saveAuthSession } from "@/src/auth/authStorage";
+import {
+  clearAuthSession,
+  clearLastLoggedInEmail,
+  saveAuthSession,
+  saveLastLoggedInEmail,
+} from "@/src/auth/authStorage";
 import { signOutGoogle } from "@/src/auth/googleSignIn";
 import { reportHandledError } from "@/src/observability/sentry";
 import { getAuthToken, useAuthStore } from "./auth";
@@ -49,6 +54,19 @@ describe("loginWithEmailPassword", () => {
     // The login endpoints bypass `httpClient`, so nothing else would report it,
     // and a stale server-down verdict would greet the new session.
     expect(reportApiReachability).toHaveBeenCalledWith(true);
+  });
+
+  // Remembered from sign-in, so a session lost later without a logout still
+  // knows who the user was.
+  it("remembers the signed-in email", async () => {
+    (emailPasswordLogin as jest.Mock).mockResolvedValue({
+      ok: true,
+      token: "tok",
+      email: "a@b.com",
+    });
+    await actions().loginWithEmailPassword("a@b.com", "pw");
+    expect(saveLastLoggedInEmail).toHaveBeenCalledWith("a@b.com");
+    expect(clearLastLoggedInEmail).not.toHaveBeenCalled();
   });
 
   it("returns the error and stays unauthenticated on failure", async () => {
@@ -96,6 +114,17 @@ describe("logout", () => {
     expect(clearAuthSession).toHaveBeenCalled();
     expect(useAuthStore.getState().state.status).toBe("unauthenticated");
     expect(getAuthToken()).toBeNull();
+  });
+
+  // A deliberate logout (or account deletion) forgets the account, so a shared
+  // device doesn't keep offering it.
+  it("forgets the remembered email", async () => {
+    useAuthStore.setState({
+      state: { status: "authenticated", session: { token: "tok", user: { email: "a@b.com" } } },
+    });
+    await actions().logout();
+    expect(clearLastLoggedInEmail).toHaveBeenCalled();
+    expect(useAuthStore.getState().state).toEqual({ status: "unauthenticated" });
   });
 
   it("still logs out locally when the network logout call fails", async () => {

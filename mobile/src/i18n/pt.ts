@@ -245,6 +245,11 @@ export const pt = {
   auth_password: "Senha",
   login_button: "Entrar",
   login_sign_in_again_as: "Entrar novamente como %{email}",
+  session_expired_banner: "Você foi desconectado. Toque para entrar novamente como %{email}.",
+  auth_session_expired_title: "Sessão expirada",
+  auth_session_expired_body:
+    "Você estava conectado como %{email}. Entre novamente para continuar sincronizando seu registro de leitura.",
+  auth_sign_in_again: "Entrar novamente",
   auth_invalid_credentials: "Email ou senha inválidos.",
   auth_generic_error: "Algo deu errado. Tente novamente.",
   auth_email_required: "Digite seu email.",

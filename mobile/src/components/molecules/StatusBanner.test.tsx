@@ -1,5 +1,8 @@
+const mockPush = jest.fn();
+jest.mock("expo-router", () => ({ router: { push: (...a: unknown[]) => mockPush(...a) } }));
+
 import { renderWithProviders } from "@/src/test-utils/renderWithProviders";
-import { act, type RenderResult } from "@testing-library/react-native";
+import { act, fireEvent, type RenderResult } from "@testing-library/react-native";
 import {
   __resetForTest,
   registerManagedKey,
@@ -32,6 +35,7 @@ afterEach(() => {
 
 const OFFLINE_TEXT = "You’re offline — changes will sync when you reconnect.";
 const SERVER_TEXT = "Can’t reach My Bible Log — changes will sync once the server is back.";
+const EXPIRED_TEXT = "You’ve been signed out. Tap to sign in again as a@b.c.";
 const STORAGE_TEXT = "Changes can’t be saved right now. Your saved data is safe.";
 
 function degradeStorage() {
@@ -113,6 +117,39 @@ describe("StatusBanner", () => {
       useConnectivityStore.setState(connectivity);
       signOut();
       expectSilent(await renderWithProviders(<StatusBanner />));
+    });
+
+    // A session that ended without a logout must not look like "no account".
+    it("says the user was signed out and offers to sign in again", async () => {
+      useConnectivityStore.setState({ isOnline: false });
+      useAuthStore.setState({
+        state: { status: "unauthenticated", lastLoggedInEmail: "a@b.c" },
+      });
+      const { getByText, queryByText } = await renderWithProviders(<StatusBanner />);
+      expect(getByText(EXPIRED_TEXT)).toBeTruthy();
+      expect(queryByText(OFFLINE_TEXT)).toBeNull();
+
+      await fireEvent.press(getByText(EXPIRED_TEXT));
+      expect(mockPush).toHaveBeenCalledWith("/login");
+    });
+
+    // The keychain refused the read; the session is probably still there.
+    it("doesn't claim the session ended while the keychain is unavailable", async () => {
+      useAuthStore.setState({
+        state: { status: "unauthenticated", reason: "unavailable", lastLoggedInEmail: "a@b.c" },
+      });
+      const { queryByText } = await renderWithProviders(<StatusBanner />);
+      expect(queryByText(EXPIRED_TEXT)).toBeNull();
+    });
+
+    it("lets the storage warning outrank the signed-out notice", async () => {
+      useAuthStore.setState({
+        state: { status: "unauthenticated", lastLoggedInEmail: "a@b.c" },
+      });
+      degradeStorage();
+      const { getByText, queryByText } = await renderWithProviders(<StatusBanner />);
+      expect(getByText(STORAGE_TEXT)).toBeTruthy();
+      expect(queryByText(EXPIRED_TEXT)).toBeNull();
     });
 
     // A device that can't save is a fact regardless of who is signed in.

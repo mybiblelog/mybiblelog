@@ -396,6 +396,24 @@ describe("an unreadable stored session", () => {
     });
   });
 
+  // The token is probably still on disk, so the UI must not announce that the
+  // session ended — `reason` is what tells it not to.
+  it("marks the signed-out state as unavailable, not expired", async () => {
+    mockReadAuthSession.mockResolvedValue(unreadable);
+    mockLoadLastLoggedInEmail.mockResolvedValue("a@b.com");
+
+    await withFreshAuth(async (auth) => {
+      auth.initAuth();
+      await jest.advanceTimersByTimeAsync(10_000);
+
+      expect(auth.useAuthStore.getState().state).toEqual({
+        status: "unauthenticated",
+        reason: "unavailable",
+        lastLoggedInEmail: "a@b.com",
+      });
+    });
+  });
+
   // Foregrounding is the post-unlock signal. This must not go through
   // `tryRevalidateNow`, which bails out (and cancels the retry) while the store
   // is unauthenticated.
@@ -548,5 +566,56 @@ describe("forced rejections are caught, not left unhandled", () => {
       process.off("unhandledRejection", onUnhandledRejection);
     }
     expect(onUnhandledRejection).not.toHaveBeenCalled();
+  });
+});
+
+describe("reportUnauthorized (a 401 on an in-app request)", () => {
+  it("probes right away, inside the event-driven floor, and signs out on rejection", async () => {
+    respondWith(200, { data: { user: { email: "a@b.com" } } });
+    await withFreshAuth(async (auth) => {
+      auth.initAuth();
+      await flush();
+      expect(fetchCount()).toBe(1);
+
+      respondWith(200, { data: { user: null } });
+      auth.reportUnauthorized();
+      await flush();
+
+      expect(fetchCount()).toBe(2);
+      expect(auth.useAuthStore.getState().state).toEqual({
+        status: "unauthenticated",
+        lastLoggedInEmail: "a@b.com",
+      });
+      expect(mockClearAuthSession).toHaveBeenCalled();
+    });
+  });
+
+  // A 401 from a proxy or captive portal says nothing about the token; only the
+  // probe may end the session.
+  it("keeps the session when the probe can't decide", async () => {
+    respondWith(200, { data: { user: { email: "a@b.com" } } });
+    await withFreshAuth(async (auth) => {
+      auth.initAuth();
+      await flush();
+
+      respondWith(503, undefined);
+      auth.reportUnauthorized();
+      await flush();
+
+      expect(auth.useAuthStore.getState().state.status).toBe("authenticated");
+      expect(mockClearAuthSession).not.toHaveBeenCalled();
+    });
+  });
+
+  it("does nothing while signed out", async () => {
+    mockReadAuthSession.mockResolvedValue({ status: "absent" });
+    await withFreshAuth(async (auth) => {
+      auth.initAuth();
+      await flush();
+
+      auth.reportUnauthorized();
+      await flush();
+      expect(fetchCount()).toBe(0);
+    });
   });
 });

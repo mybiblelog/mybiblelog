@@ -241,6 +241,11 @@ export const ko = {
   auth_password: "비밀번호",
   login_button: "로그인",
   login_sign_in_again_as: "%{email}(으)로 다시 로그인",
+  session_expired_banner: "로그아웃되었습니다. 탭하여 %{email}(으)로 다시 로그인하세요.",
+  auth_session_expired_title: "세션이 만료됨",
+  auth_session_expired_body:
+    "%{email}(으)로 로그인되어 있었습니다. 읽기 기록을 계속 동기화하려면 다시 로그인하세요.",
+  auth_sign_in_again: "다시 로그인",
   auth_invalid_credentials: "이메일 또는 비밀번호가 올바르지 않습니다.",
   auth_generic_error: "문제가 발생했습니다. 다시 시도해 주세요.",
   auth_email_required: "이메일을 입력하세요.",

@@ -33,6 +33,21 @@ describe("Account settings screen", () => {
     expect(queryAllByText("Login")).toHaveLength(1);
   });
 
+  // A session that ended without a logout must not read as "you have no account".
+  it("says the session expired, names the account, and offers only sign-in", async () => {
+    useAuthStore.setState({ state: { status: "unauthenticated", lastLoggedInEmail: "a@b.com" } });
+    const { getByText, getByTestId, queryByTestId } = await renderWithProviders(
+      <AccountSettings />
+    );
+
+    expect(getByText("Session expired")).toBeTruthy();
+    expect(
+      getByText("You were signed in as a@b.com. Sign in again to keep syncing your reading log.")
+    ).toBeTruthy();
+    expect(getByTestId("settings.sign-in-again")).toBeTruthy();
+    expect(queryByTestId("settings.register")).toBeNull();
+  });
+
   it("shows the signed-in email once authenticated", async () => {
     useAuthStore.setState({
       state: { status: "authenticated", session: { token: "t", user: { email: "a@b.com" } } },

@@ -246,6 +246,11 @@ export const es = {
   auth_password: "Contraseña",
   login_button: "Iniciar sesión",
   login_sign_in_again_as: "Iniciar sesión de nuevo como %{email}",
+  session_expired_banner: "Se cerró tu sesión. Toca para iniciar sesión de nuevo como %{email}.",
+  auth_session_expired_title: "La sesión ha caducado",
+  auth_session_expired_body:
+    "Habías iniciado sesión como %{email}. Vuelve a iniciar sesión para seguir sincronizando tu registro de lectura.",
+  auth_sign_in_again: "Iniciar sesión de nuevo",
   auth_invalid_credentials: "Correo o contraseña incorrectos.",
   auth_generic_error: "Algo salió mal. Inténtalo de nuevo.",
   auth_email_required: "Ingresa tu correo electrónico.",

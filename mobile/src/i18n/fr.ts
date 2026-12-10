@@ -247,6 +247,12 @@ export const fr = {
   auth_password: "Mot de passe",
   login_button: "Connexion",
   login_sign_in_again_as: "Se reconnecter en tant que %{email}",
+  session_expired_banner:
+    "Vous avez été déconnecté. Touchez pour vous reconnecter en tant que %{email}.",
+  auth_session_expired_title: "Session expirée",
+  auth_session_expired_body:
+    "Vous étiez connecté en tant que %{email}. Reconnectez-vous pour continuer à synchroniser votre journal de lecture.",
+  auth_sign_in_again: "Se reconnecter",
   auth_invalid_credentials: "E-mail ou mot de passe invalide.",
   auth_generic_error: "Une erreur est survenue. Veuillez réessayer.",
   auth_email_required: "Entrez votre e-mail.",

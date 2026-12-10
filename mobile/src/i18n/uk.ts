@@ -245,6 +245,12 @@ export const uk = {
   auth_password: "Пароль",
   login_button: "Увійти",
   login_sign_in_again_as: "Увійти знову як %{email}",
+  session_expired_banner:
+    "Ви вийшли з облікового запису. Торкніться, щоб знову увійти як %{email}.",
+  auth_session_expired_title: "Сеанс завершився",
+  auth_session_expired_body:
+    "Ви були в системі як %{email}. Увійдіть знову, щоб і надалі синхронізувати журнал читання.",
+  auth_sign_in_again: "Увійти знову",
   auth_invalid_credentials: "Невірна електронна пошта або пароль.",
   auth_generic_error: "Щось пішло не так. Спробуйте ще раз.",
   auth_email_required: "Введіть свою електронну пошту.",
