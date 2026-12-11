@@ -46,6 +46,27 @@ describe('PassagePicker (new passage)', () => {
     expect(wrapper.find('[data-testid="passage-picker-book-67"]').exists()).toBe(true);
   });
 
+  it('filters the book list by the typed text', async () => {
+    const wrapper = mount(PassagePicker);
+    const input = wrapper.get('[data-testid="passage-picker-input"]');
+    const listed = (book: number) => wrapper.find(`[data-testid="passage-picker-book-${book}"]`).exists();
+
+    await input.setValue('jo');
+    expect(listed(JOHN)).toBe(true);
+    expect(listed(64)).toBe(true); // 3 John: a later word starts with "jo"
+    expect(listed(GENESIS)).toBe(false);
+
+    await input.setValue('John 3:16');
+    expect(listed(JOHN)).toBe(true);
+    expect(listed(62)).toBe(false); // 1 John
+
+    await input.setValue('xyz');
+    expect(wrapper.find('[data-testid="passage-picker-no-book"]').exists()).toBe(true);
+
+    await input.setValue('');
+    expect(listed(GENESIS)).toBe(true);
+  });
+
   it('adds a whole chapter: book, chapter, Add', async () => {
     const wrapper = mount(PassagePicker);
     await click(wrapper, `passage-picker-book-${JOHN}`);

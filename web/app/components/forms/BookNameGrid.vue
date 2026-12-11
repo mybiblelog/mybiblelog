@@ -1,5 +1,8 @@
 <template>
   <div class="book-name-grid">
+    <p v-if="!groups.length" class="book-name-grid__empty" data-testid="passage-picker-no-book">
+      {{ t('no_book_match') }}
+    </p>
     <section v-for="group in groups" :key="group.testament" class="book-name-grid__testament">
       <h3 class="book-name-grid__heading">
         {{ group.testament === 'old' ? t('old_testament') : t('new_testament') }}
@@ -29,8 +32,11 @@ import { useUserSettingsStore } from '~/stores/user-settings';
 const props = withDefaults(defineProps<{
   /** Book to outline, e.g. the book of the passage being edited. */
   current?: number;
+  /** Typed text: only books whose name it could be the start of are listed. */
+  filter?: string;
 }>(), {
   current: 0,
+  filter: '',
 });
 
 const emit = defineEmits<{ select: [book: number] }>();
@@ -38,47 +44,76 @@ const emit = defineEmits<{ select: [book: number] }>();
 const { t, locale } = useI18n();
 const userSettingsStore = useUserSettingsStore();
 
+const normalize = (text: string) => text
+  .normalize('NFD')
+  .replace(/\p{M}/gu, '')
+  .toLowerCase()
+  .replace(/\s+/g, ' ')
+  .trim();
+
+// A book matches when the query could be the start of its name, the start of
+// any word in it ("jo" → Joshua, 1 John), or already holds the whole name
+// followed by a reference ("John 3:16" → John).
+const matches = (label: string, query: string) => {
+  const name = normalize(label);
+  return name.startsWith(query)
+    || name.split(' ').some(word => word.startsWith(query))
+    || query.startsWith(`${name} `);
+};
+
 // A saved passage stays reachable even when the reader's settings hide its
 // book (e.g. a deuterocanonical passage with that setting off).
-const groups = computed(() => getBookGroups(
-  locale.value,
-  userSettingsStore.settings.includeDeuterocanonical,
-  props.current ? [props.current] : [],
-).map(group => ({
-  testament: group.testament,
-  books: group.runs.flatMap(run => run.books),
-})));
+const groups = computed(() => {
+  const query = normalize(props.filter);
+  return getBookGroups(
+    locale.value,
+    userSettingsStore.settings.includeDeuterocanonical,
+    props.current ? [props.current] : [],
+  )
+    .map(group => ({
+      testament: group.testament,
+      books: group.runs.flatMap(run => run.books).filter(book => !query || matches(book.label, query)),
+    }))
+    .filter(group => group.books.length);
+});
 </script>
 
 <i18n lang="json">
 {
   "en": {
     "old_testament": "Old Testament",
-    "new_testament": "New Testament"
+    "new_testament": "New Testament",
+    "no_book_match": "No matching book"
   },
   "de": {
     "old_testament": "Altes Testament",
-    "new_testament": "Neues Testament"
+    "new_testament": "Neues Testament",
+    "no_book_match": "Kein passendes Buch"
   },
   "es": {
     "old_testament": "Antiguo Testamento",
-    "new_testament": "Nuevo Testamento"
+    "new_testament": "Nuevo Testamento",
+    "no_book_match": "Ningún libro coincide"
   },
   "fr": {
     "old_testament": "Ancien Testament",
-    "new_testament": "Nouveau Testament"
+    "new_testament": "Nouveau Testament",
+    "no_book_match": "Aucun livre correspondant"
   },
   "ko": {
     "old_testament": "구약",
-    "new_testament": "신약"
+    "new_testament": "신약",
+    "no_book_match": "일치하는 책이 없습니다"
   },
   "pt": {
     "old_testament": "Antigo Testamento",
-    "new_testament": "Novo Testamento"
+    "new_testament": "Novo Testamento",
+    "no_book_match": "Nenhum livro corresponde"
   },
   "uk": {
     "old_testament": "Старий Завіт",
-    "new_testament": "Новий Завіт"
+    "new_testament": "Новий Завіт",
+    "no_book_match": "Немає відповідної книги"
   }
 }
 </i18n>
@@ -86,6 +121,12 @@ const groups = computed(() => getBookGroups(
 <style scoped>
 .book-name-grid__testament + .book-name-grid__testament {
   margin-top: var(--mbl-space-md);
+}
+
+.book-name-grid__empty {
+  margin: 0 var(--mbl-space-3xs);
+  font-size: 0.875rem;
+  color: var(--mbl-text-muted);
 }
 
 .book-name-grid__heading {
@@ -97,18 +138,17 @@ const groups = computed(() => getBookGroups(
   color: var(--mbl-text-muted);
 }
 
-/* Two columns read down, then across, so Bible order stays easy to follow. */
 .book-name-grid__flow {
-  column-count: 2;
-  column-gap: var(--mbl-space-md);
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--mbl-border);
 }
 
 .book-name-grid__book {
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: 2.5rem;
-  break-inside: avoid;
+  min-height: 2.75rem;
   padding: 0 var(--mbl-space-sm);
   border: 0;
   border-bottom: 1px solid var(--mbl-border);
