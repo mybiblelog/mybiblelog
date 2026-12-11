@@ -23,6 +23,15 @@ describe('log-entry-editor store', () => {
     expect(store.logEntry.date).toBeTruthy();
   });
 
+  it('setPassage replaces the passage and makes the entry valid', () => {
+    const store = useLogEntryEditorStore();
+    store.openEditor({ empty: true });
+    expect(store.isValid).toBe(false);
+    store.setPassage({ startVerseId: 143003016, endVerseId: 143003021 });
+    expect(store.logEntry).toMatchObject({ book: 43, startVerseId: 143003016, endVerseId: 143003021 });
+    expect(store.isValid).toBe(true);
+  });
+
   // Guards the double-submit protection added to saveLogEntry.
   it('ignores a second save while one is in flight (no double submit)', () => {
     const entries = useLogEntriesStore();

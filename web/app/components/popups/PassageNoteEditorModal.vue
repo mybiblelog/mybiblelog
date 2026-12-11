@@ -1,74 +1,45 @@
 <template>
   <app-modal :open="store.open" :title="store.passageNote.id ? t('edit_note') : t('new_note')" @close="handleClose">
     <template #content>
-      <form data-testid="note-editor" @submit.prevent="handleSave">
+      <passage-picker
+        v-if="picking"
+        :initial="pickingIndex === null ? null : passageAt(pickingIndex)"
+        :removable="pickingIndex !== null"
+        @commit="onPickerCommit"
+        @cancel="closePicker"
+        @remove="onPickerRemove"
+      />
+      <form v-else data-testid="note-editor" @submit.prevent="handleSave">
         <div v-if="formError" class="mbl-help mbl-help--danger">
           {{ formErrorMessage }}
         </div>
 
-        <div class="mbl-field passages-title">
+        <div class="mbl-field">
           <label class="mbl-label">{{ t('passages') }}</label>
-          <button
-            class="mbl-button mbl-button--primary mbl-button--sm"
-            type="button"
-            data-testid="note-editor-add-passage"
-            :disabled="editingPassage > -1"
-            @click.prevent="addPassage"
-          >
-            {{ t('add_passage') }}
-          </button>
-        </div>
-        <div class="passage-list">
-          <div v-for="(passage, index) in store.passageNote.passages" :key="index" class="passage-line">
-            <div class="passage">
-              <template v-if="editingPassage === index">
-                <passage-selector :populate-with="passage" @change="(updatedPassage) => passageSelectorChange(index, updatedPassage)" />
-              </template>
-              <template v-else>
-                <button
-                  class="mbl-button"
-                  type="button"
-                  :disabled="editingPassage > -1 || editingNewPassage"
-                  @click.prevent="startEditPassage(index)"
-                >
-                  {{ displayVerseRange(passage) }}
-                </button>
-              </template>
-            </div>
-            <div class="mbl-button-group">
-              <template v-if="editingPassage === index">
-                <button
-                  class="mbl-button mbl-button--primary mbl-button--sm"
-                  type="button"
-                  :disabled="!editingPassageIsDirty"
-                  @click.prevent="saveAndStopEditPassage(index)"
-                >
-                  {{ t('done') }}
-                </button>
-                <button
-                  class="mbl-button mbl-button--sm"
-                  type="button"
-                  :disabled="editingPassage > -1 && editingPassage !== index"
-                  @click.prevent="cancelAndStopEditPassage(index)"
-                >
-                  {{ t('cancel') }}
-                </button>
-              </template>
-              <template v-else>
-                <button
-                  class="mbl-button mbl-button--danger mbl-button--sm"
-                  type="button"
-                  :disabled="editingPassage > -1 && editingPassage !== index"
-                  @click.prevent="removePassage(index)"
-                >
-                  {{ t('remove') }}
-                </button>
-              </template>
-            </div>
+          <div class="passage-chips">
+            <button
+              v-for="(passage, index) in store.passageNote.passages"
+              :key="index"
+              type="button"
+              class="passage-chip"
+              :title="t('edit_passage')"
+              :data-testid="`note-editor-passage-${index}`"
+              @click.prevent="openPicker(index)"
+            >
+              {{ displayVerseRange(passage) }}
+            </button>
+            <button
+              type="button"
+              class="passage-chip passage-chip--add"
+              data-testid="note-editor-add-passage"
+              @click.prevent="openPicker(null)"
+            >
+              ＋ {{ store.passageNote.passages.length ? t('add_another') : t('add_passage') }}
+            </button>
           </div>
-          <div v-if="!store.passageNote.passages.length" class="passage-line">
-            <div>{{ t('no_passages') }}</div>
-          </div>
+          <p v-if="store.passageNote.passages.length" class="mbl-help passage-chips__hint">
+            {{ t('edit_passage_hint') }}
+          </p>
         </div>
 
         <div class="mbl-field">
@@ -78,7 +49,6 @@
               class="mbl-textarea"
               data-testid="note-editor-content"
               :value="store.passageNote.content"
-              :disabled="editingPassage > -1"
               maxlength="3000"
               rows="6"
               @input="onContentInput"
@@ -112,7 +82,7 @@
         </div>
       </form>
     </template>
-    <template #footer>
+    <template v-if="!picking" #footer>
       <button
         class="mbl-button mbl-button--primary"
         type="button"
@@ -142,12 +112,11 @@
 import { Bible } from '@mybiblelog/shared';
 import type { ApiErrorDetail } from '~/helpers/api-error';
 import AppModal from '~/components/popups/AppModal.vue';
-import PassageSelector from '~/components/forms/PassageSelector.vue';
+import PassagePicker from '~/components/forms/PassagePicker.vue';
 import PassageNoteTagPill from '~/components/notes/PassageNoteTagPill.vue';
 import PassageNoteManageTagsModal from '~/components/popups/PassageNoteManageTagsModal.vue';
 import { usePassageNoteEditorStore } from '~/stores/passage-note-editor';
 import { usePassageNoteTagsStore } from '~/stores/passage-note-tags';
-import { useDialogStore } from '~/stores/dialog';
 
 const { t, te, locale } = useI18n();
 const { $terr } = useNuxtApp();
@@ -155,9 +124,11 @@ const store = usePassageNoteEditorStore();
 const passageNoteTagsStore = usePassageNoteTagsStore();
 
 const formError = ref<ApiErrorDetail | null>(null);
-const editingPassage = ref(-1);
-const editingPassageOriginalValue = ref<string | null>(null);
-const editingNewPassage = ref(false);
+// The passage picker replaces the form inside the same modal rather than
+// stacking a second one. `pickingIndex` is the passage being edited, or null
+// when adding a new one.
+const picking = ref(false);
+const pickingIndex = ref<number | null>(null);
 const showManageTagsModal = ref(false);
 const draftSelectedTagIds = ref<Array<string>>([]);
 
@@ -177,88 +148,62 @@ const selectedTags = useResolvedPassageNoteTags(() => store.passageNote.tags ?? 
 });
 
 const isValid = computed(() => {
-  if (editingPassage.value > -1) { return false; }
   // A note requires at least passages OR content to be populated.
   return Boolean(store.passageNote.content.length || store.passageNote.passages.length);
-});
-
-const editingPassageIsDirty = computed(() => {
-  if (editingPassage.value === -1) { return false; }
-  const passage = store.passageNote.passages[editingPassage.value] as { startVerseId?: number; endVerseId?: number };
-  if (editingNewPassage.value) {
-    return Bible.validateRange(passage?.startVerseId as number, passage?.endVerseId as number);
-  }
-  return JSON.stringify(passage) !== editingPassageOriginalValue.value;
 });
 
 function clone<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
 }
 
-function displayVerseRange(passage: { startVerseId?: number; endVerseId?: number; empty?: boolean }) {
-  if (!passage?.startVerseId || !passage?.endVerseId) { return ''; }
-  return Bible.displayVerseRange(passage.startVerseId, passage.endVerseId, locale.value);
+type VerseRange = { startVerseId: number; endVerseId: number };
+
+// Stored passages may still be the `{ empty: true }` placeholder shape.
+function asRange(passage: object | undefined): VerseRange | null {
+  const { startVerseId, endVerseId } = (passage ?? {}) as Partial<VerseRange>;
+  return startVerseId && endVerseId ? { startVerseId, endVerseId } : null;
 }
 
-function passageSelectorChange(index: number, { startVerseId, endVerseId }: { startVerseId: number; endVerseId: number }) {
+function displayVerseRange(passage: object) {
+  const range = asRange(passage);
+  return range ? Bible.displayVerseRange(range.startVerseId, range.endVerseId, locale.value) : '';
+}
+
+function passageAt(index: number): VerseRange | null {
+  return asRange(store.passageNote.passages[index]);
+}
+
+function openPicker(index: number | null) {
+  pickingIndex.value = index;
+  picking.value = true;
+}
+
+function closePicker() {
+  picking.value = false;
+  pickingIndex.value = null;
+}
+
+function onPickerCommit(range: VerseRange) {
   const updated = clone(store.passageNote);
-  updated.passages.splice(index, 1, { startVerseId, endVerseId });
-  store.updatePassageNote(updated);
-}
-
-function addPassage() {
-  const updated = clone(store.passageNote);
-  updated.passages.push({ empty: true });
-  store.updatePassageNote(updated);
-  editingPassage.value = updated.passages.length - 1;
-  editingNewPassage.value = true;
-}
-
-function startEditPassage(index: number) {
-  if (editingNewPassage.value || editingPassage.value > -1) { return; }
-  editingPassageOriginalValue.value = JSON.stringify(store.passageNote.passages[index]);
-  editingPassage.value = index;
-}
-
-function saveAndStopEditPassage(index: number) {
-  const passage = store.passageNote.passages[index] as { startVerseId?: number; endVerseId?: number };
-  if (Bible.validateRange(passage?.startVerseId as number, passage?.endVerseId as number)) {
-    editingPassage.value = -1;
-    editingNewPassage.value = false;
-    editingPassageOriginalValue.value = null;
-  }
-}
-
-function cancelAndStopEditPassage(index: number) {
-  if (editingNewPassage.value) {
-    removePassage(editingPassage.value);
+  if (pickingIndex.value === null) {
+    updated.passages.push({ ...range });
   }
   else {
-    const updated = clone(store.passageNote);
-    updated.passages.splice(index, 1, JSON.parse(editingPassageOriginalValue.value as string));
-    store.updatePassageNote(updated);
+    updated.passages.splice(pickingIndex.value, 1, { ...range });
   }
-  editingPassage.value = -1;
-  editingNewPassage.value = false;
-  editingPassageOriginalValue.value = null;
+  store.updatePassageNote(updated);
+  closePicker();
 }
 
-async function removePassage(index: number) {
-  if (!editingNewPassage.value) {
-    const confirmed = await useDialogStore().confirm({
-      message: t('are_you_sure'),
-      confirmButtonType: 'danger',
-    });
-    if (!confirmed) { return; }
+// Removing happens inside the picker, a deliberate step on that passage, and
+// nothing is saved until the note is, so it needs no extra confirmation.
+function onPickerRemove() {
+  if (pickingIndex.value !== null) {
+    const updated = clone(store.passageNote);
+    updated.passages.splice(pickingIndex.value, 1);
+    store.updatePassageNote(updated);
   }
-  if (editingPassage.value === index) {
-    editingPassage.value = -1;
-  }
-  const updated = clone(store.passageNote);
-  updated.passages.splice(index, 1);
-  store.updatePassageNote(updated);
-  editingNewPassage.value = false;
-  editingPassageOriginalValue.value = null;
+  closePicker();
 }
 
 function onContentInput(e: Event) {
@@ -297,50 +242,58 @@ async function handleSave() {
 }
 
 async function handleClose() {
+  // Escape / ✕ while picking backs out of the picker, not the whole editor.
+  if (picking.value) {
+    closePicker();
+    return;
+  }
   await store.closeEditor();
 }
 
 // Reset transient editing state whenever the editor opens or closes.
 watch(() => store.open, () => {
-  editingPassage.value = -1;
-  editingPassageOriginalValue.value = null;
-  editingNewPassage.value = false;
+  closePicker();
   showManageTagsModal.value = false;
   formError.value = null;
 });
 </script>
 
 <style scoped>
-.passages-title {
+.passage-chips {
   display: flex;
-  justify-content: space-between;
-}
-
-.passage-list {
-  margin-bottom: var(--mbl-space-xs);
-}
-
-.passage-line {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   flex-wrap: wrap;
-  padding: var(--mbl-space-2xs) 0;
-  border: 0 solid var(--mbl-border-strong);
-  border-top-width: 1px;
+  gap: var(--mbl-space-xs);
 }
 
-.passage-line:first-child {
-  border-top-style: solid;
+.passage-chip {
+  padding: 0.5em 0.85em;
+  border: 1px solid var(--mbl-range-border);
+  border-radius: var(--mbl-radius-lg);
+  background: var(--mbl-range-bg);
+  color: var(--mbl-text-strong);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.passage-line:last-child {
-  border-bottom-width: 1px;
-  border-bottom-style: solid;
+.passage-chip:hover {
+  border-color: var(--mbl-range-end-bg);
 }
 
-.passage-line .passage {
-  margin: var(--mbl-space-2xs) 0;
+.passage-chip:focus-visible {
+  outline: none;
+  box-shadow: var(--mbl-focus-ring);
+}
+
+.passage-chip--add {
+  border: 1.5px dashed var(--mbl-border-strong);
+  background: none;
+  color: var(--mbl-link);
+}
+
+.passage-chips__hint {
+  margin-top: var(--mbl-space-2xs);
+  color: var(--mbl-text-muted);
 }
 
 .passage-note-editor-tags {
@@ -372,11 +325,7 @@ watch(() => store.open, () => {
     "new_note": "New Note",
     "edit_note": "Edit Note",
     "passages": "Passages",
-    "add_passage": "Add Passage",
-    "done": "Done",
-    "cancel": "Cancel",
-    "remove": "Remove",
-    "no_passages": "No passages added yet",
+    "add_passage": "Add passage",
     "content": "Content",
     "characters": "characters",
     "tags": "Tags",
@@ -387,17 +336,15 @@ watch(() => store.open, () => {
     "add": "Save",
     "close": "Close",
     "could_not_save": "The note could not be saved.",
-    "are_you_sure": "Are you sure you want to remove this passage?"
+    "add_another": "Add another",
+    "edit_passage": "Edit passage",
+    "edit_passage_hint": "Tap a passage to change or remove it"
   },
   "de": {
     "new_note": "Neue Notiz",
     "edit_note": "Notiz bearbeiten",
     "passages": "Passagen",
-    "add_passage": "Passage hinzufügen",
-    "done": "Fertig",
-    "cancel": "Abbrechen",
-    "remove": "Entfernen",
-    "no_passages": "Noch keine Passagen hinzugefügt",
+    "add_passage": "Abschnitt hinzufügen",
     "content": "Inhalt",
     "characters": "Zeichen",
     "tags": "Tags",
@@ -408,17 +355,15 @@ watch(() => store.open, () => {
     "add": "Speichern",
     "close": "Schließen",
     "could_not_save": "Die Notiz konnte nicht gespeichert werden.",
-    "are_you_sure": "Sind Sie sicher, dass Sie diese Passage entfernen möchten?"
+    "add_another": "Weiteren hinzufügen",
+    "edit_passage": "Abschnitt bearbeiten",
+    "edit_passage_hint": "Tippe auf einen Abschnitt, um ihn zu ändern oder zu entfernen"
   },
   "es": {
     "new_note": "Nueva nota",
     "edit_note": "Editar nota",
     "passages": "Pasajes",
-    "add_passage": "Añadir Pasaje",
-    "done": "Hecho",
-    "cancel": "Cancelar",
-    "remove": "Eliminar",
-    "no_passages": "No hay pasajes",
+    "add_passage": "Añadir pasaje",
     "content": "Contenido",
     "characters": "caracteres",
     "tags": "Etiquetas",
@@ -429,17 +374,15 @@ watch(() => store.open, () => {
     "add": "Guardar",
     "close": "Cerrar",
     "could_not_save": "La nota no se pudo guardar.",
-    "are_you_sure": "¿Estás seguro de que quieres eliminar este pasaje?"
+    "add_another": "Añadir otro",
+    "edit_passage": "Editar pasaje",
+    "edit_passage_hint": "Toca un pasaje para cambiarlo o quitarlo"
   },
   "fr": {
     "new_note": "Nouvelle note",
     "edit_note": "Modifier la note",
     "passages": "Passages",
     "add_passage": "Ajouter un passage",
-    "done": "Terminé",
-    "cancel": "Annuler",
-    "remove": "Supprimer",
-    "no_passages": "Aucun passage",
     "content": "Contenu",
     "characters": "caractères",
     "tags": "Tags",
@@ -450,17 +393,15 @@ watch(() => store.open, () => {
     "add": "Sauvegarder",
     "close": "Fermer",
     "could_not_save": "La note n'a pas pu être sauvegardée.",
-    "are_you_sure": "Êtes-vous sûr de vouloir supprimer ce passage ?"
+    "add_another": "Ajouter un autre",
+    "edit_passage": "Modifier le passage",
+    "edit_passage_hint": "Touchez un passage pour le modifier ou le retirer"
   },
   "ko": {
     "new_note": "새 노트",
     "edit_note": "노트 편집",
     "passages": "구절",
-    "add_passage": "구절 추가",
-    "done": "완료",
-    "cancel": "취소",
-    "remove": "삭제",
-    "no_passages": "아직 추가된 구절이 없습니다",
+    "add_passage": "본문 추가",
     "content": "내용",
     "characters": "자",
     "tags": "태그",
@@ -471,17 +412,15 @@ watch(() => store.open, () => {
     "add": "저장",
     "close": "닫기",
     "could_not_save": "노트를 저장할 수 없습니다.",
-    "are_you_sure": "해당 구절을 삭제할까요?"
+    "add_another": "다른 본문 추가",
+    "edit_passage": "본문 수정",
+    "edit_passage_hint": "본문을 눌러 변경하거나 삭제하세요"
   },
   "pt": {
     "new_note": "Nova nota",
     "edit_note": "Editar nota",
     "passages": "Passagens",
-    "add_passage": "Adicionar Passagem",
-    "done": "Concluído",
-    "cancel": "Cancelar",
-    "remove": "Remover",
-    "no_passages": "Nenhuma passagem adicionada ainda",
+    "add_passage": "Adicionar passagem",
     "content": "Conteúdo",
     "characters": "caracteres",
     "tags": "Tags",
@@ -492,17 +431,15 @@ watch(() => store.open, () => {
     "add": "Salvar",
     "close": "Fechar",
     "could_not_save": "A nota não pôde ser salva.",
-    "are_you_sure": "Tem certeza de que deseja remover esta passagem?"
+    "add_another": "Adicionar outra",
+    "edit_passage": "Editar passagem",
+    "edit_passage_hint": "Toque em uma passagem para alterá-la ou removê-la"
   },
   "uk": {
     "new_note": "Нова нотатка",
     "edit_note": "Редагувати нотатку",
     "passages": "Пасажі",
-    "add_passage": "Додати пасаж",
-    "done": "Готово",
-    "cancel": "Скасувати",
-    "remove": "Видалити",
-    "no_passages": "Немає пасажів",
+    "add_passage": "Додати уривок",
     "content": "Зміст",
     "characters": "символи",
     "tags": "Теги",
@@ -513,7 +450,9 @@ watch(() => store.open, () => {
     "add": "Зберегти",
     "close": "Закрити",
     "could_not_save": "Не вдалося зберегти нотатку.",
-    "are_you_sure": "Ви впевнені, що хочете видалити цей пасаж?"
+    "add_another": "Додати ще",
+    "edit_passage": "Редагувати уривок",
+    "edit_passage_hint": "Торкніться уривка, щоб змінити або видалити його"
   }
 }
 </i18n>

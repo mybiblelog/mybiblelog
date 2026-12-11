@@ -8,6 +8,7 @@ import {
   selectEndVerse,
   selectStartChapter,
   selectStartVerse,
+  setVerseRange,
   updateDate,
 } from './editor-machine.js';
 
@@ -94,5 +95,13 @@ describe('updateDate', () => {
     const model = initLogEntryEditorModel();
     expect(updateDate(model, '2024-06-01').date).toBe('2024-06-01');
     expect(updateDate(model, '')).toBe(model);
+  });
+});
+
+describe('setVerseRange', () => {
+  it('replaces the passage and derives the book', () => {
+    const model = { id: 'x', date: '2026-01-01', book: 1, startVerseId: 101001001, endVerseId: 101001031 };
+    const range = { startVerseId: Bible.makeVerseId(43, 3, 16), endVerseId: Bible.makeVerseId(43, 3, 21) };
+    expect(setVerseRange(model, range)).toEqual({ ...model, book: 43, ...range });
   });
 });

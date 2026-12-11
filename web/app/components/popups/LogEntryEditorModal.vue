@@ -1,9 +1,15 @@
 <template>
   <app-modal :open="logEntryEditorStore.open" :title="modalTitle" @close="handleClose">
     <template #content>
-      <log-entry-editor-form />
+      <passage-picker
+        v-if="picking"
+        :initial="currentRange"
+        @commit="onPickerCommit"
+        @cancel="picking = false"
+      />
+      <log-entry-editor-form v-else @pick="picking = true" />
     </template>
-    <template #footer>
+    <template v-if="!picking" #footer>
       <button
         class="mbl-button mbl-button--primary"
         :disabled="!logEntryEditorStore.isValid || logEntryEditorStore.submitting"
@@ -22,6 +28,7 @@
 <script setup lang="ts">
 import AppModal from '~/components/popups/AppModal.vue';
 import LogEntryEditorForm from '~/components/forms/LogEntryEditorForm.vue';
+import PassagePicker from '~/components/forms/PassagePicker.vue';
 import { useLogEntryEditorStore } from '~/stores/log-entry-editor';
 import { useUserSettingsStore } from '~/stores/user-settings';
 import { useDialogStore } from '~/stores/dialog';
@@ -35,7 +42,31 @@ const modalTitle = computed(() =>
   logEntryEditorStore.logEntry?.id ? t('edit_entry') : t('add_entry'),
 );
 
+// The passage picker replaces the form inside the same modal rather than
+// stacking a second one. A brand-new entry has nothing to show but the date,
+// so it opens straight on the picker.
+const picking = ref(false);
+
+watch(() => logEntryEditorStore.open, (open) => {
+  picking.value = open && !logEntryEditorStore.logEntry.startVerseId;
+}, { immediate: true });
+
+const currentRange = computed(() => {
+  const { startVerseId, endVerseId } = logEntryEditorStore.logEntry;
+  return startVerseId && endVerseId ? { startVerseId, endVerseId } : null;
+});
+
+const onPickerCommit = (range: { startVerseId: number; endVerseId: number }) => {
+  logEntryEditorStore.setPassage(range);
+  picking.value = false;
+};
+
 const handleClose = () => {
+  // Escape / ✕ while picking backs out of the picker, not the whole editor.
+  if (picking.value && currentRange.value) {
+    picking.value = false;
+    return;
+  }
   logEntryEditorStore.closeEditor({
     confirmMessage: t('messaging.are_you_sure_close_editor'),
   });

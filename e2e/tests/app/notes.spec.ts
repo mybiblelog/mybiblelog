@@ -4,21 +4,15 @@ import { seedNote, seedTag } from '../../helpers/seed';
 import { verseId, displayVerseRange, BOOK } from '../../helpers/passages';
 import { waitForHydration } from '../../helpers/hydration';
 
-const BOOK_ACTS = 44;
-
-const bookOption = (page: Page, book: number) =>
-  page.locator(`[data-testid="grid-selector-option"][data-value="${book}"]`);
-
-const tapCell = (page: Page, value: number) =>
-  page.locator(`[data-testid="tap-range-selector-option"][data-value="${value}"]`);
-
-async function openPassageSelector(page: Page) {
+async function openPassagePicker(page: Page) {
   await page.goto('/notes');
   await page.getByRole('button', { name: 'New' }).click();
   const editor = page.getByTestId('note-editor');
   await expect(editor).toBeVisible();
   await editor.getByTestId('note-editor-add-passage').click();
-  return editor;
+  const picker = page.getByTestId('passage-picker');
+  await expect(picker).toBeVisible();
+  return picker;
 }
 
 test.describe('Notes page', () => {
@@ -37,89 +31,62 @@ test.describe('Notes page', () => {
     await expect(page.getByTestId('passage-note').first()).toContainText('My first note from the e2e suite');
   });
 
-  test('user can select a passage via the tap-to-select PassageSelector', async ({ page }) => {
-    const editor = await openPassageSelector(page);
+  test('user can add a verse range with the passage picker', async ({ page }) => {
+    const picker = await openPassagePicker(page);
 
-    // Book step: the testament and sort toggles must actually change the grid.
-    await editor.getByTestId('passage-selector-book').click();
-    const options = page.getByTestId('grid-selector-option');
-    await expect(options.first()).toHaveAttribute('data-value', String(BOOK.GENESIS));
-    await expect(bookOption(page, BOOK.MATTHEW)).toHaveCount(0);
+    // Every book is on one screen: no testament toggle.
+    await expect(picker.getByTestId(`passage-picker-book-${BOOK.GENESIS}`)).toBeVisible();
+    await expect(picker.getByTestId(`passage-picker-book-${BOOK.MATTHEW}`)).toBeVisible();
+    await picker.getByTestId(`passage-picker-book-${BOOK.GENESIS}`).click();
 
-    await page.getByTestId('passage-selector-testament-new').click();
-    await expect(page.getByTestId('passage-selector-testament-new')).toHaveClass(/active/);
-    await expect(options.first()).toHaveAttribute('data-value', String(BOOK.MATTHEW));
-    await expect(bookOption(page, BOOK.GENESIS)).toHaveCount(0);
+    // Choosing a chapter selects all of it; two verse taps narrow it.
+    await picker.getByTestId('passage-picker-chapter-1').click();
+    await expect(picker.getByTestId('passage-picker-summary')).toContainText('Genesis 1');
+    await picker.getByTestId('passage-picker-verse-1').click();
+    await picker.getByTestId('passage-picker-verse-3').click();
+    await expect(picker.getByTestId('passage-picker-summary')).toContainText('Genesis 1:1-3');
+    await picker.getByTestId('passage-picker-confirm').click();
 
-    await page.getByTestId('passage-selector-sort-alphabetical').click();
-    await expect(page.getByTestId('passage-selector-sort-alphabetical')).toHaveClass(/active/);
-    await expect(options.first()).toHaveAttribute('data-value', String(BOOK_ACTS));
-
-    await page.getByTestId('passage-selector-testament-old').click();
-    await page.getByTestId('passage-selector-sort-numerical').click();
-    await expect(options.first()).toHaveAttribute('data-value', String(BOOK.GENESIS));
-    await bookOption(page, BOOK.GENESIS).click();
-
-    // Chapter step: tap chapter 1 twice to select it as a single-chapter range.
-    await editor.getByTestId('passage-selector-start-chapter').click();
-    await tapCell(page, 1).click();
-    await tapCell(page, 1).click();
-
-    // Verse step: tap 1 then 3 to select verses 1-3 within the chapter.
-    await editor.getByTestId('passage-selector-start-verse').click();
-    await tapCell(page, 1).click();
-    await tapCell(page, 3).click();
-
-    await expect(editor.getByTestId('passage-selector-book')).toContainText('Genesis');
-    await expect(editor.getByTestId('passage-selector-start-chapter')).toHaveText('1');
-    await expect(editor.getByTestId('passage-selector-start-verse')).toHaveText('1');
-    await expect(editor.getByTestId('passage-selector-end-verse')).toHaveText('3');
-
-    await editor.getByRole('button', { name: 'Done' }).click();
+    await expect(page.getByTestId('note-editor-passage-0')).toHaveText('Genesis 1:1-3');
     await page.getByTestId('note-editor-submit').click();
 
     await expect(page.getByTestId('passage-note').first().getByTestId('passage-note-passages'))
       .toContainText(displayVerseRange(verseId(BOOK.GENESIS, 1, 1), verseId(BOOK.GENESIS, 1, 3)));
   });
 
-  test('user can select a multi-chapter passage via the PassageSelector', async ({ page }) => {
-    const editor = await openPassageSelector(page);
+  test('user can add a multi-chapter passage, then edit and remove passages', async ({ page }) => {
+    const picker = await openPassagePicker(page);
 
-    await editor.getByTestId('passage-selector-book').click();
-    await bookOption(page, BOOK.GENESIS).click();
+    await picker.getByTestId(`passage-picker-book-${BOOK.GENESIS}`).click();
+    await picker.getByTestId('passage-picker-chapter-1').click();
+    await picker.getByTestId('passage-picker-through').click();
+    await picker.getByTestId('passage-picker-strip-2').click();
+    await picker.getByTestId('passage-picker-end-verse-3').click();
+    await expect(picker.getByTestId('passage-picker-summary')).toContainText('Genesis 1:1-2:3');
+    await picker.getByTestId('passage-picker-confirm').click();
 
-    // Chapter step: tap 1 then 2 to select a two-chapter range.
-    await editor.getByTestId('passage-selector-start-chapter').click();
-    await tapCell(page, 1).click();
-    await tapCell(page, 2).click();
-    await expect(editor.getByTestId('passage-selector-end-chapter')).toHaveText('2');
+    // A second passage, typed.
+    await page.getByTestId('note-editor-add-passage').click();
+    await picker.getByTestId('passage-picker-input').fill('John 3:16');
+    await picker.getByTestId('passage-picker-input').press('Enter');
+    await expect(page.getByTestId('note-editor-passage-1')).toHaveText('John 3:16');
 
-    // Multi-chapter ranges pick start and end verse in separate single-tap steps.
-    await editor.getByTestId('passage-selector-start-verse').click();
-    await tapCell(page, 1).click();
-    await editor.getByTestId('passage-selector-end-verse').click();
-    await tapCell(page, 3).click();
+    // Editing a chip reopens the picker on it.
+    await page.getByTestId('note-editor-passage-1').click();
+    await expect(picker.getByTestId('passage-picker-summary')).toContainText('unchanged');
+    await picker.getByTestId('passage-picker-verse-16').click();
+    await picker.getByTestId('passage-picker-verse-18').click();
+    await expect(picker.getByTestId('passage-picker-summary')).toContainText('John 3:16-18');
+    await expect(picker.getByTestId('passage-picker-confirm')).toHaveText('Update');
+    await picker.getByTestId('passage-picker-confirm').click();
+    await expect(page.getByTestId('note-editor-passage-1')).toHaveText('John 3:16-18');
 
-    await expect(editor.getByTestId('passage-selector-start-chapter')).toHaveText('1');
-    await expect(editor.getByTestId('passage-selector-start-verse')).toHaveText('1');
-    await expect(editor.getByTestId('passage-selector-end-chapter')).toHaveText('2');
-    await expect(editor.getByTestId('passage-selector-end-verse')).toHaveText('3');
+    // …and Remove takes it off the note.
+    await page.getByTestId('note-editor-passage-1').click();
+    await picker.getByTestId('passage-picker-remove').click();
+    await expect(page.getByTestId('note-editor-passage-1')).toHaveCount(0);
 
-    // Changing the end chapter must clear the now-stale end verse.
-    await editor.getByTestId('passage-selector-end-chapter').click();
-    await tapCell(page, 3).click();
-    await expect(editor.getByTestId('passage-selector-end-chapter')).toHaveText('3');
-    await expect(editor.getByTestId('passage-selector-end-verse')).toHaveText('*');
-
-    // Restore a complete range and save.
-    await editor.getByTestId('passage-selector-end-chapter').click();
-    await tapCell(page, 2).click();
-    await editor.getByTestId('passage-selector-end-verse').click();
-    await tapCell(page, 3).click();
-
-    await editor.getByRole('button', { name: 'Done' }).click();
     await page.getByTestId('note-editor-submit').click();
-
     await expect(page.getByTestId('passage-note').first().getByTestId('passage-note-passages'))
       .toContainText(displayVerseRange(verseId(BOOK.GENESIS, 1, 1), verseId(BOOK.GENESIS, 2, 3)));
   });

@@ -75,24 +75,8 @@ const useLogEntryEditorStore = defineStore('log-entry-editor', {
       return this.save();
     },
 
-    selectBook(bookIndex: number): void {
-      this.updateModel(LogEntryEditorMachine.selectBook(this.model, bookIndex));
-    },
-
-    selectStartChapter(chapterIndex: number): void {
-      this.updateModel(LogEntryEditorMachine.selectStartChapter(this.model, chapterIndex));
-    },
-
-    selectStartVerse(verseIndex: number): void {
-      this.updateModel(LogEntryEditorMachine.selectStartVerse(this.model, verseIndex));
-    },
-
-    selectEndChapter(chapterIndex: number): void {
-      this.updateModel(LogEntryEditorMachine.selectEndChapter(this.model, chapterIndex));
-    },
-
-    selectEndVerse(verseIndex: number): void {
-      this.updateModel(LogEntryEditorMachine.selectEndVerse(this.model, verseIndex));
+    setPassage(range: { startVerseId: number; endVerseId: number }): void {
+      this.updateModel(LogEntryEditorMachine.setVerseRange(this.model, range));
     },
 
     updateDate(date: string): void {

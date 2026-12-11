@@ -41,6 +41,14 @@ export {
   type FilterAndSortBookOptions,
 } from './bible/options.js';
 export {
+  getBookGenre,
+  getBookGroups,
+  type BookGenre,
+  type BookGroupBook,
+  type BookGenreRun,
+  type BookTestamentGroup,
+} from './bible/genres.js';
+export {
   parseVerseInput,
   coerceVerseRange,
   formatVerseRange,
@@ -197,7 +205,9 @@ export { identityTranslator, type Translator } from './platform/translator.js';
 // imported then re-exported.
 import * as PassageSelection from './log-entry/passage-selection.js';
 import * as LogEntryEditorMachine from './log-entry/editor-machine.js';
-export { PassageSelection, LogEntryEditorMachine };
+import * as PassagePicker from './log-entry/passage-picker.js';
+export { PassageSelection, LogEntryEditorMachine, PassagePicker };
+export type { PassagePickerState, PassagePickerScreen } from './log-entry/passage-picker.js';
 export type { LogEntryEditorModel } from './log-entry/editor-machine.js';
 export type {
   PassageSelectionState,

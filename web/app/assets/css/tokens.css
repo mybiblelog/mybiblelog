@@ -363,6 +363,31 @@
   --mbl-chart-series-4: #eda100; /* yellow */
   --mbl-chart-series-5: #e87ba4; /* magenta */
   --mbl-chart-series-6: #008300; /* green */
+
+  /* Passage picker book buttons: one hue per Bible section (law, gospels…).
+     Components combine a hue with the saturation/lightness pairs below, e.g.
+     hsl(var(--mbl-genre-hue-law) var(--mbl-genre-tile-bg)), so the dark theme
+     only overrides the four pairs rather than every section. */
+  --mbl-genre-hue-law: 28;
+  --mbl-genre-hue-history: 95;
+  --mbl-genre-hue-poetry: 275;
+  --mbl-genre-hue-major-prophets: 205;
+  --mbl-genre-hue-minor-prophets: 230;
+  --mbl-genre-hue-gospels: 2;
+  --mbl-genre-hue-acts: 335;
+  --mbl-genre-hue-pauline-letters: 160;
+  --mbl-genre-hue-general-letters: 48;
+  --mbl-genre-hue-revelation: 305;
+  --mbl-genre-tile-bg: 60% 91%;
+  --mbl-genre-tile-fg: 45% 22%;
+  --mbl-genre-label: 40% 40%;
+  --mbl-genre-stripe: 50% 70% / 0.25;
+
+  /* Passage picker selection: range tint, its border, and the solid ends */
+  --mbl-range-bg: var(--mbl-message-info-bg);
+  --mbl-range-border: #9fcdf5;
+  --mbl-range-end-bg: var(--mbl-link-bright);
+  --mbl-range-end-fg: var(--mbl-on-accent);
 }
 
 [data-theme="light"] {
@@ -465,6 +490,17 @@
   --mbl-chart-series-4: #c98500;
   --mbl-chart-series-5: #d55181;
   --mbl-chart-series-6: #008300;
+
+  /* Passage picker book buttons (hues are shared with the light theme) */
+  --mbl-genre-tile-bg: 25% 22%;
+  --mbl-genre-tile-fg: 55% 86%;
+  --mbl-genre-label: 40% 68%;
+  --mbl-genre-stripe: 50% 70% / 0.18;
+
+  --mbl-range-bg: #16324d;
+  --mbl-range-border: #2f6596;
+  --mbl-range-end-bg: #3d9cf0;
+  --mbl-range-end-fg: #06121f;
 }
 
 [data-theme="dark"] {
