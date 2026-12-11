@@ -59,7 +59,7 @@ import { postAuthEvent } from '~/composables/auth-channel';
 definePageMeta({ middleware: ['auth'], auth: 'guest' });
 
 const { t } = useI18n();
-useHead({ title: () => t('reset_password'), meta: [{ name: 'robots', content: 'noindex' }] });
+useHead({ title: () => t('reset_password') });
 
 const localePath = useLocalePath();
 const router = useRouter();

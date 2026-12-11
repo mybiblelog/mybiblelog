@@ -1,15 +1,22 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-// `redirect-ssl.ts` relies on Nitro's auto-imported H3 helpers
-// (`defineNitroPlugin`, `getRequestHeader`, `sendRedirect`, `useRuntimeConfig`),
-// which don't exist outside a running Nitro server. Stub the minimal surface
-// the plugin touches so it can be exercised as a plain unit under vitest.
-vi.stubGlobal('defineNitroPlugin', (fn: unknown) => fn);
-vi.stubGlobal('getRequestHeader', (event: { headers: Record<string, string | undefined> }, name: string) =>
-  event.headers[name],
-);
-const sendRedirectMock = vi.fn((_event: unknown, location: string, code: number) => ({ location, code }));
-vi.stubGlobal('sendRedirect', sendRedirectMock);
+// `redirect-ssl.ts` imports its helpers from `h3` and `nitropack/runtime`. The
+// real Nitro runtime pulls in build-time virtual modules that don't exist under
+// vitest, so mock the minimal surface the plugin touches and exercise it as a
+// plain unit.
+const { sendRedirectMock, useRuntimeConfigMock } = vi.hoisted(() => ({
+  sendRedirectMock: vi.fn((_event: unknown, location: string, code: number) => ({ location, code })),
+  useRuntimeConfigMock: vi.fn(),
+}));
+
+vi.mock('h3', () => ({
+  getRequestHeader: (event: { headers: Record<string, string | undefined> }, name: string) => event.headers[name],
+  sendRedirect: sendRedirectMock,
+}));
+vi.mock('nitropack/runtime', () => ({
+  defineNitroPlugin: (fn: unknown) => fn,
+  useRuntimeConfig: useRuntimeConfigMock,
+}));
 
 function makeEvent(headers: Record<string, string | undefined>, path = '/today') {
   return { headers, path } as unknown as Parameters<typeof sendRedirectMock>[0] & { headers: typeof headers; path: string };
@@ -25,12 +32,10 @@ async function loadPlugin(dev: boolean) {
 describe('redirect-ssl plugin', () => {
   beforeEach(() => {
     sendRedirectMock.mockClear();
-    // Overrides the default stub installed by test/setup.ts's own
-    // beforeEach (which runs first), so each test gets a real, distinct
-    // configured hostname to assert against.
-    vi.stubGlobal('useRuntimeConfig', () => ({
+    // A real, distinct configured hostname to assert against.
+    useRuntimeConfigMock.mockReturnValue({
       public: { siteUrl: 'https://mybiblelog.example' },
-    }));
+    });
   });
 
   it('does not register the redirect hook in dev mode', async () => {

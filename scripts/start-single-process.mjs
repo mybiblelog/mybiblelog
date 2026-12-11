@@ -43,6 +43,8 @@ apiServer.listen(apiPort, '127.0.0.1', () => {
   console.log(`Internal API listener (SSR proxy target) on 127.0.0.1:${apiPort}`);
 });
 
+// TECH-DEBT(nitro-v3-migration): becomes `middleware` under Nitro v3's
+// node-middleware preset.
 const { listener } = await import(
   new URL('../web/.output/server/index.mjs', import.meta.url).href,
 );

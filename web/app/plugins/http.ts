@@ -1,6 +1,7 @@
 import { FetchError } from 'ofetch';
 import type { ApiResponse, HttpClient } from '@mybiblelog/shared';
 import { ApiError } from '~/helpers/api-error';
+import { useAuthStore } from '~/stores/auth';
 import type { ApiErrorPayload } from '~/helpers/api-error';
 
 type ApiErrorEnvelope = { error: ApiErrorPayload };
@@ -36,8 +37,10 @@ export default defineNuxtPlugin({
     };
 
     const triggerLogout = (reason: string): void => {
-      import('~/stores/auth')
-        .then(({ useAuthStore }) => {
+      // Deferred and fire-and-forget: the caller is about to throw the API
+      // error, and a failed logout must not mask it.
+      void Promise.resolve()
+        .then(() => {
           const authStore = useAuthStore();
           // Only treat an `unauthenticated` response as an expired session when
           // the user actually had one. Anonymous visitors can hit authed

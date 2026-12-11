@@ -12,18 +12,20 @@ import {
   type UpdateLogEntryInput,
 } from '@mybiblelog/shared';
 import { useAchievementsStore } from '~/stores/achievements';
+import { useDateVerseCountsStore } from '~/stores/date-verse-counts';
+import { useReadingSuggestionsStore } from '~/stores/reading-suggestions';
 import { useUserSettingsStore } from '~/stores/user-settings';
 import dayjs from 'dayjs';
 
 export type { CreateLogEntryInput, LogEntry, UpdateLogEntryInput };
 
-const refreshDateVerseCounts = async (): Promise<void> => {
-  const { useDateVerseCountsStore } = await import('~/stores/date-verse-counts');
+// These stores import this one back. The cycle is safe: stores only look each
+// other up inside actions, never while their modules evaluate.
+const refreshDateVerseCounts = (): void => {
   useDateVerseCountsStore().cacheDateVerseCounts();
 };
 
-const refreshReadingSuggestions = async (): Promise<void> => {
-  const { useReadingSuggestionsStore } = await import('~/stores/reading-suggestions');
+const refreshReadingSuggestions = (): void => {
   useReadingSuggestionsStore().refreshReadingSuggestions();
 };
 
@@ -85,7 +87,7 @@ export const useLogEntriesStore = defineStore('log-entries', {
 
       applyAchievement(bookIndex, before, this.currentLogEntries);
 
-      await refreshReadingSuggestions();
+      refreshReadingSuggestions();
       refreshDateVerseCounts();
 
       return created;
@@ -108,7 +110,7 @@ export const useLogEntriesStore = defineStore('log-entries', {
 
       applyAchievement(bookIndex, before, this.currentLogEntries);
 
-      await refreshReadingSuggestions();
+      refreshReadingSuggestions();
       refreshDateVerseCounts();
 
       return updated;
@@ -126,7 +128,7 @@ export const useLogEntriesStore = defineStore('log-entries', {
 
       this.logEntries = this.logEntries.filter(le => le.id !== logEntryId);
 
-      await refreshReadingSuggestions();
+      refreshReadingSuggestions();
       if (date) {
         refreshDateVerseCounts();
       }

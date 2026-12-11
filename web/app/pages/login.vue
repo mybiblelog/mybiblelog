@@ -77,7 +77,7 @@ definePageMeta({ middleware: ['auth'], auth: 'guest' });
 
 const { t } = useI18n();
 
-useHead({ title: () => t('sign_in'), meta: [{ name: 'robots', content: 'noindex' }] });
+useHead({ title: () => t('sign_in') });
 const localePath = useLocalePath();
 const route = useRoute();
 const router = useRouter();

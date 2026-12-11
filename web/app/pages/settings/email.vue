@@ -143,7 +143,7 @@ import { useAuthCodeStore } from '~/stores/auth-code';
 definePageMeta({ middleware: ['auth'] });
 
 const { t } = useI18n();
-useHead({ title: () => t('change_email'), meta: [{ name: 'robots', content: 'noindex' }] });
+useHead({ title: () => t('change_email') });
 
 const mounted = ref(false);
 onMounted(() => { mounted.value = true; });

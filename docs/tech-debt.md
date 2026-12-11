@@ -54,23 +54,23 @@ Permanent design decisions and constraints don't belong here, even when they're 
 - **Tracking:** none filed yet.
 - **Added:** 2026-10-30
 
-### nuxt-i18n-nitro-auto-imports
+### vite-pwa-payload-glob
 
-- **Where:** `web/nuxt.config.ts` (`experimental.nitroAutoImports: true`)
-- **Why:** `compatibilityVersion: 5` turns Nitro auto-imports off, and since Nuxt 4.6.2 that also removes them from `#imports` in the server bundle. `@nuxtjs/i18n`'s server runtime still imports `useRuntimeConfig` from `#imports`, so without the flag the web build fails with `"useRuntimeConfig" is not exported by "virtual:#imports"`.
-- **Remove when:** `@nuxtjs/i18n` imports from `nitropack/runtime` instead.
-- **Check:** `npm view @nuxtjs/i18n version` against the linked issue, then remove the flag and run `npm run build -w web`.
-- **Tracking:** [nuxt-modules/i18n#4175](https://github.com/nuxt-modules/i18n/issues/4175)
-- **Added:** 2026-10-30
-
-### vite-pwa-dev-sw-route-markers
-
-- **Where:** `web/nuxt.config.ts` (`hooks['vite:serverCreated']`)
-- **Why:** `@vite-pwa/nuxt` registers its dev-server route markers only when `vite:serverCreated` fires with `isServer: false`. Under `experimental.viteEnvironmentApi` (the default at `compatibilityVersion: 5`) the hook fires once with `isServer: true`, so `nuxt dev` serves no service worker. The hook re-adds the markers.
-- **Remove when:** `@vite-pwa/nuxt` drops or relaxes its `if (isServer) return` guard.
-- **Check:** `npm view @vite-pwa/nuxt version`, then remove the hook and confirm `/dev-sw.js?dev-sw` still registers in `nuxt dev`.
+- **Where:** `web/nuxt.config.ts` (`hooks['pwa:beforeBuildServiceWorker']`)
+- **Why:** `@vite-pwa/nuxt` adds `**/_payload.json` to the service worker's `globPatterns` whenever any route is prerendered. The only prerendered route here is `@nuxt/content`'s SQL dump, which produces no payload, so the glob matches nothing and workbox's strict glob check fails the web build (v1 only warned). The hook removes the pattern.
+- **Remove when:** `@vite-pwa/nuxt` adds the glob only when prerendered pages emit payloads.
+- **Check:** remove the hook and run `npm run build -w web`.
 - **Tracking:** none filed yet.
-- **Added:** 2026-10-30
+- **Added:** 2026-12-01
+
+### audit-transitive-overrides
+
+- **Where:** root `package.json` (`overrides`)
+- **Why:** these packages pin `minimatch` or `glob` ranges that exclude fixes for GHSA-g3hv-75wg-m249 (minimatch < 11.0.1) and GHSA-3g3m-2fjr-6pw4 / GHSA-qxr8-q827-836c (glob 9.0.0 to 14.0.5): `editorconfig` and `js-beautify` (via `@vue/test-utils`), `nodemon` (api), and `readdir-glob` (via nitropack's `archiver`). Each one only uses minimatch's named exports and glob's `globSync`, which the newer majors keep. The overrides are scoped to those parents because `npm-run-all` still needs minimatch 3.
+- **Remove when:** each parent's own range allows the fixed version.
+- **Check:** delete an override, run `npm install` then `npm audit`. If the advisory doesn't come back, the override can go.
+- **Tracking:** none.
+- **Added:** 2026-12-01
 
 ### mobile-eslint-9
 
@@ -118,6 +118,15 @@ Permanent design decisions and constraints don't belong here, even when they're 
 - **Check:** `git grep -n "TECH-DEBT(api-live-server-tests-ci)"`.
 - **Tracking:** none.
 - **Added:** 2026-11-16
+
+### nitro-v3-migration
+
+- **Where:** `web/server/plugins/redirect-ssl.ts`, `web/server/plugins/security-headers.ts`, `web/nuxt.config.ts` (`$production.nitro.preset`), `scripts/start-single-process.mjs`, `scripts/start-web-standalone.mjs`
+- **Why:** Nuxt 4.7 can build with Nitro v3 (experimental). Route handlers use the portable `nuxt/server` API, but Nitro plugins have no portable form yet, so the two plugins import `nitropack/runtime` and h3 v1. Nitro v3 also has no `node-listener` preset. Its `node-middleware` preset exports `middleware`, not `listener`, which the launchers import.
+- **Remove when:** the app moves to Nitro v3. Port the plugins to `nitro/*` and `nuxt/server` (or a portable plugin API, if Nuxt adds one). Switch the preset to `node-middleware` and the launchers to its `middleware` export.
+- **Check:** `npm install -w web nitro` and `npm run build -w web`. The build lists the remaining v2-only files (`NUXT_B9005`, `NUXT_B9009`). Uninstall `nitro` afterwards to go back to v2.
+- **Tracking:** none.
+- **Added:** 2026-12-01
 
 ### usfm-client-migration
 

@@ -84,7 +84,7 @@ dayjs.extend(customParseFormat);
 
 definePageMeta({ middleware: ['auth'] });
 const { t, locale } = useI18n();
-useHead({ title: () => t('import'), meta: [{ name: 'robots', content: 'noindex' }] });
+useHead({ title: () => t('import') });
 
 const toastStore = useToastStore();
 const logEntriesStore = useLogEntriesStore();

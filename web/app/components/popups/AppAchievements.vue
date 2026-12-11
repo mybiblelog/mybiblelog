@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body">
-    <Transition name="fade">
+    <Transition name="fade" appear>
       <div v-if="achievement.open" class="mbl-popup-modal" data-testid="achievements-modal">
         <div class="mbl-popup-modal__card" role="dialog">
           <div class="star-container">
@@ -79,6 +79,8 @@ const clearStampTimer = () => {
   }
 };
 
+// Immediate because the layout mounts this modal the first time it opens,
+// already open.
 watch(() => achievement.open, (isOpen) => {
   clearStampTimer();
   starStamped.value = false;
@@ -90,7 +92,7 @@ watch(() => achievement.open, (isOpen) => {
       stampTimer = null;
     }, MODAL_ENTER_MS);
   }
-});
+}, { immediate: true });
 
 onUnmounted(clearStampTimer);
 

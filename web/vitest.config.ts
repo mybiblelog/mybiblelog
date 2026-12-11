@@ -5,8 +5,7 @@ import vue from '@vitejs/plugin-vue';
 // Nuxt 4 SFCs use `<i18n lang="json">` custom blocks for inline translations.
 // `@vitejs/plugin-vue` has no handler for that block and the test runner does not
 // need real translations (tests stub `useI18n`), so strip the block from raw SFC
-// source before the Vue compiler runs. Mirrors the `stripXmlTemplateLang` plugin
-// in `nuxt/vitest.config.ts`.
+// source before the Vue compiler runs.
 const stripI18nBlock = {
   name: 'mbl-strip-i18n-block',
   enforce: 'pre' as const,
@@ -41,12 +40,15 @@ export default defineConfig({
     // PwaPrompt.vue is verified by hand in `nuxt dev`.
     'import.meta.dev': 'false',
   },
-  // The project tsconfig extends `./.nuxt/tsconfig.json`, which only exists after
-  // `nuxt prepare`. Give esbuild an explicit empty config so the test runner does
-  // not try (and fail) to resolve that generated file.
-  esbuild: {
-    tsconfigRaw: '{}',
-  },
+  // The project tsconfig only references the configs `nuxt prepare` generates in
+  // .nuxt/, and Vite's TS transform fails when they're missing. Unit tests don't
+  // need Nuxt's generated types, so tsconfig lookup is turned off, and tests run
+  // from a clean checkout. The top-level `tsconfig` option isn't enough, because
+  // @vitejs/plugin-vue transforms SFC scripts with only `config.oxc`. Vite's
+  // `OxcOptions` type leaves `tsconfig` out, but the transform receives it at
+  // runtime. If that ever stops, every test fails with TSCONFIG_ERROR (it can't
+  // fail silently).
+  oxc: { tsconfig: false },
   test: {
     // Default to `node`; component tests opt into a DOM via a
     // `// @vitest-environment happy-dom` docblock at the top of the file.
