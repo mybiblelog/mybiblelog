@@ -99,44 +99,47 @@ const groups = computed(() => getBookGroups(
 
 .book-name-grid__flow {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--mbl-space-2xs);
+  flex-direction: column;
+  border-top: 1px solid var(--mbl-border);
 }
 
 .book-name-grid__book {
-  min-height: 2.25rem;
-  padding: 0 0.6em;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 var(--mbl-space-sm);
   border: 0;
-  border-radius: var(--mbl-radius-lg);
-  background: var(--mbl-bg-muted);
+  border-bottom: 1px solid var(--mbl-border);
+  background: none;
   color: var(--mbl-text-strong);
   font: inherit;
-  font-size: 0.875rem;
-  font-weight: 600;
-  white-space: nowrap;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: left;
   cursor: pointer;
 }
 
 .book-name-grid__book:hover {
-  background: var(--mbl-bg-hover-strong);
+  background: var(--mbl-bg-hover-light);
 }
 
 .book-name-grid__book:focus-visible {
   outline: none;
-  box-shadow: var(--mbl-focus-ring);
+  box-shadow: inset var(--mbl-focus-ring);
 }
 
 .book-name-grid__book.is-deuterocanonical {
   background-image: repeating-linear-gradient(
     135deg,
     transparent 0 6px,
-    var(--mbl-border) 6px 8px
+    var(--mbl-border-soft) 6px 8px
   );
 }
 
 .book-name-grid__book.is-current {
-  outline: 2.5px solid var(--mbl-range-end-bg);
-  outline-offset: 1px;
+  background: var(--mbl-range-bg);
+  box-shadow: inset 3px 0 0 var(--mbl-range-end-bg);
+  font-weight: 600;
 }
 </style>
