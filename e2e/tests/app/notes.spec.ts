@@ -34,9 +34,11 @@ test.describe('Notes page', () => {
   test('user can add a verse range with the passage picker', async ({ page }) => {
     const picker = await openPassagePicker(page);
 
-    // Every book is on one screen: no testament toggle.
+    // The list opens on the Old Testament; the tab shows the New.
     await expect(picker.getByTestId(`passage-picker-book-${BOOK.GENESIS}`)).toBeVisible();
+    await picker.getByTestId('passage-picker-testament-new').click();
     await expect(picker.getByTestId(`passage-picker-book-${BOOK.MATTHEW}`)).toBeVisible();
+    await picker.getByTestId('passage-picker-testament-old').click();
     await picker.getByTestId(`passage-picker-book-${BOOK.GENESIS}`).click();
 
     // Choosing a chapter selects all of it; two verse taps narrow it.
