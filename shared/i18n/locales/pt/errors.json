@@ -1,0 +1,32 @@
+{
+  "api_error": {
+    "unknown_error": "Ocorreu um erro desconhecido",
+    "validation_error": "Houve um erro com sua solicitação",
+    "required": "Este campo é obrigatório",
+    "not_valid": "Por favor, insira um valor válido",
+    "unique": "Este valor já está em uso",
+    "min_length": "Deve ter {minlength} ou mais caracteres",
+    "max_length": "Deve ter {maxlength} ou menos caracteres",
+    "review": "Por favor, revise.",
+    "not_found": "Não encontrado",
+    "invalid_login": "Email ou senha incorretos",
+    "verify_email": "Por favor, verifique {email} para confirmar seu email primeiro",
+    "new_email_required": "É necessário um novo endereço de email",
+    "new_email_invalid": "Por favor, insira um endereço de email válido",
+    "new_email_unchanged": "O novo email não pode ser o mesmo que o email atual",
+    "email_in_use": "O endereço de email já está em uso",
+    "password_incorrect": "A senha está incorreta",
+    "account_not_found": "Conta não encontrada",
+    "password_reset_link_expired": "O link de redefinição de senha expirou",
+    "too_many_requests": "Muitas solicitações foram enviadas em um curto período de tempo",
+    "invalid_request": "Solicitação inválida",
+    "email_not_verified": "Email não verificado",
+    "verification_code_expired": "Código de verificação expirado",
+    "tag_in_use": "Esta tag ainda é usada por uma ou mais notas",
+    "passage_conflict": "A referência da passagem não corresponde ao intervalo de versículos",
+    "unauthenticated": "Faça login para continuar",
+    "unauthorized": "Você não tem permissão para fazer isso",
+    "internal_server_error": "Algo deu errado do nosso lado. Por favor, tente novamente.",
+    "admin_cannot_delete_own_account": "Você não pode excluir sua própria conta pelo painel de administração"
+  }
+}

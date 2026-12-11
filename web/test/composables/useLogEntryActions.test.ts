@@ -9,9 +9,8 @@ import { usePassageNoteEditorStore } from '~/stores/passage-note-editor';
 import { useToastStore } from '~/stores/toast';
 import { useUserSettingsStore } from '~/stores/user-settings';
 
-const t = (key: string) => key;
-
-const deleteMessageKeys = { confirm: 'confirm_delete', failed: 'delete_failed' };
+// The stubbed translators echo keys; shared labels come back as `<group>.<key>`.
+const lastSegment = (label: string) => label.split('.').pop()!;
 
 const midEntry = {
   id: 1,
@@ -21,8 +20,8 @@ const midEntry = {
 };
 
 function callbacksFor(entry: typeof midEntry, continueReading = true) {
-  const { actionsForLogEntry } = useLogEntryActions(t, { continueReading, deleteMessageKeys });
-  return Object.fromEntries(actionsForLogEntry(entry).map(a => [a.label, a.callback]));
+  const { actionsForLogEntry } = useLogEntryActions({ continueReading });
+  return Object.fromEntries(actionsForLogEntry(entry).map(a => [lastSegment(a.label), a.callback]));
 }
 
 describe('useLogEntryActions', () => {

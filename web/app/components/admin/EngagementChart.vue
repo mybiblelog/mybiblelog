@@ -92,7 +92,7 @@ interface EngagementRow {
 
 const props = defineProps<{ rows: EngagementRow[] }>();
 
-const { t, locale } = useI18n();
+const { t, locale } = useTranslation('admin', { keyPrefix: 'engagementChart' });
 
 const { width, height, padLeft, padRight } = DEFAULT_CHART_DIMENSIONS;
 
@@ -234,78 +234,3 @@ const groups = computed(() => groupDefs.map((groupDef) => {
   width: 10px;
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "group_totals_title": "New & engaged users",
-    "group_platforms_title": "New users by platform",
-    "series_new_users_total": "Total New",
-    "series_new_users_web": "Web",
-    "series_new_users_android": "Android",
-    "series_new_users_ios": "iOS",
-    "series_log_entry_users": "Log Entry Users",
-    "series_note_users": "Note Users"
-  },
-  "de": {
-    "group_totals_title": "Neue & aktive Benutzer",
-    "group_platforms_title": "Neue Benutzer nach Plattform",
-    "series_new_users_total": "Gesamt",
-    "series_new_users_web": "Web",
-    "series_new_users_android": "Android",
-    "series_new_users_ios": "iOS",
-    "series_log_entry_users": "Benutzer mit Eintrag",
-    "series_note_users": "Benutzer mit Notiz"
-  },
-  "es": {
-    "group_totals_title": "Usuarios nuevos y activos",
-    "group_platforms_title": "Usuarios nuevos por plataforma",
-    "series_new_users_total": "Total",
-    "series_new_users_web": "Web",
-    "series_new_users_android": "Android",
-    "series_new_users_ios": "iOS",
-    "series_log_entry_users": "Usuarios con Registro",
-    "series_note_users": "Usuarios con Nota"
-  },
-  "fr": {
-    "group_totals_title": "Utilisateurs nouveaux et actifs",
-    "group_platforms_title": "Nouveaux utilisateurs par plateforme",
-    "series_new_users_total": "Total",
-    "series_new_users_web": "Web",
-    "series_new_users_android": "Android",
-    "series_new_users_ios": "iOS",
-    "series_log_entry_users": "Utilisateurs avec Entrée",
-    "series_note_users": "Utilisateurs avec Note"
-  },
-  "ko": {
-    "group_totals_title": "신규 및 활동 사용자",
-    "group_platforms_title": "플랫폼별 신규 사용자",
-    "series_new_users_total": "합계",
-    "series_new_users_web": "웹",
-    "series_new_users_android": "안드로이드",
-    "series_new_users_ios": "iOS",
-    "series_log_entry_users": "기록 작성 사용자",
-    "series_note_users": "노트 작성 사용자"
-  },
-  "pt": {
-    "group_totals_title": "Usuários novos e engajados",
-    "group_platforms_title": "Novos usuários por plataforma",
-    "series_new_users_total": "Total",
-    "series_new_users_web": "Web",
-    "series_new_users_android": "Android",
-    "series_new_users_ios": "iOS",
-    "series_log_entry_users": "Usuários com Registro",
-    "series_note_users": "Usuários com Nota"
-  },
-  "uk": {
-    "group_totals_title": "Нові та залучені користувачі",
-    "group_platforms_title": "Нові користувачі за платформою",
-    "series_new_users_total": "Всього",
-    "series_new_users_web": "Веб",
-    "series_new_users_android": "Android",
-    "series_new_users_ios": "iOS",
-    "series_log_entry_users": "Користувачі із записом",
-    "series_note_users": "Користувачі з нотаткою"
-  }
-}
-</i18n>

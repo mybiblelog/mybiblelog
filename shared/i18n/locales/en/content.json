@@ -1,0 +1,127 @@
+{
+  "aboutSlugPage": {
+    "back": "Go to My Bible Log overview",
+    "breadcrumb_about": "Features & Guides"
+  },
+  "booksOfTheBiblePage": {
+    "h1": "Books of the Bible: All 66 Books Plus the Deuterocanon, with Chapters, Verses & Reading Time",
+    "intro_1": "Christian Bibles share a common core of {books}: {ot} in the Old Testament and {nt} in the New Testament. Together they have {chapters} and {verses}. At an average adult reading speed, reading all 66 takes about {hours}.",
+    "intro_2": "Choose a book below to see its chapters, verse counts, reading time, and a short overview. Or learn {link} at different paces.",
+    "intro_2_link": "how long it takes to read the Bible",
+    "books_count": "{count, plural, one {{n} book} other {{n} books}}",
+    "hours_count": "{count, plural, one {{n} hour} other {{n} hours}}",
+    "testament_heading": "{testament} ({books})",
+    "table": {
+      "book": "Book"
+    },
+    "callout": {
+      "title": "Track every book you read",
+      "description": "My Bible Log is a free Bible reading tracker. Log the chapters you read from any plan, sermon, or small group, and see your progress across all 66 books, plus the deuterocanonical books if your Bible includes them.",
+      "item_1": "Check off chapters in any order",
+      "item_2": "Set a daily goal and see when you will finish",
+      "item_3": "Take notes and organize them with tags",
+      "image_alt": "My Bible Log showing reading progress across every book of the Bible"
+    },
+    "dc_heading": "Deuterocanonical Books ({books})",
+    "dc_intro": "Catholic and Orthodox Bibles also include the deuterocanonical books, placed among the Old Testament books. My Bible Log can track them too: turn them on in your reading settings.",
+    "paper_heading": "Prefer paper?",
+    "paper_text": "Download the free {link} with a checkbox for every chapter of the Bible.",
+    "paper_link": "printable Bible reading tracker",
+    "footnote": "* Reading times are estimates based on word counts from the Berean Standard Bible (public domain), an English translation, at {wpm} words per minute, the average adult silent reading speed for English non-fiction. Deuterocanonical books use word counts from the King James Version 1611 Apocrypha (public domain). Your pace, language, and translation will vary.",
+    "seo": {
+      "title": "Books of the Bible: 66 Books + Deuterocanon, Chapters & Reading Time",
+      "description": "A complete list of the 66 books of the Bible in order, plus the deuterocanonical books of Catholic and Orthodox Bibles, with the number of chapters and verses in each book, estimated reading times, and a short overview of every book."
+    }
+  },
+  "booksOfTheBibleBookPage": {
+    "breadcrumb_label": "Breadcrumb",
+    "h1": "{book}: Chapters, Verses & Reading Time",
+    "meta_line": "{testament} · {section} · Book {n} of 66",
+    "meta_line_dc": "{testament} · {section}",
+    "stat": {
+      "words": "Words*"
+    },
+    "about_heading": "About {book}",
+    "well_known": "Well-known passages:",
+    "how_long_heading": "How long does it take to read {book}?",
+    "how_long_text": "{book} has {chapters} and {verses}. At an average adult reading speed of {wpm} words per minute, reading all of {book} takes about {time}.",
+    "one_sitting": "You can easily read it in one sitting.",
+    "chapters_title": "{count, plural, one {{n} Chapter} other {{n} Chapters}}",
+    "days_count": "{count, plural, one {{n} day} other {{n} days}}",
+    "pace": {
+      "header_1": "If you read…",
+      "header_2": "You'll finish {book} in",
+      "chapters_per_day": "{count, plural, one {{n} chapter a day} other {{n} chapters a day}}",
+      "minutes_per_day": "{n} minutes a day"
+    },
+    "callout": {
+      "title": "Track your reading of {book}",
+      "description": "My Bible Log is a free Bible reading tracker. Check off chapters as you read them, in any order, and watch your progress grow.",
+      "dc_settings": "Deuterocanonical books are optional: turn them on in your reading settings.",
+      "item_1": "See exactly which chapters of {book} you've read",
+      "item_2": "Set a daily goal and get a predicted finish date",
+      "item_3": "Take notes and tag passages as you study",
+      "item_4": "Works with any reading plan — or none at all",
+      "image_alt": "My Bible Log showing reading progress through each chapter of a Bible book"
+    },
+    "chapters_heading": "Chapters of {book}",
+    "chapters_intro": "The number of verses in each chapter of {book}:",
+    "chapter_label": "{book} {n}",
+    "keep_reading": {
+      "heading": "Keep reading",
+      "previous": "Previous book:",
+      "next": "Next book:",
+      "all_books": "All 66 books of the Bible",
+      "how_long_guide": "How long does it take to read the Bible?",
+      "plans_guide": "Bible reading plans compared"
+    },
+    "footnote": "* Word counts are from the Berean Standard Bible (public domain), an English translation. Reading time assumes {wpm} words per minute, the average adult silent reading speed for English non-fiction; your pace, language, and translation will vary. Verse counts follow the versification My Bible Log uses for tracking.",
+    "footnote_dc": "* Word counts are from the King James Version 1611 Apocrypha (public domain), an English translation. Reading time assumes {wpm} words per minute, the average adult silent reading speed for English non-fiction; your pace, language, and translation will vary. Verse counts follow the versification My Bible Log uses for tracking.",
+    "seo": {
+      "title": "{book}: {chapters}, Summary & Reading Time",
+      "description": "How many chapters and verses are in {book}, how long it takes to read, and a short overview of the book. Track your reading of {book} free with My Bible Log."
+    }
+  },
+  "resourcesPrintableBibleReadingTrackerPage": {
+    "meta": {
+      "title": "Printable Bible Reading Tracker",
+      "description": "Free printable Bible reading tracker with checkboxes for each chapter of the Bible. Keep track of your progress as you read through the books of the Bible."
+    },
+    "print": "Print",
+    "site_title": "My Bible Log",
+    "site_description": "Free Bible Reading Tracker",
+    "content": {
+      "this_is": "This is a free printable Bible reading tracker with checkboxes for each chapter of the Bible. Use it to track of your progress as you read through the books of the Bible.",
+      "printer_friendly": "This page is printer-friendly. Click the \"Print\" button above to print this page. Only the actual checklist will be printed.",
+      "download_directly": "You can also download the PDF version directly {link}.",
+      "download_pdf_href": "/downloads/printable-bible-reading-tracker.pdf",
+      "download_pdf_text": "here",
+      "chapters_in_the_bible": "Chapters in the Bible",
+      "there_are_66_books": "There are 66 books in the Bible, and a total of 1,189 chapters. If you read 3.25 chapters each day (or a total of 23 chapters each week), you can read the entire Bible in one year.",
+      "dc_note": "Catholic and Orthodox Bibles also include the {books} deuterocanonical books, with {chapters} more chapters. Check \"Include deuterocanonical books\" above to add them to the tracker.",
+      "track_your_progress_online": "Track Your Progress Online",
+      "if_you_would_like": "If you would like to track your Bible reading from your device, check out the free {appLink} app and website!",
+      "app_href": "/"
+    }
+  },
+  "contentGooglePlayStoreLinkBanner": {
+    "title": "Now Available on Google Play",
+    "get_the_app": "Get the App"
+  },
+  "bookGuides": {
+    "chapters_count": "{count, plural, one {{n} chapter} other {{n} chapters}}",
+    "verses_count": "{count, plural, one {{n} verse} other {{n} verses}}",
+    "callout": {
+      "note": "Completely free. No ads. Sign up with email or Google.",
+      "button": "Start Tracking Free"
+    },
+    "units": {
+      "hour": "hr",
+      "minute": "min"
+    },
+    "reading_time": "Reading time*",
+    "chapters": "Chapters",
+    "verses": "Verses",
+    "books_of_the_bible": "Books of the Bible"
+  }
+}

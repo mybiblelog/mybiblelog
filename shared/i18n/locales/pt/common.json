@@ -1,0 +1,66 @@
+{
+  "app_name": "My Bible Log",
+  "actions": {
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "delete": "Excluir",
+    "edit": "Editar",
+    "done": "Concluído",
+    "dismiss": "Dispensar",
+    "reset": "Reiniciar",
+    "submit": "Enviar",
+    "apply": "Aplicar",
+    "back": "Voltar"
+  },
+  "status": {
+    "loading": "Carregando...",
+    "unable_to_save": "Não foi possível salvar.",
+    "no_results": "Nenhum resultado"
+  },
+  "pagination": {
+    "label": "Paginação",
+    "page": "Página",
+    "prev": "Anterior",
+    "next": "Próximo"
+  },
+  "sort": {
+    "label": "Ordenar",
+    "newest_first": "Mais recentes primeiro",
+    "oldest_first": "Mais antigos primeiro",
+    "alphabetical": "Alfabética"
+  },
+  "nav": {
+    "home": "Início",
+    "today": "Hoje",
+    "calendar": "Calendário",
+    "notes": "Notas",
+    "account": "Conta",
+    "menu": "Menu",
+    "chapter_checklist": "Lista de Capítulos",
+    "bible_books": "Livros da Bíblia"
+  },
+  "form": {
+    "select_an_option": "Selecionar uma Opção",
+    "email": "E-mail",
+    "password": "Senha",
+    "date": "Data"
+  },
+  "insights": {
+    "last_n_days": "Últimos {count} dias",
+    "loading_history": "Carregando seu histórico de leitura…",
+    "books": "Livros"
+  },
+  "log_actions": {
+    "take_note": "Tomar nota",
+    "open_bible": "Ler na Bíblia",
+    "view_notes": "Ver notas",
+    "log_reading": "Adicionar leitura a registro",
+    "add_entry": "Adicionar Entrada"
+  },
+  "view_options": {
+    "title": "Opções de visualização",
+    "filter_by_passage": "Filtrar por passagem",
+    "page_size": "Tamanho da página"
+  }
+}

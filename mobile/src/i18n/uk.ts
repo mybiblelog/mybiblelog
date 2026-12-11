@@ -36,10 +36,6 @@ export const uk = {
   today_reading_suggestions: "Пропозиції для читання",
   today_no_suggestions: "Немає пропозицій",
   today_suggestion_meta: "%{count} нових віршів",
-  reading_suggestion_new_testament: "Прочитайте щось нове в Новому Заповіті",
-  reading_suggestion_old_testament: "Прочитайте щось нове в Старому Заповіті",
-  reading_suggestion_wisdom: "Прочитайте щось нове в книгах Премудрості",
-  reading_suggestion_date_you_read_passage: "%{display_date} ви читали %{passage}",
 
   today_recent_notes: "Останні нотатки",
   today_no_recent_notes: "Немає нотаток",
@@ -297,34 +293,10 @@ export const uk = {
   change_email_new_required: "Введіть свою нову електронну пошту.",
   change_email_password_required: "Введіть свій поточний пароль.",
 
-  // API error messages (mirrors Nuxt `api_error.*`; keyed by error code)
-  api_error_unknown_error: "Виникла невідома помилка",
+  // Client-side API error (no server code). The rest of the api_error_* and
+  // reading_suggestion_* messages come from shared/i18n: see ./sharedMessages.ts.
   api_error_network_error:
     "Не вдалося підключитися до сервера. Перевірте з'єднання та спробуйте ще раз.",
-  api_error_validation_error: "Виникла помилка з вашим запитом",
-  api_error_required: "Поле %{field} обов'язкове",
-  api_error_is_invalid: "Будь ласка, введіть дійсну %{field}",
-  api_error_unique: "Це %{field} вже використовується",
-  api_error_min_length: "Має бути %{minlength} або більше символів",
-  api_error_max_length: "Має бути %{maxlength} або менше символів",
-  api_error_review: "Будь ласка, перегляньте.",
-  api_error_not_found: "Не знайдено",
-  api_error_invalid_login: "Електронна пошта або пароль невірні",
-  api_error_verify_email:
-    "Будь ласка, перевірте %{email}, щоб спочатку підтвердити свою електронну пошту",
-  api_error_new_email_required: "Потрібна нова електронна адреса",
-  api_error_new_email_invalid: "Будь ласка, введіть дійсну електронну адресу",
-  api_error_new_email_unchanged:
-    "Нова електронна пошта не може бути такою ж, як поточна електронна пошта",
-  api_error_email_in_use: "Адреса електронної пошти вже використовується",
-  api_error_password_incorrect: "Пароль невірний",
-  api_error_account_not_found: "Обліковий запис не знайдено",
-  api_error_password_reset_link_expired: "Посилання на скидання пароля застаріло",
-  api_error_too_many_requests: "Занадто багато запитів було відправлено за короткий час",
-  api_error_invalid_request: "Недійсний запит",
-  api_error_email_not_verified: "Email не підтверджений",
-  api_error_verification_code_expired: "Код підтвердження застарів",
-  api_error_passage_conflict: "Посилання на уривок не відповідає діапазону віршів",
 
   upgrade_required_title: "Потрібне оновлення",
   upgrade_required_message: "Для подальшого використання сервісу потрібна новіша версія додатку.",

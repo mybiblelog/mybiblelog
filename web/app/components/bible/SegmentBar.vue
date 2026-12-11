@@ -31,7 +31,7 @@ const props = withDefaults(defineProps<{
   thick: false,
 });
 
-const { locale } = useI18n();
+const { locale } = useTranslation('progress');
 
 const barStyle = computed(() => ({
   height: props.thick ? '1rem' : '0.5rem',

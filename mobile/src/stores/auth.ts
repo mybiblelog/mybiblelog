@@ -11,7 +11,7 @@ import {
 } from "@/src/auth/authStorage";
 import { isApiAnswer, probeStoredToken } from "@/src/auth/tokenValidation";
 import { getApiBaseUrl } from "@/src/api/apiBase";
-import type { ApiErrorPayload } from "@/src/api/apiError";
+import type { ParsedApiErrorPayload } from "@mybiblelog/shared";
 import { fetchWithTimeout } from "@/src/api/fetchWithTimeout";
 import { emailPasswordLogin, googleIdTokenLogin } from "@/src/api/authApi";
 import { signOutGoogle } from "@/src/auth/googleSignIn";
@@ -59,7 +59,7 @@ type AuthStore = {
   loginWithEmailPassword: (
     email: string,
     password: string
-  ) => Promise<{ ok: true } | { ok: false; error: ApiErrorPayload }>;
+  ) => Promise<{ ok: true } | { ok: false; error: ParsedApiErrorPayload }>;
   /**
    * Persists a session from a token + email obtained by the code-based flows
    * (verify email, reset password, change email), which return a native token

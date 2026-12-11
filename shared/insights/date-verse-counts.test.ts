@@ -1,6 +1,6 @@
-import { expect, test } from 'vitest';
+import { describe, expect, test } from 'vitest';
 import Bible from '../bible/index.js';
-import { computeDateVerseCounts } from './date-verse-counts.js';
+import { computeDateVerseCounts, recomputeDateVerseCounts } from './date-verse-counts.js';
 
 test('returns empty counts when no log entries are provided', () => {
   const counts = computeDateVerseCounts([], '2026-06-10', '2026-06-12');
@@ -205,5 +205,31 @@ test('reduces unique count for verses already covered between trackerStartDate a
   expect(counts).toEqual({
     '2026-06-10': { total: 8, unique: 5 },
     '2026-06-11': { total: 0, unique: 0 },
+  });
+});
+
+describe('recomputeDateVerseCounts', () => {
+  const day1 = { id: 1, date: '2026-06-10', startVerseId: Bible.makeVerseId(1, 1, 1), endVerseId: Bible.makeVerseId(1, 1, 5) };
+  const day2 = { id: 2, date: '2026-06-11', startVerseId: Bible.makeVerseId(1, 2, 1), endVerseId: Bible.makeVerseId(1, 2, 3) };
+
+  test('covers the earliest entry through today', () => {
+    expect(recomputeDateVerseCounts([day2, day1], '2026-06-12')).toEqual({
+      '2026-06-10': { total: 5, unique: 5 },
+      '2026-06-11': { total: 3, unique: 3 },
+      '2026-06-12': { total: 0, unique: 0 },
+    });
+  });
+
+  test('is empty with no entries', () => {
+    expect(recomputeDateVerseCounts([], '2026-06-12')).toEqual({});
+  });
+
+  test("drops a deleted entry's count instead of keeping it", () => {
+    expect(recomputeDateVerseCounts([day1], '2026-06-12')['2026-06-11']).toEqual({ total: 0, unique: 0 });
+    expect(recomputeDateVerseCounts([day2], '2026-06-12')).not.toHaveProperty('2026-06-10');
+  });
+
+  test('passes the tracker start date through', () => {
+    expect(recomputeDateVerseCounts([day1, day2], '2026-06-11', '2026-06-11')['2026-06-10']!.unique).toBe(0);
   });
 });

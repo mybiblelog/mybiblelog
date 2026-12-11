@@ -44,7 +44,7 @@ import { useThemeStore } from '~/stores/theme';
 
 const config = useRuntimeConfig();
 const themeStore = useThemeStore();
-const { locale } = useI18n();
+const { locale } = useTranslation('layout');
 
 const hydrated = ref(false);
 onMounted(() => { hydrated.value = true; });

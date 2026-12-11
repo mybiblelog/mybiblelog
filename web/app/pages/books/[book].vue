@@ -11,16 +11,14 @@
 </template>
 
 <script setup lang="ts">
-import { Bible } from '@mybiblelog/shared';
-import { encodePassageNotesQueryToRoute } from '~/helpers/passage-notes-route-query';
-import { encodeLogEntriesQueryToRoute } from '~/helpers/log-entries-route-query';
+import { Bible, encodePassageNotesQueryToRoute, encodeLogEntriesQueryToRoute } from '@mybiblelog/shared';
 import BookReport from '~/components/bible/BookReport.vue';
 import { useLogEntriesStore } from '~/stores/log-entries';
 import { useAppInitStore } from '~/stores/app-init';
 
 definePageMeta({ middleware: ['auth', 'valid-book'] });
 
-const { locale } = useI18n();
+const { locale } = useTranslation('content');
 const localePath = useLocalePath();
 const router = useRouter();
 const route = useRoute();

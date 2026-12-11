@@ -1,14 +1,18 @@
 import { defineStore } from 'pinia';
 import {
   deleteLogEntryRequest,
-  evaluateAchievement,
   fetchLogEntries,
   getBookIndexFromVerseId,
+  hasLogEntriesOn,
   isBibleComplete,
   postLogEntry,
   patchLogEntry,
+  runLogEntryMutationEffects,
+  selectCurrentLogEntries,
+  upsertById,
   type CreateLogEntryInput,
   type LogEntry,
+  type LogEntryMutationEffects,
   type UpdateLogEntryInput,
 } from '@mybiblelog/shared';
 import { useAchievementsStore } from '~/stores/achievements';
@@ -27,21 +31,18 @@ const refreshReadingSuggestions = async (): Promise<void> => {
   useReadingSuggestionsStore().refreshReadingSuggestions();
 };
 
-const applyAchievement = (
-  bookIndex: number,
-  before: LogEntry[],
-  after: LogEntry[],
-): void => {
-  const achievement = evaluateAchievement(bookIndex, before, after, {
-    includeDeuterocanonical: useUserSettingsStore().settings.includeDeuterocanonical,
-  });
-  if (achievement?.type === 'bible') {
-    useAchievementsStore().showBibleCompleteAchievement();
-  }
-  else if (achievement?.type === 'book') {
-    useAchievementsStore().showBookCompleteAchievement(achievement.bookIndex);
-  }
-};
+const mutationEffects = (options: { recomputeCounts: boolean }): LogEntryMutationEffects => ({
+  onAchievement: (achievement) => {
+    if (achievement.type === 'bible') {
+      useAchievementsStore().showBibleCompleteAchievement();
+    }
+    else {
+      useAchievementsStore().showBookCompleteAchievement(achievement.bookIndex);
+    }
+  },
+  refreshSuggestions: refreshReadingSuggestions,
+  recomputeCounts: options.recomputeCounts ? refreshDateVerseCounts : undefined,
+});
 
 export const useLogEntriesStore = defineStore('log-entries', {
   state: () => ({
@@ -50,11 +51,7 @@ export const useLogEntriesStore = defineStore('log-entries', {
   }),
   getters: {
     currentLogEntries(state): LogEntry[] {
-      const lookBackDate = useUserSettingsStore().settings.lookBackDate;
-      if (!lookBackDate) {
-        return state.logEntries;
-      }
-      return state.logEntries.filter(logEntry => logEntry.date >= lookBackDate);
+      return selectCurrentLogEntries(state.logEntries, useUserSettingsStore().settings.lookBackDate);
     },
     isBibleComplete(): boolean {
       return isBibleComplete(this.currentLogEntries, {
@@ -62,8 +59,7 @@ export const useLogEntriesStore = defineStore('log-entries', {
       });
     },
     hasLogEntriesForToday(state): boolean {
-      const today = dayjs().format('YYYY-MM-DD');
-      return state.logEntries.some(entry => entry.date === today);
+      return hasLogEntriesOn(state.logEntries, dayjs().format('YYYY-MM-DD'));
     },
   },
   actions: {
@@ -79,14 +75,15 @@ export const useLogEntriesStore = defineStore('log-entries', {
       const http = useHttp();
       const before = this.currentLogEntries;
       const bookIndex = getBookIndexFromVerseId(input.startVerseId);
+      const { includeDeuterocanonical } = useUserSettingsStore().settings;
 
       const created = await postLogEntry(http, input);
-      this.logEntries.push(created);
+      this.logEntries = [...this.logEntries, created];
 
-      applyAchievement(bookIndex, before, this.currentLogEntries);
-
-      await refreshReadingSuggestions();
-      refreshDateVerseCounts();
+      await runLogEntryMutationEffects(
+        { bookIndex, before, after: this.currentLogEntries, includeDeuterocanonical },
+        mutationEffects({ recomputeCounts: true }),
+      );
 
       return created;
     },
@@ -95,21 +92,16 @@ export const useLogEntriesStore = defineStore('log-entries', {
       const http = useHttp();
       const before = this.currentLogEntries;
       const bookIndex = getBookIndexFromVerseId(input.startVerseId);
+      const { includeDeuterocanonical } = useUserSettingsStore().settings;
 
       const updated = await patchLogEntry(http, input);
 
-      const existing = this.logEntries.find(le => le.id === updated.id);
-      if (existing) {
-        Object.assign(existing, updated);
-      }
-      else {
-        this.logEntries.push(updated);
-      }
+      this.logEntries = upsertById(this.logEntries, updated);
 
-      applyAchievement(bookIndex, before, this.currentLogEntries);
-
-      await refreshReadingSuggestions();
-      refreshDateVerseCounts();
+      await runLogEntryMutationEffects(
+        { bookIndex, before, after: this.currentLogEntries, includeDeuterocanonical },
+        mutationEffects({ recomputeCounts: true }),
+      );
 
       return updated;
     },
@@ -124,12 +116,18 @@ export const useLogEntriesStore = defineStore('log-entries', {
         return false;
       }
 
+      const before = this.currentLogEntries;
       this.logEntries = this.logEntries.filter(le => le.id !== logEntryId);
 
-      await refreshReadingSuggestions();
-      if (date) {
-        refreshDateVerseCounts();
-      }
+      // Deletes can't complete a book, so no bookIndex: nothing to celebrate.
+      await runLogEntryMutationEffects(
+        {
+          before,
+          after: this.currentLogEntries,
+          includeDeuterocanonical: useUserSettingsStore().settings.includeDeuterocanonical,
+        },
+        mutationEffects({ recomputeCounts: Boolean(date) }),
+      );
 
       return true;
     },

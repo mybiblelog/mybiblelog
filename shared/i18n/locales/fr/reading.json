@@ -1,0 +1,8 @@
+{
+  "reading_suggestion": {
+    "new_testament": "Lisez quelque chose de nouveau dans le Nouveau Testament",
+    "old_testament": "Lisez quelque chose de nouveau dans l'Ancien Testament",
+    "wisdom": "Lisez quelque chose de nouveau dans les livres de Sagesse",
+    "date_you_read_passage": "{display_date} vous avez lu {passage}"
+  }
+}

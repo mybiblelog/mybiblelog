@@ -1,0 +1,50 @@
+{
+  "appDialog": {
+    "ok": "OK",
+    "confirm": "Confirmar"
+  },
+  "siteNav": {
+    "insights": "Estatísticas",
+    "about": "Sobre",
+    "settings": "Configurações",
+    "admin": "Administrador",
+    "users": "Usuários",
+    "feedback": "Feedback",
+    "engagement": "Engajamento",
+    "log_out": "Sair"
+  },
+  "languageSwitcher": {
+    "choose_language": "Escolha o Idioma"
+  },
+  "themeSwitcher": {
+    "theme": "Tema",
+    "choose_theme": "Escolher tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema"
+  },
+  "pageFooter": {
+    "faq": "FAQ",
+    "guides": "Recursos e guias",
+    "contribute": "Contribuir",
+    "android_app": "App para Android",
+    "code_on_github": "Código em GitHub",
+    "privacy_policy": "Política de privacidade",
+    "terms_and_conditions": "Termos e condições"
+  },
+  "actionMenu": {
+    "open_menu": "Abrir menu"
+  },
+  "pwaPrompt": {
+    "new_version": "Uma nova versão está disponível.",
+    "reload": "Recarregar",
+    "offline_ready": "O aplicativo está pronto para funcionar offline.",
+    "install_prompt": "Instale o My Bible Log no seu dispositivo.",
+    "install": "Instalar"
+  },
+  "resendVerificationEmail": {
+    "resend_verification_email": "Reenviar e-mail de verificação",
+    "verification_email_sent": "E-mail de verificação enviado.",
+    "verification_email_failed": "Não foi possível reenviar o e-mail de verificação. Tente novamente mais tarde."
+  }
+}

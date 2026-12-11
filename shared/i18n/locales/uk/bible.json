@@ -1,0 +1,40 @@
+{
+  "old_testament": "Старий Заповіт",
+  "new_testament": "Новий Заповіт",
+  "include_deuterocanonical": "Включити второканонічні книги",
+  "passageSelector": {
+    "select_chapters": "Виберіть розділ(и)",
+    "select_end_chapter": "Виберіть кінцевий розділ",
+    "select_verses": "Виберіть вірш(і)",
+    "select_start_verse": "Виберіть початковий вірш",
+    "select_end_verse": "Виберіть кінцевий вірш",
+    "select_chapters_note": "Виберіть перший і останній розділ у пасажі, або для одного розділу виберіть його двічі.",
+    "select_verses_note": "Виберіть перший і останній вірш у розділі, або для одного вірша виберіть його двічі."
+  },
+  "verseInput": {
+    "example_prefix": "напр.",
+    "invalid_single": "Введіть один вірш, наприклад “{example}”.",
+    "invalid_multi": "Некоректне посилання. Спробуйте “{example1}” або “{example2}”.",
+    "select_chapter": "Виберіть розділ",
+    "select_verse": "Виберіть вірш",
+    "pick": "Вибрати",
+    "aria_clear": "Очистити",
+    "aria_pick": "Вибрати вірш"
+  },
+  "old_testament_short": "СЗ",
+  "new_testament_short": "НЗ",
+  "select_book": "Виберіть книгу",
+  "common_books": "66 спільних книг",
+  "book_groups": {
+    "deuterocanonical": "Девтероканонічні книги",
+    "general_letters": "Соборні послання",
+    "gospels": "Євангелії",
+    "history": "Історичні книги",
+    "law": "Закон",
+    "letters_of_paul": "Послання Павла",
+    "major_prophets": "Великі пророки",
+    "minor_prophets": "Малі пророки",
+    "poetry_wisdom": "Поезія та мудрість",
+    "prophecy": "Пророцтво"
+  }
+}

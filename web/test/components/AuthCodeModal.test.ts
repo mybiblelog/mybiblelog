@@ -5,7 +5,7 @@ import { mount, flushPromises } from '@vue/test-utils';
 import { setActivePinia, createPinia } from 'pinia';
 import AuthCodeModal from '~/components/popups/AuthCodeModal.vue';
 import { useAuthCodeStore } from '~/stores/auth-code';
-import { UnknownApiError } from '~/helpers/api-error';
+import { UnknownApiError } from '@mybiblelog/shared';
 
 // The verify-email flow drives the modal through the code-entry step and, on a
 // full code, auto-submits. That path has no e2e coverage (the e2e web server

@@ -1,0 +1,93 @@
+{
+  "notesPage": {
+    "tags": "태그",
+    "new": "새 노트",
+    "query_manager": {
+      "open": "검색 · 필터 · 정렬"
+    },
+    "query_summary": {
+      "none": {
+        "notes": "노트 없음",
+        "results": "결과 없음"
+      },
+      "showing_all": {
+        "notes": "노트 {total}개 표시",
+        "results": "결과 {total}개 표시"
+      },
+      "showing_range": {
+        "notes": "전체 {total}개 중 {first}–{last}",
+        "results": "전체 {total}개 중 {first}–{last}"
+      }
+    }
+  },
+  "tagsPage": {
+    "note_tags": "노트 태그",
+    "new": "추가",
+    "no_tags": "태그 없음",
+    "search_placeholder": "태그 검색",
+    "no_matching_tags": "일치하는 태그 없음",
+    "sort_az": "가나다순",
+    "sort_most_notes": "노트 많은 순",
+    "sort_fewest_notes": "노트 적은 순",
+    "sort_color": "색상",
+    "notes_count": "노트: {count}",
+    "confirm_delete_tag": "삭제?",
+    "cannot_delete_tag_in_use": "사용 중입니다.",
+    "tag_not_deleted": "삭제 불가."
+  },
+  "passageNotesQueryManager": {
+    "search_text": "검색어",
+    "search_placeholder": "텍스트 입력…",
+    "tag_filters": "태그 필터",
+    "tag_select": {
+      "choose": "태그 선택…",
+      "clear": "태그 지우기"
+    },
+    "tag_only_untagged": "태그 없는 노트만",
+    "tag_match": "일치 옵션",
+    "tag_match_any": "하나라도 일치",
+    "tag_match_all": "모두 일치",
+    "tag_match_exact": "정확히 일치",
+    "passage_match": "일치 옵션",
+    "passage_match_inclusive": "포함",
+    "passage_match_exclusive": "제외",
+    "passage_match_inclusive_description": "필터 구절과 한 절이라도 겹치는 노트를 찾습니다.",
+    "passage_match_exclusive_description": "필터 구절 범위 내 노트를 찾습니다.",
+    "sort_passage_order": "본문 순서"
+  },
+  "passageNoteEditorModal": {
+    "edit_note": "노트 편집",
+    "passages": "구절",
+    "add_passage": "구절 추가",
+    "remove": "삭제",
+    "no_passages": "아직 추가된 구절이 없습니다",
+    "content": "내용",
+    "characters": "자",
+    "tags": "태그",
+    "manage_tags": "태그 선택",
+    "no_tags_selected": "선택된 태그 없음",
+    "loading": "불러오는 중",
+    "could_not_save": "노트를 저장할 수 없습니다.",
+    "are_you_sure": "해당 구절을 삭제할까요?"
+  },
+  "passageNoteManageTagsModal": {
+    "manage_tags": "태그 선택",
+    "new": "태그 생성"
+  },
+  "passageNoteTagEditorModal": {
+    "label": "태그 이름",
+    "color": "색상",
+    "description": "설명",
+    "edit_tag": "편집",
+    "add_tag": "추가",
+    "unknown_error": "오류."
+  },
+  "passageNoteTagSelector": {
+    "create_a_tag_to_select_it_here": "태그를 만든 뒤 여기서 선택할 수 있습니다."
+  },
+  "delete_note": {
+    "confirm": "이 노트를 삭제할까요?",
+    "failed": "노트를 삭제할 수 없습니다."
+  },
+  "new_note": "새 노트"
+}

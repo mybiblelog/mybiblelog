@@ -144,3 +144,21 @@ export const computeDateVerseCounts = (
 
   return result;
 };
+
+/**
+ * The complete per-date verse-count map for a user's log, from their earliest
+ * entry through `today`. Callers should replace their previous map with the
+ * result, not merge over it: a merge keeps stale counts for dates whose entries
+ * were deleted or fell outside a tracker reset. No entries gives `{}`.
+ */
+export const recomputeDateVerseCounts = (
+  logEntries: ReadonlyArray<Readonly<DateVerseCountLogEntry>>,
+  today: string,
+  trackerStartDate?: string,
+): DateVerseCountsMap => {
+  let startDate: string | undefined;
+  for (const entry of logEntries) {
+    if (startDate === undefined || entry.date < startDate) { startDate = entry.date; }
+  }
+  return startDate ? computeDateVerseCounts(logEntries, startDate, today, trackerStartDate) : {};
+};

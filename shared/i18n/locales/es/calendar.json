@@ -1,0 +1,10 @@
+{
+  "calendarPage": {
+    "verse": "{count, plural, one {versículo} other {versículos}}",
+    "no_entries": "No hay entradas",
+    "tracker_start_date_message": "Esta es tu Fecha de Inicio del Rastreador. Las entradas anteriores a esta fecha no se cuentan en tu progreso."
+  },
+  "calendarDateSelector": {
+    "today": "Hoy"
+  }
+}

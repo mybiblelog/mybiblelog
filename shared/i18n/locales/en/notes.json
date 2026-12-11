@@ -1,0 +1,93 @@
+{
+  "notesPage": {
+    "tags": "Tags",
+    "new": "New",
+    "query_manager": {
+      "open": "Search · Filter · Sort"
+    },
+    "query_summary": {
+      "none": {
+        "notes": "No notes",
+        "results": "No results"
+      },
+      "showing_all": {
+        "notes": "{count, plural, one {Showing {total} note} other {Showing {total} notes}}",
+        "results": "{count, plural, one {Showing {total} result} other {Showing {total} results}}"
+      },
+      "showing_range": {
+        "notes": "{count, plural, one {Showing {first}–{last} of {total} total note} other {Showing {first}–{last} of {total} total notes}}",
+        "results": "{count, plural, one {Showing {first}–{last} of {total} total result} other {Showing {first}–{last} of {total} total results}}"
+      }
+    }
+  },
+  "tagsPage": {
+    "note_tags": "Note Tags",
+    "new": "New",
+    "no_tags": "No Tags",
+    "search_placeholder": "Search tags",
+    "no_matching_tags": "No matching tags",
+    "sort_az": "A-Z",
+    "sort_most_notes": "Most Notes",
+    "sort_fewest_notes": "Fewest Notes",
+    "sort_color": "Color",
+    "notes_count": "Notes: {count}",
+    "confirm_delete_tag": "Are you sure you want to delete this tag?",
+    "cannot_delete_tag_in_use": "Cannot delete a tag that is still being used by notes.",
+    "tag_not_deleted": "The tag could not be deleted."
+  },
+  "passageNotesQueryManager": {
+    "search_text": "Search Text",
+    "search_placeholder": "Enter text…",
+    "tag_filters": "Filter by Tags",
+    "tag_select": {
+      "choose": "Choose tags…",
+      "clear": "Clear tags"
+    },
+    "tag_only_untagged": "Only untagged notes",
+    "tag_match": "Match",
+    "tag_match_any": "Any",
+    "tag_match_all": "All",
+    "tag_match_exact": "Exact",
+    "passage_match": "Match",
+    "passage_match_inclusive": "Inclusive",
+    "passage_match_exclusive": "Exclusive",
+    "passage_match_inclusive_description": "Matches a note if any of its verses overlap your filter passage.",
+    "passage_match_exclusive_description": "Matches a note if any of its verses are within your filter passage.",
+    "sort_passage_order": "Passage Order"
+  },
+  "passageNoteEditorModal": {
+    "edit_note": "Edit Note",
+    "passages": "Passages",
+    "add_passage": "Add Passage",
+    "remove": "Remove",
+    "no_passages": "No passages added yet",
+    "content": "Content",
+    "characters": "characters",
+    "tags": "Tags",
+    "manage_tags": "Choose Tags",
+    "no_tags_selected": "No tags selected",
+    "loading": "Loading",
+    "could_not_save": "The note could not be saved.",
+    "are_you_sure": "Are you sure you want to remove this passage?"
+  },
+  "passageNoteManageTagsModal": {
+    "manage_tags": "Choose Tags",
+    "new": "Create Tag"
+  },
+  "passageNoteTagEditorModal": {
+    "label": "Label",
+    "color": "Color",
+    "description": "Description",
+    "edit_tag": "Edit Tag",
+    "add_tag": "Add Tag",
+    "unknown_error": "An unknown error occurred."
+  },
+  "passageNoteTagSelector": {
+    "create_a_tag_to_select_it_here": "Create a tag to select it here."
+  },
+  "delete_note": {
+    "confirm": "Are you sure you want to delete this note?",
+    "failed": "The note could not be deleted."
+  },
+  "new_note": "New Note"
+}

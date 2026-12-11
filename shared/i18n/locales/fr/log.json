@@ -1,0 +1,62 @@
+{
+  "logPage": {
+    "log": "Journal de lecture",
+    "add_entry": "Ajouter",
+    "query_manager": {
+      "open": "Rechercher | Filtrer | Trier",
+      "reset_button": "Réinitialiser les options d'affichage"
+    },
+    "query_summary": {
+      "none": {
+        "entries": "Aucune entrée",
+        "results": "Aucun résultat"
+      },
+      "showing_all": {
+        "entries": "{count, plural, one {Affichage de {total} entrée} other {Affichage de {total} entrées}}",
+        "results": "{count, plural, one {Affichage de {total} résultat} other {Affichage de {total} résultats}}"
+      },
+      "showing_range": {
+        "entries": "{count, plural, one {{first}–{last} sur {total} entrée} other {{first}–{last} sur {total} entrées}}",
+        "results": "{count, plural, one {{first}–{last} sur {total} résultat} other {{first}–{last} sur {total} résultats}}"
+      }
+    }
+  },
+  "logEntry": {
+    "verse": "{count, plural, one {verset} other {versets}}",
+    "all": "tout",
+    "new": "nouveau"
+  },
+  "logEntriesQueryManager": {
+    "reset_confirm": "Êtes-vous sûr de vouloir réinitialiser la recherche / les filtres / le tri ?",
+    "first_date": "Première date",
+    "last_date": "Dernière date",
+    "page_size_option": "{n}+"
+  },
+  "logEntryEditorForm": {
+    "preview_passage": "Aperçu du passage",
+    "book": "Livre",
+    "choose_book": "Livre",
+    "start_chapter": "Chapitre de départ",
+    "choose_start_chapter": "Chapitre de départ",
+    "start_verse": "Verset de départ",
+    "choose_start_verse": "Verset de départ",
+    "end_chapter": "Chapitre de fin",
+    "choose_end_chapter": "Chapitre de fin",
+    "end_verse": "Verset de fin",
+    "choose_end_verse": "Verset de fin",
+    "could_not_save": "L'entrée n'a pas pu être enregistrée."
+  },
+  "logEntryEditorModal": {
+    "edit_entry": "Modifier l'entrée",
+    "add": "Ajouter",
+    "messaging": {
+      "are_you_sure_close_editor": "Êtes-vous sûr de vouloir fermer l'éditeur? Toutes les modifications non enregistrées seront perdues.",
+      "entry_before_tracker_start_date": "Cette entrée est antérieure à votre Date de Début du Suivi et ne sera pas comptée dans votre progression de lecture."
+    }
+  },
+  "logEntryActions": {
+    "continue_reading": "Continuer la lecture",
+    "confirm_delete": "Êtes-vous sûr de vouloir supprimer cette entrée ?",
+    "delete_failed": "L'entrée du journal n'a pas pu être supprimée."
+  }
+}

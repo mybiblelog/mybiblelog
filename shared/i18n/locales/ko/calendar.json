@@ -1,0 +1,10 @@
+{
+  "calendarPage": {
+    "verse": "절",
+    "no_entries": "항목 없음",
+    "tracker_start_date_message": "이 날짜는 추적기 시작일입니다. 이 날짜 이전의 기록은 진도에 포함되지 않습니다."
+  },
+  "calendarDateSelector": {
+    "today": "오늘"
+  }
+}

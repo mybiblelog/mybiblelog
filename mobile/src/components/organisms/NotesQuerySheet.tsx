@@ -1,6 +1,8 @@
 import {
   Bible,
   defaultPassageNotesSort,
+  passageRangeFromFilter,
+  selectTagsByIds,
   type PassageNotesQuery,
   type PassageNotesSortDirection,
   type PassageNotesSortOn,
@@ -72,9 +74,7 @@ const fromSortToken = (token: SortToken): Pick<QueryDraft, "sortOn" | "sortDirec
  * stomped (web `PassageNotesQueryManager`).
  */
 function withSortForPassageChange(draft: QueryDraft, hadPassageFilter: boolean): QueryDraft {
-  const hasPassageFilter = Boolean(
-    draft.filterPassageStartVerseId && draft.filterPassageEndVerseId
-  );
+  const hasPassageFilter = passageRangeFromFilter(draft) !== null;
   if (hasPassageFilter === hadPassageFilter) return draft;
   const previousDefault = defaultPassageNotesSort(hadPassageFilter);
   if (
@@ -112,14 +112,11 @@ export function NotesQuerySheet({ visible, appliedQuery, onApply, onClose }: Pro
 
   const isDirty = JSON.stringify(draft) !== JSON.stringify(toDraft(appliedQuery));
 
-  const hasPassageFilter = Boolean(
-    draft.filterPassageStartVerseId && draft.filterPassageEndVerseId
-  );
+  const passageRange = passageRangeFromFilter(draft);
+  const hasPassageFilter = passageRange !== null;
   const untaggedOnly = draft.filterTagMatching === "exact" && draft.filterTags.length === 0;
 
-  const selectedTags = draft.filterTags
-    .map((id) => tags.find((tag) => tag.id === id))
-    .filter((tag): tag is NonNullable<typeof tag> => tag !== undefined);
+  const selectedTags = selectTagsByIds(draft.filterTags, tags);
 
   function handleApply() {
     onApply(draft);
@@ -314,14 +311,7 @@ export function NotesQuerySheet({ visible, appliedQuery, onApply, onClose }: Pro
       <PassageRangeSheet
         visible={choosingPassage}
         title={t("query_passage")}
-        initialRange={
-          hasPassageFilter
-            ? {
-                startVerseId: draft.filterPassageStartVerseId,
-                endVerseId: draft.filterPassageEndVerseId,
-              }
-            : null
-        }
+        initialRange={passageRange}
         onSubmit={(range) =>
           setDraft((prev) =>
             withSortForPassageChange(
@@ -330,7 +320,7 @@ export function NotesQuerySheet({ visible, appliedQuery, onApply, onClose }: Pro
                 filterPassageStartVerseId: range.startVerseId,
                 filterPassageEndVerseId: range.endVerseId,
               },
-              Boolean(prev.filterPassageStartVerseId && prev.filterPassageEndVerseId)
+              passageRangeFromFilter(prev) !== null
             )
           )
         }

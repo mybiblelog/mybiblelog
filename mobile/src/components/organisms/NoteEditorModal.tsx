@@ -1,5 +1,6 @@
 import {
   Bible,
+  selectTagsByIds,
   type NotePassage,
   type PassageNote,
   type PassageNoteInput,
@@ -129,9 +130,7 @@ export function NoteEditorModal({
     }));
   }
 
-  const selectedTags = draft.tags
-    .map((id) => tags.find((tag) => tag.id === id))
-    .filter((tag): tag is NonNullable<typeof tag> => tag !== undefined);
+  const selectedTags = selectTagsByIds(draft.tags, tags);
 
   const editingRange =
     typeof editingPassage === "number" ? (draft.passages[editingPassage] ?? null) : null;

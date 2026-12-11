@@ -1,0 +1,66 @@
+{
+  "app_name": "My Bible Log",
+  "actions": {
+    "save": "저장",
+    "cancel": "취소",
+    "close": "닫기",
+    "delete": "삭제",
+    "edit": "편집",
+    "done": "완료",
+    "dismiss": "닫기",
+    "reset": "초기화",
+    "submit": "제출",
+    "apply": "적용",
+    "back": "뒤로"
+  },
+  "status": {
+    "loading": "불러오는 중…",
+    "unable_to_save": "저장할 수 없습니다.",
+    "no_results": "결과 없음"
+  },
+  "pagination": {
+    "label": "페이지 이동",
+    "page": "페이지",
+    "prev": "이전",
+    "next": "다음"
+  },
+  "sort": {
+    "label": "정렬",
+    "newest_first": "최신순",
+    "oldest_first": "오래된순",
+    "alphabetical": "가나다순"
+  },
+  "nav": {
+    "home": "홈",
+    "today": "오늘의 성경",
+    "calendar": "달력",
+    "notes": "노트",
+    "account": "계정",
+    "menu": "메뉴",
+    "chapter_checklist": "장별 체크",
+    "bible_books": "성경 일람"
+  },
+  "form": {
+    "select_an_option": "옵션 선택",
+    "email": "이메일",
+    "password": "비밀번호",
+    "date": "날짜"
+  },
+  "insights": {
+    "last_n_days": "최근 {count}일",
+    "loading_history": "읽기 기록을 불러오는 중…",
+    "books": "책"
+  },
+  "log_actions": {
+    "take_note": "노트 작성",
+    "open_bible": "성경 열기",
+    "view_notes": "노트 보기",
+    "log_reading": "기록 추가",
+    "add_entry": "기록 추가"
+  },
+  "view_options": {
+    "title": "보기 옵션",
+    "filter_by_passage": "범위 필터",
+    "page_size": "페이지 크기"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "daily_reminder": {
+    "subject": "My Bible Log 알림 ({{subjectDate}} 기준)",
+    "my_bible_log": "My Bible Log",
+    "this_is_your_reminder": "My Bible Log에서 보내드리는 매일 알림 메일입니다.",
+    "you_can_update_preferences": "알림 설정은 <a href=\"{{settingsLink}}\">이곳</a>에서 변경할 수 있습니다.",
+    "open_my_bible_log": "My Bible Log 열기",
+    "most_recent_log_entries": "최근 읽기 기록",
+    "no_log_entries_found": "기록이 없습니다. 읽기 시작해 보세요!",
+    "date": "일자",
+    "passage": "구절",
+    "unsubscribe": "수신 거부"
+  },
+  "email_update": {
+    "subject": "{{code}} — My Bible Log 확인 코드",
+    "email_update_requested": "<strong>{{currentEmail}}</strong> 이메일 주소로 등록된 My Bible Log 계정에서 <strong>{{newEmail}}</strong>(으)로 이메일 주소 변경이 요청되었습니다.",
+    "code_intro": "확인 코드는 다음과 같습니다:",
+    "click_to_confirm": "위의 코드를 입력하거나 <a href=\"{{link}}\">이 매직 링크</a>를 클릭하여 <strong>{{newEmail}}</strong>을(를) 이 계정의 새 이메일로 확인하세요.",
+    "if_you_did_not_request": "My Bible Log에 등록된 이메일 주소 변경을 요청하지 않았다면 이 메일은 무시하셔도 됩니다."
+  },
+  "email_verification": {
+    "subject": "{{code}} — My Bible Log 인증 코드",
+    "code_intro": "인증 코드는 다음과 같습니다:",
+    "click_to_verify": "위의 코드를 입력하거나 <a href=\"{{link}}\">이 매직 링크</a>를 클릭하여 이메일을 인증하세요."
+  },
+  "password_reset": {
+    "subject": "{{code}} — My Bible Log 비밀번호 재설정 코드",
+    "code_intro": "비밀번호 재설정 코드는 다음과 같습니다:",
+    "click_to_reset": "위의 코드를 입력하거나 <a href=\"{{link}}\">이 매직 링크</a>를 클릭하여 비밀번호를 재설정하세요."
+  },
+  "existing_account": {
+    "subject": "이미 계정이 있습니다",
+    "body": "누군가 이 이메일 주소로 My Bible Log 계정을 만들려고 했지만, 이미 계정이 있습니다. 본인이 시도한 것이라면 <a href=\"{{link}}\">여기에서 로그인</a>하세요. 비밀번호를 잊으셨다면 해당 페이지에서 재설정할 수 있습니다. 본인이 아니라면 이 메일은 무시하셔도 됩니다."
+  }
+}

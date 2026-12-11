@@ -1,16 +1,20 @@
-import type { ApiErrorDetail } from '~/helpers/api-error';
+import { apiErrorKey, translateApiError, type ApiErrorDetail } from '@mybiblelog/shared';
+import { createTranslator, type I18nLike } from '~/helpers/translator';
 
 export type TranslateApiError = string | ApiErrorDetail;
 export type Terr = (error: TranslateApiError, componentProperties?: Record<string, unknown>) => string;
 
+/**
+ * `$terr`: Nuxt binding for the framework-free `translateApiError`. An
+ * unknown code renders the generic unknown-error message, not a raw key.
+ */
 export default defineNuxtPlugin((nuxtApp) => {
-  type I18nLike = { t: (key: string, params?: Record<string, unknown>) => string };
+  const translator = createTranslator(nuxtApp.$i18n as unknown as I18nLike);
 
   const $terr: Terr = (error, componentProperties = {}) => {
     if (typeof error === 'string') { return error; }
-    const { field, code, properties: errorProperties } = error;
-    const i18n = nuxtApp.$i18n as I18nLike;
-    return i18n.t(`api_error.${code}`, { field, ...(errorProperties ?? {}), ...componentProperties });
+    return translateApiError(error, translator, componentProperties)
+      ?? translator.t(apiErrorKey('unknown_error'));
   };
 
   return { provide: { terr: $terr } };

@@ -7,11 +7,11 @@ jest.mock("expo-router", () => ({
 }));
 
 import dayjs from "dayjs";
-import { Bible, computeBibleProgress } from "@mybiblelog/shared";
+import { Bible, computeBibleProgress, DEFAULT_BOOK_LIST_PREFS } from "@mybiblelog/shared";
 import { act, fireEvent, renderWithProviders, waitFor } from "@/src/test-utils/renderWithProviders";
 import { useBibleProgressStore } from "@/src/stores/bibleProgress";
 import { logEntryActions, useLogEntriesStore } from "@/src/stores/logEntries";
-import { DEFAULT_BOOK_LIST_PREFS, useBookListPrefsStore } from "@/src/stores/bookListPrefs";
+import { useBookListPrefsStore } from "@/src/stores/bookListPrefs";
 import type { StoredLogEntry } from "@/src/storage/logEntries";
 import Checklist from "@/app/(tabs)/checklist";
 

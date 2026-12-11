@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 import { fetchAuthUser, login, logout, type AuthUser } from '@mybiblelog/shared';
 import { sessionStore } from '~/helpers/app-storage';
+import { getActiveLocale } from '~/helpers/translator';
 import { useAppInitStore } from '~/stores/app-init';
 
 // Must match the `cacheName` in nuxt.config.ts's workbox runtimeCaching.
@@ -77,9 +78,7 @@ export const useAuthStore = defineStore('auth', {
         // previous user's cached API responses would otherwise remain
         // readable (and offline-servable) on a shared device after logout.
         await purgePwaRuntimeCache();
-        const nuxtApp = useNuxtApp();
-        const i18n = nuxtApp.$i18n as { locale: { value: string } } | undefined;
-        const locale = i18n?.locale?.value ?? 'en';
+        const locale = getActiveLocale();
         const loginPath = locale === DEFAULT_LOCALE ? '/login' : `/${locale}/login`;
         window.location.href = reason ? `${loginPath}?reason=${reason}` : loginPath;
       }

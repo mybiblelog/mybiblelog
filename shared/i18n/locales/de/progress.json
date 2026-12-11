@@ -1,0 +1,79 @@
+{
+  "progressPage": {
+    "progress": "Fortschritt",
+    "your_reading_settings": {
+      "title": "Ihre Leseinstellungen",
+      "description": "Diese Einstellungen werden verwendet, um Ihren Fortschritt zu berechnen und anzuzeigen.",
+      "update_settings": "Einstellungen aktualisieren",
+      "tracker_start_date": "Tracker-Startdatum",
+      "start_date": "Startdatum",
+      "daily_verse_count_goal": "Tägliche Verszahl-Ziel"
+    },
+    "your_progress_so_far": {
+      "title": "Ihr Fortschritt bis jetzt",
+      "total_bible_verses": "Gesamte Bibelverszahl",
+      "verses_read": "Gelesene Verszahl",
+      "verses_remaining": "Verbleibende Verszahl",
+      "percent_complete": "Fortschritt in Prozent"
+    },
+    "your_outlook": {
+      "historical": {
+        "title": "Ihre historische Perspektive",
+        "description": "Basierend auf Ihren Lesegewohnheiten seit Ihrem {startDate}, wie lange wird es dauern, bis Sie die Bibel lesen?"
+      },
+      "30_day": {
+        "title": "Ihre 30-Tage-Perspektive",
+        "description": "Basierend auf Ihren Lesegewohnheiten der letzten 30 Tage, wie lange wird es dauern, bis Sie die Bibel lesen?"
+      },
+      "7_day": {
+        "title": "Ihre 7-Tage-Perspektive",
+        "description": "Basierend auf Ihren Lesegewohnheiten der letzten 7 Tage, wie lange wird es dauern, bis Sie die Bibel lesen?"
+      },
+      "today": {
+        "title": "Ihre heutige Perspektive",
+        "description": "Basierend auf Ihrer heutigen Lesegewohnheit, wie lange wird es dauern, bis Sie die Bibel lesen?"
+      },
+      "days_since_start_date": "Tage seit {startDate}",
+      "verses_read": "Gelesene Verszahl",
+      "average_daily_verses_read": "Durchschnittliche tägliche Verszahl",
+      "days_to_finish_at_this_rate": "Tage bis zum Erreichen dieses Rhythmus",
+      "date_to_finish_at_this_rate": "Datum bis zum Erreichen dieses Rhythmus"
+    },
+    "set_a_goal": {
+      "title": "Ziel setzen",
+      "description": "Wählen Sie ein Zieldatum, um die Bibel zu lesen, und arbeiten Sie rückwärts, um zu sehen, wie viele Verszahl Sie jeden Tag lesen müssen.",
+      "goal_finish_date": "Ziel-Enddatum",
+      "goal_finish_date_error": "Das Zieldatum muss in der Zukunft liegen.",
+      "days_to_finish_by_goal": "Tage bis zum Erreichen des Ziels",
+      "verses_required_each_day": "Verszahl pro Tag"
+    },
+    "never": "Nie"
+  },
+  "checklistPage": {
+    "reading_log": "Lesejournal",
+    "logged_before_today": "Dieses Kapitel wurde vor heute protokolliert. Sie können frühere Protokolleinträge auf der Kalenderseite bearbeiten.",
+    "logged_in_longer_passage": "Dieses Kapitel wurde als Teil eines längeren Abschnitts protokolliert und kann hier nicht abgewählt werden. Sie können diesen Eintrag auf der Kalenderseite bearbeiten.",
+    "unable_to_mark_complete": "Kann das Kapitel nicht als abgeschlossen markieren.",
+    "unable_to_mark_incomplete": "Kann das Kapitel nicht als unvollständig markieren."
+  },
+  "bibleReport": {
+    "progress": "Fortschritt",
+    "note": "{count, plural, one {Notiz} other {Notizen}}"
+  },
+  "bookReport": {
+    "book_notes": "Buch Notizen",
+    "book_reading": "Buch Lesen"
+  },
+  "chapterReport": {
+    "view_reading_log": "Lesejournal ansehen"
+  },
+  "bookSortToggle": {
+    "order": "Buchreihenfolge",
+    "traditional": "Traditionell",
+    "alphabetical_short": "ABC"
+  },
+  "testamentToggle": {
+    "whole_bible": "Ganze Bibel",
+    "whole_bible_short": "Bibel"
+  }
+}

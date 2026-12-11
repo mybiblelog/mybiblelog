@@ -1,25 +1,18 @@
-# Crowdin CLI configuration
+# Crowdin CLI configuration for the web app and email strings.
 # Docs: https://developer.crowdin.com/configuration-file/
 #
-# Source strings: one JSON bundle per locale under web/i18n/locales/crowdin/
-# Shape: { "global": {...}, "email": {...}, "components": { "<path>": {...} }, "pages": { "<path>": {...} } }
-# (`email` mirrors api/services/email/locales/strings.json for the current locale.)
-# Mobile strings use a separate flow: crowdin.mobile.yml.
-# English (en.json) is the Crowdin source language; other files are translations.
+# Sources are the English namespace files themselves (shared/i18n/locales/en/*.json, including
+# email.json); translations are written straight back to shared/i18n/locales/<locale>/. There is
+# no export/import step. Mobile strings use a separate flow: crowdin.mobile.yml.
 #
 # From the repository root:
-#   npm run -w web i18n:export-crowdin   # generate bundles before upload
-#
 #   export CROWDIN_PROJECT_ID="<numeric project id>"
 #   export CROWDIN_PERSONAL_TOKEN="<personal access token>"
 #
-#   crowdin upload sources        # push updated English (en.json) — new keys / changed source copy
-#   crowdin upload translations   # push updated non-English bundles (de.json, es.json, …).
-#                                 # Use after you change translations locally in locales.ts / Vue <i18n>
-#                                 # and run i18n:export-crowdin so crowdin/*.json reflects those edits.
-#
-#   crowdin download              # pull latest from Crowdin into crowdin/*.json
-#   npm run -w web i18n:import-crowdin  # merge into locales.ts, email strings.json, and Vue SFCs
+#   crowdin upload sources        # push English (new keys / changed source copy)
+#   crowdin upload translations   # push non-English edits made in the repo
+#   crowdin download              # pull translations into shared/i18n/locales/<locale>/*.json
+#   npm run -w web i18n:verify-keys
 #
 # Do not commit tokens.
 
@@ -29,8 +22,8 @@ base_path: .
 preserve_hierarchy: true
 
 files:
-  - source: /web/i18n/locales/crowdin/en.json
-    translation: /web/i18n/locales/crowdin/%two_letters_code%.json
+  - source: /shared/i18n/locales/en/*.json
+    translation: /shared/i18n/locales/%two_letters_code%/%original_file_name%
     languages_mapping:
       two_letters_code:
         pt-BR: pt

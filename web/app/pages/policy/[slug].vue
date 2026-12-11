@@ -13,7 +13,7 @@ import ContentPageFooter from '~/components/content/PageFooter.vue';
 definePageMeta({ contentPage: true });
 
 const route = useRoute();
-const { locale } = useI18n();
+const { locale } = useTranslation('content');
 
 const slug = route.params.slug as string;
 

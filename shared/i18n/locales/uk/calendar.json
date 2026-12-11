@@ -1,0 +1,10 @@
+{
+  "calendarPage": {
+    "verse": "{count, plural, one {вірш} few {вірші} many {віршів} other {вірша}}",
+    "no_entries": "Немає записів",
+    "tracker_start_date_message": "Це ваша дата початку відстеження. Записи до цієї дати не враховуються у вашому прогресі."
+  },
+  "calendarDateSelector": {
+    "today": "Сьогодні"
+  }
+}

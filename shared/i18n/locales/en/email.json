@@ -1,0 +1,35 @@
+{
+  "daily_reminder": {
+    "subject": "My Bible Log Reminder for {{subjectDate}}",
+    "my_bible_log": "My Bible Log",
+    "this_is_your_reminder": "This is your daily reminder email from My Bible Log.",
+    "you_can_update_preferences": "You can update your reminder preferences <a href=\"{{settingsLink}}\">here</a>.",
+    "open_my_bible_log": "Open My Bible Log",
+    "most_recent_log_entries": "Most Recent Log Entries",
+    "no_log_entries_found": "No log entries found. Time to start reading!",
+    "date": "Date",
+    "passage": "Passage",
+    "unsubscribe": "Unsubscribe"
+  },
+  "email_update": {
+    "subject": "{{code}} is your My Bible Log confirmation code",
+    "email_update_requested": "The My Bible Log account with email address <strong>{{currentEmail}}</strong> has requested to change their email address to <strong>{{newEmail}}</strong>.",
+    "code_intro": "Your confirmation code is:",
+    "click_to_confirm": "Enter the code above, or click <a href=\"{{link}}\">this magic link</a> to confirm <strong>{{newEmail}}</strong> as the new email for this account.",
+    "if_you_did_not_request": "If you did not request to change your My Bible Log email address, you can ignore this message."
+  },
+  "email_verification": {
+    "subject": "{{code}} is your My Bible Log verification code",
+    "code_intro": "Your verification code is:",
+    "click_to_verify": "Enter the code above, or click <a href=\"{{link}}\">this magic link</a> to verify your email."
+  },
+  "password_reset": {
+    "subject": "{{code}} is your My Bible Log password reset code",
+    "code_intro": "Your password reset code is:",
+    "click_to_reset": "Enter the code above, or click <a href=\"{{link}}\">this magic link</a> to reset your password."
+  },
+  "existing_account": {
+    "subject": "You already have an account",
+    "body": "Someone tried to create a My Bible Log account with this email address, but you already have one. If this was you, <a href=\"{{link}}\">sign in here</a> — you can reset your password from that page if you've forgotten it. If it wasn't you, you can safely ignore this email."
+  }
+}

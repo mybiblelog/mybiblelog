@@ -1,0 +1,79 @@
+{
+  "progressPage": {
+    "progress": "Progress",
+    "your_reading_settings": {
+      "title": "Suas Configurações de Leitura",
+      "description": "Essas configurações são usadas para calcular e exibir seu progresso.",
+      "update_settings": "Atualizar Configurações",
+      "tracker_start_date": "Data de Início do Rastreador",
+      "start_date": "Data de Início",
+      "daily_verse_count_goal": "Meta Diária de Versículos"
+    },
+    "your_progress_so_far": {
+      "title": "Seu Progresso Até Agora",
+      "total_bible_verses": "Total de Versículos da Bíblia",
+      "verses_read": "Versículos Lidos",
+      "verses_remaining": "Versículos Restantes",
+      "percent_complete": "Percentual Concluído"
+    },
+    "your_outlook": {
+      "historical": {
+        "title": "Seu Histórico de Progresso",
+        "description": "Com base nos seus hábitos de leitura desde sua {startDate}, quanto tempo levará para você terminar a Bíblia?"
+      },
+      "30_day": {
+        "title": "Seu Progresso em 30 Dias",
+        "description": "Com base nos seus hábitos de leitura nos últimos 30 dias, quanto tempo levará para você terminar a Bíblia?"
+      },
+      "7_day": {
+        "title": "Seu Progresso em 7 Dias",
+        "description": "Com base nos seus hábitos de leitura nos últimos 7 dias, quanto tempo levará para você terminar a Bíblia?"
+      },
+      "today": {
+        "title": "Progresso de Hoje",
+        "description": "Com base na sua leitura hoje, quanto tempo levará para você terminar a Bíblia?"
+      },
+      "days_since_start_date": "Dias Desde a {startDate}",
+      "verses_read": "Versículos Lidos",
+      "average_daily_verses_read": "Média Diária de Versículos Lidos",
+      "days_to_finish_at_this_rate": "Dias para Terminar a Este Ritmo",
+      "date_to_finish_at_this_rate": "Data de Conclusão a Este Ritmo"
+    },
+    "set_a_goal": {
+      "title": "Definir um Objetivo",
+      "description": "Escolha uma data alvo para terminar a leitura da Bíblia e trabalhe retroativamente para ver quantos versículos você precisará ler a cada dia.",
+      "goal_finish_date": "Data de Conclusão do Objetivo",
+      "goal_finish_date_error": "A data do objetivo deve estar no futuro.",
+      "days_to_finish_by_goal": "Dias para Concluir até o Objetivo",
+      "verses_required_each_day": "Versículos Requeridos por Dia"
+    },
+    "never": "Nunca"
+  },
+  "checklistPage": {
+    "reading_log": "Diário",
+    "logged_before_today": "Este capítulo foi registrado antes de hoje. Você pode editar entradas de log anteriores na página do Calendário.",
+    "logged_in_longer_passage": "Este capítulo foi registrado como parte de uma passagem maior, portanto não pode ser desmarcado aqui. Você pode editar essa entrada na página do Calendário.",
+    "unable_to_mark_complete": "Não é possível marcar o capítulo como completo.",
+    "unable_to_mark_incomplete": "Não é possível marcar o capítulo como incompleto."
+  },
+  "bibleReport": {
+    "progress": "Progresso",
+    "note": "{count, plural, one {Nota} other {Notas}}"
+  },
+  "bookReport": {
+    "book_notes": "Notas do livro",
+    "book_reading": "Leitura do livro"
+  },
+  "chapterReport": {
+    "view_reading_log": "Ver registro de leitura"
+  },
+  "bookSortToggle": {
+    "order": "Ordem dos livros",
+    "traditional": "Tradicional",
+    "alphabetical_short": "ABC"
+  },
+  "testamentToggle": {
+    "whole_bible": "Bíblia inteira",
+    "whole_bible_short": "Bíblia"
+  }
+}

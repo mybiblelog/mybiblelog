@@ -6,7 +6,7 @@
     </ClientOnly>
     <header class="page-header">
       <h2 class="mbl-title">
-        {{ t('chapter_checklist') }}
+        {{ tc('nav.chapter_checklist') }}
       </h2>
       <div class="mbl-button-group mbl-button-group--start">
         <NuxtLink class="mbl-button" :to="localePath('log')">
@@ -18,7 +18,7 @@
     <book-list-toolbar v-model:testament="testamentFilter" v-model:sort-order="sortOrder" class="book-list-filter" />
     <div>
       <div v-if="!bookReports.length" class="loading-card">
-        <strong>{{ t('loading') }}</strong>
+        <strong>{{ tc('status.loading') }}</strong>
       </div>
       <div
         v-for="bookReport in visibleBookReports"
@@ -125,8 +125,9 @@ import { useToastStore } from '~/stores/toast';
 import { useUserSettingsStore } from '~/stores/user-settings';
 
 definePageMeta({ middleware: ['auth'] });
-const { t, locale } = useI18n();
-useHead({ title: () => t('chapter_checklist') });
+const { t, locale } = useTranslation('progress', { keyPrefix: 'checklistPage' });
+const { t: tc } = useTranslation('common');
+useHead({ title: () => tc('nav.chapter_checklist') });
 
 const localePath = useLocalePath();
 
@@ -303,7 +304,7 @@ async function toggleChapter(bookIndex: number, chapterIndex: number) {
           chapterIndex,
           logEntriesStore.currentLogEntries.filter(logEntry => logEntry.date === date),
         ).length > 0;
-        toastStore.add({ type: 'info', text: t(loggedToday ? 'logged_in_longer_passage' : 'logged_before_today') });
+        toastStore.add({ type: 'info', text: loggedToday ? t('logged_in_longer_passage') : t('logged_before_today') });
       }
     }
     else {
@@ -320,7 +321,7 @@ async function toggleChapter(bookIndex: number, chapterIndex: number) {
     // Create always signals failure by throwing; delete may throw or return false.
     // Show the failure toast and fall through to `finally` so the chapter doesn't
     // stay stuck disabled.
-    toastStore.add({ type: 'error', text: t(isComplete ? 'unable_to_mark_incomplete' : 'unable_to_mark_complete') });
+    toastStore.add({ type: 'error', text: isComplete ? t('unable_to_mark_incomplete') : t('unable_to_mark_complete') });
   }
   finally {
     busyChapters.value.delete(key);
@@ -419,71 +420,3 @@ watch(includeDeuterocanonical, () => {
 .chapter-card--completion-indicator { position: relative; }
 .chapter-card--chapter-number { text-align: center; font-weight: bold; }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "chapter_checklist": "Chapter Checklist",
-    "reading_log": "Log",
-    "loading": "Loading...",
-    "logged_before_today": "This chapter was logged before today. You can edit previous log entries on the Calendar page.",
-    "logged_in_longer_passage": "This chapter was logged as part of a longer passage, so it can't be unchecked here. You can edit that log entry on the Calendar page.",
-    "unable_to_mark_complete": "Unable to mark the chapter complete.",
-    "unable_to_mark_incomplete": "Unable to mark the chapter incomplete."
-  },
-  "de": {
-    "chapter_checklist": "Kapitelliste",
-    "reading_log": "Lesejournal",
-    "loading": "Laden...",
-    "logged_before_today": "Dieses Kapitel wurde vor heute protokolliert. Sie können frühere Protokolleinträge auf der Kalenderseite bearbeiten.",
-    "logged_in_longer_passage": "Dieses Kapitel wurde als Teil eines längeren Abschnitts protokolliert und kann hier nicht abgewählt werden. Sie können diesen Eintrag auf der Kalenderseite bearbeiten.",
-    "unable_to_mark_complete": "Kann das Kapitel nicht als abgeschlossen markieren.",
-    "unable_to_mark_incomplete": "Kann das Kapitel nicht als unvollständig markieren."
-  },
-  "es": {
-    "chapter_checklist": "Lista de capítulos",
-    "reading_log": "Diario",
-    "loading": "Cargando...",
-    "logged_before_today": "Este capítulo se registró antes de hoy. Puede editar las entradas de registro anteriores en la página del calendario.",
-    "logged_in_longer_passage": "Este capítulo se registró como parte de un pasaje más largo, por lo que no se puede desmarcar aquí. Puede editar esa entrada en la página del calendario.",
-    "unable_to_mark_complete": "No se puede marcar el capítulo como completo.",
-    "unable_to_mark_incomplete": "No se puede marcar el capítulo como incompleto."
-  },
-  "fr": {
-    "chapter_checklist": "Liste de contrôle",
-    "reading_log": "Journal",
-    "loading": "Chargement...",
-    "logged_before_today": "Ce chapitre a été enregistré avant aujourd'hui. Vous pouvez modifier les entrées de journal précédentes sur la page du calendrier.",
-    "logged_in_longer_passage": "Ce chapitre a été enregistré dans le cadre d'un passage plus long ; il ne peut donc pas être décoché ici. Vous pouvez modifier cette entrée sur la page du calendrier.",
-    "unable_to_mark_complete": "Impossible de marquer le chapitre comme terminé.",
-    "unable_to_mark_incomplete": "Impossible de marquer le chapitre comme incomplet."
-  },
-  "ko": {
-    "chapter_checklist": "장별 체크",
-    "reading_log": "읽기 일지",
-    "loading": "불러오는 중…",
-    "logged_before_today": "이 장은 오늘 이전에 기록되었습니다. 달력 페이지에서 이전 기록을 수정할 수 있습니다.",
-    "logged_in_longer_passage": "이 장은 더 긴 본문의 일부로 기록되어 여기서 선택을 해제할 수 없습니다. 달력 페이지에서 해당 기록을 수정할 수 있습니다.",
-    "unable_to_mark_complete": "해당 장을 읽기 완료로 표시할 수 없습니다.",
-    "unable_to_mark_incomplete": "해당 장을 읽지 않음으로 표시할 수 없습니다."
-  },
-  "pt": {
-    "chapter_checklist": "Lista de Capítulos",
-    "reading_log": "Diário",
-    "loading": "Carregando...",
-    "logged_before_today": "Este capítulo foi registrado antes de hoje. Você pode editar entradas de log anteriores na página do Calendário.",
-    "logged_in_longer_passage": "Este capítulo foi registrado como parte de uma passagem maior, portanto não pode ser desmarcado aqui. Você pode editar essa entrada na página do Calendário.",
-    "unable_to_mark_complete": "Não é possível marcar o capítulo como completo.",
-    "unable_to_mark_incomplete": "Não é possível marcar o capítulo como incompleto."
-  },
-  "uk": {
-    "chapter_checklist": "Перелік розділів",
-    "reading_log": "Журнал",
-    "loading": "Завантаження...",
-    "logged_before_today": "Цей розділ був зареєстрований до сьогодні. Ви можете редагувати попередні записи в календарній сторінці.",
-    "logged_in_longer_passage": "Цей розділ було зареєстровано як частину довшого уривка, тому його не можна зняти тут. Ви можете редагувати цей запис на сторінці Календаря.",
-    "unable_to_mark_complete": "Не вдалося позначити розділ як завершений.",
-    "unable_to_mark_incomplete": "Не вдалося позначити розділ як незавершений."
-  }
-}
-</i18n>

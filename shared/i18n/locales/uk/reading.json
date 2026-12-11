@@ -1,0 +1,8 @@
+{
+  "reading_suggestion": {
+    "new_testament": "Прочитайте щось нове в Новому Заповіті",
+    "old_testament": "Прочитайте щось нове в Старому Заповіті",
+    "wisdom": "Прочитайте щось нове в книгах Премудрості",
+    "date_you_read_passage": "{display_date} ви читали {passage}"
+  }
+}

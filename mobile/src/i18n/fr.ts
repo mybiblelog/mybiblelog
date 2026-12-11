@@ -36,10 +36,6 @@ export const fr = {
   today_reading_suggestions: "Suggestions de lecture",
   today_no_suggestions: "Aucune suggestion",
   today_suggestion_meta: "%{count} nouveaux versets",
-  reading_suggestion_new_testament: "Lisez quelque chose de nouveau dans le Nouveau Testament",
-  reading_suggestion_old_testament: "Lisez quelque chose de nouveau dans l'Ancien Testament",
-  reading_suggestion_wisdom: "Lisez quelque chose de nouveau dans les livres de Sagesse",
-  reading_suggestion_date_you_read_passage: "%{display_date} vous avez lu %{passage}",
 
   today_recent_notes: "Notes récentes",
   today_no_recent_notes: "Aucune note",
@@ -299,32 +295,10 @@ export const fr = {
   change_email_new_required: "Saisissez votre nouvel e-mail.",
   change_email_password_required: "Saisissez votre mot de passe actuel.",
 
-  // API error messages (mirrors Nuxt `api_error.*`; keyed by error code)
-  api_error_unknown_error: "Une erreur inconnue est survenue",
+  // Client-side API error (no server code). The rest of the api_error_* and
+  // reading_suggestion_* messages come from shared/i18n: see ./sharedMessages.ts.
   api_error_network_error:
     "Impossible de joindre le serveur. Veuillez vérifier votre connexion et réessayer.",
-  api_error_validation_error: "Il y a eu une erreur avec votre requête",
-  api_error_required: "Un(e) %{field} est requis(e)",
-  api_error_is_invalid: "Veuillez entrer un(e) %{field} valide",
-  api_error_unique: "Ce(tte) %{field} est déjà utilisé(e)",
-  api_error_min_length: "Doit contenir %{minlength} caractères ou plus",
-  api_error_max_length: "Doit contenir %{maxlength} caractères ou moins",
-  api_error_review: "Veuillez revoir.",
-  api_error_not_found: "Non trouvé",
-  api_error_invalid_login: "Email ou mot de passe incorrect",
-  api_error_verify_email: "Veuillez vérifier %{email} pour vérifier votre adresse email d'abord",
-  api_error_new_email_required: "Une nouvelle adresse email est requise",
-  api_error_new_email_invalid: "Veuillez saisir une adresse email valide",
-  api_error_new_email_unchanged: "Le nouvel email ne peut pas être le même que l'email actuel",
-  api_error_email_in_use: "L'adresse email est déjà utilisée",
-  api_error_password_incorrect: "Le mot de passe est incorrect",
-  api_error_account_not_found: "Compte non trouvé",
-  api_error_password_reset_link_expired: "Le lien de réinitialisation du mot de passe a expiré",
-  api_error_too_many_requests: "Trop de requêtes ont été envoyées en peu de temps.",
-  api_error_invalid_request: "Requête invalide",
-  api_error_email_not_verified: "Email non vérifié",
-  api_error_verification_code_expired: "Code de vérification expiré",
-  api_error_passage_conflict: "La référence du passage ne correspond pas à la plage de versets",
 
   upgrade_required_title: "Mise à jour requise",
   upgrade_required_message:

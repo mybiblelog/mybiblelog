@@ -1,54 +1,29 @@
 import { defineStore } from 'pinia';
-import type { BibleApps } from '@mybiblelog/shared';
 import {
-  BibleVersions,
+  applySettingsUpdate,
+  createDefaultUserSettings,
   fetchUserSettings,
-  patchUserSettings,
   getAppReadingUrl,
   getDefaultBibleApp,
   getDefaultBibleVersion,
+  normalizeServerSettings,
+  patchUserSettings,
+  type PreferredBibleApp,
+  type PreferredBibleVersion,
+  type UserSettings,
+  type UserSettingsUpdate,
 } from '@mybiblelog/shared';
 import { useDateVerseCountsStore } from '~/stores/date-verse-counts';
 import { localStore, sessionStore } from '~/helpers/app-storage';
 
-const DEFAULT_BIBLE_APP = getDefaultBibleApp();
-const DEFAULT_BIBLE_VERSION = getDefaultBibleVersion();
+export type { PreferredBibleApp, PreferredBibleVersion, UserSettings, UserSettingsUpdate };
 
-export type PreferredBibleApp = keyof typeof BibleApps;
-export type PreferredBibleVersion = keyof typeof BibleVersions;
+const DEFAULT_BIBLE_APP = getDefaultBibleApp() as PreferredBibleApp;
 
-export type UserSettings = {
-  lookBackDate: string;
-  dailyVerseCountGoal: number;
-  preferredBibleApp: PreferredBibleApp;
-  preferredBibleVersion: PreferredBibleVersion;
-  startPage: string;
-  passageNoteTagSortOrder: string;
-  locale: string;
-  includeDeuterocanonical: boolean;
-};
-
-export type UserSettingsUpdate = Partial<Pick<UserSettings,
-  | 'lookBackDate'
-  | 'dailyVerseCountGoal'
-  | 'preferredBibleApp'
-  | 'preferredBibleVersion'
-  | 'startPage'
-  | 'passageNoteTagSortOrder'
-  | 'locale'
-  | 'includeDeuterocanonical'
->>;
-
-const defaultSettings: UserSettings = {
-  lookBackDate: '',
-  dailyVerseCountGoal: 0,
-  preferredBibleApp: DEFAULT_BIBLE_APP as PreferredBibleApp,
-  preferredBibleVersion: DEFAULT_BIBLE_VERSION as PreferredBibleVersion,
-  startPage: 'start',
-  passageNoteTagSortOrder: 'label:ascending',
-  locale: 'en',
-  includeDeuterocanonical: false,
-};
+const defaultSettings: UserSettings = createDefaultUserSettings({
+  preferredBibleApp: DEFAULT_BIBLE_APP,
+  preferredBibleVersion: getDefaultBibleVersion(),
+});
 
 export const useUserSettingsStore = defineStore('user-settings', {
   state: () => ({
@@ -65,41 +40,9 @@ export const useUserSettingsStore = defineStore('user-settings', {
   },
   actions: {
     applySettingsUpdate(update: UserSettingsUpdate): void {
-      const {
-        lookBackDate,
-        dailyVerseCountGoal,
-        preferredBibleApp,
-        preferredBibleVersion,
-        startPage,
-        passageNoteTagSortOrder,
-        locale,
-        includeDeuterocanonical,
-      } = update;
-
-      if (lookBackDate !== undefined) {
-        this.settings.lookBackDate = lookBackDate;
+      this.settings = applySettingsUpdate(this.settings, update);
+      if (update.lookBackDate !== undefined) {
         useDateVerseCountsStore().cacheDateVerseCounts();
-      }
-      if (dailyVerseCountGoal !== undefined) {
-        this.settings.dailyVerseCountGoal = dailyVerseCountGoal;
-      }
-      if (preferredBibleApp !== undefined) {
-        this.settings.preferredBibleApp = preferredBibleApp;
-      }
-      if (preferredBibleVersion !== undefined) {
-        this.settings.preferredBibleVersion = preferredBibleVersion;
-      }
-      if (startPage !== undefined) {
-        this.settings.startPage = startPage;
-      }
-      if (passageNoteTagSortOrder !== undefined) {
-        this.settings.passageNoteTagSortOrder = passageNoteTagSortOrder;
-      }
-      if (locale !== undefined) {
-        this.settings.locale = locale;
-      }
-      if (includeDeuterocanonical !== undefined) {
-        this.settings.includeDeuterocanonical = includeDeuterocanonical;
       }
     },
 
@@ -131,16 +74,7 @@ export const useUserSettingsStore = defineStore('user-settings', {
           includeDeuterocanonical,
         });
 
-        this.applySettingsUpdate({
-          lookBackDate,
-          dailyVerseCountGoal,
-          preferredBibleApp,
-          preferredBibleVersion,
-          startPage,
-          passageNoteTagSortOrder,
-          locale,
-          includeDeuterocanonical,
-        });
+        this.applySettingsUpdate(update);
 
         return true;
       }
@@ -157,33 +91,13 @@ export const useUserSettingsStore = defineStore('user-settings', {
 
     async loadServerSettings(): Promise<void> {
       const http = useHttp();
-      const {
-        lookBackDate,
-        dailyVerseCountGoal,
-        preferredBibleVersion,
-        startPage,
-        passageNoteTagSortOrder,
-        locale,
-        includeDeuterocanonical,
-      } = await fetchUserSettings(http);
-
-      this.applySettingsUpdate({
-        lookBackDate,
-        dailyVerseCountGoal,
-        preferredBibleVersion: preferredBibleVersion && (BibleVersions as Record<string, unknown>)[preferredBibleVersion]
-          ? preferredBibleVersion as PreferredBibleVersion
-          : undefined,
-        startPage,
-        passageNoteTagSortOrder,
-        locale,
-        includeDeuterocanonical,
-      });
+      this.applySettingsUpdate(normalizeServerSettings(await fetchUserSettings(http)));
 
       this.isLoaded = true;
     },
 
     loadClientSettings(): void {
-      const preferredBibleApp = localStore.get('preferredBibleApp') ?? (DEFAULT_BIBLE_APP as PreferredBibleApp);
+      const preferredBibleApp = localStore.get('preferredBibleApp') ?? DEFAULT_BIBLE_APP;
       this.readingTrackerResetDelayed = sessionStore.get('readingTrackerResetDelayed') ?? false;
       this.applySettingsUpdate({ preferredBibleApp });
     },

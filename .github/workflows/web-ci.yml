@@ -40,6 +40,11 @@ jobs:
       - name: Test
         run: npm run -w web test
 
+      - name: i18n key checks
+        run: |
+          npm run -w web i18n:verify-keys
+          npm run -w web i18n:check-usage -- --strict
+
       - name: Type-check
         run: npm run -w web type-check
 

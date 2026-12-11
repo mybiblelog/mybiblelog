@@ -7,7 +7,7 @@
 </template>
 
 <script setup lang="ts">
-const { locale } = useI18n();
+const { locale } = useTranslation('calendar');
 const weekdays = computed(() => {
   const opts: Intl.DateTimeFormatOptions = { weekday: 'short' };
   return [

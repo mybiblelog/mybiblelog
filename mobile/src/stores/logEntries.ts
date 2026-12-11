@@ -6,6 +6,7 @@ import {
   getBookIndexFromVerseId,
   postLogEntry,
   patchLogEntry,
+  selectCurrentLogEntries,
 } from "@mybiblelog/shared";
 import type { LogEntry } from "@/src/types/log-entry";
 import { httpClient } from "@/src/api/httpClient";
@@ -84,8 +85,7 @@ function canReachApi(): boolean {
 function currentEntries(entries: StoredLogEntry[]): StoredLogEntry[] {
   const settings = useUserSettingsStore.getState().state;
   const lookBackDate = settings.status === "ready" ? settings.settings.lookBackDate : "0000-00-00";
-  if (!lookBackDate) return entries;
-  return entries.filter((e) => e.date >= lookBackDate);
+  return selectCurrentLogEntries(entries, lookBackDate);
 }
 
 let syncInFlight: Promise<void> | null = null;

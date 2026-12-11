@@ -1,5 +1,8 @@
-import { Bible } from '@mybiblelog/shared';
-import { encodePassageNotesQueryToRoute } from '~/helpers/passage-notes-route-query';
+import {
+  buildLogEntryActions,
+  encodePassageNotesQueryToRoute,
+  type LogEntryActionDescriptor,
+} from '@mybiblelog/shared';
 import { useDialogStore } from '~/stores/dialog';
 import { useLogEntriesStore } from '~/stores/log-entries';
 import { useLogEntryEditorStore } from '~/stores/log-entry-editor';
@@ -18,16 +21,10 @@ export type LogEntryAction = { label: string; callback: () => void };
  * Take Note / View Notes / Edit / Delete), used by the log, today, and calendar
  * pages.
  *
- * `t` is the caller's own `useI18n().t`, so the action labels and the
- * `deleteMessageKeys` resolve against that page's message block.
  */
-export function useLogEntryActions(
-  t: (key: string) => string,
-  options: {
-    continueReading: boolean;
-    deleteMessageKeys: { confirm: string; failed: string };
-  },
-) {
+export function useLogEntryActions(options: { continueReading: boolean }) {
+  const { t } = useTranslation('log', { keyPrefix: 'logEntryActions' });
+  const { t: tc } = useTranslation('common');
   const router = useRouter();
   const localePath = useLocalePath();
   const { openPassageInBible } = useOpenInBible();
@@ -37,18 +34,6 @@ export function useLogEntryActions(
   const passageNoteEditorStore = usePassageNoteEditorStore();
   const dialogStore = useDialogStore();
   const toastStore = useToastStore();
-
-  function nextReadingVerseId(entry: LogEntryLike) {
-    return Bible.getNextReadingVerseId(entry.endVerseId, userSettingsStore.settings.includeDeuterocanonical);
-  }
-
-  function continueReading(nextVerseId: number) {
-    const { book, chapter } = Bible.parseVerseId(nextVerseId);
-    openPassageInBible({
-      startVerseId: nextVerseId,
-      endVerseId: Bible.getLastBookChapterVerseId(book, chapter),
-    });
-  }
 
   function takeNote({ startVerseId, endVerseId }: LogEntryLike) {
     passageNoteEditorStore.openEditor({ passages: [{ startVerseId, endVerseId }], content: '' });
@@ -72,28 +57,32 @@ export function useLogEntryActions(
 
   async function remove(id: IdLike) {
     const confirmed = await dialogStore.confirm({
-      message: t(options.deleteMessageKeys.confirm),
+      message: t('confirm_delete'),
       confirmButtonType: 'danger',
     });
     if (!confirmed) { return; }
     const success = await logEntriesStore.deleteLogEntry(id);
     if (!success) {
-      toastStore.add({ type: 'error', text: t(options.deleteMessageKeys.failed) });
+      toastStore.add({ type: 'error', text: t('delete_failed') });
+    }
+  }
+
+  function toAction(entry: LogEntryLike, action: LogEntryActionDescriptor): LogEntryAction {
+    switch (action.kind) {
+    case 'openBible': return { label: tc('log_actions.open_bible'), callback: () => openPassageInBible(entry) };
+    case 'continueReading': return { label: t('continue_reading'), callback: () => openPassageInBible(action.range) };
+    case 'takeNote': return { label: tc('log_actions.take_note'), callback: () => takeNote(entry) };
+    case 'viewNotes': return { label: tc('log_actions.view_notes'), callback: () => viewNotes(entry) };
+    case 'edit': return { label: tc('actions.edit'), callback: () => edit(entry.id) };
+    case 'delete': return { label: tc('actions.delete'), callback: () => remove(entry.id) };
     }
   }
 
   function actionsForLogEntry(entry: LogEntryLike): LogEntryAction[] {
-    const nextVerseId = options.continueReading ? nextReadingVerseId(entry) : null;
-    return [
-      { label: t('open_bible'), callback: () => openPassageInBible(entry) },
-      ...(nextVerseId
-        ? [{ label: t('continue_reading'), callback: () => continueReading(nextVerseId) }]
-        : []),
-      { label: t('take_note'), callback: () => takeNote(entry) },
-      { label: t('view_notes'), callback: () => viewNotes(entry) },
-      { label: t('edit'), callback: () => edit(entry.id) },
-      { label: t('delete'), callback: () => remove(entry.id) },
-    ];
+    return buildLogEntryActions(entry, {
+      continueReading: options.continueReading,
+      includeDeuterocanonical: userSettingsStore.settings.includeDeuterocanonical,
+    }).map(action => toAction(entry, action));
   }
 
   return { actionsForLogEntry };
