@@ -1,5 +1,4 @@
-import dayjs from 'dayjs';
-import { Bible } from '@mybiblelog/shared';
+import { Bible, todayISODate } from '@mybiblelog/shared';
 import { useDateVerseCountsStore } from '~/stores/date-verse-counts';
 import { useLogEntriesStore } from '~/stores/log-entries';
 import { useReadingSuggestionsStore } from '~/stores/reading-suggestions';
@@ -23,7 +22,7 @@ export function useDailyReadingProgress() {
   const readingSuggestionsStore = useReadingSuggestionsStore();
   const userSettingsStore = useUserSettingsStore();
 
-  const today = () => dayjs().format('YYYY-MM-DD');
+  const today = todayISODate;
   const dailyGoal = computed(() => userSettingsStore.settings.dailyVerseCountGoal);
 
   function withNewVerseCount<P extends VerseRange>(priorEntries: VerseRange[], passage: P) {

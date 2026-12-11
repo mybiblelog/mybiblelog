@@ -1,14 +1,13 @@
 import { beforeEach, describe, it, expect } from 'vitest';
 import { createPinia, setActivePinia } from 'pinia';
-import dayjs from 'dayjs';
-import { Bible } from '@mybiblelog/shared';
+import { Bible, addDays, todayISODate } from '@mybiblelog/shared';
 import { useDailyReadingProgress } from '~/composables/useDailyReadingProgress';
 import { useLogEntriesStore } from '~/stores/log-entries';
 import { useReadingSuggestionsStore } from '~/stores/reading-suggestions';
 import { useUserSettingsStore } from '~/stores/user-settings';
 
-const today = dayjs().format('YYYY-MM-DD');
-const yesterday = dayjs().subtract(1, 'day').format('YYYY-MM-DD');
+const today = todayISODate();
+const yesterday = addDays(today, -1);
 const range = (start: number, end: number) => ({
   startVerseId: Bible.makeVerseId(1, 1, start),
   endVerseId: Bible.makeVerseId(1, 1, end),

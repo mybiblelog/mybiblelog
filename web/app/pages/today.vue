@@ -149,7 +149,7 @@
 </template>
 
 <script setup lang="ts">
-import dayjs from 'dayjs';
+import { todayISODate } from '@mybiblelog/shared';
 import BusyBar from '~/components/ui/BusyBar.vue';
 import DoubleProgressBar from '~/components/ui/DoubleProgressBar.vue';
 import ReadingTrackerResetCard from '~/components/ui/ReadingTrackerResetCard.vue';
@@ -221,7 +221,7 @@ const openAddEntryForm = () => {
 const trackPassage = (passage: ReadingSuggestionPassage) => {
   logEntryEditorStore.openEditor({
     id: null,
-    date: dayjs().format('YYYY-MM-DD'),
+    date: todayISODate(),
     startVerseId: passage.startVerseId,
     endVerseId: passage.endVerseId,
   });

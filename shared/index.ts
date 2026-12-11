@@ -8,6 +8,7 @@ export * from './bible/apps.js';
 export * from './bible/translations.js';
 export * from './platform/device.js';
 export * from './platform/date-helpers.js';
+export * from './platform/iso-date.js';
 export { computeDateVerseCounts, type DateVerseCounts, type DateVerseCountsMap, type DateVerseCountLogEntry } from './insights/date-verse-counts.js';
 export {
   filterEntriesByDateRange,

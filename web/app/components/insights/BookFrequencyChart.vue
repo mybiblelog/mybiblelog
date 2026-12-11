@@ -64,8 +64,7 @@
 </template>
 
 <script setup lang="ts">
-import dayjs from 'dayjs';
-import { Bible, computeBookFrequencies, type InsightsLogEntry } from '@mybiblelog/shared';
+import { Bible, computeBookFrequencies, type InsightsLogEntry, addDays, todayISODate } from '@mybiblelog/shared';
 import { useUserSettingsStore } from '~/stores/user-settings';
 
 const props = defineProps({
@@ -88,12 +87,10 @@ const stripLeadingNumbers = (str: string) => str.replace(/^\d+\s*/, '').trim();
 
 const rows = computed(() => {
   const entries = props.entries as InsightsLogEntry[];
+  const endDate = todayISODate();
   const range = days.value === ALL_TIME
     ? undefined
-    : {
-      startDate: dayjs().subtract(days.value - 1, 'day').format('YYYY-MM-DD'),
-      endDate: dayjs().format('YYYY-MM-DD'),
-    };
+    : { startDate: addDays(endDate, -(days.value - 1)), endDate };
   const frequencies = computeBookFrequencies(entries, range, {
     includeDeuterocanonical: userSettingsStore.settings.includeDeuterocanonical,
   });

@@ -34,7 +34,6 @@
     "compression": "^1.8.2",
     "cors": "^2.8.5",
     "cross-env": "^10.1.0",
-    "dayjs": "^1.11.18",
     "dotenv": "^17.2.3",
     "errorhandler": "^1.5.1",
     "express": "^5.1.0",

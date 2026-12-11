@@ -1,8 +1,9 @@
-import { Bible, displayTimeSince, linkifyText, type PassageNote } from "@mybiblelog/shared";
+import { Bible, linkifyText, type PassageNote } from "@mybiblelog/shared";
 import { Linking, Pressable, StyleSheet, View } from "react-native";
 import { openPassageInBible } from "@/src/bible/openInBible";
 import { spacing } from "@/src/design";
 import { useLocale, useT } from "@/src/i18n/LocaleProvider";
+import { displayTimeSince } from "@/src/i18n/relative-time";
 import { useTagsList } from "@/src/stores/passageNoteTags";
 import { useSettingsValue } from "@/src/stores/userSettings";
 import { useToast } from "@/src/toast/ToastProvider";

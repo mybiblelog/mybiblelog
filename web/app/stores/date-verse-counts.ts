@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia';
-import dayjs from 'dayjs';
-import { computeDateVerseCounts } from '@mybiblelog/shared';
+import { computeDateVerseCounts, todayISODate } from '@mybiblelog/shared';
 import { useLogEntriesStore } from '~/stores/log-entries';
 import { useUserSettingsStore } from '~/stores/user-settings';
 
@@ -37,7 +36,7 @@ export const useDateVerseCountsStore = defineStore('date-verse-counts', {
 
         const trackerStartDate = useUserSettingsStore().settings.lookBackDate;
         this.dateVerseCounts = startDate
-          ? computeDateVerseCounts(logEntries, startDate, dayjs().format('YYYY-MM-DD'), trackerStartDate)
+          ? computeDateVerseCounts(logEntries, startDate, todayISODate(), trackerStartDate)
           : {};
       }
       finally {
