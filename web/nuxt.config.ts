@@ -202,6 +202,14 @@ export default defineNuxtConfig({
   },
 
   hooks: {
+    // The design-system showcase is a development tool: keep it out of
+    // production builds so it is never crawled or shipped to users.
+    'pages:extend': (pages) => {
+      if (process.env.NODE_ENV === 'production') {
+        const index = pages.findIndex(page => page.file?.endsWith('/pages/design-system.vue'));
+        if (index !== -1) { pages.splice(index, 1); }
+      }
+    },
     // Re-register @vite-pwa/nuxt's dev-server route markers. The module pushes them
     // only when `vite:serverCreated` fires with `isServer: false`, but
     // `experimental.viteEnvironmentApi` (on by default at compatibilityVersion 5)
