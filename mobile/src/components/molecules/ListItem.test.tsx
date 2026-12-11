@@ -22,4 +22,14 @@ describe("ListItem", () => {
     expect(screen.queryByRole("button")).toBeNull();
     expect(screen.getByText("Static")).toBeTruthy();
   });
+
+  it("passes active through to the card variant", async () => {
+    await renderWithProviders(<ListItem title="Tag" active testID="row" />);
+    expect(screen.getByTestId("row.active")).toBeTruthy();
+  });
+
+  it("ignores active for the plain variant", async () => {
+    await renderWithProviders(<ListItem title="Tag" variant="plain" active testID="row" />);
+    expect(screen.queryByTestId("row.active")).toBeNull();
+  });
 });
