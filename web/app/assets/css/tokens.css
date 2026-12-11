@@ -181,6 +181,8 @@
   --mbl-tag-option-bg: var(--mbl-surface-frost);
   --mbl-tag-option-border: var(--mbl-overlay-12);
   --mbl-tag-option-selected-bg: var(--mbl-bg-hover-light);
+  /* Selected segment of a segmented control, raised above its --mbl-bg-muted track */
+  --mbl-segment-selected-bg: var(--mbl-bg);
 
   --mbl-code-fg: #da1039;
 
@@ -427,6 +429,8 @@
   --mbl-tag-option-bg: #1b1b1b;
   --mbl-tag-option-border: #585858;
   --mbl-tag-option-selected-bg: #2a2a2a;
+  /* --mbl-bg sits below the --mbl-bg-muted track here, so lift the segment instead */
+  --mbl-segment-selected-bg: var(--mbl-bg-hover-strong);
 
   /* Shadows: only the colors flip. The geometry ladder in :root is shared. */
   --mbl-shadow-color-key: rgba(0, 0, 0, 0.55);
