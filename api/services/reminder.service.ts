@@ -78,6 +78,7 @@ const init = async ({ emailService }: { emailService: EmailService }) => {
 
   // Check for reminders to send every minute. unref() so the interval never
   // holds the process open once the HTTP server has shut down.
+  // TECH-DEBT(cloudflare-workers-blockers): Workers would need a Cron Trigger.
   setInterval(() => {
     triggerReminders().catch((err) => {
       console.error('Unhandled error in triggerReminders:', err);

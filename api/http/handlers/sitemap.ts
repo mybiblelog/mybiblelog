@@ -29,6 +29,7 @@ const repoRoot = __dirname.includes('dist') ?
 // without one get no <lastmod> at all: stamping every URL with today's date
 // teaches crawlers to ignore the field entirely.
 const readDateModified = (filePath: string): string | undefined => {
+  // TECH-DEBT(cloudflare-workers-blockers): reads web/content from disk at runtime.
   const source = fs.readFileSync(filePath, 'utf8');
   const frontmatter = source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
   return frontmatter.match(/^dateModified:\s*["']?(\d{4}-\d{2}-\d{2})["']?\s*$/m)?.[1];

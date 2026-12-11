@@ -19,6 +19,16 @@ jobs:
   api:
     name: Lint, type-check, test
     runs-on: ubuntu-latest
+    # The integration and repository suites run against this MongoDB; the
+    # credentials match MONGODB_URI in .env.example, which the tests fall back to.
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        env:
+          MONGO_INITDB_ROOT_USERNAME: root
+          MONGO_INITDB_ROOT_PASSWORD: examplepassword
     steps:
       - uses: actions/checkout@v7
 
@@ -37,10 +47,11 @@ jobs:
       - name: Type-check
         run: npm run -w api type-check
 
-      # Server-free suites only; see api/vitest.unit.config.ts.
+      # Unit, in-process HTTP integration, and repository suites
+      # (see the projects in api/vitest.config.ts). No API server is started.
       - name: Test
-        run: npm run -w api test:unit
+        run: npm run -w api test
 
-      # The repository suite against the in-memory backend (no MongoDB needed).
+      # The repository suite again, against the in-memory backend.
       - name: Test repositories (in-memory)
         run: npm run -w api test:repositories:memory

@@ -15,7 +15,7 @@ import { UnauthenticatedError } from '../http/errors/http-errors';
 /**
  * Pure unit tests for the framework-agnostic log entry handlers. These call the
  * handlers directly with a normalized `HttpRequest` and a fake
- * `RouteDependencies` — no Express, no supertest, no database, no running
+ * `RouteDependencies` — no HTTP layer, no database, no running
  * server. This is the testability win the refactor enables.
  */
 

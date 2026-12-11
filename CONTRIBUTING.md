@@ -1,6 +1,6 @@
 # Contributing to My Bible Log
 
-My Bible Log is a monorepo: a Nuxt web app (`web/`), an Express API (`api/`), shared TypeScript utilities (`shared/`), an Expo/React Native mobile app (`mobile/`), and a Playwright end-to-end suite (`e2e/`).
+My Bible Log is a monorepo: a Nuxt web app (`web/`), a Hono API (`api/`), shared TypeScript utilities (`shared/`), an Expo/React Native mobile app (`mobile/`), and a Playwright end-to-end suite (`e2e/`).
 
 Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
 

@@ -50,6 +50,7 @@ const connect = async (): Promise<Db> => {
   }
   if (!connecting) {
     connecting = (async () => {
+      // TECH-DEBT(cloudflare-workers-blockers): the driver needs a raw TCP socket.
       const newClient = new MongoClient(getConfig().mongo.uri);
       await newClient.connect();
       client = newClient;

@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { requestApi } from './helpers';
 
 /**
- * Integration tests for the public mobile-app support endpoint. These run
- * against the live test API, which reads its thresholds from the real `.env`
- * (MOBILE_*_MIN_VERSION defaults to 1.0.0 in the repo's env), so the assertions
- * below only depend on a version being clearly below / at-or-above 1.0.0.
+ * Integration tests for the public mobile-app support endpoint. The assertions
+ * only depend on a version being clearly below / at-or-above 1.0.0: in-process
+ * runs set MOBILE_*_MIN_VERSION to 1.0.0 (test/integration-setup.ts); a live
+ * API needs a minimum of at least that in its env.
  */
 describe('GET /api/mobile-app/support', () => {
   it('requires no authentication and reports support for a current version', async () => {

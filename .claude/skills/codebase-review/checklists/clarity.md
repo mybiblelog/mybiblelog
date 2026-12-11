@@ -24,8 +24,8 @@ Do not flag:
 - Long functions that are a single flat sequence of straightforward
   steps (e.g. a migration script, a seed script) — length alone isn't a
   clarity problem.
-- Short, conventional names in tight scope (`i`, `e` in a catch, `req`/`res`
-  in an Express handler).
+- Short, conventional names in tight scope (`i`, `e` in a catch, `req`/`res`/`c`
+  in an HTTP handler).
 - Existing Options API Vue components — those are legacy, not a clarity
   defect (the `code-review` skill already tracks the Composition API
   migration).

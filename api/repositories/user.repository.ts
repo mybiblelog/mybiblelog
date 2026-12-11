@@ -1,3 +1,4 @@
+// TECH-DEBT(cloudflare-workers-blockers): native addon.
 import bcrypt from 'bcrypt';
 import { ObjectId } from 'mongodb';
 import type { Collections } from '../mongo/useCollections';
