@@ -326,7 +326,9 @@ function PassageButton({
         press.animatedStyle,
       ]}
     >
-      <Text variant="bodyStrong">{label}</Text>
+      <Text variant="bodyStrong" style={styles.passageLabel}>
+        {label}
+      </Text>
       <Icon name="create-outline" size={16} color="mutedText" />
     </AnimatedPressable>
   );
@@ -366,7 +368,11 @@ const styles = StyleSheet.create({
     minHeight: TOUCH_TARGET,
     borderWidth: 1,
     paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xs,
   },
+  // Long labels ("Additions to Esther 1:1–2:3") wrap instead of being clipped
+  // by the edit icon and the row's trash button.
+  passageLabel: { flexShrink: 1 },
   contentInput: { minHeight: 110, textAlignVertical: "top" },
   charCount: { textAlign: "right", marginTop: -spacing.sm },
   pillRow: { flexDirection: "row", flexWrap: "wrap", gap: spacing.xs },
