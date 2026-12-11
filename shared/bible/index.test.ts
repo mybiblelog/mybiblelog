@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import Bible from './index.js';
+import Bible from './index.ts';
 
 /**
  * Deeply freezes an object, making it immutable.

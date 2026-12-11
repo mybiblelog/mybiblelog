@@ -27,7 +27,6 @@ jobs:
           node-version-file: package.json
           cache: npm
 
-      # Also builds shared/dist via its prepare script, which web imports.
       - name: Install dependencies
         run: npm ci
 

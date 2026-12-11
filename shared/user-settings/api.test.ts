@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { HttpClient } from '../platform/http-client.js';
+import type { HttpClient } from '../platform/http-client.ts';
 import {
   deleteUserAccount,
   fetchUserSettings,
   parseServerUserSettings,
   patchUserSettings,
-} from './api.js';
+} from './api.ts';
 
 const mockedHttpClient = { get: vi.fn(), post: vi.fn(), patch: vi.fn(), delete: vi.fn() };
 const http = mockedHttpClient as unknown as HttpClient;

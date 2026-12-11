@@ -4,25 +4,23 @@
   "private": true,
   "type": "module",
   "description": "Shared utilities for My Bible Log",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "main": "index.ts",
+  "types": "index.ts",
   "files": [
-    "dist"
+    "**/*.ts",
+    "!**/*.test.ts",
+    "!vitest.config.ts"
   ],
   "sideEffects": [
-    "./platform/date-helpers.ts",
-    "./dist/platform/date-helpers.js"
+    "./platform/date-helpers.ts"
   ],
   "scripts": {
-    "build": "tsc",
-    "dev": "tsc --watch",
-    "clean": "rm -rf node_modules dist",
+    "clean": "rm -rf node_modules",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "prepare": "npm run build"
+    "lint:fix": "eslint . --fix"
   },
   "keywords": [
     "bible",
@@ -33,10 +31,10 @@
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^26.6.6",
-    "vitest": "^5.0.5"
+    "vitest": "^5.0.5",
+    "typescript": "~6.0.3"
   },
   "dependencies": {
-    "dayjs": "^1.11.13",
-    "typescript": "~6.0.3"
+    "dayjs": "^1.11.13"
   }
 }

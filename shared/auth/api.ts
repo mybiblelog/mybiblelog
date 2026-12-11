@@ -1,4 +1,4 @@
-import type { HttpClient } from '../platform/http-client.js';
+import type { HttpClient } from '../platform/http-client.ts';
 
 /**
  * The account is identified by email throughout the code-based flows (verify

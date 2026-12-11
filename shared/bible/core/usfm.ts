@@ -1,12 +1,12 @@
-import { makeVerseId, parseVerseId, type VerseId, type VerseRange } from './encoding.js';
-import { getBookChapterCount, getBookIndexByUsfmCode, getBookUsfmCode, getChapterVerseCount } from './metadata.js';
+import { makeVerseId, parseVerseId, type VerseId, type VerseRange } from './encoding.ts';
+import { getBookChapterCount, getBookIndexByUsfmCode, getBookUsfmCode, getChapterVerseCount } from './metadata.ts';
 import {
   getFirstBookChapterVerseId,
   getFirstBookVerseId,
   getLastBookChapterVerseId,
   getLastBookVerseId,
-} from './navigation.js';
-import { validateRange } from './validation.js';
+} from './navigation.ts';
+import { validateRange } from './validation.ts';
 
 /**
  * USFM-style passage references in the dot notation YouVersion and Bible.com

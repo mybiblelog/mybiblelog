@@ -2,8 +2,6 @@
 
 How to add support for a new Bible **translation** or a new Bible **reading app / website**. Translations are configured in [`shared/bible/translations.ts`](../shared/bible/translations.ts) and apps in [`shared/bible/apps.ts`](../shared/bible/apps.ts); the web and mobile settings screens read their options from there.
 
-> **Note:** After any change under `shared/`, run `npm run heroku-prebuild` before starting the dev servers (`npm run dev:api`, `npm run dev:web`) to see your changes — this rebuilds the `shared` project and reinstalls it as a dependency in the `api` and `web` projects.
-
 ## Adding support for a new Bible translation
 
 1. Add it to the `BibleVersions` constant in [`shared/bible/translations.ts`](../shared/bible/translations.ts).

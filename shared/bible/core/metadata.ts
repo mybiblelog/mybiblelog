@@ -1,7 +1,7 @@
-import bibleBooks, { type BibleBook } from '../static/bible-books.js';
-import commonChapterVerses from '../static/chapter-verses/nasb.js';
-import deuterocanonicalChapterVerses from '../static/chapter-verses/deuterocanonical.js';
-import { makeVerseId } from './encoding.js';
+import bibleBooks, { type BibleBook } from '../static/bible-books.ts';
+import commonChapterVerses from '../static/chapter-verses/nasb.ts';
+import deuterocanonicalChapterVerses from '../static/chapter-verses/deuterocanonical.ts';
+import { makeVerseId } from './encoding.ts';
 
 /**
  * Chapter verse counts for every supported book. The 66-book common canon comes from

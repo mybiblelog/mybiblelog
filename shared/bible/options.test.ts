@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import Bible from './index.js';
-import { filterAndSortBookOptions, getBookOptions } from './options.js';
+import Bible from './index.ts';
+import { filterAndSortBookOptions, getBookOptions } from './options.ts';
 
 describe('getBookOptions', () => {
   it('returns one localized option per book in canonical order', () => {

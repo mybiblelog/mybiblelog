@@ -156,17 +156,11 @@ ipconfig getifaddr en0
 
 These apply to any EAS Android build (local or cloud, `development` / `preview` / `production`). They exist because **`mobile` is deliberately *not* a member of the root npm workspaces** (root workspaces are `api` / `web` / `shared`); it consumes the shared package via `"@mybiblelog/shared": "file:../shared"`. Don't "clean these up" without understanding what they solve.
 
-### 1. `eas-build-pre-install` builds `shared` — runs automatically, do not remove
+### 1. `shared` is consumed as TypeScript source, with no build step
 
-`mobile/package.json` has:
+`shared/package.json` points `main` at `index.ts`, so Metro, Jest and `tsc` all read the source directly; there is no `dist/` and no `prepare` script. (`shared` writes its relative imports with `.ts` extensions so that plain Node can also run it for the API, which is why `tsconfig.json` sets `allowImportingTsExtensions`.)
 
-```json
-"eas-build-pre-install": "npm --prefix ../shared install"
-```
-
-**You never run this yourself.** `eas-build-pre-install` is a [reserved EAS Build lifecycle hook](https://docs.expo.dev/build-reference/npm-hooks/); EAS detects the script by name and runs it inside the build sandbox in its own phase, right before "Install dependencies" (look for `[PRE_INSTALL_HOOK]` in the build log).
-
-Why it's needed: EAS runs `npm ci` in `build/mobile` and builds the sibling `build/shared` via shared's `prepare` → `tsc`. npm **hoists** shared's dependencies to `build/mobile/node_modules`, which is *not* on `build/shared`'s module-resolution chain — so `tsc` fails with `TS2307: Cannot find module 'dayjs'`. (Locally outside EAS it happens to work only because the repo-root `node_modules`, an ancestor of `shared`, has `dayjs` from the `web`/`api` workspaces.) The hook standalone-installs `shared` first, so `dayjs` lands in `build/shared/node_modules` and the later `npm ci` build resolves it. `shared`'s `prepare` script is load-bearing for `heroku-prebuild` and mobile CI, so it can't just be dropped. Relatedly, `dayjs` is a real `dependency` of `shared` (not a `peerDependency`) so this standalone install pulls it in.
+In EAS, `npm ci` in `build/mobile` hoists `shared`'s dependencies (e.g. `dayjs`) into `build/mobile/node_modules`, which is *not* on `build/shared`'s own module-resolution chain. Metro still finds them because `metro.config.js` adds `mobile/node_modules` to `resolver.nodeModulesPaths`. Don't remove that. (Locally it would work anyway, since the repo-root `node_modules` has them from the `web`/`api` workspaces.) `dayjs` is a real `dependency` of `shared` (not a `peerDependency`) so this install pulls it in.
 
 ### 2. Sentry source-map upload is disabled for `preview`
 

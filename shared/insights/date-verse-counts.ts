@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import Bible from '../bible/index.js';
+import Bible from '../bible/index.ts';
 
 export type DateVerseCounts = {
   total: number;

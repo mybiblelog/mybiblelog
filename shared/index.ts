@@ -1,14 +1,14 @@
 // Main exports
-export { default as Bible } from './bible/index.js';
-export { default as BrowserCache } from './platform/browser-cache.js';
+export { default as Bible } from './bible/index.ts';
+export { default as BrowserCache } from './platform/browser-cache.ts';
 
 // Utility exports
-export * from './text/linkify.js';
-export * from './bible/apps.js';
-export * from './bible/translations.js';
-export * from './platform/device.js';
-export * from './platform/date-helpers.js';
-export { computeDateVerseCounts, type DateVerseCounts, type DateVerseCountsMap, type DateVerseCountLogEntry } from './insights/date-verse-counts.js';
+export * from './text/linkify.ts';
+export * from './bible/apps.ts';
+export * from './bible/translations.ts';
+export * from './platform/device.ts';
+export * from './platform/date-helpers.ts';
+export { computeDateVerseCounts, type DateVerseCounts, type DateVerseCountsMap, type DateVerseCountLogEntry } from './insights/date-verse-counts.ts';
 export {
   filterEntriesByDateRange,
   getIntensityLevel,
@@ -26,7 +26,7 @@ export {
   type BookRecency,
   type BookFrequency,
   type DailyVersePoint,
-} from './insights/insights.js';
+} from './insights/insights.ts';
 
 // Framework-agnostic UI/domain logic (consumable from a React hook, a Pinia
 // store, or a plain component).
@@ -39,19 +39,19 @@ export {
   type TestamentFilter,
   type BookSortOrder,
   type FilterAndSortBookOptions,
-} from './bible/options.js';
+} from './bible/options.ts';
 export {
   parseVerseInput,
   coerceVerseRange,
   formatVerseRange,
   type ParseVerseInputOptions,
   type ParsedVerseInput,
-} from './log-entry/verse-input.js';
+} from './log-entry/verse-input.ts';
 export {
   buildMonthGrid,
   type MonthGridDay,
   type BuildMonthGridInput,
-} from './insights/calendar.js';
+} from './insights/calendar.ts';
 export {
   buildLineChartGeometry,
   buildMultiLineChartGeometry,
@@ -64,7 +64,7 @@ export {
   type NamedChartSeries,
   type MultiLineSeriesGeometry,
   type MultiLineChartGeometry,
-} from './insights/charts.js';
+} from './insights/charts.ts';
 export {
   getBookIndexFromVerseId,
   isBookComplete,
@@ -72,17 +72,17 @@ export {
   evaluateAchievement,
   type CompletionLogEntry,
   type AchievementEvent,
-} from './log-entry/rules.js';
+} from './log-entry/rules.ts';
 export {
   computeBibleProgress,
   type BibleProgress,
   type BookProgress,
   type ChapterProgress,
-} from './bible/progress.js';
+} from './bible/progress.ts';
 export {
   withSegmentPercentages,
   type SegmentWithPercentage,
-} from './bible/segment-view.js';
+} from './bible/segment-view.ts';
 export {
   TagSortOrders,
   compareByLabelAsc,
@@ -96,7 +96,7 @@ export {
   sortPassageNoteTags,
   type SortablePassageNoteTag,
   type PassageNoteTagSortOrder,
-} from './passage-note-tags/sort.js';
+} from './passage-note-tags/sort.ts';
 export {
   getRecentDates,
   getLastLogEntryPerBook,
@@ -115,7 +115,7 @@ export {
   type ReadingSuggestionLogEntry,
   type ReadingSuggestionContext,
   type ReadingSuggestion,
-} from './insights/reading-suggestions.js';
+} from './insights/reading-suggestions.ts';
 export {
   fetchLogEntries,
   postLogEntry,
@@ -124,7 +124,7 @@ export {
   type LogEntry,
   type CreateLogEntryInput,
   type UpdateLogEntryInput,
-} from './log-entry/api.js';
+} from './log-entry/api.ts';
 export {
   TAG_LABEL_MAX_LENGTH,
   TAG_DESCRIPTION_MAX_LENGTH,
@@ -136,7 +136,7 @@ export {
   type PassageNoteTag,
   type PassageNoteTagInput,
   type UpdatePassageNoteTagInput,
-} from './passage-note-tags/api.js';
+} from './passage-note-tags/api.ts';
 export {
   defaultPassageNotesSort,
   buildPassageNotesQueryString,
@@ -157,20 +157,20 @@ export {
   type PassageNotesSortDirection,
   type PassageNotesTagMatching,
   type PassageNotesPassageMatching,
-} from './passage-notes/api.js';
+} from './passage-notes/api.ts';
 export {
   parseServerUserSettings,
   fetchUserSettings,
   patchUserSettings,
   deleteUserAccount,
   type ServerUserSettings,
-} from './user-settings/api.js';
+} from './user-settings/api.ts';
 export {
   FEEDBACK_MESSAGE_MAX_LENGTH,
   postFeedback,
   type FeedbackKind,
   type FeedbackInput,
-} from './feedback/api.js';
+} from './feedback/api.ts';
 export {
   login,
   loginWithGoogleIdToken,
@@ -187,18 +187,18 @@ export {
   type AuthUser,
   type AuthSession,
   type ResendVerificationResult,
-} from './auth/api.js';
-export type { HttpClient, ApiResponse } from './platform/http-client.js';
-export { identityTranslator, type Translator } from './platform/translator.js';
+} from './auth/api.ts';
+export type { HttpClient, ApiResponse } from './platform/http-client.ts';
+export { identityTranslator, type Translator } from './platform/translator.ts';
 
 // The passage and editor state machines share transition names (selectBook,
 // etc.), so they are exposed as namespaces rather than flattened.
 // Playwright's Babel loader can't parse `export * as X from`, so namespaces are
 // imported then re-exported.
-import * as PassageSelection from './log-entry/passage-selection.js';
-import * as LogEntryEditorMachine from './log-entry/editor-machine.js';
+import * as PassageSelection from './log-entry/passage-selection.ts';
+import * as LogEntryEditorMachine from './log-entry/editor-machine.ts';
 export { PassageSelection, LogEntryEditorMachine };
-export type { LogEntryEditorModel } from './log-entry/editor-machine.js';
+export type { LogEntryEditorModel } from './log-entry/editor-machine.ts';
 export type {
   PassageSelectionState,
   PassageSelectionOptions,
@@ -206,10 +206,10 @@ export type {
   SingleVerseSelection,
   SingleSelectionStep,
   SingleSelectionResult,
-} from './log-entry/passage-selection.js';
+} from './log-entry/passage-selection.ts';
 
 // i18n exports
-export * from './platform/i18n.js';
+export * from './platform/i18n.ts';
 
 // Scripture passage types (provider-neutral)
 export type {
@@ -218,12 +218,12 @@ export type {
   PassageTranslation,
   PassageVerseSegment,
   ScripturePassageChunk,
-} from './bible/scripture.js';
+} from './bible/scripture.ts';
 
 // Static data exports
-export { default as bibleBooks } from './bible/static/bible-books.js';
-export { default as chapterVerses } from './bible/static/chapter-verses/nasb.js';
+export { default as bibleBooks } from './bible/static/bible-books.ts';
+export { default as chapterVerses } from './bible/static/chapter-verses/nasb.ts';
 
 // Type exports
-export type { BibleBook } from './bible/static/bible-books.js';
-export type { ParsedVerseId, Segment, VerseId, VerseRange } from './bible/index.js';
+export type { BibleBook } from './bible/static/bible-books.ts';
+export type { ParsedVerseId, Segment, VerseId, VerseRange } from './bible/index.ts';

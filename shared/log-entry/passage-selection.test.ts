@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import Bible from '../bible/index.js';
+import Bible from '../bible/index.ts';
 import {
   buildPassageOptions,
   computePassageRange,
@@ -15,7 +15,7 @@ import {
   singleSelectChapter,
   singleSelectVerse,
   singleSelectionFromVerseId,
-} from './passage-selection.js';
+} from './passage-selection.ts';
 
 const GENESIS = 1; // 50 chapters
 const JOHN = 43;

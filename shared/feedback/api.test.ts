@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { HttpClient } from '../platform/http-client.js';
-import { postFeedback } from './api.js';
+import type { HttpClient } from '../platform/http-client.ts';
+import { postFeedback } from './api.ts';
 
 describe('postFeedback', () => {
   it('posts the feedback body to /api/feedback', async () => {

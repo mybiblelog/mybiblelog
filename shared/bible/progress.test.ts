@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
-import Bible from './index.js';
-import { computeBibleProgress } from './progress.js';
-import type { VerseRange } from './core/encoding.js';
+import Bible from './index.ts';
+import { computeBibleProgress } from './progress.ts';
+import type { VerseRange } from './core/encoding.ts';
 
 const range = (
   startBook: number,

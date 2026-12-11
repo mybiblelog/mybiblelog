@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import Bible from './index.js';
+import Bible from './index.ts';
 
 const v = Bible.makeVerseId;
 

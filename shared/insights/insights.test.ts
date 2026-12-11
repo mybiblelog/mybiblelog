@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import dayjs from 'dayjs';
-import Bible from '../bible/index.js';
+import Bible from '../bible/index.ts';
 import {
   buildContributionCalendar,
   computeBookFrequencies,
@@ -10,7 +10,7 @@ import {
   filterEntriesByDateRange,
   getIntensityLevel,
   getRecencyLevel,
-} from './insights.js';
+} from './insights.ts';
 
 const entry = (date: string, start: number, end: number) => ({
   date,

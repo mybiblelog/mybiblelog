@@ -34,7 +34,7 @@
     "eas:build:android:production": "node scripts/check-build-env.mjs --profile production && eas build --platform android --profile production",
     "eas:build:android:production:submit": "node scripts/check-build-env.mjs --profile production && eas build --platform android --profile production --auto-submit",
     "eas:submit:android": "eas submit --platform android --profile production --latest",
-    "eas-build-pre-install": "node scripts/check-build-env.mjs --assert && npm --prefix ../shared install",
+    "eas-build-pre-install": "node scripts/check-build-env.mjs --assert",
     "clean": "rm -rf node_modules .expo .expo-shared .turbo dist build coverage android ios"
   },
   "dependencies": {

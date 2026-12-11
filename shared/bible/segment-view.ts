@@ -1,4 +1,4 @@
-import type { Segment } from './core/encoding.js';
+import type { Segment } from './core/encoding.ts';
 
 /**
  * A reading `Segment` annotated with the share of a total it represents,

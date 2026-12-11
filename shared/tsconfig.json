@@ -3,38 +3,28 @@
     "target": "ES2020",
     "module": "nodenext",
     "lib": ["ES2020", "DOM"],
-    "outDir": "./dist",
-    "rootDir": "./",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "declaration": true,
-    "declarationMap": true,
-    "sourceMap": true,
+    // shared has no build: every consumer loads its .ts source directly,
+    // including the API in production, where plain Node strips the types. So
+    // imports name real .ts files, and only syntax Node can strip is allowed.
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
     "moduleResolution": "nodenext",
     "allowSyntheticDefaultImports": true,
     "resolveJsonModule": true,
     "types": []
   },
   "include": [
-    "*.ts",
-    "bible/**/*.ts",
-    "log-entry/**/*.ts",
-    "insights/**/*.ts",
-    "platform/**/*.ts",
-    "auth/**/*.ts",
-    "feedback/**/*.ts",
-    "passage-notes/**/*.ts",
-    "passage-note-tags/**/*.ts",
-    "user-settings/**/*.ts",
-    "text/**/*.ts"
+    "**/*.ts"
   ],
   "exclude": [
     "node_modules",
-    "dist",
     "**/*.test.ts",
-    "**/*.test.js",
     "vitest.config.ts"
   ]
 }

@@ -16,7 +16,8 @@
     "sourceMap": true,
     "removeComments": false,
     "noUncheckedIndexedAccess": true,
-    "moduleResolution": "bundler"
+    "moduleResolution": "bundler",
+    "rewriteRelativeImportExtensions": true
   },
   "include": [
     "**/*.ts"

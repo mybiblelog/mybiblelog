@@ -1,4 +1,4 @@
-import { makeVerseId, parseVerseId } from './core/encoding.js';
+import { makeVerseId, parseVerseId } from './core/encoding.ts';
 import {
   getAllBooks,
   getBookBlbCode,
@@ -18,7 +18,7 @@ import {
   getTotalVerseCount,
   isNewTestament,
   isDeuterocanonical,
-} from './core/metadata.js';
+} from './core/metadata.ts';
 import {
   getFirstBookChapterVerseId,
   getFirstBookVerseId,
@@ -27,8 +27,8 @@ import {
   getNextVerseId,
   getNextReadingVerseId,
   getPreviousVerseId,
-} from './core/navigation.js';
-import { validateRange, verseExists } from './core/validation.js';
+} from './core/navigation.ts';
+import { validateRange, verseExists } from './core/validation.ts';
 import {
   checkRangeOverlap,
   compareRanges,
@@ -42,17 +42,17 @@ import {
   filterRangesByBookChapter,
   filterRangesToCanon,
   getRangesBetweenVerseIds,
-} from './core/ranges.js';
+} from './core/ranges.ts';
 import {
   generateBibleSegments,
   generateBookChapterSegments,
   generateBookSegments,
   generateSegments,
-} from './core/segments.js';
-import { displayVerseRange, parseVerseRange } from './core/display.js';
-import { formatUsfmReference, parseUsfmReference } from './core/usfm.js';
+} from './core/segments.ts';
+import { displayVerseRange, parseVerseRange } from './core/display.ts';
+import { formatUsfmReference, parseUsfmReference } from './core/usfm.ts';
 
-export type { ParsedVerseId, Segment, VerseId, VerseRange } from './core/encoding.js';
+export type { ParsedVerseId, Segment, VerseId, VerseRange } from './core/encoding.ts';
 
 const Bible = {
   makeVerseId,

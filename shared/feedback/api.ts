@@ -1,4 +1,4 @@
-import type { HttpClient } from '../platform/http-client.js';
+import type { HttpClient } from '../platform/http-client.ts';
 
 // Server constraints (api/validation/schemas/feedback.ts).
 export const FEEDBACK_MESSAGE_MAX_LENGTH = 1500;
