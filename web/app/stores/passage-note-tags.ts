@@ -1,12 +1,15 @@
 import { defineStore } from 'pinia';
 import {
+  addPassageNoteTag,
   createPassageNoteTag,
   deletePassageNoteTag,
   fetchPassageNoteTags,
   getTagCreatedMsOrNull,
   normalizeSortOrder,
+  removePassageNoteTag,
   sortPassageNoteTags,
   updatePassageNoteTag,
+  upsertPassageNoteTag,
   type PassageNoteTag,
   type PassageNoteTagInput,
   type PassageNoteTagSortOrder,
@@ -49,22 +52,15 @@ export const usePassageNoteTagsStore = defineStore('passage-note-tags', {
     },
 
     addPassageNoteTag(passageNoteTag: PassageNoteTag): void {
-      this.passageNoteTags = sortPassageNoteTags([...this.passageNoteTags, passageNoteTag], this.sortOrder);
+      this.passageNoteTags = addPassageNoteTag(this.passageNoteTags, passageNoteTag, this.sortOrder);
     },
 
     updatePassageNoteTagInState(passageNoteTagUpdate: PassageNoteTag): void {
-      const existing = this.passageNoteTags.find(t => t.id === passageNoteTagUpdate.id);
-      if (existing) {
-        Object.assign(existing, passageNoteTagUpdate);
-      }
-      else {
-        this.passageNoteTags.push(passageNoteTagUpdate);
-      }
-      this.passageNoteTags = sortPassageNoteTags(this.passageNoteTags, this.sortOrder);
+      this.passageNoteTags = upsertPassageNoteTag(this.passageNoteTags, passageNoteTagUpdate, this.sortOrder);
     },
 
     removePassageNoteTag(passageNoteTagId: string): void {
-      this.passageNoteTags = this.passageNoteTags.filter(t => t.id !== passageNoteTagId);
+      this.passageNoteTags = removePassageNoteTag(this.passageNoteTags, passageNoteTagId);
     },
 
     async loadPassageNoteTags({ force = false }: { force?: boolean } = {}): Promise<void> {

@@ -1,0 +1,35 @@
+{
+  "daily_reminder": {
+    "subject": "Recordatorio de My Bible Log para {{subjectDate}}",
+    "my_bible_log": "My Bible Log",
+    "this_is_your_reminder": "Este es tu correo electrónico de recordatorio diario de My Bible Log.",
+    "you_can_update_preferences": "Puedes actualizar tus preferencias de recordatorio <a href=\"{{settingsLink}}\">aquí</a>.",
+    "open_my_bible_log": "Abrir My Bible Log",
+    "most_recent_log_entries": "Entradas más recientes del registro",
+    "no_log_entries_found": "No se encontraron entradas en el registro. ¡Tiempo de empezar a leer!",
+    "date": "Fecha",
+    "passage": "Pasaje",
+    "unsubscribe": "Cancelar suscripción"
+  },
+  "email_update": {
+    "subject": "{{code}} es tu código de confirmación de My Bible Log",
+    "email_update_requested": "La cuenta de My Bible Log con la dirección de correo electrónico <strong>{{currentEmail}}</strong> ha solicitado cambiar su dirección de correo electrónico a <strong>{{newEmail}}</strong>.",
+    "code_intro": "Tu código de confirmación es:",
+    "click_to_confirm": "Introduce el código de arriba o haz clic en <a href=\"{{link}}\">este enlace mágico</a> para confirmar <strong>{{newEmail}}</strong> como el nuevo correo electrónico de esta cuenta.",
+    "if_you_did_not_request": "Si no solicitó cambiar su dirección de correo electrónico de My Bible Log, puede ignorar este mensaje."
+  },
+  "email_verification": {
+    "subject": "{{code}} es tu código de verificación de My Bible Log",
+    "code_intro": "Tu código de verificación es:",
+    "click_to_verify": "Introduce el código de arriba o haz clic en <a href=\"{{link}}\">este enlace mágico</a> para verificar tu correo electrónico."
+  },
+  "password_reset": {
+    "subject": "{{code}} es tu código para restablecer la contraseña de My Bible Log",
+    "code_intro": "Tu código para restablecer la contraseña es:",
+    "click_to_reset": "Introduce el código de arriba o haz clic en <a href=\"{{link}}\">este enlace mágico</a> para restablecer tu contraseña."
+  },
+  "existing_account": {
+    "subject": "Ya tienes una cuenta",
+    "body": "Alguien intentó crear una cuenta de My Bible Log con esta dirección de correo electrónico, pero ya tienes una. Si fuiste tú, <a href=\"{{link}}\">inicia sesión aquí</a>: desde esa página puedes restablecer tu contraseña si la has olvidado. Si no fuiste tú, puedes ignorar este mensaje con total tranquilidad."
+  }
+}

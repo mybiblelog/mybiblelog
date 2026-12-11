@@ -71,7 +71,7 @@ test.describe('Registration', () => {
   test('registration validates missing fields', async ({ page }) => {
     await page.goto('/register');
     await page.getByRole('button', { name: 'Sign Up' }).click();
-    await expect(page.getByText('A email is required')).toBeVisible();
+    await expect(page.getByText('This field is required').first()).toBeVisible();
 
     await page.getByRole('textbox', { name: 'Email' }).fill(generateTestEmail());
     await page.getByRole('button', { name: 'Sign Up' }).click();
@@ -115,11 +115,11 @@ test.describe('Login', () => {
     await page.goto('/login');
 
     await page.getByRole('button', { name: 'Sign In' }).click();
-    await expect(page.getByText('A email is required')).toBeVisible();
+    await expect(page.getByText('This field is required').first()).toBeVisible();
 
     await page.getByRole('textbox', { name: 'Email' }).fill(testUser.email);
     await page.getByRole('button', { name: 'Sign In' }).click();
-    await expect(page.getByText('A password is required')).toBeVisible();
+    await expect(page.getByText('This field is required')).toBeVisible();
 
     await page.getByRole('textbox', { name: 'Password' }).fill('not-the-password');
     await page.getByRole('button', { name: 'Sign In' }).click();

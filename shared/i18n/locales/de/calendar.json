@@ -1,0 +1,10 @@
+{
+  "calendarPage": {
+    "verse": "{count, plural, one {Vers} other {Verse}}",
+    "no_entries": "Keine Einträge",
+    "tracker_start_date_message": "Dies ist Ihr Tracker-Startdatum. Einträge vor diesem Datum werden nicht in Ihrem Fortschritt gezählt."
+  },
+  "calendarDateSelector": {
+    "today": "Heute"
+  }
+}

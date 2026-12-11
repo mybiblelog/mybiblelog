@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { Bible } from '@mybiblelog/shared';
+import { Bible, type LogEntriesQuery } from '@mybiblelog/shared';
 import { useLogEntriesPaging } from '~/composables/useLogEntriesPaging';
-import type { LogEntriesQuery } from '~/helpers/log-entries-route-query';
 
 type Entry = { id: number; date: string; startVerseId: number; endVerseId: number };
 

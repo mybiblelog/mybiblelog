@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import dayjs from 'dayjs';
-import { computeDateVerseCounts } from '@mybiblelog/shared';
+import { recomputeDateVerseCounts } from '@mybiblelog/shared';
 import { useLogEntriesStore } from '~/stores/log-entries';
 import { useUserSettingsStore } from '~/stores/user-settings';
 
@@ -29,16 +29,11 @@ export const useDateVerseCountsStore = defineStore('date-verse-counts', {
 
         if (!logEntriesStore.isLoaded) { return; }
 
-        const logEntries = logEntriesStore.logEntries;
-        let startDate: string | undefined;
-        for (const entry of logEntries) {
-          if (startDate === undefined || entry.date < startDate) { startDate = entry.date; }
-        }
-
-        const trackerStartDate = useUserSettingsStore().settings.lookBackDate;
-        this.dateVerseCounts = startDate
-          ? computeDateVerseCounts(logEntries, startDate, dayjs().format('YYYY-MM-DD'), trackerStartDate)
-          : {};
+        this.dateVerseCounts = recomputeDateVerseCounts(
+          logEntriesStore.logEntries,
+          dayjs().format('YYYY-MM-DD'),
+          useUserSettingsStore().settings.lookBackDate,
+        );
       }
       finally {
         this.jobs -= 1;

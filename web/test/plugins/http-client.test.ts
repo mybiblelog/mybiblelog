@@ -5,7 +5,7 @@
 // `import.meta.client: true` / `import.meta.server: false`).
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { HttpClient } from '@mybiblelog/shared';
-import { ApiError } from '~/helpers/api-error';
+import { ApiError } from '@mybiblelog/shared';
 
 const logoutMock = vi.fn().mockResolvedValue(undefined);
 let authState = { loggedIn: true };

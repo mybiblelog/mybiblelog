@@ -1,7 +1,7 @@
 import type { ApiResponse, HttpClient } from "@mybiblelog/shared";
 import { getApiOrigin } from "@/src/api/apiBase";
 import { getAppVersion, getPlatform } from "@/src/api/appSupportApi";
-import { ApiError, parseApiErrorBody } from "@/src/api/apiError";
+import { ApiError, parseApiErrorBody } from "@mybiblelog/shared";
 import { fetchWithTimeout } from "@/src/api/fetchWithTimeout";
 import { getAuthToken, reportUnauthorized } from "@/src/stores/auth";
 import { reportApiReachability } from "@/src/stores/connectivity";

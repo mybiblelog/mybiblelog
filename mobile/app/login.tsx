@@ -1,4 +1,4 @@
-import { mapFormErrors } from "@/src/api/apiError";
+import { mapFormErrors } from "@mybiblelog/shared";
 import { useAuth, useSignedOutEmail } from "@/src/stores/auth";
 import { useCanReachServer } from "@/src/stores/connectivity";
 import { signInWithGoogle } from "@/src/auth/googleSignIn";

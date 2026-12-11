@@ -1,0 +1,93 @@
+{
+  "notesPage": {
+    "tags": "Tags",
+    "new": "Neu",
+    "query_manager": {
+      "open": "Suche · Filter · Sortieren"
+    },
+    "query_summary": {
+      "none": {
+        "notes": "Keine Notizen",
+        "results": "Keine Ergebnisse"
+      },
+      "showing_all": {
+        "notes": "{count, plural, one {Zeige {total} Notiz} other {Zeige {total} Notizen}}",
+        "results": "{count, plural, one {Zeige {total} Ergebnis} other {Zeige {total} Ergebnisse}}"
+      },
+      "showing_range": {
+        "notes": "{count, plural, one {Zeige {first}–{last} von {total} gesamten Notiz} other {Zeige {first}–{last} von {total} gesamten Notizen}}",
+        "results": "{count, plural, one {Zeige {first}–{last} von {total} gesamten Ergebnis} other {Zeige {first}–{last} von {total} gesamten Ergebnissen}}"
+      }
+    }
+  },
+  "tagsPage": {
+    "note_tags": "Notiz-Tags",
+    "new": "Neu",
+    "no_tags": "Keine Tags",
+    "search_placeholder": "Tags suchen",
+    "no_matching_tags": "Keine passenden Tags",
+    "sort_az": "A-Z",
+    "sort_most_notes": "Meiste Notizen",
+    "sort_fewest_notes": "Wenigste Notizen",
+    "sort_color": "Farbe",
+    "notes_count": "Notizen: {count}",
+    "confirm_delete_tag": "Sicher löschen?",
+    "cannot_delete_tag_in_use": "Tag wird noch verwendet.",
+    "tag_not_deleted": "Tag konnte nicht gelöscht werden."
+  },
+  "passageNotesQueryManager": {
+    "search_text": "Suchtext",
+    "search_placeholder": "Text eingeben…",
+    "tag_filters": "Nach Tags filtern",
+    "tag_select": {
+      "choose": "Tags auswählen…",
+      "clear": "Tags löschen"
+    },
+    "tag_only_untagged": "Nur ungetaggte Notizen",
+    "tag_match": "Übereinstimmung",
+    "tag_match_any": "Beliebig",
+    "tag_match_all": "Alle",
+    "tag_match_exact": "Exakt",
+    "passage_match": "Übereinstimmung",
+    "passage_match_inclusive": "Inklusiv",
+    "passage_match_exclusive": "Exklusiv",
+    "passage_match_inclusive_description": "Stimmt mit einer Notiz überein, wenn sich einer ihrer Verse mit Ihrer Filterpassage überschneidet.",
+    "passage_match_exclusive_description": "Stimmt mit einer Notiz überein, wenn einer ihrer Verse innerhalb Ihrer Filterpassage liegt.",
+    "sort_passage_order": "Nach Bibelstelle"
+  },
+  "passageNoteEditorModal": {
+    "edit_note": "Notiz bearbeiten",
+    "passages": "Passagen",
+    "add_passage": "Passage hinzufügen",
+    "remove": "Entfernen",
+    "no_passages": "Noch keine Passagen hinzugefügt",
+    "content": "Inhalt",
+    "characters": "Zeichen",
+    "tags": "Tags",
+    "manage_tags": "Tags auswählen",
+    "no_tags_selected": "Keine Tags ausgewählt",
+    "loading": "Laden",
+    "could_not_save": "Die Notiz konnte nicht gespeichert werden.",
+    "are_you_sure": "Sind Sie sicher, dass Sie diese Passage entfernen möchten?"
+  },
+  "passageNoteManageTagsModal": {
+    "manage_tags": "Tags auswählen",
+    "new": "Tag erstellen"
+  },
+  "passageNoteTagEditorModal": {
+    "label": "Label",
+    "color": "Farbe",
+    "description": "Beschreibung",
+    "edit_tag": "Tag bearbeiten",
+    "add_tag": "Tag hinzufügen",
+    "unknown_error": "Unbekannter Fehler."
+  },
+  "passageNoteTagSelector": {
+    "create_a_tag_to_select_it_here": "Erstellen Sie ein Tag, um es hier auszuwählen."
+  },
+  "delete_note": {
+    "confirm": "Sind Sie sicher, dass Sie diese Notiz löschen möchten?",
+    "failed": "Die Notiz konnte nicht gelöscht werden."
+  },
+  "new_note": "Neue Notiz"
+}

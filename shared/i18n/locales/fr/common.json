@@ -1,0 +1,66 @@
+{
+  "app_name": "My Bible Log",
+  "actions": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "done": "Terminé",
+    "dismiss": "Ignorer",
+    "reset": "Réinitialiser",
+    "submit": "Soumettre",
+    "apply": "Appliquer",
+    "back": "Retour"
+  },
+  "status": {
+    "loading": "Chargement...",
+    "unable_to_save": "Impossible d'enregistrer.",
+    "no_results": "Aucun résultat"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "page": "Page",
+    "prev": "Précédent",
+    "next": "Suivant"
+  },
+  "sort": {
+    "label": "Trier",
+    "newest_first": "Le plus récent d'abord",
+    "oldest_first": "Plus ancien en premier",
+    "alphabetical": "Alphabétique"
+  },
+  "nav": {
+    "home": "Accueil",
+    "today": "Aujourd'hui",
+    "calendar": "Calendrier",
+    "notes": "Notes",
+    "account": "Compte",
+    "menu": "Menu",
+    "chapter_checklist": "Liste de contrôle",
+    "bible_books": "Livres de la Bible"
+  },
+  "form": {
+    "select_an_option": "Sélectionner une option",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "date": "Date"
+  },
+  "insights": {
+    "last_n_days": "{count} derniers jours",
+    "loading_history": "Chargement de votre historique de lecture…",
+    "books": "Livres"
+  },
+  "log_actions": {
+    "take_note": "Prendre note",
+    "open_bible": "Ouvrir dans la Bible",
+    "view_notes": "Voir les notes",
+    "log_reading": "Ajouter lecture à registre",
+    "add_entry": "Ajouter une entrée"
+  },
+  "view_options": {
+    "title": "Options d'affichage",
+    "filter_by_passage": "Filtrer par passage",
+    "page_size": "Taille de page"
+  }
+}

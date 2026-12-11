@@ -36,6 +36,14 @@ describe('useDailyReadingProgress', () => {
     expect(readingSuggestionsWithNewVerseCounts.value[0]!.newVerseCount).toBe(5);
   });
 
+  it('describes each suggestion with the shared reading namespace messages', () => {
+    useReadingSuggestionsStore().passages = [
+      { ...range(11, 20), context: { kind: 'path', path: 'wisdom' } },
+    ];
+    const { readingSuggestionsWithNewVerseCounts } = useDailyReadingProgress();
+    expect(readingSuggestionsWithNewVerseCounts.value[0]!.suggestionContext).toBe('reading.reading_suggestion.wisdom');
+  });
+
   it("reports today's verses as a rounded percentage of the daily goal", () => {
     useUserSettingsStore().settings.dailyVerseCountGoal = 30;
     const { dailyGoalPercentComplete } = useDailyReadingProgress();

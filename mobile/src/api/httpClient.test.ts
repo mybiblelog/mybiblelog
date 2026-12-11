@@ -1,4 +1,4 @@
-import { ApiError } from "./apiError";
+import { ApiError } from "@mybiblelog/shared";
 
 // Control the auth token the client injects.
 jest.mock("@/src/stores/auth", () => ({ getAuthToken: jest.fn(), reportUnauthorized: jest.fn() }));

@@ -1,6 +1,6 @@
 import { type ReactNode, useCallback, useState } from "react";
 import { openNotesForRange } from "@/src/notes/openNotesForRange";
-import { Bible, type NotePassage } from "@mybiblelog/shared";
+import { Bible, getContinueReadingRange, type NotePassage } from "@mybiblelog/shared";
 import type { StoredLogEntry } from "@/src/storage/logEntries";
 import { openPassageInBible } from "@/src/bible/openInBible";
 import { formatLongDate } from "@/src/i18n/date";
@@ -90,11 +90,11 @@ export function useLogEntryOverlays({ entries, presetDate }: Options): LogEntryO
   };
 
   // Continue reading from the verse after this entry's end, through the end of
-  // that chapter (matches web `today.vue`). Only offered when a next verse
+  // that chapter (web parity, via shared). Only offered when a next verse
   // exists (i.e. not the final verse of the reader's canon).
-  const nextVerseId = menuEntry
-    ? Bible.getNextReadingVerseId(menuEntry.endVerseId, includeDeuterocanonical)
-    : 0;
+  const continueRange = menuEntry
+    ? getContinueReadingRange(menuEntry.endVerseId, includeDeuterocanonical)
+    : null;
 
   const handleViewNotes = () => {
     if (!menuEntry) return;
@@ -104,9 +104,8 @@ export function useLogEntryOverlays({ entries, presetDate }: Options): LogEntryO
   };
 
   const handleContinueReading = () => {
-    if (!nextVerseId) return;
-    const { book, chapter } = Bible.parseVerseId(nextVerseId);
-    openInBible(nextVerseId, Bible.getLastBookChapterVerseId(book, chapter));
+    if (!continueRange) return;
+    openInBible(continueRange.startVerseId, continueRange.endVerseId);
   };
 
   const handleTakeNote = () => {
@@ -148,7 +147,7 @@ export function useLogEntryOverlays({ entries, presetDate }: Options): LogEntryO
         onClose={() => setMenuClientId(null)}
         title={menuTitle}
         onOpenInBible={handleOpenInBible}
-        onContinueReading={nextVerseId ? handleContinueReading : undefined}
+        onContinueReading={continueRange ? handleContinueReading : undefined}
         onTakeNote={handleTakeNote}
         onViewNotes={handleViewNotes}
         onEdit={() => setEditingClientId(menuClientId)}

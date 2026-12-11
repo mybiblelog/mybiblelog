@@ -3,7 +3,7 @@ import { setActivePinia, createPinia, defineStore } from 'pinia';
 import { createEditorStore } from '~/helpers/create-editor-store';
 import type { EditorStoreConfig } from '~/helpers/create-editor-store';
 import { useDialogStore } from '~/stores/dialog';
-import { ApiError } from '~/helpers/api-error';
+import { ApiError } from '@mybiblelog/shared';
 
 beforeEach(() => setActivePinia(createPinia()));
 

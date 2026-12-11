@@ -1,5 +1,8 @@
-import { filterAndSortBookOptions, getAllBookOptions } from "@mybiblelog/shared";
-import type { BookListPrefs } from "@/src/stores/bookListPrefs";
+import {
+  filterAndSortBookOptions,
+  getAllBookOptions,
+  type BookListPrefs,
+} from "@mybiblelog/shared";
 
 /**
  * Filters per-book items to the chosen testament and puts them in the chosen

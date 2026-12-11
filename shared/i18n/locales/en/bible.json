@@ -1,0 +1,40 @@
+{
+  "old_testament": "Old Testament",
+  "new_testament": "New Testament",
+  "include_deuterocanonical": "Include deuterocanonical books",
+  "passageSelector": {
+    "select_chapters": "Select Chapter(s)",
+    "select_end_chapter": "Select End Chapter",
+    "select_verses": "Select Verse(s)",
+    "select_start_verse": "Select Start Verse",
+    "select_end_verse": "Select End Verse",
+    "select_chapters_note": "Select the first and last chapter in the passage, or for a single chapter select it twice.",
+    "select_verses_note": "Select the first and last verse in the chapter, or for a single verse select it twice."
+  },
+  "verseInput": {
+    "example_prefix": "e.g.",
+    "invalid_single": "Enter a single verse like “{example}”.",
+    "invalid_multi": "Invalid reference. Try “{example1}” or “{example2}”.",
+    "select_chapter": "Select Chapter",
+    "select_verse": "Select Verse",
+    "pick": "Pick",
+    "aria_clear": "Clear",
+    "aria_pick": "Pick verse"
+  },
+  "old_testament_short": "OT",
+  "new_testament_short": "NT",
+  "select_book": "Select Book",
+  "common_books": "The 66 common books",
+  "book_groups": {
+    "deuterocanonical": "Deuterocanonical Books",
+    "general_letters": "General Letters",
+    "gospels": "Gospels",
+    "history": "History",
+    "law": "Law",
+    "letters_of_paul": "Letters of Paul",
+    "major_prophets": "Major Prophets",
+    "minor_prophets": "Minor Prophets",
+    "poetry_wisdom": "Poetry & Wisdom",
+    "prophecy": "Prophecy"
+  }
+}

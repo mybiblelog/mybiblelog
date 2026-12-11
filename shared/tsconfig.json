@@ -23,12 +23,14 @@
     "log-entry/**/*.ts",
     "insights/**/*.ts",
     "platform/**/*.ts",
+    "query/**/*.ts",
     "auth/**/*.ts",
     "feedback/**/*.ts",
     "passage-notes/**/*.ts",
     "passage-note-tags/**/*.ts",
     "user-settings/**/*.ts",
-    "text/**/*.ts"
+    "text/**/*.ts",
+    "i18n/**/*.ts"
   ],
   "exclude": [
     "node_modules",

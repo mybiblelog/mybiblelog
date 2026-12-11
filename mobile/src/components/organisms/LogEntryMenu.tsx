@@ -1,5 +1,16 @@
+import { LOG_ENTRY_ACTION_KINDS, type LogEntryActionKind } from "@mybiblelog/shared";
+import type { TranslationKey } from "@/src/i18n";
 import { useT } from "@/src/i18n/LocaleProvider";
 import { MenuSheet, type MenuAction } from "./MenuSheet";
+
+const ITEMS: Record<LogEntryActionKind, { label: TranslationKey; icon: MenuAction["icon"] }> = {
+  openBible: { label: "menu_open_in_bible", icon: "book-outline" },
+  continueReading: { label: "menu_continue_reading", icon: "arrow-forward-outline" },
+  takeNote: { label: "menu_take_note", icon: "create-outline" },
+  viewNotes: { label: "menu_view_notes", icon: "list-outline" },
+  edit: { label: "menu_edit", icon: "pencil-outline" },
+  delete: { label: "menu_delete", icon: "trash-outline" },
+};
 
 type Props = {
   visible: boolean;
@@ -27,25 +38,21 @@ export function LogEntryMenu({
   onDelete,
 }: Props) {
   const t = useT();
+  // Shared order (the same list web shows); a handler left undefined drops
+  // its item, so the caller decides whether "continue reading" applies.
+  const handlers: Record<LogEntryActionKind, (() => void) | undefined> = {
+    openBible: onOpenInBible,
+    continueReading: onContinueReading,
+    takeNote: onTakeNote,
+    viewNotes: onViewNotes,
+    edit: onEdit,
+    delete: onDelete,
+  };
   const actions: MenuAction[] = [];
-  if (onOpenInBible) {
-    actions.push({ label: t("menu_open_in_bible"), icon: "book-outline", onPress: onOpenInBible });
+  for (const kind of LOG_ENTRY_ACTION_KINDS) {
+    const onPress = handlers[kind];
+    if (onPress) actions.push({ ...ITEMS[kind], label: t(ITEMS[kind].label), onPress });
   }
-  if (onContinueReading) {
-    actions.push({
-      label: t("menu_continue_reading"),
-      icon: "arrow-forward-outline",
-      onPress: onContinueReading,
-    });
-  }
-  actions.push({ label: t("menu_take_note"), icon: "create-outline", onPress: onTakeNote });
-  actions.push({ label: t("menu_view_notes"), icon: "list-outline", onPress: onViewNotes });
-  actions.push({ label: t("menu_edit"), icon: "pencil-outline", onPress: onEdit });
-  actions.push({
-    label: t("menu_delete"),
-    icon: "trash-outline",
-    onPress: onDelete,
-  });
 
   return (
     <MenuSheet

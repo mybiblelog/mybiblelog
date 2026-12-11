@@ -1,0 +1,35 @@
+{
+  "daily_reminder": {
+    "subject": "Нагадування My Bible Log для {{subjectDate}}",
+    "my_bible_log": "My Bible Log",
+    "this_is_your_reminder": "Це ваш щоденний лист-нагадування від Мого My Bible Log.",
+    "you_can_update_preferences": "Ви можете змінити налаштування нагадувань <a href=\"{{settingsLink}}\">тут</a>.",
+    "open_my_bible_log": "Відкрити My Bible Log",
+    "most_recent_log_entries": "Останні записи в журналі",
+    "no_log_entries_found": "Немає записів в журналі. Час почати читати!",
+    "date": "Дата",
+    "passage": "Пасаж",
+    "unsubscribe": "Відписатися"
+  },
+  "email_update": {
+    "subject": "{{code}} — ваш код підтвердження нової адреси My Bible Log",
+    "email_update_requested": "Обліковий запис My Bible Log з електронною адресою <strong>{{currentEmail}}</strong> запросив змінити свою електронну адресу на <strong>{{newEmail}}</strong>.",
+    "code_intro": "Ваш код підтвердження:",
+    "click_to_confirm": "Введіть код вище або натисніть <a href=\"{{link}}\">це магічне посилання</a>, щоб підтвердити <strong>{{newEmail}}</strong> як нову електронну адресу цього облікового запису.",
+    "if_you_did_not_request": "Якщо ви не просили змінити свою адресу електронної пошти My Bible Log, ви можете проігнорувати це повідомлення."
+  },
+  "email_verification": {
+    "subject": "{{code}} — ваш код підтвердження My Bible Log",
+    "code_intro": "Ваш код підтвердження:",
+    "click_to_verify": "Введіть код вище або натисніть <a href=\"{{link}}\">це магічне посилання</a>, щоб підтвердити свою електронну пошту."
+  },
+  "password_reset": {
+    "subject": "{{code}} — ваш код для скидання пароля My Bible Log",
+    "code_intro": "Ваш код для скидання пароля:",
+    "click_to_reset": "Введіть код вище або натисніть <a href=\"{{link}}\">це магічне посилання</a>, щоб скинути свій пароль."
+  },
+  "existing_account": {
+    "subject": "У вас вже є обліковий запис",
+    "body": "Хтось спробував створити обліковий запис My Bible Log з цією адресою електронної пошти, але у вас він уже є. Якщо це були ви, <a href=\"{{link}}\">увійдіть тут</a> — на цій сторінці ви можете скинути пароль, якщо забули його. Якщо це були не ви, ви можете спокійно проігнорувати цей лист."
+  }
+}

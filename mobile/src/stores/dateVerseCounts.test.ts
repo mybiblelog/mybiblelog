@@ -1,7 +1,7 @@
-const mockComputeDateVerseCounts = jest.fn();
+const mockRecomputeDateVerseCounts = jest.fn();
 jest.mock("@mybiblelog/shared", () => ({
   ...jest.requireActual("@mybiblelog/shared"),
-  computeDateVerseCounts: (...args: unknown[]) => mockComputeDateVerseCounts(...args),
+  recomputeDateVerseCounts: (...args: unknown[]) => mockRecomputeDateVerseCounts(...args),
 }));
 jest.mock("@/src/storage/dateVerseCountsCache", () => ({
   getCache: jest.fn(async () => null),
@@ -33,15 +33,15 @@ function setLookBack(lookBackDate: string) {
 }
 
 beforeEach(() => {
-  mockComputeDateVerseCounts.mockReset();
+  mockRecomputeDateVerseCounts.mockReset();
   (getCache as jest.Mock).mockResolvedValue(null);
   (setCache as jest.Mock).mockClear();
   useDateVerseCountsStore.setState({ jobs: 0, dateVerseCounts: {} });
 });
 
 describe("cacheDateVerseCounts", () => {
-  it("computes from the earliest entry through today using the look-back date", async () => {
-    mockComputeDateVerseCounts.mockReturnValue({ "2026-06-27": { total: 5, unique: 5 } });
+  it("recomputes from the entries through today using the look-back date", async () => {
+    mockRecomputeDateVerseCounts.mockReturnValue({ "2026-06-27": { total: 5, unique: 5 } });
     setEntries([
       { clientId: "a", date: "2026-06-27", startVerseId: 1, endVerseId: 2 },
       { clientId: "b", date: "2026-06-20", startVerseId: 3, endVerseId: 4 },
@@ -50,9 +50,8 @@ describe("cacheDateVerseCounts", () => {
 
     await useDateVerseCountsStore.getState().cacheDateVerseCounts();
 
-    expect(mockComputeDateVerseCounts).toHaveBeenCalledWith(
-      expect.any(Array),
-      "2026-06-20", // earliest entry date
+    expect(mockRecomputeDateVerseCounts).toHaveBeenCalledWith(
+      expect.arrayContaining([expect.objectContaining({ date: "2026-06-20" })]),
       expect.any(String), // today
       "2020-01-01" // tracker start (lookBackDate)
     );
@@ -62,18 +61,23 @@ describe("cacheDateVerseCounts", () => {
     expect(setCache).toHaveBeenCalled();
   });
 
-  it("does nothing when there are no entries", async () => {
+  it("clears stale cached counts when there are no entries", async () => {
+    (getCache as jest.Mock).mockResolvedValue({ "2026-01-01": { total: 1, unique: 1 } });
+    mockRecomputeDateVerseCounts.mockImplementation(
+      jest.requireActual("@mybiblelog/shared").recomputeDateVerseCounts
+    );
     setEntries([]);
     setLookBack("2020-01-01");
     await useDateVerseCountsStore.getState().cacheDateVerseCounts();
-    expect(mockComputeDateVerseCounts).not.toHaveBeenCalled();
+    expect(useDateVerseCountsStore.getState().dateVerseCounts).toEqual({});
+    expect(setCache).toHaveBeenCalledWith(expect.any(String), {}, expect.any(Number));
   });
 
   it("replaces cache-hydrated values with the computed map (no stale merge)", async () => {
     // A date present in the old cache but absent from the fresh computation
     // (e.g. its entries were deleted) must not survive the recompute.
     (getCache as jest.Mock).mockResolvedValue({ "2026-01-01": { total: 1, unique: 1 } });
-    mockComputeDateVerseCounts.mockReturnValue({ "2026-06-27": { total: 2, unique: 2 } });
+    mockRecomputeDateVerseCounts.mockReturnValue({ "2026-06-27": { total: 2, unique: 2 } });
     setEntries([{ clientId: "a", date: "2026-06-27", startVerseId: 1, endVerseId: 2 }]);
     setLookBack("2020-01-01");
     await useDateVerseCountsStore.getState().cacheDateVerseCounts();

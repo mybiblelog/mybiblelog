@@ -1,0 +1,22 @@
+{
+  "floatingFeedbackButton": {
+    "are_you_sure_close": "¿Estás seguro de que quieres cerrar el formulario de comentarios? Todas las modificaciones no guardadas se perderán."
+  },
+  "form": {
+    "bug_report": "Informe de Error",
+    "email_not_valid": "Por favor, ingrese un correo electrónico válido.",
+    "email_required": "Por favor, ingrese su correo electrónico.",
+    "feature_request": "Solicitud de Función",
+    "feedback_details": "Detalles de los Comentarios",
+    "feedback_form": "Formulario de Comentarios",
+    "feedback_submitted": "Comentarios enviados con éxito. ¡Gracias!",
+    "general_comment": "Comentario General",
+    "intro_p1": "Utilice este formulario para enviar comentarios sobre My Bible Log.",
+    "intro_p2": "Los informes de errores, las solicitudes de funciones y los comentarios generales son bienvenidos.",
+    "message_required": "Por favor, escriba sus comentarios.",
+    "submit_feedback": "Enviar Comentarios",
+    "what_kind": "¿Qué tipo de comentarios estás enviando?",
+    "your_email": "Tu Correo Electrónico"
+  },
+  "give_feedback": "Enviar feedback"
+}

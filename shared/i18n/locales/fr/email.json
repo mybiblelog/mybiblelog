@@ -1,0 +1,35 @@
+{
+  "daily_reminder": {
+    "subject": "Rappel de My Bible Log pour le {{subjectDate}}",
+    "my_bible_log": "My Bible Log",
+    "this_is_your_reminder": "Voici votre e-mail de rappel quotidien de My Bible Log.",
+    "you_can_update_preferences": "Vous pouvez modifier vos préférences de rappel <a href=\"{{settingsLink}}\">ici</a>.",
+    "open_my_bible_log": "Ouvrir My Bible Log",
+    "most_recent_log_entries": "Dernières entrées du journal",
+    "no_log_entries_found": "Aucune entrée trouvée dans le journal. Il est temps de commencer à lire!",
+    "date": "Date",
+    "passage": "Passage",
+    "unsubscribe": "Se désabonner"
+  },
+  "email_update": {
+    "subject": "{{code}} est votre code de confirmation My Bible Log",
+    "email_update_requested": "Le compte My Bible Log avec l'adresse e-mail <strong>{{currentEmail}}</strong> a demandé à changer son adresse e-mail en <strong>{{newEmail}}</strong>.",
+    "code_intro": "Votre code de confirmation est :",
+    "click_to_confirm": "Saisissez le code ci-dessus ou cliquez sur <a href=\"{{link}}\">ce lien magique</a> pour confirmer <strong>{{newEmail}}</strong> comme nouvelle adresse e-mail de ce compte.",
+    "if_you_did_not_request": "Si vous n'avez pas demandé à changer votre adresse e-mail My Bible Log, vous pouvez ignorer ce message."
+  },
+  "email_verification": {
+    "subject": "{{code}} est votre code de vérification My Bible Log",
+    "code_intro": "Votre code de vérification est :",
+    "click_to_verify": "Saisissez le code ci-dessus ou cliquez sur <a href=\"{{link}}\">ce lien magique</a> pour vérifier votre adresse e-mail."
+  },
+  "password_reset": {
+    "subject": "{{code}} est votre code de réinitialisation du mot de passe My Bible Log",
+    "code_intro": "Votre code de réinitialisation du mot de passe est :",
+    "click_to_reset": "Saisissez le code ci-dessus ou cliquez sur <a href=\"{{link}}\">ce lien magique</a> pour réinitialiser votre mot de passe."
+  },
+  "existing_account": {
+    "subject": "Vous avez déjà un compte",
+    "body": "Quelqu'un a essayé de créer un compte My Bible Log avec cette adresse e-mail, mais vous en avez déjà un. Si c'était vous, <a href=\"{{link}}\">connectez-vous ici</a> — vous pouvez réinitialiser votre mot de passe depuis cette page si vous l'avez oublié. Si ce n'était pas vous, vous pouvez ignorer cet e-mail en toute sécurité."
+  }
+}

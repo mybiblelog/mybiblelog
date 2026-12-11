@@ -9,7 +9,7 @@
 <script setup lang="ts">
 import type { Dayjs } from 'dayjs';
 const props = defineProps<{ selectedDate: Dayjs }>();
-const { locale } = useI18n();
+const { locale } = useTranslation('calendar');
 
 const selectedMonth = computed(() => {
   const jsDate = props.selectedDate.toDate();

@@ -14,7 +14,7 @@ jest.mock("@/src/stores/userSettings", () => ({
 }));
 
 import type { PassageNoteTag } from "@mybiblelog/shared";
-import { ApiError } from "@/src/api/apiError";
+import { ApiError } from "@mybiblelog/shared";
 import { createTag, deleteTag, fetchTags, updateTag } from "@/src/api/tagsApi";
 import { userSettingsActions, useUserSettingsStore } from "@/src/stores/userSettings";
 import { useTagsStore } from "./passageNoteTags";

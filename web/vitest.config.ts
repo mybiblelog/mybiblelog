@@ -2,24 +2,8 @@ import { configDefaults, defineConfig } from 'vitest/config';
 import { resolve } from 'path';
 import vue from '@vitejs/plugin-vue';
 
-// Nuxt 4 SFCs use `<i18n lang="json">` custom blocks for inline translations.
-// `@vitejs/plugin-vue` has no handler for that block and the test runner does not
-// need real translations (tests stub `useI18n`), so strip the block from raw SFC
-// source before the Vue compiler runs. Mirrors the `stripXmlTemplateLang` plugin
-// in `nuxt/vitest.config.ts`.
-const stripI18nBlock = {
-  name: 'mbl-strip-i18n-block',
-  enforce: 'pre' as const,
-  transform(code: string, id: string) {
-    if (id.endsWith('.vue') && code.includes('<i18n')) {
-      return { code: code.replace(/<i18n[\s\S]*?<\/i18n>/g, ''), map: null };
-    }
-    return undefined;
-  },
-};
-
 export default defineConfig({
-  plugins: [stripI18nBlock, vue()],
+  plugins: [vue()],
   resolve: {
     alias: {
       // Nuxt config sets `srcDir: 'app/'`, so `~` and `@` resolve into app/.

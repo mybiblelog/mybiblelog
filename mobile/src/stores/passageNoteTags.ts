@@ -1,12 +1,15 @@
 import {
+  addPassageNoteTag,
   normalizeSortOrder,
+  removePassageNoteTag,
   sortPassageNoteTags,
+  upsertPassageNoteTag,
   type PassageNoteTag,
   type PassageNoteTagInput,
   type PassageNoteTagSortOrder,
+  toApiErrorCode,
 } from "@mybiblelog/shared";
 import { create } from "zustand";
-import { toApiErrorCode } from "@/src/api/apiError";
 import { createTag, deleteTag, fetchTags, updateTag } from "@/src/api/tagsApi";
 import { reportHandledError } from "@/src/observability/sentry";
 import { userSettingsActions, useUserSettingsStore } from "@/src/stores/userSettings";
@@ -114,7 +117,7 @@ export const useTagsStore = create<TagsStore>((set, get) => ({
         set({
           state: {
             status: "ready",
-            tags: sortPassageNoteTags([...current.tags, created], get().sortOrder),
+            tags: addPassageNoteTag(current.tags, created, get().sortOrder),
           },
         });
       }
@@ -133,14 +136,8 @@ export const useTagsStore = create<TagsStore>((set, get) => ({
         set({
           state: {
             status: "ready",
-            tags: sortPassageNoteTags(
-              // The update response omits noteCount (parsed as 0); editing a
-              // tag can't change how many notes use it, so keep the known count.
-              current.tags.map((t) =>
-                t.id === saved.id ? { ...t, ...saved, noteCount: t.noteCount } : t
-              ),
-              get().sortOrder
-            ),
+            // Keeps the known noteCount, which the update response omits.
+            tags: upsertPassageNoteTag(current.tags, saved, get().sortOrder),
           },
         });
       }
@@ -156,7 +153,7 @@ export const useTagsStore = create<TagsStore>((set, get) => ({
       const deleted = await deleteTag(id);
       const current = get().state;
       if (deleted && current.status === "ready") {
-        set({ state: { status: "ready", tags: current.tags.filter((t) => t.id !== id) } });
+        set({ state: { status: "ready", tags: removePassageNoteTag(current.tags, id) } });
       }
       return deleted;
     } catch (err) {

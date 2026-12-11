@@ -30,17 +30,19 @@
 <script setup lang="ts">
 import { NuxtLink } from '#components';
 
-const { t } = useI18n();
+const { t } = useTranslation('layout', { keyPrefix: 'pageFooter' });
+const { t: tc } = useTranslation('common');
+const { t: tf } = useTranslation('feedback');
 const localePath = useLocalePath();
 
 const columns = computed(() => [
   [
-    { text: t('home'), destination: '/' },
+    { text: tc('nav.home'), destination: '/' },
     { text: t('faq'), destination: '/faq' },
     { text: t('guides'), destination: '/about/overview' },
   ],
   [
-    { text: t('give_feedback'), destination: '/feedback' },
+    { text: tf('give_feedback'), destination: '/feedback' },
     { text: t('contribute'), destination: '/contribute' },
   ],
   [
@@ -129,85 +131,3 @@ function isExternal(url: string): boolean {
 
 .footer-link:hover::after { width: 100%; }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "home": "Home",
-    "faq": "FAQ",
-    "guides": "Features & Guides",
-    "give_feedback": "Give Feedback",
-    "contribute": "Contribute",
-    "android_app": "Android App",
-    "code_on_github": "Code on GitHub",
-    "privacy_policy": "Privacy Policy",
-    "terms_and_conditions": "Terms and Conditions"
-  },
-  "de": {
-    "home": "Startseite",
-    "faq": "FAQ",
-    "guides": "Funktionen & Anleitungen",
-    "give_feedback": "Feedback geben",
-    "contribute": "Mitwirken",
-    "android_app": "Android-App",
-    "code_on_github": "Code auf GitHub",
-    "privacy_policy": "Datenschutzrichtlinie",
-    "terms_and_conditions": "Nutzungsbedingungen"
-  },
-  "es": {
-    "home": "Inicio",
-    "faq": "FAQ",
-    "guides": "Funciones y guías",
-    "give_feedback": "Enviar feedback",
-    "contribute": "Contribuir",
-    "android_app": "App para Android",
-    "code_on_github": "Código en GitHub",
-    "privacy_policy": "Política de privacidad",
-    "terms_and_conditions": "Términos y condiciones"
-  },
-  "fr": {
-    "home": "Accueil",
-    "faq": "FAQ",
-    "guides": "Fonctionnalités et guides",
-    "give_feedback": "Donner un feedback",
-    "contribute": "Contribuer",
-    "android_app": "Application Android",
-    "code_on_github": "Code sur GitHub",
-    "privacy_policy": "Politique de confidentialité",
-    "terms_and_conditions": "Conditions d'utilisation"
-  },
-  "ko": {
-    "home": "홈페이지",
-    "faq": "자주 묻는 질문",
-    "guides": "기능 및 가이드",
-    "give_feedback": "피드백 보내기",
-    "contribute": "기여하기",
-    "android_app": "안드로이드 앱",
-    "code_on_github": "GitHub 코드",
-    "privacy_policy": "개인정보처리방침",
-    "terms_and_conditions": "이용약관"
-  },
-  "pt": {
-    "home": "Início",
-    "faq": "FAQ",
-    "guides": "Recursos e guias",
-    "give_feedback": "Enviar feedback",
-    "contribute": "Contribuir",
-    "android_app": "App para Android",
-    "code_on_github": "Código em GitHub",
-    "privacy_policy": "Política de privacidade",
-    "terms_and_conditions": "Termos e condições"
-  },
-  "uk": {
-    "home": "Головна",
-    "faq": "FAQ",
-    "guides": "Функції та посібники",
-    "give_feedback": "Надіслати відгук",
-    "contribute": "Допомога",
-    "android_app": "Android-додаток",
-    "code_on_github": "Код на GitHub",
-    "privacy_policy": "Політика конфіденційності",
-    "terms_and_conditions": "Умови використання"
-  }
-}
-</i18n>

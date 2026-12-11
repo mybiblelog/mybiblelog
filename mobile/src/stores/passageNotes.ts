@@ -1,12 +1,13 @@
 import {
+  defaultPassageNotesQuery,
   defaultPassageNotesSort,
   type PassageNote,
   type PassageNoteInput,
   type PassageNotesQuery,
+  toApiErrorCode,
 } from "@mybiblelog/shared";
 import { create } from "zustand";
 import { createNote, deleteNote, fetchNotesPage, updateNote } from "@/src/api/notesApi";
-import { toApiErrorCode } from "@/src/api/apiError";
 import { reportHandledError } from "@/src/observability/sentry";
 import { useNoteCountsStore } from "@/src/stores/passageNoteCounts";
 
@@ -20,18 +21,8 @@ import { useNoteCountsStore } from "@/src/stores/passageNoteCounts";
  * app's on-mount loads and keeping app startup unchanged.
  */
 
-export const initialNotesQuery: PassageNotesQuery = {
-  limit: 10,
-  offset: 0,
-  sortOn: "createdAt",
-  sortDirection: "descending",
-  filterTags: [],
-  filterTagMatching: "any",
-  searchText: "",
-  filterPassageStartVerseId: 0,
-  filterPassageEndVerseId: 0,
-  filterPassageMatching: "inclusive",
-};
+/** Shared default notes query (the same one web starts from). */
+export const initialNotesQuery: PassageNotesQuery = defaultPassageNotesQuery();
 
 export type NotesState =
   | { status: "idle" }

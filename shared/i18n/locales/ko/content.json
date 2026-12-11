@@ -1,0 +1,127 @@
+{
+  "aboutSlugPage": {
+    "back": "My Bible Log 소개 페이지로 이동",
+    "breadcrumb_about": "기능 및 가이드"
+  },
+  "booksOfTheBiblePage": {
+    "h1": "성경 66권과 제2경전: 장 수, 절 수, 읽는 시간 한눈에 보기",
+    "intro_1": "기독교 성경은 공통으로 구약 {ot}과 신약 {nt}, 모두 {books}을 담고 있습니다. 전체 분량은 {chapters}, {verses}이며, 성인 평균 읽기 속도로 66권 전체를 읽는 데 약 {hours}이 걸립니다.",
+    "intro_2": "아래에서 책을 선택하면 장 수와 절 수, 읽는 시간, 간단한 소개를 볼 수 있습니다. 또는 읽는 속도별로 {link}도 확인해 보세요.",
+    "intro_2_link": "성경을 다 읽는 데 얼마나 걸리는지",
+    "books_count": "{n}권",
+    "hours_count": "{n}시간",
+    "testament_heading": "{testament} ({books})",
+    "table": {
+      "book": "책"
+    },
+    "callout": {
+      "title": "읽은 책을 모두 기록하세요",
+      "description": "My Bible Log는 무료 성경읽기 기록 서비스입니다. 어떤 읽기 계획이든, 설교나 소그룹에서 읽은 내용이든 장별로 기록하고, 66권 전체(성경에 포함된 경우 제2경전까지)의 진도를 확인해 보세요.",
+      "item_1": "읽은 장을 순서에 상관없이 체크할 수 있습니다",
+      "item_2": "하루 목표를 정하고 완독 시점을 확인할 수 있습니다",
+      "item_3": "메모를 남기고 태그로 정리할 수 있습니다",
+      "image_alt": "성경 모든 책의 읽기 진도를 보여 주는 My Bible Log 화면"
+    },
+    "dc_heading": "제2경전 ({books})",
+    "dc_intro": "가톨릭과 정교회 성경에는 구약 책들 사이에 제2경전도 들어 있습니다. My Bible Log에서도 기록할 수 있습니다. 읽기 설정에서 켜 보세요.",
+    "paper_heading": "종이가 더 편하신가요?",
+    "paper_text": "성경 모든 장마다 체크 칸이 있는 무료 {link}를 내려받으세요.",
+    "paper_link": "인쇄용 성경 읽기 추적표",
+    "footnote": "* 읽는 시간은 영어 번역본인 Berean Standard Bible(퍼블릭 도메인)의 단어 수를 바탕으로, 영어 비문학 텍스트를 읽는 성인의 평균 묵독 속도인 분당 {wpm}단어로 계산한 추정치입니다. 제2경전의 단어 수는 1611년 킹제임스 성경 외경(퍼블릭 도메인)을 기준으로 했습니다. 읽는 속도와 언어, 번역본에 따라 달라질 수 있습니다.",
+    "seo": {
+      "title": "성경 66권과 제2경전: 장 수와 읽는 시간 한눈에 보기",
+      "description": "성경 66권과 가톨릭·정교회 성경의 제2경전을 순서대로 정리한 전체 목록입니다. 각 책의 장 수와 절 수, 예상 읽는 시간, 간단한 소개를 확인해 보세요."
+    }
+  },
+  "booksOfTheBibleBookPage": {
+    "breadcrumb_label": "현재 위치",
+    "h1": "{book}: 장 수, 절 수, 읽는 시간",
+    "meta_line": "{testament} · {section} · 66권 중 {n}번째 책",
+    "meta_line_dc": "{testament} · {section}",
+    "stat": {
+      "words": "단어 수*"
+    },
+    "about_heading": "{book} 소개",
+    "well_known": "잘 알려진 구절:",
+    "how_long_heading": "{book} 읽는 데 얼마나 걸릴까요?",
+    "how_long_text": "{book}의 분량은 {chapters}, {verses}입니다. 성인 평균 읽기 속도인 분당 {wpm}단어로 계산하면 {book} 전체를 읽는 데 약 {time}이 걸립니다.",
+    "one_sitting": "한 번에 편하게 읽을 수 있는 분량입니다.",
+    "chapters_title": "{n}장",
+    "days_count": "{n}일",
+    "pace": {
+      "header_1": "이렇게 읽으면",
+      "header_2": "{book} 완독까지 걸리는 기간",
+      "chapters_per_day": "하루 {n}장",
+      "minutes_per_day": "하루 {n}분"
+    },
+    "callout": {
+      "title": "{book} 읽기 기록하기",
+      "description": "My Bible Log는 무료 성경읽기 기록 서비스입니다. 읽은 장을 순서에 관계없이 체크하고, 진도가 쌓이는 모습을 확인해 보세요.",
+      "dc_settings": "제2경전은 선택 사항입니다. 읽기 설정에서 켤 수 있습니다.",
+      "item_1": "{book}에서 어느 장을 읽었는지 바로 확인할 수 있습니다",
+      "item_2": "하루 목표를 정하고 완독 예상 날짜를 확인할 수 있습니다",
+      "item_3": "공부하면서 메모를 남기고 구절에 태그를 붙일 수 있습니다",
+      "item_4": "어떤 읽기 계획과도 함께 쓸 수 있고, 계획이 없어도 됩니다",
+      "image_alt": "성경 한 권의 각 장별 읽기 진도를 보여 주는 My Bible Log 화면"
+    },
+    "chapters_heading": "{book}의 장별 구성",
+    "chapters_intro": "{book}의 각 장에 담긴 절 수입니다.",
+    "chapter_label": "{book} {n}장",
+    "keep_reading": {
+      "heading": "이어서 읽기",
+      "previous": "이전 책:",
+      "next": "다음 책:",
+      "all_books": "성경 66권 전체 보기",
+      "how_long_guide": "성경을 다 읽는 데 얼마나 걸릴까요?",
+      "plans_guide": "성경 읽기 계획 비교"
+    },
+    "footnote": "* 단어 수는 영어 번역본인 Berean Standard Bible(퍼블릭 도메인)을 기준으로 한 것입니다. 읽는 시간은 영어 비문학 텍스트를 읽는 성인의 평균 묵독 속도인 분당 {wpm}단어를 기준으로 계산했으며, 읽는 속도와 언어, 번역본에 따라 달라질 수 있습니다. 절 수는 My Bible Log가 진도 기록에 사용하는 절 구분을 따릅니다.",
+    "footnote_dc": "* 단어 수는 영어 번역본인 1611년 킹제임스 성경 외경(퍼블릭 도메인)을 기준으로 한 것입니다. 읽는 시간은 영어 비문학 텍스트를 읽는 성인의 평균 묵독 속도인 분당 {wpm}단어를 기준으로 계산했으며, 읽는 속도와 언어, 번역본에 따라 달라질 수 있습니다. 절 수는 My Bible Log가 진도 기록에 사용하는 절 구분을 따릅니다.",
+    "seo": {
+      "title": "{book}: {chapters}, 줄거리와 읽는 시간",
+      "description": "{book}의 장 수와 절 수, 읽는 데 걸리는 시간, 책의 간단한 소개를 확인하고, My Bible Log로 {book} 읽기를 무료로 기록해 보세요."
+    }
+  },
+  "resourcesPrintableBibleReadingTrackerPage": {
+    "meta": {
+      "title": "인쇄용 성경읽기표",
+      "description": "성경 각 장 옆 체크박스가 있는 무료 인쇄용 성경읽기표입니다."
+    },
+    "print": "인쇄",
+    "site_title": "My Bible Log",
+    "site_description": "무료 성경 읽기표",
+    "content": {
+      "this_is": "성경 각 장별 체크박스가 있는 무료 인쇄용 성경읽기표입니다.",
+      "printer_friendly": "이 페이지는 인쇄에 최적화되어 있습니다.",
+      "download_directly": "PDF 파일은 {link}을 눌러 직접 다운로드 받을 수 있습니다.",
+      "download_pdf_href": "/downloads/인쇄용 성경 읽기 추적표.pdf",
+      "download_pdf_text": "이곳",
+      "chapters_in_the_bible": "성경 장 수",
+      "there_are_66_books": "성경에는 66권의 책과 총 1,189개의 장이 있습니다.",
+      "dc_note": "가톨릭과 정교회 성경에는 {books}권의 제2경전, {chapters}개의 장이 더 들어 있습니다. 위의 '제2경전 포함'을 선택하면 읽기표에 추가됩니다.",
+      "track_your_progress_online": "온라인으로 진도 기록하기",
+      "if_you_would_like": "무료 {appLink} 앱과 웹사이트를 확인해 보세요!",
+      "app_href": "/ko"
+    }
+  },
+  "contentGooglePlayStoreLinkBanner": {
+    "title": "지금 Google Play에서 이용 가능",
+    "get_the_app": "앱 받기"
+  },
+  "bookGuides": {
+    "chapters_count": "{n}장",
+    "verses_count": "{n}절",
+    "callout": {
+      "note": "완전 무료입니다. 광고가 없습니다. 이메일 또는 Google로 가입하세요.",
+      "button": "무료로 시작하기"
+    },
+    "units": {
+      "hour": "시간",
+      "minute": "분"
+    },
+    "reading_time": "읽는 시간*",
+    "chapters": "장 수",
+    "verses": "절 수",
+    "books_of_the_bible": "성경 66권"
+  }
+}

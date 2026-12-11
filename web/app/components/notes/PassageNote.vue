@@ -54,7 +54,7 @@ const props = defineProps<{
   getReadingUrl?: (bookIndex: number, chapterIndex: number) => string;
 }>();
 
-const { locale } = useI18n();
+const { locale } = useTranslation('notes');
 
 const contentSegments = computed(() => linkifyText(props.note.content ?? ''));
 

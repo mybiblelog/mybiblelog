@@ -1,11 +1,12 @@
 import { type ReactNode, createContext, useContext, useEffect, useMemo, useState } from "react";
 import { useColorScheme } from "react-native";
+import { isThemeMode, resolveTheme, type ThemeMode } from "@mybiblelog/shared";
 import { appStorage } from "@/src/storage/keys";
 import { type ColorSchemeName, colorsByScheme } from "./tokens/colors";
 import { type Gradients, gradientsByScheme } from "./tokens/gradients";
 import { type Shadows, makeShadows } from "./tokens/shadows";
 
-export type ThemeMode = "system" | "light" | "dark";
+export type { ThemeMode };
 
 type ThemeContextValue = {
   mode: ThemeMode;
@@ -21,17 +22,6 @@ type ThemeContextValue = {
 };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
-
-function normalizeMode(value: unknown): ThemeMode | null {
-  if (value === "system" || value === "light" || value === "dark") return value;
-  return null;
-}
-
-function resolveScheme(mode: ThemeMode, system: string | null): ColorSchemeName {
-  if (mode === "light") return "light";
-  if (mode === "dark") return "dark";
-  return system === "dark" ? "dark" : "light";
-}
 
 export function ThemeProvider({
   children,
@@ -51,8 +41,8 @@ export function ThemeProvider({
     let isMounted = true;
     (async () => {
       try {
-        const normalized = normalizeMode(await appStorage.get("themeMode"));
-        if (isMounted && normalized) setModeState(normalized);
+        const stored = await appStorage.get("themeMode");
+        if (isMounted && isThemeMode(stored)) setModeState(stored);
       } catch (err) {
         console.warn("Failed to load theme mode", err);
       }
@@ -66,7 +56,7 @@ export function ThemeProvider({
     void appStorage.set("themeMode", mode);
   }, [mode]);
 
-  const scheme = resolveScheme(mode, systemScheme);
+  const scheme: ColorSchemeName = resolveTheme(mode, systemScheme);
   const colors = colorsByScheme[scheme];
   const gradients = gradientsByScheme[scheme];
   const shadows = useMemo(() => makeShadows(colors), [colors]);

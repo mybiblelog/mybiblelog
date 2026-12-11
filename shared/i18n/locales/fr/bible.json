@@ -1,0 +1,40 @@
+{
+  "old_testament": "Ancien Testament",
+  "new_testament": "Nouveau Testament",
+  "include_deuterocanonical": "Inclure les livres deutérocanoniques",
+  "passageSelector": {
+    "select_chapters": "Sélectionner le(s) chapitre(s)",
+    "select_end_chapter": "Sélectionner le chapitre de fin",
+    "select_verses": "Sélectionner le(s) verset(s)",
+    "select_start_verse": "Sélectionner le verset de début",
+    "select_end_verse": "Sélectionner le verset de fin",
+    "select_chapters_note": "Sélectionnez le premier et le dernier chapitre du passage, ou pour un seul chapitre, sélectionnez-le deux fois.",
+    "select_verses_note": "Sélectionnez le premier et le dernier verset du chapitre, ou pour un seul verset, sélectionnez-le deux fois."
+  },
+  "verseInput": {
+    "example_prefix": "p. ex.",
+    "invalid_single": "Saisissez un seul verset, par exemple « {example} ».",
+    "invalid_multi": "Référence invalide. Essayez « {example1} » ou « {example2} ».",
+    "select_chapter": "Sélectionner le chapitre",
+    "select_verse": "Sélectionner le verset",
+    "pick": "Choisir",
+    "aria_clear": "Effacer",
+    "aria_pick": "Choisir un verset"
+  },
+  "old_testament_short": "AT",
+  "new_testament_short": "NT",
+  "select_book": "Sélectionner le livre",
+  "common_books": "Les 66 livres communs",
+  "book_groups": {
+    "deuterocanonical": "Livres deutérocanoniques",
+    "general_letters": "Lettres générales",
+    "gospels": "Évangiles",
+    "history": "Livres historiques",
+    "law": "La Loi",
+    "letters_of_paul": "Lettres de Paul",
+    "major_prophets": "Grands prophètes",
+    "minor_prophets": "Petits prophètes",
+    "poetry_wisdom": "Poésie et sagesse",
+    "prophecy": "Prophétie"
+  }
+}

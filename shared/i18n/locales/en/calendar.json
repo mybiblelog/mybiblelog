@@ -1,0 +1,10 @@
+{
+  "calendarPage": {
+    "verse": "{count, plural, one {verse} other {verses}}",
+    "no_entries": "No Entries",
+    "tracker_start_date_message": "This is your Tracker Start Date. Log entries before this date are not counted in your progress."
+  },
+  "calendarDateSelector": {
+    "today": "Today"
+  }
+}

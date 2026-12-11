@@ -12,20 +12,17 @@ beforeEach(() => t.mockClear());
 describe("translateApiError", () => {
   it("maps a known code to its message key", () => {
     const out = translateApiError(t, { field: null, code: "invalid_login" });
-    expect(t).toHaveBeenCalledWith("api_error_invalid_login", { field: undefined });
+    expect(t).toHaveBeenCalledWith("api_error_invalid_login", {});
     expect(out).toContain("api_error_invalid_login");
   });
 
-  it("passes field and properties through for interpolation", () => {
+  it("passes properties (but not the raw field name) through for interpolation", () => {
     translateApiError(t, {
       field: "password",
       code: "min_length",
       properties: { minlength: 8 },
     });
-    expect(t).toHaveBeenCalledWith("api_error_min_length", {
-      field: "password",
-      minlength: 8,
-    });
+    expect(t).toHaveBeenCalledWith("api_error_min_length", { minlength: 8 });
   });
 
   it("returns null for an unknown code", () => {

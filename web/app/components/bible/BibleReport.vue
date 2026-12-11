@@ -2,7 +2,7 @@
   <div class="bible-report">
     <header class="page-header">
       <h2 class="mbl-title">
-        {{ t('bible_books') }}
+        {{ tc('nav.bible_books') }}
       </h2>
       <NuxtLink class="mbl-button" :to="localePath('progress')">
         {{ t('progress') }}
@@ -31,7 +31,7 @@
         </span>
         <span class="progress-card-book">{{ report.bookName }}</span>
         <span v-if="anyBooksHaveNotes" class="progress-card-note-count-badge">
-          {{ report.notesCount }} {{ t('note', report.notesCount) }}
+          {{ report.notesCount }} {{ t('note', { count: report.notesCount }) }}
         </span>
         <span class="progress-card-percentage">{{ n(report.percentage / 100, 'percent') }}</span>
         <div class="progress-card-progress">
@@ -60,7 +60,9 @@ const props = withDefaults(defineProps<{
 
 const emit = defineEmits<{ 'view-book-report': [bookIndex: number] }>();
 
-const { t, n, locale } = useI18n();
+const { t, locale, i18n } = useTranslation('progress', { keyPrefix: 'bibleReport' });
+const { n } = i18n;
+const { t: tc } = useTranslation('common');
 const localePath = useLocalePath();
 const router = useRouter();
 
@@ -214,43 +216,3 @@ onMounted(() => {
 
 .progress-list .progress-card-progress { grid-area: bar; }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "bible_books": "Bible Books",
-    "progress": "Progress",
-    "note": "Note | Notes"
-  },
-  "de": {
-    "bible_books": "Bücher der Bibel",
-    "progress": "Fortschritt",
-    "note": "Notiz | Notizen"
-  },
-  "es": {
-    "bible_books": "Libros de la Biblia",
-    "progress": "Progreso",
-    "note": "Nota | Notas"
-  },
-  "fr": {
-    "bible_books": "Livres de la Bible",
-    "progress": "Progrès",
-    "note": "Note | Notes"
-  },
-  "ko": {
-    "bible_books": "성경 일람",
-    "progress": "진도",
-    "note": "노트 | 노트"
-  },
-  "pt": {
-    "bible_books": "Livros da Bíblia",
-    "progress": "Progresso",
-    "note": "Nota | Notas"
-  },
-  "uk": {
-    "bible_books": "Книги Біблії",
-    "progress": "Прогрес",
-    "note": "Примітка | Примітки"
-  }
-}
-</i18n>

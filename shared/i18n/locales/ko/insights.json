@@ -1,0 +1,59 @@
+{
+  "insightsLayoutPage": {
+    "insights": "통계"
+  },
+  "insightsPage": {
+    "description": "각 칸은 지난 1년간의 하루입니다. 더 진한 초록색은 더 많은 구절을 읽었음을 의미합니다."
+  },
+  "insightsBooksPage": {
+    "description": "성경 각 권을 마지막으로 읽은 지 얼마나 되었는지 보여줍니다."
+  },
+  "insightsFrequencyPage": {
+    "description": "특정 기간 동안 각 책을 얼마나 읽었는지 보여줍니다."
+  },
+  "insightsTrendPage": {
+    "description": "선택한 기간 동안 매일 읽은 구절 수입니다."
+  },
+  "bookFrequencyChart": {
+    "metric": "지표",
+    "raw_counts": "구절 수",
+    "proportional": "비율",
+    "most_read": "많이 읽음",
+    "least_read": "적게 읽음"
+  },
+  "bookRecencyList": {
+    "whole_bible": "성경 전체",
+    "most_recent": "최근 읽음",
+    "least_recent": "오래전 읽음",
+    "less_recent": "덜 최근",
+    "more_recent": "더 최근",
+    "not_read": "읽지 않음",
+    "not_read_in_timeframe": "기간 내 읽지 않음"
+  },
+  "contributionHeatmap": {
+    "less": "적음",
+    "more": "많음"
+  },
+  "dailyVersesChart": {
+    "window": "기간",
+    "metric": "표시",
+    "metric_daily": "일일 읽기",
+    "metric_avg3": "3일 평균",
+    "metric_avg7": "7일 평균",
+    "chart_label_avg": "하루 평균 읽은 구절",
+    "avg_verses_per_day": "하루 평균 {count}개 구절",
+    "chart_label": "하루에 읽은 구절"
+  },
+  "sections": {
+    "activity": "활동",
+    "frequency": "빈도",
+    "trend": "추세"
+  },
+  "verses_read": "{count}개 구절 읽음",
+  "book_controls": {
+    "all_time": "전체 기간",
+    "bible_order": "성경 순서",
+    "sort_by": "정렬 기준",
+    "timeframe": "기간"
+  }
+}

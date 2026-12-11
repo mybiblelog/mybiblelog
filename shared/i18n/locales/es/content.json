@@ -1,0 +1,127 @@
+{
+  "aboutSlugPage": {
+    "back": "Volver a la página de My Bible Log",
+    "breadcrumb_about": "Funciones y guías"
+  },
+  "booksOfTheBiblePage": {
+    "h1": "Libros de la Biblia: los 66 libros y los deuterocanónicos, con capítulos, versículos y tiempo de lectura",
+    "intro_1": "Las Biblias cristianas comparten un núcleo común de {books}: {ot} en el Antiguo Testamento y {nt} en el Nuevo Testamento. Entre todos suman {chapters} y {verses}. A una velocidad de lectura media, leer los 66 lleva unas {hours}.",
+    "intro_2": "Elige un libro para ver sus capítulos, el número de versículos, el tiempo de lectura y un breve resumen. O descubre {link} a distintos ritmos.",
+    "intro_2_link": "cuánto se tarda en leer la Biblia",
+    "books_count": "{count, plural, one {{n} libro} other {{n} libros}}",
+    "hours_count": "{count, plural, one {{n} hora} other {{n} horas}}",
+    "testament_heading": "{testament} ({books})",
+    "table": {
+      "book": "Libro"
+    },
+    "callout": {
+      "title": "Registra cada libro que lees",
+      "description": "My Bible Log es un registro gratuito de lectura bíblica. Anota los capítulos que lees de cualquier plan, sermón o grupo pequeño y mira tu avance por los 66 libros, y por los deuterocanónicos si tu Biblia los incluye.",
+      "item_1": "Marca capítulos en el orden que quieras",
+      "item_2": "Fija una meta diaria y mira cuándo terminarás",
+      "item_3": "Toma notas y organízalas con etiquetas",
+      "image_alt": "My Bible Log mostrando el avance de lectura por todos los libros de la Biblia"
+    },
+    "dc_heading": "Libros deuterocanónicos ({books})",
+    "dc_intro": "Las Biblias católicas y ortodoxas incluyen además los libros deuterocanónicos, situados entre los libros del Antiguo Testamento. My Bible Log también puede registrarlos: actívalos en tu configuración de lectura.",
+    "paper_heading": "¿Prefieres el papel?",
+    "paper_text": "Descarga gratis el {link} con una casilla para cada capítulo de la Biblia.",
+    "paper_link": "registro de lectura bíblica imprimible",
+    "footnote": "* Los tiempos de lectura son estimaciones basadas en el número de palabras de la Berean Standard Bible (dominio público), una traducción al inglés, a {wpm} palabras por minuto, la velocidad media de lectura silenciosa de un adulto con textos no literarios en inglés. Para los libros deuterocanónicos se usan los apócrifos de la King James Version de 1611 (dominio público). Tu ritmo, tu idioma y tu traducción pueden variar.",
+    "seo": {
+      "title": "Libros de la Biblia: 66 libros + deuterocanónicos, capítulos y tiempo de lectura",
+      "description": "Lista completa de los 66 libros de la Biblia en orden, más los libros deuterocanónicos de las Biblias católicas y ortodoxas, con el número de capítulos y versículos de cada uno, el tiempo de lectura estimado y un breve resumen de cada libro."
+    }
+  },
+  "booksOfTheBibleBookPage": {
+    "breadcrumb_label": "Ruta de navegación",
+    "h1": "{book}: capítulos, versículos y tiempo de lectura",
+    "meta_line": "{testament} · {section} · Libro {n} de 66",
+    "meta_line_dc": "{testament} · {section}",
+    "stat": {
+      "words": "Palabras*"
+    },
+    "about_heading": "Acerca de {book}",
+    "well_known": "Pasajes conocidos:",
+    "how_long_heading": "¿Cuánto se tarda en leer {book}?",
+    "how_long_text": "{book} tiene {chapters} y {verses}. A una velocidad de lectura media de {wpm} palabras por minuto, leer {book} completo lleva unos {time}.",
+    "one_sitting": "Se puede leer con facilidad de una sola vez.",
+    "chapters_title": "{count, plural, one {{n} capítulo} other {{n} capítulos}}",
+    "days_count": "{count, plural, one {{n} día} other {{n} días}}",
+    "pace": {
+      "header_1": "Si lees…",
+      "header_2": "Terminarás {book} en",
+      "chapters_per_day": "{count, plural, one {{n} capítulo al día} other {{n} capítulos al día}}",
+      "minutes_per_day": "{n} minutos al día"
+    },
+    "callout": {
+      "title": "Registra tu lectura de {book}",
+      "description": "My Bible Log es un registro gratuito de lectura bíblica. Marca los capítulos a medida que los lees, en el orden que quieras, y mira cómo crece tu avance.",
+      "dc_settings": "Los libros deuterocanónicos son opcionales: actívalos en tu configuración de lectura.",
+      "item_1": "Mira exactamente qué capítulos de {book} ya leíste",
+      "item_2": "Fija una meta diaria y obtén una fecha estimada de finalización",
+      "item_3": "Toma notas y etiqueta los pasajes mientras estudias",
+      "item_4": "Funciona con cualquier plan de lectura, o sin ninguno",
+      "image_alt": "My Bible Log mostrando el avance de lectura por cada capítulo de un libro de la Biblia"
+    },
+    "chapters_heading": "Los capítulos de {book}",
+    "chapters_intro": "Número de versículos de cada capítulo de {book}:",
+    "chapter_label": "{book} {n}",
+    "keep_reading": {
+      "heading": "Sigue leyendo",
+      "previous": "Libro anterior:",
+      "next": "Libro siguiente:",
+      "all_books": "Los 66 libros de la Biblia",
+      "how_long_guide": "¿Cuánto se tarda en leer la Biblia?",
+      "plans_guide": "Planes de lectura bíblica comparados"
+    },
+    "footnote": "* El número de palabras procede de la Berean Standard Bible (dominio público), una traducción al inglés. El tiempo de lectura supone {wpm} palabras por minuto, la velocidad media de lectura silenciosa de un adulto con textos no literarios en inglés; tu ritmo, tu idioma y tu traducción pueden variar. El número de versículos sigue la versificación que My Bible Log usa para el seguimiento.",
+    "footnote_dc": "* El número de palabras procede de los apócrifos de la King James Version de 1611 (dominio público), una traducción al inglés. El tiempo de lectura supone {wpm} palabras por minuto, la velocidad media de lectura silenciosa de un adulto con textos no literarios en inglés; tu ritmo, tu idioma y tu traducción pueden variar. El número de versículos sigue la versificación que My Bible Log usa para el seguimiento.",
+    "seo": {
+      "title": "{book}: {chapters}, resumen y tiempo de lectura",
+      "description": "Cuántos capítulos y versículos tiene {book}, cuánto se tarda en leerlo y un breve resumen del libro. Registra gratis tu lectura de {book} con My Bible Log."
+    }
+  },
+  "resourcesPrintableBibleReadingTrackerPage": {
+    "meta": {
+      "title": "Rastreador de lectura de la Biblia imprimible",
+      "description": "Rastreador de lectura de la Biblia imprimible gratuito con casillas de verificación para cada capítulo de la Biblia."
+    },
+    "print": "Imprimir",
+    "site_title": "My Bible Log",
+    "site_description": "Rastreador de la Biblia gratuito",
+    "content": {
+      "this_is": "Este es un rastreador de lectura de la Biblia imprimible gratuito con casillas de verificación para cada capítulo de la Biblia.",
+      "printer_friendly": "Esta página es apta para imprimir.",
+      "download_directly": "También puede descargar la versión en PDF directamente {link}.",
+      "download_pdf_href": "/downloads/rastreador-de-lectura-de-la-biblia-imprimible.pdf",
+      "download_pdf_text": "aquí",
+      "chapters_in_the_bible": "Capítulos en la Biblia",
+      "there_are_66_books": "Hay 66 libros en la Biblia y un total de 1,189 capítulos.",
+      "dc_note": "Las Biblias católicas y ortodoxas incluyen además los {books} libros deuterocanónicos, con {chapters} capítulos más. Marca «Incluir los libros deuterocanónicos» arriba para añadirlos al registro.",
+      "track_your_progress_online": "Rastrea tu progreso en línea",
+      "if_you_would_like": "¡Consulte la aplicación y el sitio web gratuitos de {appLink}!",
+      "app_href": "/es"
+    }
+  },
+  "contentGooglePlayStoreLinkBanner": {
+    "title": "Ya disponible en Google Play",
+    "get_the_app": "Obtener la app"
+  },
+  "bookGuides": {
+    "chapters_count": "{count, plural, one {{n} capítulo} other {{n} capítulos}}",
+    "verses_count": "{count, plural, one {{n} versículo} other {{n} versículos}}",
+    "callout": {
+      "note": "Totalmente gratis. Sin anuncios. Regístrate con correo o con Google.",
+      "button": "Empieza gratis"
+    },
+    "units": {
+      "hour": "h",
+      "minute": "min"
+    },
+    "reading_time": "Tiempo de lectura*",
+    "chapters": "Capítulos",
+    "verses": "Versículos",
+    "books_of_the_bible": "Libros de la Biblia"
+  }
+}

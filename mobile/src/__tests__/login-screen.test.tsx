@@ -88,7 +88,7 @@ describe("Login screen", () => {
         error: {
           code: "validation_error",
           errors: [
-            { field: "email", code: "is_invalid" },
+            { field: "email", code: "not_valid" },
             { field: "password", code: "required" },
           ],
         },
@@ -98,8 +98,8 @@ describe("Login screen", () => {
       const { getByTestId, getByText } = await renderWithProviders(<Login />);
       await fillAndSubmit(getByTestId);
 
-      expect(getByText("Please enter a valid email")).toBeTruthy();
-      expect(getByText("A password is required")).toBeTruthy();
+      expect(getByText("Please enter a valid value")).toBeTruthy();
+      expect(getByText("This field is required")).toBeTruthy();
       expect(router.replace).not.toHaveBeenCalled();
       expect(router.back).not.toHaveBeenCalled();
     });

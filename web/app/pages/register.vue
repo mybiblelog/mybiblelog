@@ -4,7 +4,7 @@
       <div class="mbl-level">
         <div class="mbl-level-left">
           <h1 class="mbl-title">
-            {{ t('sign_up') }}
+            {{ ta('sign_up') }}
           </h1>
         </div>
         <div class="mbl-level-right">
@@ -21,25 +21,25 @@
       <template v-else>
         <form @submit.prevent="onSubmit">
           <div class="mbl-field">
-            <label class="mbl-label">{{ t('email') }}</label>
+            <label class="mbl-label">{{ tc('form.email') }}</label>
             <div class="mbl-control">
-              <input v-model="email" class="mbl-input" type="text" :placeholder="t('email')" :class="{ 'mbl-input--danger': errors.email }">
+              <input v-model="email" class="mbl-input" type="text" :placeholder="tc('form.email')" :class="{ 'mbl-input--danger': errors.email }">
             </div>
             <p v-if="errors.email" class="mbl-help mbl-help--danger">
               {{ $terr(errors.email) }}
             </p>
           </div>
           <div class="mbl-field">
-            <label class="mbl-label">{{ t('password') }}</label>
+            <label class="mbl-label">{{ tc('form.password') }}</label>
             <div class="mbl-control">
-              <input v-model="password" class="mbl-input" type="password" :placeholder="t('password')" :class="{ 'mbl-input--danger': errors.password }">
+              <input v-model="password" class="mbl-input" type="password" :placeholder="tc('form.password')" :class="{ 'mbl-input--danger': errors.password }">
               <p v-if="errors.password" class="mbl-help mbl-help--danger">
                 {{ $terr(errors.password) }}
               </p>
             </div>
           </div>
           <button :disabled="!mounted || submitting" class="mbl-button mbl-button--primary">
-            {{ t('sign_up') }}
+            {{ ta('sign_up') }}
           </button>
         </form>
       </template>
@@ -52,17 +52,16 @@
 
 <script setup lang="ts">
 import GoogleLoginButton from '~/components/forms/GoogleLoginButton.vue';
-import { register } from '@mybiblelog/shared';
-import { ApiError, UnknownApiError } from '~/helpers/api-error';
-import type { ApiErrorDetail } from '~/helpers/api-error';
-import mapFormErrors from '~/helpers/map-form-errors';
+import { register, ApiError, UnknownApiError, type ApiErrorDetail, mapFormErrors } from '@mybiblelog/shared';
 import { useAuthStore } from '~/stores/auth';
 import { useAuthCodeStore } from '~/stores/auth-code';
 
 definePageMeta({ middleware: ['auth'], auth: 'guest' });
 
-const { t, locale } = useI18n();
-useHead({ title: () => t('sign_up'), meta: [{ name: 'robots', content: 'noindex' }] });
+const { t, locale } = useTranslation('auth', { keyPrefix: 'registerPage' });
+const { t: tc } = useTranslation('common');
+const { t: ta } = useTranslation('auth');
+useHead({ title: () => ta('sign_up'), meta: [{ name: 'robots', content: 'noindex' }] });
 
 const localePath = useLocalePath();
 const router = useRouter();
@@ -142,57 +141,3 @@ const onSubmit = async () => {
   margin-top: var(--mbl-space-xl);
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "sign_up": "Sign Up",
-    "have_an_account": "Have an account?",
-    "registration_submitted": "Registration submitted! Please check your email for a verification link.",
-    "email": "Email",
-    "password": "Password"
-  },
-  "de": {
-    "sign_up": "Registrieren",
-    "have_an_account": "Haben Sie bereits ein Konto?",
-    "registration_submitted": "Registrierung erfolgreich! Bitte überprüfen Sie Ihre E-Mail für einen Bestätigungslink.",
-    "email": "E-Mail",
-    "password": "Passwort"
-  },
-  "es": {
-    "sign_up": "Registrarse",
-    "have_an_account": "¿Ya tienes una cuenta?",
-    "registration_submitted": "¡Registro enviado! Por favor, revisa tu correo electrónico para obtener el enlace de verificación.",
-    "email": "Correo electrónico",
-    "password": "Contraseña"
-  },
-  "fr": {
-    "sign_up": "S'inscrire",
-    "have_an_account": "Vous avez un compte?",
-    "registration_submitted": "Inscription soumise! Veuillez vérifier votre e-mail pour un lien de vérification.",
-    "email": "E-mail",
-    "password": "Mot de passe"
-  },
-  "ko": {
-    "sign_up": "회원가입",
-    "have_an_account": "이미 계정이 있으신가요?",
-    "registration_submitted": "계정 생성 요청이 접수되었습니다. 이메일로 발송된 인증 링크를 확인해 주세요.",
-    "email": "이메일",
-    "password": "비밀번호"
-  },
-  "pt": {
-    "sign_up": "Inscrever-se",
-    "have_an_account": "Já tem uma conta?",
-    "registration_submitted": "Inscrição enviada! Por favor, verifique seu e-mail para um link de verificação.",
-    "email": "E-mail",
-    "password": "Senha"
-  },
-  "uk": {
-    "sign_up": "Зареєструватися",
-    "have_an_account": "Вже маєте обліковий запис?",
-    "registration_submitted": "Реєстрація надіслана! Будь ласка, перевірте свою електронну пошту на наявність посилання для підтвердження.",
-    "email": "Електронна пошта",
-    "password": "Пароль"
-  }
-}
-</i18n>

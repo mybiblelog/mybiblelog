@@ -1,0 +1,50 @@
+{
+  "appDialog": {
+    "ok": "OK",
+    "confirm": "Підтвердить"
+  },
+  "siteNav": {
+    "insights": "Аналітика",
+    "about": "Про нас",
+    "settings": "Налаштування",
+    "admin": "Адміністратор",
+    "users": "Користувачі",
+    "feedback": "Зворотній зв'язок",
+    "engagement": "Залученість",
+    "log_out": "Вийти"
+  },
+  "languageSwitcher": {
+    "choose_language": "Виберіть мову"
+  },
+  "themeSwitcher": {
+    "theme": "Тема",
+    "choose_theme": "Вибрати тему",
+    "light": "Світла",
+    "dark": "Темна",
+    "system": "Системна"
+  },
+  "pageFooter": {
+    "faq": "FAQ",
+    "guides": "Функції та посібники",
+    "contribute": "Допомога",
+    "android_app": "Android-додаток",
+    "code_on_github": "Код на GitHub",
+    "privacy_policy": "Політика конфіденційності",
+    "terms_and_conditions": "Умови використання"
+  },
+  "actionMenu": {
+    "open_menu": "Відкрити меню"
+  },
+  "pwaPrompt": {
+    "new_version": "Доступна нова версія.",
+    "reload": "Перезавантажити",
+    "offline_ready": "Застосунок готовий до роботи офлайн.",
+    "install_prompt": "Встановіть My Bible Log на свій пристрій.",
+    "install": "Встановити"
+  },
+  "resendVerificationEmail": {
+    "resend_verification_email": "Надіслати лист підтвердження ще раз",
+    "verification_email_sent": "Лист підтвердження надіслано.",
+    "verification_email_failed": "Не вдалося надіслати лист підтвердження. Будь ласка, спробуйте пізніше."
+  }
+}

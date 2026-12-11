@@ -1,0 +1,66 @@
+{
+  "app_name": "My Bible Log",
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "edit": "Edit",
+    "done": "Done",
+    "dismiss": "Dismiss",
+    "reset": "Reset",
+    "submit": "Submit",
+    "apply": "Apply",
+    "back": "Back"
+  },
+  "status": {
+    "loading": "Loading...",
+    "unable_to_save": "Unable to save.",
+    "no_results": "No Results"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "page": "Page",
+    "prev": "Prev",
+    "next": "Next"
+  },
+  "sort": {
+    "label": "Sort",
+    "newest_first": "Newest First",
+    "oldest_first": "Oldest First",
+    "alphabetical": "Alphabetical"
+  },
+  "nav": {
+    "home": "Home",
+    "today": "Today",
+    "calendar": "Calendar",
+    "notes": "Notes",
+    "account": "Account",
+    "menu": "Menu",
+    "chapter_checklist": "Chapter Checklist",
+    "bible_books": "Bible Books"
+  },
+  "form": {
+    "select_an_option": "Select an Option",
+    "email": "Email",
+    "password": "Password",
+    "date": "Date"
+  },
+  "insights": {
+    "last_n_days": "Last {count} days",
+    "loading_history": "Loading your reading history…",
+    "books": "Books"
+  },
+  "log_actions": {
+    "take_note": "Take Note",
+    "open_bible": "Open Bible",
+    "view_notes": "View Notes",
+    "log_reading": "Log Reading",
+    "add_entry": "Add Entry"
+  },
+  "view_options": {
+    "title": "View Options",
+    "filter_by_passage": "Filter by Passage",
+    "page_size": "Page Size"
+  }
+}

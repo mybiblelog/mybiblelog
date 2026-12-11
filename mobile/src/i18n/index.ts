@@ -8,8 +8,9 @@ import { fr } from "./fr";
 import { ko } from "./ko";
 import { pt } from "./pt";
 import { uk } from "./uk";
+import { type SharedMessageKey, sharedMessages } from "./sharedMessages";
 
-export type TranslationKey = keyof typeof en;
+export type TranslationKey = keyof typeof en | SharedMessageKey;
 
 /**
  * Locales the mobile app ships translation tables for. Tied to the shared
@@ -47,13 +48,13 @@ export function getDevicePreferredLocale(): MobileLocale {
 }
 
 export const i18n = new I18n({
-  en,
-  de,
-  es,
-  fr,
-  ko,
-  pt,
-  uk,
+  en: { ...sharedMessages.en, ...en },
+  de: { ...sharedMessages.de, ...de },
+  es: { ...sharedMessages.es, ...es },
+  fr: { ...sharedMessages.fr, ...fr },
+  ko: { ...sharedMessages.ko, ...ko },
+  pt: { ...sharedMessages.pt, ...pt },
+  uk: { ...sharedMessages.uk, ...uk },
 });
 
 i18n.enableFallback = true;

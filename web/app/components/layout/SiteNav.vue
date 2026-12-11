@@ -15,7 +15,7 @@
               class="site-nav__brand-text"
               :to="localePath(authStore.loggedIn ? 'start' : 'index')"
             >
-              {{ $t("my_bible_log") }}
+              {{ tc("app_name") }}
             </NuxtLink>
           </div>
           <button
@@ -23,7 +23,7 @@
             class="site-nav__icon-btn site-nav__menu-btn"
             :aria-expanded="navOpen ? 'true' : 'false'"
             aria-controls="site-nav-drawer"
-            :aria-label="t('open_menu')"
+            :aria-label="tc('nav.menu')"
             @click="toggleNav"
           >
             <span
@@ -52,7 +52,7 @@
               class="site-nav__brand-text"
               :to="localePath('index')"
             >
-              {{ $t("my_bible_log") }}
+              {{ tc("app_name") }}
             </NuxtLink>
           </div>
 
@@ -64,7 +64,7 @@
                 aria-hidden="true"
               />
               <NuxtLink class="site-nav__link" :to="localePath(item.to)">
-                {{ t(item.labelKey) }}
+                {{ navLabel(item.labelKey) }}
               </NuxtLink>
             </template>
             <span
@@ -94,7 +94,7 @@
                   :to="localePath(item.to)"
                   role="menuitem"
                 >
-                  {{ t(item.labelKey) }}
+                  {{ navLabel(item.labelKey) }}
                 </NuxtLink>
               </div>
             </div>
@@ -106,7 +106,7 @@
                   :aria-expanded="accountDropdownOpen ? 'true' : 'false'"
                   @click="toggleAccountDropdown"
                 >
-                  {{ t("account") }}
+                  {{ tc('nav.account') }}
                 </button>
                 <div
                   v-if="accountDropdownOpen"
@@ -133,12 +133,12 @@
             <template v-if="!authStore.loggedIn">
               <span class="site-nav__auth-slot">
                 <NuxtLink class="site-nav__link" :to="localePath('register')">
-                  {{ t("sign_up") }}
+                  {{ ta('sign_up') }}
                 </NuxtLink>
               </span>
               <span class="site-nav__auth-slot">
                 <NuxtLink class="site-nav__link" :to="localePath('login')">
-                  {{ t("sign_in") }}
+                  {{ ta('sign_in') }}
                 </NuxtLink>
               </span>
             </template>
@@ -170,7 +170,7 @@
           class="site-nav__drawer"
           role="dialog"
           aria-modal="true"
-          :aria-label="t('open_menu')"
+          :aria-label="tc('nav.menu')"
           tabindex="-1"
         >
           <div class="site-nav__drawer-scroll">
@@ -180,7 +180,7 @@
               class="site-nav__drawer-link"
               :to="localePath(item.to)"
             >
-              {{ t(item.labelKey) }}
+              {{ navLabel(item.labelKey) }}
             </NuxtLink>
             <template v-if="showAdminNav">
               <div class="site-nav__drawer-subhead">
@@ -192,12 +192,12 @@
                 class="site-nav__drawer-link site-nav__drawer-link--indent"
                 :to="localePath(item.to)"
               >
-                {{ t(item.labelKey) }}
+                {{ navLabel(item.labelKey) }}
               </NuxtLink>
             </template>
             <template v-if="authStore.loggedIn">
               <div class="site-nav__drawer-subhead">
-                {{ t("account") }}
+                {{ tc('nav.account') }}
               </div>
               <NuxtLink
                 class="site-nav__drawer-link site-nav__drawer-link--indent"
@@ -218,7 +218,7 @@
                   class="site-nav__drawer-link"
                   :to="localePath('register')"
                 >
-                  {{ t("sign_up") }}
+                  {{ ta('sign_up') }}
                 </NuxtLink>
               </span>
               <span class="site-nav__auth-slot">
@@ -226,7 +226,7 @@
                   class="site-nav__drawer-link"
                   :to="localePath('login')"
                 >
-                  {{ t("sign_in") }}
+                  {{ ta('sign_in') }}
                 </NuxtLink>
               </span>
             </template>
@@ -253,7 +253,21 @@ import {
 } from '~/helpers/site-nav-visibility';
 import { MBL_MEDIA_DESKTOP } from '~/helpers/breakpoints';
 
-const { t } = useI18n();
+const { t } = useTranslation('layout', { keyPrefix: 'siteNav' });
+const { t: ta } = useTranslation('auth');
+const { t: tc } = useTranslation('common');
+
+// Route labels shared with other pages live in common.nav; the rest are local.
+const SHARED_NAV_LABELS: Record<string, () => string> = {
+  today: () => tc('nav.today'),
+  bible_books: () => tc('nav.bible_books'),
+  chapter_checklist: () => tc('nav.chapter_checklist'),
+  calendar: () => tc('nav.calendar'),
+  notes: () => tc('nav.notes'),
+};
+function navLabel(labelKey: string): string {
+  return SHARED_NAV_LABELS[labelKey]?.() ?? t(labelKey);
+}
 
 const ORDERED_ROUTE_NAV = [
   { labelKey: 'today', to: 'today', authOnly: true, spaceBefore: false },
@@ -834,148 +848,3 @@ const {
   }
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "today": "Today",
-    "bible_books": "Bible Books",
-    "chapter_checklist": "Chapter Checklist",
-    "calendar": "Calendar",
-    "log": "Log",
-    "notes": "Notes",
-    "insights": "Insights",
-    "about": "About",
-    "account": "Account",
-    "settings": "Settings",
-    "admin": "Admin",
-    "users": "Users",
-    "feedback": "Feedback",
-    "engagement": "Engagement",
-    "log_out": "Log Out",
-    "sign_up": "Sign Up",
-    "sign_in": "Sign In",
-    "open_menu": "Menu"
-  },
-  "de": {
-    "today": "Heute",
-    "bible_books": "Bibelbücher",
-    "chapter_checklist": "Kapitel Checkliste",
-    "calendar": "Kalender",
-    "log": "Journal",
-    "notes": "Notizen",
-    "insights": "Einblicke",
-    "about": "Über",
-    "account": "Konto",
-    "settings": "Einstellungen",
-    "admin": "Administrator",
-    "users": "Benutzer",
-    "feedback": "Feedback",
-    "engagement": "Engagement",
-    "log_out": "Abmelden",
-    "sign_up": "Registrieren",
-    "sign_in": "Anmelden",
-    "open_menu": "Menü"
-  },
-  "es": {
-    "today": "Hoy",
-    "bible_books": "Libros Bíblicos",
-    "chapter_checklist": "Lista de Capítulos",
-    "calendar": "Calendario",
-    "log": "Registro",
-    "notes": "Notas",
-    "insights": "Estadísticas",
-    "about": "Acerca de",
-    "account": "Cuenta",
-    "settings": "Configuración",
-    "admin": "Administrador",
-    "users": "Usuarios",
-    "feedback": "Comentarios",
-    "engagement": "Participación",
-    "log_out": "Cerrar sesión",
-    "sign_up": "Registrarse",
-    "sign_in": "Iniciar sesión",
-    "open_menu": "Menú"
-  },
-  "fr": {
-    "today": "Aujourd'hui",
-    "bible_books": "Livres de la Bible",
-    "chapter_checklist": "Liste de Contrôle",
-    "calendar": "Calendrier",
-    "log": "Journal",
-    "notes": "Notes",
-    "insights": "Analyses",
-    "about": "À Propos",
-    "account": "Compte",
-    "settings": "Paramètres",
-    "admin": "Administrateur",
-    "users": "Utilisateurs",
-    "feedback": "Retour d'Information",
-    "engagement": "Engagement",
-    "log_out": "Déconnexion",
-    "sign_up": "S'inscrire",
-    "sign_in": "Se connecter",
-    "open_menu": "Menu"
-  },
-  "ko": {
-    "today": "오늘의 성경",
-    "bible_books": "성경 일람",
-    "chapter_checklist": "장별 체크",
-    "calendar": "달력",
-    "log": "기록",
-    "notes": "노트",
-    "insights": "통계",
-    "about": "소개",
-    "account": "계정",
-    "settings": "설정",
-    "admin": "관리자",
-    "users": "사용자",
-    "feedback": "피드백",
-    "engagement": "참여",
-    "log_out": "로그아웃",
-    "sign_up": "회원가입",
-    "sign_in": "로그인",
-    "open_menu": "메뉴"
-  },
-  "pt": {
-    "today": "Hoje",
-    "bible_books": "Livros da Bíblia",
-    "chapter_checklist": "Lista de Capítulos",
-    "calendar": "Calendário",
-    "log": "Registro",
-    "notes": "Notas",
-    "insights": "Estatísticas",
-    "about": "Sobre",
-    "account": "Conta",
-    "settings": "Configurações",
-    "admin": "Administrador",
-    "users": "Usuários",
-    "feedback": "Feedback",
-    "engagement": "Engajamento",
-    "log_out": "Sair",
-    "sign_up": "Inscrever-se",
-    "sign_in": "Entrar",
-    "open_menu": "Menu"
-  },
-  "uk": {
-    "today": "Сьогодні",
-    "bible_books": "Книги Біблії",
-    "chapter_checklist": "Список розділів",
-    "calendar": "Календар",
-    "log": "Журнал",
-    "notes": "Нотатки",
-    "insights": "Аналітика",
-    "about": "Про нас",
-    "account": "Обліковий запис",
-    "settings": "Налаштування",
-    "admin": "Адміністратор",
-    "users": "Користувачі",
-    "feedback": "Зворотній зв'язок",
-    "engagement": "Залученість",
-    "log_out": "Вийти",
-    "sign_up": "Зареєструватися",
-    "sign_in": "Увійти",
-    "open_menu": "Меню"
-  }
-}
-</i18n>

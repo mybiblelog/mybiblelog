@@ -1,5 +1,13 @@
 import dayjs from "dayjs";
-import { Bible, LogEntryEditorMachine, type LogEntryEditorModel } from "@mybiblelog/shared";
+import {
+  Bible,
+  type EditorSession,
+  isEditorSessionDirty,
+  LogEntryEditorMachine,
+  type LogEntryEditorModel,
+  openEditorSession,
+  updateEditorSession,
+} from "@mybiblelog/shared";
 import { useCallback, useMemo, useState } from "react";
 import { useIncludeDeuterocanonical } from "@/src/stores/userSettings";
 import type { LogEntry } from "@/src/types/log-entry";
@@ -61,11 +69,17 @@ function modelToValue(model: LogEntryEditorModel): LogEntryEditorValue {
 }
 
 export function useLogEntryEditor(init?: Init) {
-  const [model, setModel] = useState<LogEntryEditorModel>(() => buildInitialModel(init));
-  // The baseline the dirty check compares against. Kept in state (not a ref) so
-  // reset() triggers a re-render and `derived.isDirty` reflects the change
-  // immediately rather than staying stale until the next edit.
-  const [cleanJson, setCleanJson] = useState<string>(() => JSON.stringify(model));
+  // Shared editor session: the model plus the baseline the dirty check
+  // compares against, kept together so reset() re-renders with a clean state.
+  const [session, setSession] = useState<EditorSession<LogEntryEditorModel>>(() =>
+    openEditorSession(buildInitialModel(init))
+  );
+  const { model } = session;
+  const setModel = useCallback(
+    (transition: (prev: LogEntryEditorModel) => LogEntryEditorModel) =>
+      setSession((prev) => updateEditorSession(prev, transition(prev.model))),
+    []
+  );
 
   const value = useMemo<LogEntryEditorValue>(() => modelToValue(model), [model]);
 
@@ -80,9 +94,9 @@ export function useLogEntryEditor(init?: Init) {
       startVerseId: startVerseId ?? null,
       endVerseId: endVerseId ?? null,
       isValid: dateValid && rangeValid,
-      isDirty: JSON.stringify(model) !== cleanJson,
+      isDirty: isEditorSessionDirty(session),
     };
-  }, [model, value.date, cleanJson]);
+  }, [model, value.date, session]);
 
   const includeDeuterocanonical = useIncludeDeuterocanonical();
   const books = useMemo(
@@ -117,34 +131,50 @@ export function useLogEntryEditor(init?: Init) {
     return Array.from({ length: verseCount - startAt + 1 }, (_, i) => startAt + i);
   }, [value.book, value.endChapter, value.startChapter, value.startVerse]);
 
-  const updateDate = useCallback((date: string) => {
-    setModel((prev) => LogEntryEditorMachine.updateDate(prev, date));
-  }, []);
+  const updateDate = useCallback(
+    (date: string) => {
+      setModel((prev) => LogEntryEditorMachine.updateDate(prev, date));
+    },
+    [setModel]
+  );
 
-  const selectBook = useCallback((book: number) => {
-    setModel((prev) => LogEntryEditorMachine.selectBook(prev, book));
-  }, []);
+  const selectBook = useCallback(
+    (book: number) => {
+      setModel((prev) => LogEntryEditorMachine.selectBook(prev, book));
+    },
+    [setModel]
+  );
 
-  const selectStartChapter = useCallback((chapter: number) => {
-    setModel((prev) => LogEntryEditorMachine.selectStartChapter(prev, chapter));
-  }, []);
+  const selectStartChapter = useCallback(
+    (chapter: number) => {
+      setModel((prev) => LogEntryEditorMachine.selectStartChapter(prev, chapter));
+    },
+    [setModel]
+  );
 
-  const selectStartVerse = useCallback((verse: number) => {
-    setModel((prev) => LogEntryEditorMachine.selectStartVerse(prev, verse));
-  }, []);
+  const selectStartVerse = useCallback(
+    (verse: number) => {
+      setModel((prev) => LogEntryEditorMachine.selectStartVerse(prev, verse));
+    },
+    [setModel]
+  );
 
-  const selectEndChapter = useCallback((chapter: number) => {
-    setModel((prev) => LogEntryEditorMachine.selectEndChapter(prev, chapter));
-  }, []);
+  const selectEndChapter = useCallback(
+    (chapter: number) => {
+      setModel((prev) => LogEntryEditorMachine.selectEndChapter(prev, chapter));
+    },
+    [setModel]
+  );
 
-  const selectEndVerse = useCallback((verse: number) => {
-    setModel((prev) => LogEntryEditorMachine.selectEndVerse(prev, verse));
-  }, []);
+  const selectEndVerse = useCallback(
+    (verse: number) => {
+      setModel((prev) => LogEntryEditorMachine.selectEndVerse(prev, verse));
+    },
+    [setModel]
+  );
 
   const reset = useCallback((nextInit?: Init) => {
-    const next = buildInitialModel(nextInit);
-    setModel(next);
-    setCleanJson(JSON.stringify(next));
+    setSession(openEditorSession(buildInitialModel(nextInit)));
   }, []);
 
   const toLogEntry = useCallback((): LogEntry | null => {

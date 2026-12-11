@@ -11,8 +11,9 @@ import {
   verifyEmail,
   type AuthSession,
   type HttpClient,
+  ApiError,
+  type ParsedApiErrorPayload,
 } from "@mybiblelog/shared";
-import { ApiError, type ApiErrorPayload } from "@/src/api/apiError";
 import { createHttpClient } from "@/src/api/httpClient";
 
 /**
@@ -22,17 +23,18 @@ import { createHttpClient } from "@/src/api/httpClient";
  */
 const authHttp = (token?: string): HttpClient => createHttpClient({ useSession: false, token });
 
-const NETWORK_ERROR: ApiErrorPayload = { code: "network_error", errors: [] };
-const UNKNOWN_ERROR: ApiErrorPayload = { code: "unknown_error", errors: [] };
+const NETWORK_ERROR: ParsedApiErrorPayload = { code: "network_error", errors: [] };
+const UNKNOWN_ERROR: ParsedApiErrorPayload = { code: "unknown_error", errors: [] };
 
-const toErrorPayload = (err: unknown): ApiErrorPayload =>
+const toErrorPayload = (err: unknown): ParsedApiErrorPayload =>
   err instanceof ApiError ? { code: err.code, errors: err.errors } : UNKNOWN_ERROR;
 
 const isNetworkError = (err: unknown): boolean =>
   err instanceof ApiError && err.code === NETWORK_ERROR.code;
 
-export type AuthOkResult = { ok: true } | { ok: false; error: ApiErrorPayload };
-export type AuthTokenResult = { ok: true; token: string } | { ok: false; error: ApiErrorPayload };
+export type AuthOkResult = { ok: true } | { ok: false; error: ParsedApiErrorPayload };
+export type AuthTokenResult =
+  { ok: true; token: string } | { ok: false; error: ParsedApiErrorPayload };
 
 async function okResult(call: Promise<unknown>): Promise<AuthOkResult> {
   try {
@@ -78,7 +80,7 @@ export async function googleIdTokenLogin(
 }
 
 export type EmailPasswordLoginResult =
-  { ok: true; token: string; email: string } | { ok: false; error: ApiErrorPayload };
+  { ok: true; token: string; email: string } | { ok: false; error: ParsedApiErrorPayload };
 
 export async function emailPasswordLogin(
   email: string,
@@ -112,7 +114,7 @@ export const sendPasswordResetCode = (email: string): Promise<AuthOkResult> =>
 export async function checkPasswordResetCode(
   email: string,
   code: string
-): Promise<{ ok: true; valid: boolean } | { ok: false; error: ApiErrorPayload }> {
+): Promise<{ ok: true; valid: boolean } | { ok: false; error: ParsedApiErrorPayload }> {
   try {
     return {
       ok: true,

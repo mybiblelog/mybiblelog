@@ -8,28 +8,28 @@
         <div class="mbl-dropdown narrow-screen mbl-dropdown--right" :class="menuOpen ? 'mbl-dropdown--active' : ''">
           <div class="mbl-dropdown__trigger" @click="toggleMenu">
             <button class="mbl-button" type="button" aria-haspopup="true" :aria-expanded="menuOpen">
-              <span>{{ t('menu') }}</span>
+              <span>{{ tc('nav.menu') }}</span>
             </button>
           </div>
           <div class="mbl-dropdown__menu" role="menu" @click="toggleMenu">
             <div class="mbl-dropdown__content">
               <NuxtLink class="mbl-dropdown__item" :to="localePath('settings')">
-                {{ t('account') }}
+                {{ tc('nav.account') }}
               </NuxtLink>
               <NuxtLink class="mbl-dropdown__item" :to="localePath('settings-start')">
-                {{ t('start_page') }}
+                {{ ts('sections.start_page') }}
               </NuxtLink>
               <NuxtLink class="mbl-dropdown__item" :to="localePath('settings-reading')">
-                {{ t('reading') }}
+                {{ ts('sections.reading') }}
               </NuxtLink>
               <NuxtLink class="mbl-dropdown__item" :to="localePath('settings-reminder')">
-                {{ t('reminder') }}
+                {{ ts('sections.reminder') }}
               </NuxtLink>
               <NuxtLink class="mbl-dropdown__item" :to="localePath('settings-export')">
-                {{ t('export') }}
+                {{ ts('sections.export') }}
               </NuxtLink>
               <NuxtLink class="mbl-dropdown__item" :to="localePath('settings-import')">
-                {{ t('import') }}
+                {{ ts('sections.import') }}
               </NuxtLink>
             </div>
           </div>
@@ -39,32 +39,32 @@
         <ul>
           <li>
             <NuxtLink :to="localePath('settings')">
-              {{ t('account') }}
+              {{ tc('nav.account') }}
             </NuxtLink>
           </li>
           <li>
             <NuxtLink :to="localePath('settings-start')">
-              {{ t('start_page') }}
+              {{ ts('sections.start_page') }}
             </NuxtLink>
           </li>
           <li>
             <NuxtLink :to="localePath('settings-reading')">
-              {{ t('reading') }}
+              {{ ts('sections.reading') }}
             </NuxtLink>
           </li>
           <li>
             <NuxtLink :to="localePath('settings-reminder')">
-              {{ t('reminder') }}
+              {{ ts('sections.reminder') }}
             </NuxtLink>
           </li>
           <li>
             <NuxtLink :to="localePath('settings-export')">
-              {{ t('export') }}
+              {{ ts('sections.export') }}
             </NuxtLink>
           </li>
           <li>
             <NuxtLink :to="localePath('settings-import')">
-              {{ t('import') }}
+              {{ ts('sections.import') }}
             </NuxtLink>
           </li>
         </ul>
@@ -79,87 +79,14 @@
 definePageMeta({ middleware: ['auth'] });
 useHead({ meta: [{ name: 'robots', content: 'noindex' }] });
 
-const { t } = useI18n();
+const { t } = useTranslation('settings', { keyPrefix: 'settingsLayoutPage' });
+const { t: tc } = useTranslation('common');
+const { t: ts } = useTranslation('settings');
 const localePath = useLocalePath();
 
 const menuOpen = ref(false);
 function toggleMenu() { menuOpen.value = !menuOpen.value; }
 </script>
-
-<i18n lang="json">
-{
-  "en": {
-    "settings": "Settings",
-    "menu": "Menu",
-    "account": "Account",
-    "start_page": "Start Page",
-    "reading": "Reading",
-    "reminder": "Reminder",
-    "export": "Export",
-    "import": "Import"
-  },
-  "de": {
-    "settings": "Einstellungen",
-    "menu": "Menü",
-    "account": "Konto",
-    "start_page": "Startseite",
-    "reading": "Lesen",
-    "reminder": "Erinnerung",
-    "export": "Exportieren",
-    "import": "Importieren"
-  },
-  "es": {
-    "settings": "Configuración",
-    "menu": "Menú",
-    "account": "Cuenta",
-    "start_page": "Página de inicio",
-    "reading": "Lectura",
-    "reminder": "Recordatorio",
-    "export": "Exportar",
-    "import": "Importar"
-  },
-  "fr": {
-    "settings": "Paramètres",
-    "menu": "Menu",
-    "account": "Compte",
-    "start_page": "Page de démarrage",
-    "reading": "Lecture",
-    "reminder": "Rappel",
-    "export": "Exporter",
-    "import": "Importer"
-  },
-  "ko": {
-    "settings": "설정",
-    "menu": "메뉴",
-    "account": "계정",
-    "start_page": "시작 페이지",
-    "reading": "읽기",
-    "reminder": "알림",
-    "export": "내보내기",
-    "import": "불러오기"
-  },
-  "pt": {
-    "settings": "Configurações",
-    "menu": "Menu",
-    "account": "Conta",
-    "start_page": "Página de início",
-    "reading": "Leitura",
-    "reminder": "Lembrete",
-    "export": "Exportar",
-    "import": "Importar"
-  },
-  "uk": {
-    "settings": "Налаштування",
-    "menu": "Меню",
-    "account": "Обліковий запис",
-    "start_page": "Стартова сторінка",
-    "reading": "Читання",
-    "reminder": "Нагадування",
-    "export": "Експорт",
-    "import": "Імпорт"
-  }
-}
-</i18n>
 
 <style scoped>
 .narrow-screen { display: block; }

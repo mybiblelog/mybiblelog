@@ -1,0 +1,62 @@
+{
+  "logPage": {
+    "log": "Lesejournal",
+    "add_entry": "Hinzufügen",
+    "query_manager": {
+      "open": "Suchen | Filtern | Sortieren",
+      "reset_button": "Ansichtsoptionen zurücksetzen"
+    },
+    "query_summary": {
+      "none": {
+        "entries": "Keine Einträge",
+        "results": "Keine Ergebnisse"
+      },
+      "showing_all": {
+        "entries": "{count, plural, one {{total} Eintrag wird angezeigt} other {{total} Einträge werden angezeigt}}",
+        "results": "{count, plural, one {{total} Ergebnis wird angezeigt} other {{total} Ergebnisse werden angezeigt}}"
+      },
+      "showing_range": {
+        "entries": "{count, plural, one {{first}–{last} von {total} Eintrag} other {{first}–{last} von {total} Einträgen}}",
+        "results": "{count, plural, one {{first}–{last} von {total} Ergebnis} other {{first}–{last} von {total} Ergebnissen}}"
+      }
+    }
+  },
+  "logEntry": {
+    "verse": "{count, plural, one {Vers} other {Verse}}",
+    "all": "alle",
+    "new": "neu"
+  },
+  "logEntriesQueryManager": {
+    "reset_confirm": "Möchten Sie die Such-/Filter-/Sortiereinstellungen wirklich zurücksetzen?",
+    "first_date": "Von (Datum)",
+    "last_date": "Bis (Datum)",
+    "page_size_option": "{n}+"
+  },
+  "logEntryEditorForm": {
+    "preview_passage": "Passage Vorschau",
+    "book": "Buch",
+    "choose_book": "Buch auswählen",
+    "start_chapter": "Kapitel starten",
+    "choose_start_chapter": "Kapitel auswählen",
+    "start_verse": "Startvers",
+    "choose_start_verse": "Vers auswählen",
+    "end_chapter": "Endkapitel",
+    "choose_end_chapter": "Kapitel auswählen",
+    "end_verse": "Endvers",
+    "choose_end_verse": "Vers auswählen",
+    "could_not_save": "Der Eintrag konnte nicht gespeichert werden."
+  },
+  "logEntryEditorModal": {
+    "edit_entry": "Eintrag bearbeiten",
+    "add": "Hinzufügen",
+    "messaging": {
+      "are_you_sure_close_editor": "Möchten Sie den Editor wirklich schließen? Alle ungespeicherten Änderungen gehen verloren.",
+      "entry_before_tracker_start_date": "Dieser Eintrag liegt vor Ihrem Tracker-Startdatum und wird nicht in Ihrem Lesefortschritt gezählt."
+    }
+  },
+  "logEntryActions": {
+    "continue_reading": "Weiterlesen",
+    "confirm_delete": "Sind Sie sicher, dass Sie diesen Eintrag löschen möchten?",
+    "delete_failed": "Der Eintrag konnte nicht gelöscht werden."
+  }
+}

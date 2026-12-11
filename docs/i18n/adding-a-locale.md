@@ -14,32 +14,24 @@ Steps 1–5 cover the JSON UI strings (the bulk of Crowdin's work); steps 6+ cov
 
 ## 2. Nuxt i18n module
 
-**[`web/app/i18n.config.ts`](../../web/app/i18n.config.ts)** — Add a `numberFormats` entry for the new locale (same shape as existing locales).
+Add `web/i18n/locales/<code>.ts`, a copy of an existing loader with the code changed. `numberFormats` in [`web/i18n/i18n.config.ts`](../../web/i18n/i18n.config.ts) is built from the shared locale list, so it needs no edit.
 
-## 3. Global messages (TypeScript)
+## 3. Shared messages (JSON)
 
-**[`web/i18n/locales/locales.ts`](../../web/i18n/locales/locales.ts)** — Add a `"<code>"` object with the same nested keys as `"en"` (values may be English until Crowdin fills them, then use **import-crowdin**).
+Copy `shared/i18n/locales/en/` to `shared/i18n/locales/<code>/` (values may stay English until Crowdin fills them; `crowdin download` then writes the translations into that folder). In the copied `index.ts`, add `satisfies Resources` as the other non-English locales do, and add the locale to the `loaders` map in [`shared/i18n/index.ts`](../../shared/i18n/index.ts) (the type-checker flags it if you forget).
 
-## 4. Vue `<i18n>` blocks (components and pages)
+## 4. Mobile
 
-In each `web/app/components/**/*.vue` and `web/app/pages/**/*.vue` that already has an `<i18n lang="json">` block, add a top-level `"<code>"` object (same nested keys as `"en"`). Keep every locale inside that **single** JSON object. Prefer locale order `en`, `de`, `es`, `fr`, `ko`, `pt`, `uk`.
+Add `mobile/src/i18n/<code>.ts` (copy an existing non-English file; values may be English until Crowdin fills them, then **import-crowdin-mobile** regenerates it), then register it in `mobileLocales` and the `I18n` table in [`mobile/src/i18n/index.ts`](../../mobile/src/i18n/index.ts), add its `errors`/`reading` imports to [`mobile/src/i18n/sharedMessages.ts`](../../mobile/src/i18n/sharedMessages.ts) (API errors and reading suggestions come from `shared/i18n`), and add a label in the language settings screen. `i18n:export-crowdin-mobile` fails if the file is missing.
 
-Some locales may use **`{}`** where translations are missing. The app falls back via `fallbackLocale` in [`web/app/i18n.config.ts`](../../web/app/i18n.config.ts), but you should **replace empty objects with real translations** over time.
+## 5. Crowdin
 
-### Mobile
-
-Add `mobile/src/i18n/<code>.ts` (copy an existing non-English file; values may be English until Crowdin fills them, then **import-crowdin-mobile** regenerates it), then register it in `mobileLocales` and the `I18n` table in [`mobile/src/i18n/index.ts`](../../mobile/src/i18n/index.ts) and add a label in the language settings screen. `i18n:export-crowdin-mobile` fails if the file is missing.
-
-## 5. Crowdin export / import
-
-- **Export:** `npm run -w web i18n:export-crowdin` ([`web/scripts/i18n/export-crowdin-locales.ts`](../../web/scripts/i18n/export-crowdin-locales.ts)) writes `web/i18n/locales/crowdin/<code>.json` for every locale in [`shared/platform/i18n.ts`](../../shared/platform/i18n.ts).
-- **Push to Crowdin:** After export, run `crowdin upload sources` when English changed; run `crowdin upload translations` when you fixed or added non-English strings locally (see [crowdin.md](crowdin.md#typical-cli-workflow)).
-- **Import:** `npm run -w web i18n:import-crowdin` ([`web/scripts/i18n/import-crowdin-locales.ts`](../../web/scripts/i18n/import-crowdin-locales.ts)) reads those JSON files and updates `locales.ts`, email `strings.json`, and inline `<i18n>` blocks in components and pages. Mobile has its own pair, `i18n:export-crowdin-mobile` / `i18n:import-crowdin-mobile` (see [crowdin.md](crowdin.md#two-flows-web-and-mobile)).
-- **Crowdin project:** Add the new target language in Crowdin and ensure download paths match `web/i18n/locales/crowdin/<code>.json` (see [`crowdin.yml`](../../crowdin.yml)).
+- **Crowdin project:** Add the new target language in Crowdin. [`crowdin.yml`](../../crowdin.yml) maps every locale to `shared/i18n/locales/<code>/`, so no config change is needed unless Crowdin's two-letter code differs from the app's (see the `pt-BR` mapping there).
+- **Sync:** `crowdin upload translations` if you filled any strings locally, then `crowdin download` once translators are done (see [crowdin.md](crowdin.md#typical-cli-workflow)). Mobile has its own flow, `i18n:export-crowdin-mobile` / `i18n:import-crowdin-mobile` (see [crowdin.md](crowdin.md#two-flows-web-and-mobile)).
 
 ## 6. Key parity check
 
-Run `npm run -w web i18n:verify-keys` ([`web/scripts/i18n/verify-i18n-keys.ts`](../../web/scripts/i18n/verify-i18n-keys.ts)). It checks that every non-default locale matches English for **leaf keys** in [`locales.ts`](../../web/i18n/locales/locales.ts) and in each component/page **inline `<i18n>`** block (locale list from [`shared/platform/i18n.ts`](../../shared/platform/i18n.ts)).
+Run `npm run -w web i18n:verify-keys` ([`web/scripts/i18n/verify-i18n-keys.ts`](../../web/scripts/i18n/verify-i18n-keys.ts)). It checks that every non-default locale has English's namespace files, leaf keys and placeholder names in `shared/i18n/locales/<locale>/*.json`, with no empty messages (locale list from [`shared/platform/i18n.ts`](../../shared/platform/i18n.ts)).
 
 ## 7. Relative dates (dayjs)
 
@@ -53,7 +45,7 @@ Run `npm run -w web i18n:verify-keys` ([`web/scripts/i18n/verify-i18n-keys.ts`](
 
 ## 9. Email
 
-**[`api/services/email/locales/strings.json`](../../api/services/email/locales/strings.json)** — Add a top-level `"<code>"` object with the same nested structure as `"en"`: `daily_reminder` (including `subject`), `email_update`, `email_verification`, and `password_reset`. All templates read strings through [`api/services/email/locales/content.ts`](../../api/services/email/locales/content.ts), which imports this JSON and types it; you do not edit per-template files for translation text. If you introduce a **new** message key (not just a new locale), extend the `Translation` type in `content.ts` and add the key under every locale in `strings.json`.
+Copying `shared/i18n/locales/en/` in step 3 already added `email.json` (`daily_reminder`, `email_update`, `email_verification`, `password_reset`); keep its `{{name}}` placeholders as they are. [`shared/i18n/email.ts`](../../shared/i18n/email.ts) loads it for the API and derives the `EmailStrings` type from English; add the locale to its map (the type-checker flags it if you forget). Templates read strings through [`api/services/email/locales/content.ts`](../../api/services/email/locales/content.ts), so no per-template edits are needed.
 
 ## 10. Nuxt Content (marketing / docs routes)
 
@@ -62,7 +54,7 @@ Run `npm run -w web i18n:verify-keys` ([`web/scripts/i18n/verify-i18n-keys.ts`](
 ## 11. Printable reading tracker
 
 1. Add a PDF under **`web/public/downloads/`** (stable filename).
-2. In [`web/app/pages/resources/printable-bible-reading-tracker.vue`](../../web/app/pages/resources/printable-bible-reading-tracker.vue), add a `"<code>"` section to the `<i18n lang="json">` block (same keys as `"en"`; set `content.download_directly` to the new PDF's `/downloads/...` URL).
+2. For [`printable-bible-reading-tracker.vue`](../../web/app/pages/resources/printable-bible-reading-tracker.vue), set `resourcesPrintableBibleReadingTrackerPage.content.download_pdf_href` in `shared/i18n/locales/<code>/content.json` to the new PDF's `/downloads/...` URL.
 3. Append the PDF path to the static URL list in [`api/http/routes/sitemap.ts`](../../api/http/routes/sitemap.ts).
 
 ## 12. Optional: sitemap regression test

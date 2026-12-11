@@ -1,10 +1,14 @@
 import { defineStore } from 'pinia';
 import {
+  applyPassageNotesQueryUpdate,
   createPassageNote,
+  defaultPassageNotesQuery,
   deletePassageNote,
   fetchBookNoteCounts,
   fetchPassageNotesPage,
+  paginationFromMeta,
   updatePassageNote,
+  type OffsetPagination,
   type PassageNote,
   type PassageNoteInput,
   type PassageNotesQuery,
@@ -14,27 +18,7 @@ import { usePassageNoteTagsStore } from '~/stores/passage-note-tags';
 
 export type { PassageNote, PassageNotesQuery };
 
-export type PassageNotesPagination = {
-  limit: number;
-  page: number;
-  size: number;
-  totalPages: number;
-};
-
-const initialQuery: PassageNotesQuery = {
-  limit: 10,
-  offset: 0,
-  sortOn: 'createdAt',
-  sortDirection: 'descending',
-  filterTags: [],
-  filterTagMatching: 'any',
-  searchText: '',
-  filterPassageStartVerseId: 0,
-  filterPassageEndVerseId: 0,
-  filterPassageMatching: 'inclusive',
-};
-
-const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
+export type PassageNotesPagination = OffsetPagination;
 
 // Tag `noteCount` is computed per request by the API and cached in the tags
 // store, so any write that changes a note's tag set leaves it stale.
@@ -74,7 +58,7 @@ export const usePassageNotesStore = defineStore('passage-notes', {
   state: (): PassageNotesState => ({
     loading: true,
     activePassageNote: null,
-    query: clone(initialQuery),
+    query: defaultPassageNotesQuery(),
     passageNotes: [],
     pagination: { ...emptyPagination },
     hasLoadedOnce: false,
@@ -97,32 +81,11 @@ export const usePassageNotesStore = defineStore('passage-notes', {
     },
 
     applyQueryUpdate(queryUpdate: Partial<PassageNotesQuery>): void {
-      const managedKeys: Array<keyof PassageNotesQuery> = [
-        'limit',
-        'offset',
-        'sortOn',
-        'sortDirection',
-        'filterTags',
-        'filterTagMatching',
-        'filterPassageStartVerseId',
-        'filterPassageEndVerseId',
-        'filterPassageMatching',
-        'searchText',
-      ];
-
-      for (const param of managedKeys) {
-        if (queryUpdate[param] !== undefined) {
-          (this.query as Record<string, unknown>)[param] = queryUpdate[param];
-        }
-      }
-
-      if (Object.keys(queryUpdate).length && queryUpdate.offset === undefined) {
-        this.query.offset = 0;
-      }
+      this.query = applyPassageNotesQueryUpdate(this.query, queryUpdate);
     },
 
     async resetQuery(queryOverride: Partial<PassageNotesQuery> | null = null): Promise<void> {
-      this.query = clone(initialQuery);
+      this.query = defaultPassageNotesQuery();
       if (queryOverride) {
         this.applyQueryUpdate(queryOverride);
       }
@@ -138,14 +101,9 @@ export const usePassageNotesStore = defineStore('passage-notes', {
       const http = useHttp();
       this.loading = true;
       try {
-        const { notes, meta: { offset, limit, size } } = await fetchPassageNotesPage(http, this.query);
+        const { notes, meta } = await fetchPassageNotesPage(http, this.query);
         this.passageNotes = notes;
-        this.pagination = {
-          limit,
-          page: Math.floor(offset / limit) + 1,
-          size,
-          totalPages: Math.max(1, Math.ceil(size / limit)),
-        };
+        this.pagination = paginationFromMeta(meta);
         this.hasLoadedOnce = true;
       }
       finally {
