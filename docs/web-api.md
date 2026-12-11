@@ -42,7 +42,7 @@ $ npm run start
 
 Set `DATA_STORE=memory` to run the API with no MongoDB: every collection lives in a plain JS array inside the API process, and everything is lost on restart. Use it to try out a change or run tests where Mongo isn't available. Maintenance scripts (`script:migrate`, backup/restore, seed) still need Mongo.
 
-It works because all data access goes through `useRepositories()`. `api/repositories/memory/` re-implements that interface, reusing the Mongo repositories' exported validators and record mappers, so the two backends can't disagree on validation or response shapes. `npm run -w api test:repositories:memory` runs the same repository suite as `test:repositories` against it, and CI runs it to keep the two backends in step.
+It works because all data access goes through `useRepositories()`. `api/repositories/memory/` re-implements that interface, reusing the shared validators in `api/repositories/helpers/` and the Mongo repositories' record mappers, so the backends can't disagree on validation or response shapes. `npm run -w api test:repositories:memory` runs the same repository suite as `test:repositories` against it, and CI runs it to keep the two backends in step.
 
 Known differences:
 
@@ -130,6 +130,30 @@ npx vitest run ./test/auth.test.ts
 ```
 
 For the full end-to-end test setup (required `.env` vars, running against a deployed app, the parity contract), see [`e2e/README.md`](../e2e/README.md).
+
+### Running without MongoDB (SQLite)
+
+The repository layer has a second implementation on SQLite (`api/repositories/sqlite/`, using Node's built-in `node:sqlite` through Drizzle ORM), selected with `DATA_STORE=sqlite`. Unlike `memory`, it can persist to a file. It exists so the API and its tests can run where no database server is available, such as a cloud sandbox, and as groundwork for Cloudflare D1. MongoDB remains the production backend.
+
+```bash
+# Repository tests against an in-memory SQLite database (no .env or server needed)
+$ npm run -w api test:repositories:sqlite
+```
+
+To run the API test suite on SQLite, start the dev API server and the tests with the same database settings. The test process also opens the database directly (for example to promote a test user to admin), so the two processes share a file rather than `:memory:`:
+
+```bash
+# In .env (other required vars can be placeholders; emails are never sent outside production)
+DATA_STORE=sqlite
+SQLITE_PATH=.data/dev.sqlite   # relative to the api/ working directory; gitignored
+TEST_BYPASS_SECRET=xxxxxxxxxx
+TEST_API_URL=http://localhost:8080
+
+$ npm run dev:api     # terminal 1
+$ npm run test:api    # terminal 2
+```
+
+The schema lives in `api/sqlite/schema.ts`. After changing it, run `npm run -w api db:generate` to add a migration under `api/sqlite/migrations/`; migrations are applied automatically when the database is opened. The full-text index is a hand-written migration because Drizzle can't model FTS5 tables.
 
 ## Custom Scripts
 

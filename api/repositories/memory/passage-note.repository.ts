@@ -3,12 +3,12 @@ import { Bible } from '@mybiblelog/shared';
 import type { PassageNoteDocument, PassageSubdocument } from '../../mongo/documents';
 import {
   NO_PASSAGE_SORT_KEY,
-  assertValidPassageNote,
   toPassageNoteRecord,
   toPassageRecords,
   toPassageSubdocuments,
   type PassageNoteRepository,
 } from '../passage-note.repository';
+import { assertValidPassageNote } from '../helpers/validators';
 import type {
   PassageNoteInput,
   PassageNoteRecord,

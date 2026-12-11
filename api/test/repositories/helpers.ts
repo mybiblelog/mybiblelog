@@ -1,45 +1,22 @@
 import crypto from 'node:crypto';
 import { ObjectId } from 'mongodb';
 import { expect } from 'vitest';
-import useRepositories from '../../repositories/useRepositories';
-import useCollections, { ensureIndexes as ensureCollectionIndexes } from '../../mongo/useCollections';
-import { getMemoryStore, resetMemoryStore, type MemoryCollectionName, type MemoryStore } from '../../repositories/memory/store';
+import useRepositories, { initDatabase } from '../../repositories/useRepositories';
+import useCollections from '../../mongo/useCollections';
+import { queryRows, resetDatabase } from '../../sqlite/database';
+import { getMemoryStore, resetMemoryStore } from '../../repositories/memory/store';
 import type { UserRecord } from '../../repositories/helpers/types';
 
 /**
- * Shared fixtures and utilities for the repository test suite. The suite runs
- * against either backend: the dedicated Mongo test database configured in
- * `setup.ts`, or the in-memory store (`setup-memory.ts`, `DATA_STORE=memory`).
+ * Shared fixtures and utilities for the repository test suite. Everything here
+ * talks to the dedicated test store configured in `setup.ts` (or
+ * `setup-memory.ts`), on whichever backend DATA_STORE selects.
  */
 
-const isMemory = (): boolean => process.env.DATA_STORE === 'memory';
+const useSqlite = (): boolean => process.env.DATA_STORE === 'sqlite';
+const useMemory = (): boolean => process.env.DATA_STORE === 'memory';
 
 export const getRepos = () => useRepositories();
-
-/** Reads a stored document by id, bypassing the repository (whichever backend is active). */
-export const findRawDoc = async <K extends MemoryCollectionName>(
-  collection: K,
-  id: string,
-): Promise<MemoryStore[K][number] | null> => {
-  const _id = new ObjectId(id);
-  if (isMemory()) {
-    const docs = getMemoryStore()[collection] as MemoryStore[K][number][];
-    // Cloned so later writes can't change a snapshot taken by the test.
-    const doc = docs.find((item) => item._id.equals(_id));
-    return doc ? { ...doc } : null;
-  }
-  const collections = await useCollections();
-  return (await collections[collection].findOne({ _id })) as MemoryStore[K][number] | null;
-};
-
-/** Counts every stored document in a collection, bypassing the repository. */
-export const countRawDocs = async (collection: MemoryCollectionName): Promise<number> => {
-  if (isMemory()) {
-    return getMemoryStore()[collection].length;
-  }
-  const collections = await useCollections();
-  return collections[collection].countDocuments({});
-};
 
 /** A unique, lowercase email so the unique index never collides across tests. */
 export const uniqueEmail = (): string =>
@@ -50,23 +27,72 @@ export const sleep = (ms: number): Promise<void> =>
 
 /**
  * Ensures the application indexes exist (unique constraints, the PassageNote
- * `$text` index, etc.). Tests that depend on them call this first.
+ * text index, etc.). Tests that depend on them call this first.
  */
 export const ensureIndexes = async (): Promise<void> => {
-  if (isMemory()) {
-    return; // the memory backend enforces uniqueness in code
-  }
-  await ensureCollectionIndexes();
+  await initDatabase();
 };
 
-/** Empties every collection (indexes are preserved). Used between tests. */
+/** Empties every collection/table (indexes are preserved). Used between tests. */
 export const clearCollections = async (): Promise<void> => {
-  if (isMemory()) {
+  if (useMemory()) {
     resetMemoryStore();
+    return;
+  }
+  if (useSqlite()) {
+    await resetDatabase();
     return;
   }
   const collections = await useCollections();
   await Promise.all(Object.values(collections).map((collection) => collection.deleteMany({})));
+};
+
+/*
+ * Probes of the stored data, beneath the repository API. Tests use these to
+ * assert on what was persisted (e.g. that a password is stored hashed) without
+ * depending on a particular backend.
+ */
+
+/** Number of stored daily reminders. */
+export const countStoredDailyReminders = async (): Promise<number> => {
+  if (useMemory()) {
+    return getMemoryStore().dailyReminders.length;
+  }
+  if (useSqlite()) {
+    const [row] = await queryRows('SELECT count(*) AS n FROM daily_reminders');
+    return Number(row!.n);
+  }
+  const { dailyReminders } = await useCollections();
+  return dailyReminders.countDocuments({});
+};
+
+/** The stored timestamps of a daily reminder (records don't expose them). */
+export const getStoredDailyReminderTimestamps = async (id: string): Promise<{ createdAt: unknown; updatedAt: unknown } | null> => {
+  if (useMemory()) {
+    const doc = getMemoryStore().dailyReminders.find((item) => item._id.equals(new ObjectId(id)));
+    return doc ? { createdAt: doc.createdAt, updatedAt: doc.updatedAt } : null;
+  }
+  if (useSqlite()) {
+    const [row] = await queryRows('SELECT created_at, updated_at FROM daily_reminders WHERE id = ?', id);
+    return row ? { createdAt: new Date(Number(row.created_at)), updatedAt: new Date(Number(row.updated_at)) } : null;
+  }
+  const { dailyReminders } = await useCollections();
+  const doc = await dailyReminders.findOne({ _id: new ObjectId(id) });
+  return doc && { createdAt: doc.createdAt, updatedAt: doc.updatedAt };
+};
+
+/** The stored password (hash) of a user, which records never expose. */
+export const getStoredPasswordHash = async (userId: string): Promise<string | null | undefined> => {
+  if (useMemory()) {
+    return getMemoryStore().users.find((item) => item._id.equals(new ObjectId(userId)))?.password;
+  }
+  if (useSqlite()) {
+    const [row] = await queryRows('SELECT password FROM users WHERE id = ?', userId);
+    return row?.password as string | null | undefined;
+  }
+  const { users } = await useCollections();
+  const doc = await users.findOne({ _id: new ObjectId(userId) });
+  return doc?.password;
 };
 
 /** Creates a throwaway verified user and returns the full record (use `.id` as an owner). */

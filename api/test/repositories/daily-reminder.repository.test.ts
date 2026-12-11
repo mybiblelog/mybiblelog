@@ -1,7 +1,14 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { ObjectId } from 'mongodb';
 import { getNextOccurrence } from '../../repositories/helpers/reminder-schedule';
-import { getRepos, findRawDoc, countRawDocs, clearCollections, makeOwner, expectObjectId } from './helpers';
+import {
+  getRepos,
+  clearCollections,
+  makeOwner,
+  expectObjectId,
+  countStoredDailyReminders,
+  getStoredDailyReminderTimestamps,
+} from './helpers';
 
 describe('daily-reminder.repository', () => {
   let ownerId: string;
@@ -29,21 +36,20 @@ describe('daily-reminder.repository', () => {
 
     it('is idempotent (returns the same reminder, never a second document)', async () => {
       const { dailyReminders } = await getRepos();
-
       const first = await dailyReminders.getOrCreateForOwner(ownerId);
       const second = await dailyReminders.getOrCreateForOwner(ownerId);
 
       expect(second.id).toBe(first.id);
-      expect(await countRawDocs('dailyReminders')).toBe(1);
+      expect(await countStoredDailyReminders()).toBe(1);
     });
 
     it('records createdAt/updatedAt on the underlying document', async () => {
       const { dailyReminders } = await getRepos();
       const reminder = await dailyReminders.getOrCreateForOwner(ownerId);
 
-      const doc = await findRawDoc('dailyReminders', reminder.id);
-      expect(doc?.createdAt).toBeInstanceOf(Date);
-      expect(doc?.updatedAt).toBeInstanceOf(Date);
+      const timestamps = await getStoredDailyReminderTimestamps(reminder.id);
+      expect(timestamps?.createdAt).toBeInstanceOf(Date);
+      expect(timestamps?.updatedAt).toBeInstanceOf(Date);
     });
   });
 
@@ -95,13 +101,13 @@ describe('daily-reminder.repository', () => {
 
     it('recordEngagement is a no-op for an unknown public token', async () => {
       const { dailyReminders } = await getRepos();
-      const created = await dailyReminders.getOrCreateForOwner(ownerId);
-      const before = await findRawDoc('dailyReminders', created.id);
+      const before = await dailyReminders.getOrCreateForOwner(ownerId);
+      const beforeTimestamps = await getStoredDailyReminderTimestamps(before.id);
 
       await expect(dailyReminders.recordEngagement('unknown-token')).resolves.toBeUndefined();
 
-      const after = await findRawDoc('dailyReminders', created.id);
-      expect(after).toEqual(before);
+      expect(await dailyReminders.getOrCreateForOwner(ownerId)).toEqual(before);
+      expect(await getStoredDailyReminderTimestamps(before.id)).toEqual(beforeTimestamps);
     });
 
     it('deactivateByPublicToken deactivates a reminder or returns null for an unknown token', async () => {
@@ -164,6 +170,6 @@ describe('daily-reminder.repository', () => {
     await dailyReminders.getOrCreateForOwner(ownerId);
 
     await dailyReminders.deleteAllByOwner(ownerId);
-    expect(await countRawDocs('dailyReminders')).toBe(0);
+    expect(await countStoredDailyReminders()).toBe(0);
   });
 });

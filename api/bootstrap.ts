@@ -1,13 +1,13 @@
 import type express from 'express';
 
 import { getConfig } from './config';
-import { ensureIndexes } from './mongo/useCollections';
-import useRepositories from './repositories/useRepositories';
+import { initDatabase } from './repositories/useRepositories';
 import initReminderService from './services/reminder.service';
 import buildApp from './app';
 import useEmailService from './services/email/email-service';
 
-export { closeConnection } from './mongo/useCollections';
+// Named closeConnection for scripts/start-single-process.mjs.
+export { closeDatabase as closeConnection } from './repositories/useRepositories';
 
 // Runs the full API boot sequence (database connection, indexes, email and
 // reminder services) and returns the Express app without binding a port, so
@@ -17,12 +17,8 @@ export const bootApi = async (): Promise<express.Application> => {
   if (getConfig().dataStore === 'memory') {
     console.log('Using in-memory data store; data is lost on restart');
   }
-  else {
-    // make sure the database connection is established
-    await useRepositories();
-    // Build the unique/text indexes the data layer relies on.
-    await ensureIndexes();
-  }
+  // Connect and build the indexes/schema the data layer relies on.
+  await initDatabase();
   const emailService = await useEmailService();
   await initReminderService({ emailService });
   return buildApp();

@@ -1,14 +1,13 @@
 import { ObjectId } from 'mongodb';
 import type { PassageNoteTagDocument } from '../../mongo/documents';
 import { isValidObjectId } from '../helpers/ids';
+import { toPassageNoteTagRecord, type PassageNoteTagRepository } from '../passage-note-tag.repository';
 import {
-  labelInUseError,
-  normalizeDescription,
-  normalizeLabel,
-  toPassageNoteTagRecord,
-  validateColor,
-  type PassageNoteTagRepository,
-} from '../passage-note-tag.repository';
+  normalizeTagDescription as normalizeDescription,
+  normalizeTagLabel as normalizeLabel,
+  tagLabelInUseError as labelInUseError,
+  validateTagColor as validateColor,
+} from '../helpers/validators';
 import type { PassageNoteTagInput, PassageNoteTagRecord } from '../helpers/types';
 import { oid, removeWhere, sameId, type MemoryStore } from './store';
 

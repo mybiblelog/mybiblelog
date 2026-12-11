@@ -1,7 +1,8 @@
 import { ObjectId } from 'mongodb';
 import type { FeedbackDocument } from '../../mongo/documents';
 import { NotFoundError } from '../../http/errors/http-errors';
-import { toFeedbackRecord, validateFeedback, type FeedbackRepository } from '../feedback.repository';
+import { toFeedbackRecord, type FeedbackRepository } from '../feedback.repository';
+import { validateFeedback } from '../helpers/validators';
 import type { FeedbackCreateInput, FeedbackPatch, FeedbackRecord, FeedbackStatus } from '../helpers/types';
 import { compareValues, oid, removeWhere, sameId, type MemoryStore } from './store';
 

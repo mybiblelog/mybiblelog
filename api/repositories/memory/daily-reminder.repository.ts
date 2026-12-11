@@ -2,12 +2,12 @@ import crypto from 'node:crypto';
 import { ObjectId } from 'mongodb';
 import type { DailyReminderDocument } from '../../mongo/documents';
 import {
-  assertValidSchedule,
   recomputeNextOccurrence,
   toDailyReminderRecord,
   type DailyReminderRepository,
 } from '../daily-reminder.repository';
 import type { DailyReminderPatch, DailyReminderRecord } from '../helpers/types';
+import { assertValidReminderSchedule } from '../helpers/validators';
 import { oid, removeWhere, sameId, type MemoryStore } from './store';
 
 export const createMemoryDailyReminderRepository = ({ dailyReminders }: MemoryStore): DailyReminderRepository => {
@@ -62,7 +62,7 @@ export const createMemoryDailyReminderRepository = ({ dailyReminders }: MemorySt
         draft.publicToken = crypto.randomBytes(16).toString('base64url');
         draft.emailsSentSinceLastEngagement = 0;
       }
-      assertValidSchedule(draft);
+      assertValidReminderSchedule(draft);
       recomputeNextOccurrence(draft);
       Object.assign(reminder, draft);
       touch(reminder);
