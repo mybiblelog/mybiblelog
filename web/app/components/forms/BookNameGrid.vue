@@ -1,8 +1,20 @@
 <template>
   <div class="book-name-grid">
+    <div class="book-name-grid__jump">
+      <button
+        v-for="group in groups"
+        :key="group.testament"
+        type="button"
+        class="book-name-grid__jump-button"
+        :data-testid="`passage-picker-jump-${group.testament}`"
+        @click="jumpTo(group.testament)"
+      >
+        {{ testamentName(group.testament) }} <span aria-hidden="true">↓</span>
+      </button>
+    </div>
     <section v-for="group in groups" :key="group.testament" class="book-name-grid__testament">
-      <h3 class="book-name-grid__heading">
-        {{ group.testament === 'old' ? t('old_testament') : t('new_testament') }}
+      <h3 :ref="el => setHeading(group.testament, el)" class="book-name-grid__heading">
+        {{ testamentName(group.testament) }}
       </h3>
       <div class="book-name-grid__flow">
         <button
@@ -48,6 +60,18 @@ const groups = computed(() => getBookGroups(
   testament: group.testament,
   books: group.runs.flatMap(run => run.books),
 })));
+
+const testamentName = (testament: string) => (testament === 'old' ? t('old_testament') : t('new_testament'));
+
+const headings = new Map<string, HTMLElement>();
+function setHeading(testament: string, el: unknown) {
+  if (el instanceof HTMLElement) { headings.set(testament, el); }
+  else { headings.delete(testament); }
+}
+
+function jumpTo(testament: string) {
+  headings.get(testament)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
 </script>
 
 <i18n lang="json">
@@ -88,7 +112,33 @@ const groups = computed(() => getBookGroups(
   margin-top: var(--mbl-space-md);
 }
 
+.book-name-grid__jump {
+  display: flex;
+  gap: var(--mbl-space-xs);
+  margin-bottom: var(--mbl-space-md);
+}
+
+.book-name-grid__jump-button {
+  flex: 1;
+  padding: 0.4em 0.85em;
+  border: 1px solid var(--mbl-border);
+  border-radius: var(--mbl-radius-pill);
+  background: var(--mbl-bg);
+  color: var(--mbl-text-strong);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.book-name-grid__jump-button:hover {
+  border-color: var(--mbl-range-border);
+}
+
 .book-name-grid__heading {
+  /* Clears the picker's sticky header when a jump button scrolls here. */
+  scroll-margin-top: 6rem;
   margin: 0 0 var(--mbl-space-xs);
   font-size: 0.75rem;
   font-weight: 600;
