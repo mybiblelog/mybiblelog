@@ -50,8 +50,13 @@ describe('PassagePicker (new passage)', () => {
     const wrapper = mount(PassagePicker);
     const input = wrapper.get('[data-testid="passage-picker-input"]');
     const listed = (book: number) => wrapper.find(`[data-testid="passage-picker-book-${book}"]`).exists();
+    const tabs = () => wrapper.find('[data-testid="passage-picker-testament-new"]').exists();
+    expect(tabs()).toBe(true);
 
+    // Matches span both testaments, so the tabs give way while typing.
     await input.setValue('jo');
+    expect(tabs()).toBe(false);
+    expect(listed(6)).toBe(true); // Joshua
     expect(listed(JOHN)).toBe(true);
     expect(listed(64)).toBe(true); // 3 John: a later word starts with "jo"
     expect(listed(GENESIS)).toBe(false);
@@ -65,6 +70,7 @@ describe('PassagePicker (new passage)', () => {
 
     await input.setValue('');
     expect(listed(GENESIS)).toBe(true);
+    expect(tabs()).toBe(true);
   });
 
   it('adds a whole chapter: book, chapter, Add', async () => {
