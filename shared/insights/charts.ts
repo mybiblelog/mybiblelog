@@ -244,3 +244,73 @@ export const buildMultiLineChartGeometry = (
 
   return { series, yTicks, maxCount };
 };
+
+export type ChartBar = {
+  /** The source point's label: a YYYY-MM-DD date (or week start). */
+  date: string;
+  count: number;
+  /** Left edge of the bar. */
+  x: number;
+  /** Top edge of the bar. */
+  y: number;
+  width: number;
+  /** 0 for a zero count; renderers may draw their own baseline marker. */
+  height: number;
+};
+
+export type BarChartGeometry = {
+  bars: ChartBar[];
+  yTicks: ChartYTick[];
+  maxCount: number;
+  /** y of the zero line (the bottom of the plot area). */
+  baseY: number;
+};
+
+/**
+ * Lays out one bar per point in equal-width slots across the plot area, with a
+ * gap between bars of `gapRatio` of the slot width. Counts are assumed to be
+ * whole numbers, so ticks are capped at the maximum the same way as the line
+ * charts.
+ */
+export const buildBarChartGeometry = (
+  series: ReadonlyArray<ChartSeriesPoint>,
+  dimensions: Partial<ChartDimensions> = {},
+  yTickSteps = 4,
+  gapRatio = 0.25,
+): BarChartGeometry => {
+  const { width, height, padLeft, padRight, padTop, padBottom } = {
+    ...DEFAULT_CHART_DIMENSIONS,
+    ...dimensions,
+  };
+
+  const innerW = width - padLeft - padRight;
+  const innerH = height - padTop - padBottom;
+  const baseY = padTop + innerH;
+  const maxCount = Math.max(1, Math.ceil(Math.max(0, ...series.map(p => p.count))));
+  const n = series.length;
+  const slot = n > 0 ? innerW / n : 0;
+  const barWidth = slot * (1 - gapRatio);
+
+  const bars: ChartBar[] = series.map((p, i) => {
+    const barHeight = (Math.max(0, p.count) / maxCount) * innerH;
+    return {
+      date: p.date,
+      count: p.count,
+      x: padLeft + i * slot + (slot - barWidth) / 2,
+      y: baseY - barHeight,
+      width: barWidth,
+      height: barHeight,
+    };
+  });
+
+  const steps = Math.min(yTickSteps, maxCount);
+  const yTicks: ChartYTick[] = [];
+  for (let i = 0; i <= steps; i++) {
+    yTicks.push({
+      value: Math.round((maxCount / steps) * i),
+      y: baseY - (i / steps) * innerH,
+    });
+  }
+
+  return { bars, yTicks, maxCount, baseY };
+};

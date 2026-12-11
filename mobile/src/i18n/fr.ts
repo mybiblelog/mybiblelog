@@ -90,6 +90,7 @@ export const fr = {
   insights_tab_books: "Livres",
   insights_tab_frequency: "Fréquence",
   insights_tab_trend: "Tendance",
+  insights_tab_chapters: "Chapitres",
   insights_loading: "Chargement de votre historique de lecture…",
   insights_description_activity:
     "Chaque carré représente un jour de l'année passée. Les carrés plus foncés indiquent plus de versets lus.",
@@ -98,6 +99,8 @@ export const fr = {
   insights_description_frequency:
     "Combien vous avez lu de chaque livre au cours d'une période donnée.",
   insights_description_trend: "Versets lus chaque jour sur la période choisie.",
+  insights_description_chapters:
+    "Le nombre de chapitres lus en entier chaque jour et chaque semaine.",
 
   insights_heatmap_less: "Moins",
   insights_heatmap_more: "Plus",
@@ -153,6 +156,20 @@ export const fr = {
   insights_trend_metric_avg3: "Moyenne sur 3 jours",
   insights_trend_metric_avg7: "Moyenne sur 7 jours",
   insights_trend_chart_label_avg: "Moyenne de versets lus par jour",
+
+  insights_chapters_today: "Aujourd’hui",
+  insights_chapters_this_week: "Cette semaine",
+  insights_chapters_daily_average: "Moy. par jour (%{count} jours)",
+  insights_chapters_weekly_average: "Moy. par semaine (%{count} semaines)",
+  insights_chapters_view_daily: "Par jour",
+  insights_chapters_view_weekly: "Par semaine",
+  insights_chapters_chart_label_daily: "Chapitres lus en entier par jour",
+  insights_chapters_chart_label_weekly: "Chapitres lus en entier par semaine",
+  insights_chapters_count_one: "%{count} chapitre",
+  insights_chapters_count_other: "%{count} chapitres",
+  insights_chapters_week_of: "Semaine du %{date}",
+  insights_chapters_note:
+    "Seuls les chapitres lus en entier le même jour sont comptés. Les semaines commencent le dimanche.",
 
   bible_book_title: "Livre",
   whole_bible: "Bible",

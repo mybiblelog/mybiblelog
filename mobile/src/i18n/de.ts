@@ -91,6 +91,7 @@ export const de = {
   insights_tab_books: "Bücher",
   insights_tab_frequency: "Häufigkeit",
   insights_tab_trend: "Trend",
+  insights_tab_chapters: "Kapitel",
   insights_loading: "Ihr Leseverlauf wird geladen…",
   insights_description_activity:
     "Jedes Quadrat steht für einen Tag im letzten Jahr. Dunklere Quadrate bedeuten mehr gelesene Verse.",
@@ -98,6 +99,8 @@ export const de = {
   insights_description_frequency:
     "Wie viel Sie aus jedem Buch innerhalb eines Zeitraums gelesen haben.",
   insights_description_trend: "Gelesene Verse pro Tag im gewählten Zeitfenster.",
+  insights_description_chapters:
+    "Wie viele Kapitel Sie jeden Tag und jede Woche vollständig gelesen haben.",
 
   insights_heatmap_less: "Weniger",
   insights_heatmap_more: "Mehr",
@@ -153,6 +156,20 @@ export const de = {
   insights_trend_metric_avg3: "3-Tage-Durchschnitt",
   insights_trend_metric_avg7: "7-Tage-Durchschnitt",
   insights_trend_chart_label_avg: "Durchschnittlich gelesene Verse pro Tag",
+
+  insights_chapters_today: "Heute",
+  insights_chapters_this_week: "Diese Woche",
+  insights_chapters_daily_average: "Ø pro Tag (%{count} Tage)",
+  insights_chapters_weekly_average: "Ø pro Woche (%{count} Wochen)",
+  insights_chapters_view_daily: "Pro Tag",
+  insights_chapters_view_weekly: "Pro Woche",
+  insights_chapters_chart_label_daily: "Vollständig gelesene Kapitel pro Tag",
+  insights_chapters_chart_label_weekly: "Vollständig gelesene Kapitel pro Woche",
+  insights_chapters_count_one: "%{count} Kapitel",
+  insights_chapters_count_other: "%{count} Kapitel",
+  insights_chapters_week_of: "Woche vom %{date}",
+  insights_chapters_note:
+    "Es werden nur Kapitel gezählt, die an einem einzigen Tag vollständig gelesen wurden. Wochen beginnen am Sonntag.",
 
   bible_book_title: "Buch",
   whole_bible: "Bibel",

@@ -27,6 +27,14 @@ export {
   type BookFrequency,
   type DailyVersePoint,
 } from './insights/insights.js';
+export {
+  computeDateChapterCounts,
+  computeDailyChapterSeries,
+  computeWeeklyChapterSeries,
+  type DateChapterCountsMap,
+  type DailyChapterPoint,
+  type WeeklyChapterPoint,
+} from './insights/chapter-counts.js';
 
 // Framework-agnostic UI/domain logic (consumable from a React hook, a Pinia
 // store, or a plain component).
@@ -55,6 +63,7 @@ export {
 export {
   buildLineChartGeometry,
   buildMultiLineChartGeometry,
+  buildBarChartGeometry,
   DEFAULT_CHART_DIMENSIONS,
   type ChartSeriesPoint,
   type ChartDimensions,
@@ -64,6 +73,8 @@ export {
   type NamedChartSeries,
   type MultiLineSeriesGeometry,
   type MultiLineChartGeometry,
+  type ChartBar,
+  type BarChartGeometry,
 } from './insights/charts.js';
 export {
   getBookIndexFromVerseId,

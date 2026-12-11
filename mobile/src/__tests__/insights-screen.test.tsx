@@ -54,4 +54,11 @@ describe("Insights screen", () => {
     await fireEvent.press(getByText("Trend"));
     await waitFor(() => expect(getByTestId("insights.trend-chart")).toBeTruthy());
   });
+
+  it("switches to the Chapters view", async () => {
+    const { getByText, getByTestId } = await renderWithProviders(<Insights />);
+    await fireEvent.press(getByText("Chapters"));
+    await waitFor(() => expect(getByTestId("insights.chapters-chart")).toBeTruthy());
+    expect(getByTestId("insights.chapters-today")).toHaveTextContent(/^1/);
+  });
 });

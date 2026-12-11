@@ -85,12 +85,14 @@ export const en = {
   insights_tab_books: "Books",
   insights_tab_frequency: "Frequency",
   insights_tab_trend: "Trend",
+  insights_tab_chapters: "Chapters",
   insights_loading: "Loading your reading history…",
   insights_description_activity:
     "Each square is a day over the past year. Darker squares mean more verses read.",
   insights_description_books: "How recently you last read from each book of the Bible.",
   insights_description_frequency: "How much you've read from each book within a timeframe.",
   insights_description_trend: "Verses read each day over your chosen time window.",
+  insights_description_chapters: "How many whole chapters you've read each day and each week.",
 
   insights_heatmap_less: "Less",
   insights_heatmap_more: "More",
@@ -146,6 +148,20 @@ export const en = {
   insights_trend_metric_avg3: "3-day average",
   insights_trend_metric_avg7: "7-day average",
   insights_trend_chart_label_avg: "Average verses read per day",
+
+  insights_chapters_today: "Today",
+  insights_chapters_this_week: "This week",
+  insights_chapters_daily_average: "Daily avg. (%{count} days)",
+  insights_chapters_weekly_average: "Weekly avg. (%{count} weeks)",
+  insights_chapters_view_daily: "Per day",
+  insights_chapters_view_weekly: "Per week",
+  insights_chapters_chart_label_daily: "Whole chapters read per day",
+  insights_chapters_chart_label_weekly: "Whole chapters read per week",
+  insights_chapters_count_one: "%{count} chapter",
+  insights_chapters_count_other: "%{count} chapters",
+  insights_chapters_week_of: "Week of %{date}",
+  insights_chapters_note:
+    "Only chapters read in full on a single day are counted. Weeks start on Sunday.",
 
   bible_book_title: "Book",
   whole_bible: "Bible",
