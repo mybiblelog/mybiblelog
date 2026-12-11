@@ -4,6 +4,7 @@ import {
   ActivityHeatmap,
   BookFrequencyChart,
   BookRecencyList,
+  ChapterCountChart,
   DailyVersesChart,
   Screen,
   ScreenHeader,
@@ -14,7 +15,7 @@ import { spacing } from "@/src/design";
 import { useT } from "@/src/i18n/LocaleProvider";
 import { useLogEntryList } from "@/src/stores/logEntries";
 
-type InsightsView = "activity" | "books" | "frequency" | "trend";
+type InsightsView = "activity" | "books" | "frequency" | "trend" | "chapters";
 
 export default function Insights() {
   const t = useT();
@@ -39,6 +40,11 @@ export default function Insights() {
               testID: "insights.tab-frequency",
             },
             { value: "trend", label: t("insights_tab_trend"), testID: "insights.tab-trend" },
+            {
+              value: "chapters",
+              label: t("insights_tab_chapters"),
+              testID: "insights.tab-chapters",
+            },
           ]}
           value={view}
           onChange={setView}
@@ -80,6 +86,14 @@ export default function Insights() {
                   {t("insights_description_trend")}
                 </Text>
                 <DailyVersesChart entries={entries} />
+              </>
+            )}
+            {view === "chapters" && (
+              <>
+                <Text variant="caption" color="mutedText">
+                  {t("insights_description_chapters")}
+                </Text>
+                <ChapterCountChart entries={entries} />
               </>
             )}
           </>

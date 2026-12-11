@@ -90,12 +90,14 @@ export const uk = {
   insights_tab_books: "Книги",
   insights_tab_frequency: "Частота",
   insights_tab_trend: "Тенденція",
+  insights_tab_chapters: "Розділи",
   insights_loading: "Завантаження історії читання…",
   insights_description_activity:
     "Кожен квадрат — це день за останній рік. Темніші квадрати означають більше прочитаних віршів.",
   insights_description_books: "Як давно ви востаннє читали кожну книгу Біблії.",
   insights_description_frequency: "Скільки ви прочитали з кожної книги за певний період.",
   insights_description_trend: "Кількість прочитаних віршів щодня за вибраний період.",
+  insights_description_chapters: "Скільки розділів ви повністю прочитали щодня і щотижня.",
 
   insights_heatmap_less: "Менше",
   insights_heatmap_more: "Більше",
@@ -151,6 +153,20 @@ export const uk = {
   insights_trend_metric_avg3: "Середнє за 3 дні",
   insights_trend_metric_avg7: "Середнє за 7 днів",
   insights_trend_chart_label_avg: "Середня кількість віршів за день",
+
+  insights_chapters_today: "Сьогодні",
+  insights_chapters_this_week: "Цей тиждень",
+  insights_chapters_daily_average: "Сер. за день (%{count} днів)",
+  insights_chapters_weekly_average: "Сер. за тиждень (%{count} тижнів)",
+  insights_chapters_view_daily: "За днями",
+  insights_chapters_view_weekly: "За тижнями",
+  insights_chapters_chart_label_daily: "Повністю прочитані розділи за день",
+  insights_chapters_chart_label_weekly: "Повністю прочитані розділи за тиждень",
+  insights_chapters_count_one: "%{count} розділ",
+  insights_chapters_count_other: "%{count} розділів",
+  insights_chapters_week_of: "Тиждень від %{date}",
+  insights_chapters_note:
+    "Враховуються лише розділи, прочитані повністю за один день. Тиждень починається в неділю.",
 
   bible_book_title: "Книга",
   whole_bible: "Біблія",

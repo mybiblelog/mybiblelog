@@ -90,12 +90,14 @@ export const es = {
   insights_tab_books: "Libros",
   insights_tab_frequency: "Frecuencia",
   insights_tab_trend: "Tendencia",
+  insights_tab_chapters: "Capítulos",
   insights_loading: "Cargando tu historial de lectura…",
   insights_description_activity:
     "Cada cuadro es un día del último año. Los cuadros más oscuros indican más versículos leídos.",
   insights_description_books: "Hace cuánto leíste por última vez cada libro de la Biblia.",
   insights_description_frequency: "Cuánto has leído de cada libro dentro de un período.",
   insights_description_trend: "Versículos leídos cada día durante el período elegido.",
+  insights_description_chapters: "Cuántos capítulos completos ha leído cada día y cada semana.",
 
   insights_heatmap_less: "Menos",
   insights_heatmap_more: "Más",
@@ -151,6 +153,20 @@ export const es = {
   insights_trend_metric_avg3: "Promedio de 3 días",
   insights_trend_metric_avg7: "Promedio de 7 días",
   insights_trend_chart_label_avg: "Promedio de versículos leídos por día",
+
+  insights_chapters_today: "Hoy",
+  insights_chapters_this_week: "Esta semana",
+  insights_chapters_daily_average: "Prom. diario (%{count} días)",
+  insights_chapters_weekly_average: "Prom. semanal (%{count} semanas)",
+  insights_chapters_view_daily: "Por día",
+  insights_chapters_view_weekly: "Por semana",
+  insights_chapters_chart_label_daily: "Capítulos completos leídos por día",
+  insights_chapters_chart_label_weekly: "Capítulos completos leídos por semana",
+  insights_chapters_count_one: "%{count} capítulo",
+  insights_chapters_count_other: "%{count} capítulos",
+  insights_chapters_week_of: "Semana del %{date}",
+  insights_chapters_note:
+    "Solo se cuentan los capítulos leídos completos en un mismo día. Las semanas empiezan el domingo.",
 
   bible_book_title: "Libro",
   whole_bible: "Biblia",

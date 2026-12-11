@@ -100,7 +100,13 @@ export function SegmentedControl<T extends string | number>({
               onPress={() => onChange(option.value)}
               style={styles.segment}
             >
-              <Text variant="label" color={selected ? "primary" : "mutedText"} numberOfLines={1}>
+              <Text
+                variant="label"
+                color={selected ? "primary" : "mutedText"}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.8}
+              >
                 {option.label}
               </Text>
             </AnimatedPressable>

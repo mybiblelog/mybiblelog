@@ -25,6 +25,9 @@
               <NuxtLink class="mbl-dropdown__item" :to="localePath('insights-trend')">
                 {{ t('trend') }}
               </NuxtLink>
+              <NuxtLink class="mbl-dropdown__item" :to="localePath('insights-chapters')">
+                {{ t('chapters') }}
+              </NuxtLink>
             </div>
           </div>
         </div>
@@ -49,6 +52,11 @@
           <li>
             <NuxtLink :to="localePath('insights-trend')">
               {{ t('trend') }}
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink :to="localePath('insights-chapters')">
+              {{ t('chapters') }}
             </NuxtLink>
           </li>
         </ul>
@@ -91,7 +99,8 @@ function toggleMenu() { menuOpen.value = !menuOpen.value; }
     "activity": "Activity",
     "books": "Books",
     "frequency": "Frequency",
-    "trend": "Trend"
+    "trend": "Trend",
+    "chapters": "Chapters"
   },
   "de": {
     "insights": "Einblicke",
@@ -99,7 +108,8 @@ function toggleMenu() { menuOpen.value = !menuOpen.value; }
     "activity": "Aktivität",
     "books": "Bücher",
     "frequency": "Häufigkeit",
-    "trend": "Verlauf"
+    "trend": "Verlauf",
+    "chapters": "Kapitel"
   },
   "es": {
     "insights": "Estadísticas",
@@ -107,7 +117,8 @@ function toggleMenu() { menuOpen.value = !menuOpen.value; }
     "activity": "Actividad",
     "books": "Libros",
     "frequency": "Frecuencia",
-    "trend": "Tendencia"
+    "trend": "Tendencia",
+    "chapters": "Capítulos"
   },
   "fr": {
     "insights": "Analyses",
@@ -115,7 +126,8 @@ function toggleMenu() { menuOpen.value = !menuOpen.value; }
     "activity": "Activité",
     "books": "Livres",
     "frequency": "Fréquence",
-    "trend": "Tendance"
+    "trend": "Tendance",
+    "chapters": "Chapitres"
   },
   "ko": {
     "insights": "통계",
@@ -123,7 +135,8 @@ function toggleMenu() { menuOpen.value = !menuOpen.value; }
     "activity": "활동",
     "books": "책",
     "frequency": "빈도",
-    "trend": "추세"
+    "trend": "추세",
+    "chapters": "장"
   },
   "pt": {
     "insights": "Estatísticas",
@@ -131,7 +144,8 @@ function toggleMenu() { menuOpen.value = !menuOpen.value; }
     "activity": "Atividade",
     "books": "Livros",
     "frequency": "Frequência",
-    "trend": "Tendência"
+    "trend": "Tendência",
+    "chapters": "Capítulos"
   },
   "uk": {
     "insights": "Аналітика",
@@ -139,7 +153,8 @@ function toggleMenu() { menuOpen.value = !menuOpen.value; }
     "activity": "Активність",
     "books": "Книги",
     "frequency": "Частота",
-    "trend": "Тренд"
+    "trend": "Тренд",
+    "chapters": "Розділи"
   }
 }
 </i18n>

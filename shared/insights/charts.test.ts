@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_CHART_DIMENSIONS, buildLineChartGeometry, buildMultiLineChartGeometry, buildSmoothPath } from './charts.js';
+import { DEFAULT_CHART_DIMENSIONS, buildBarChartGeometry, buildLineChartGeometry, buildMultiLineChartGeometry, buildSmoothPath } from './charts.js';
 
 const series = [
   { date: '2024-06-01', count: 0 },
@@ -134,5 +134,38 @@ describe('buildLineChartGeometry smooth paths', () => {
     ]);
     expect(maxCount).toBe(3);
     expect(yTicks.every(t => Number.isInteger(t.value))).toBe(true);
+  });
+});
+
+describe('buildBarChartGeometry', () => {
+  const { width, height, padLeft, padRight, padTop, padBottom } = DEFAULT_CHART_DIMENSIONS;
+  const innerW = width - padLeft - padRight;
+  const baseY = height - padBottom;
+
+  it('places one bar per point in equal slots, scaled to the maximum', () => {
+    const { bars, maxCount, baseY: base } = buildBarChartGeometry([
+      { date: 'a', count: 0 },
+      { date: 'b', count: 2 },
+      { date: 'c', count: 4 },
+      { date: 'd', count: 1 },
+    ], {}, 4, 0.5);
+    expect(maxCount).toBe(4);
+    expect(base).toBe(baseY);
+    expect(bars).toHaveLength(4);
+    const slot = innerW / 4;
+    expect(bars[0]!.width).toBeCloseTo(slot / 2);
+    expect(bars[0]!.x).toBeCloseTo(padLeft + slot / 4);
+    expect(bars[1]!.x - bars[0]!.x).toBeCloseTo(slot);
+    expect(bars[0]!.height).toBe(0);
+    expect(bars[0]!.y).toBe(baseY);
+    expect(bars[2]!.y).toBeCloseTo(padTop);
+    expect(bars[1]!.height).toBeCloseTo(bars[2]!.height / 2);
+  });
+
+  it('caps ticks at a small maximum and handles an empty series', () => {
+    expect(buildBarChartGeometry([{ date: 'a', count: 1 }]).yTicks.map(t => t.value)).toEqual([0, 1]);
+    const empty = buildBarChartGeometry([]);
+    expect(empty.bars).toEqual([]);
+    expect(empty.maxCount).toBe(1);
   });
 });
