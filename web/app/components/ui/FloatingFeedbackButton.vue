@@ -87,7 +87,7 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup vapor lang="ts">
 import { FEEDBACK_MESSAGE_MAX_LENGTH, postFeedback, type FeedbackInput } from '@mybiblelog/shared';
 import AppModal from '~/components/popups/AppModal.vue';
 import FeedbackIcon from '~/components/svg/FeedbackIcon.vue';

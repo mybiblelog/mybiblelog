@@ -1,7 +1,9 @@
 import { execSync } from 'node:child_process';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { resolve } from 'node:path';
+import { createRequire } from 'node:module';
+import { dirname, resolve } from 'node:path';
 import { config as loadEnv } from 'dotenv';
+import type { Plugin } from 'vite';
 import { locales as sharedLocales, getLocaleCodes } from '../shared/platform/i18n.ts';
 
 loadEnv({
@@ -25,6 +27,29 @@ const resolveAppVersion = (): string => {
   }
 };
 
+// In `nuxt dev`, Nuxt's `nuxt:inlined-vue` plugin resolves the server's `vue`
+// import to `vue.runtime.esm-bundler.js`, which vite-node then inlines. From
+// Vue 3.6 that file also re-exports `@vue/runtime-vapor`, which needs
+// runtime-core internals that only the bundler builds export, while vite-node
+// still loads `@vue/runtime-dom`/`@vue/runtime-core` as Node's CJS builds. Every
+// SSR request then fails with "createInternalObject is not a function".
+// Server-compiled vapor SFCs only use the vdom SSR APIs, so resolve `vue` to
+// Node's own entry: the build the production server already loads.
+// `resolveId` is first-wins and Nuxt's plugin is also `enforce: 'pre'`, so the
+// `vite:extendConfig` hook below puts this one at the front of the list.
+// TECH-DEBT(nuxt-dev-ssr-vapor-runtime): remove once Nuxt's dev server stops
+// inlining Vue's bundler build when vapor is enabled.
+const devSsrNodeVue: Plugin = {
+  name: 'mbl:dev-ssr-node-vue',
+  enforce: 'pre',
+  apply: 'serve',
+  applyToEnvironment: environment => environment.config.consumer === 'server',
+  resolveId: {
+    filter: { id: /^vue$/ },
+    handler: () => resolve(dirname(createRequire(import.meta.url).resolve('vue/package.json')), 'index.mjs'),
+  },
+};
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
@@ -42,6 +67,18 @@ export default defineNuxtConfig({
     plugins: {
       'postcss-mixins': { mixinsDir: resolve(import.meta.dirname, 'app/assets/css/mixins') },
     },
+  },
+
+  // Vue Vapor Mode (Vue 3.6+). Installs Vue's `vaporInteropPlugin` so SFCs
+  // that opt in with `<script setup vapor>` render without a virtual DOM while
+  // mixing freely with vdom components (Nuxt's built-ins, library components).
+  // Components under app/components/ opt in; pages, layouts and app.vue stay
+  // vdom: pages run async setup under <NuxtPage>'s <Suspense>, which vapor
+  // components don't support. Vapor templates have no component proxy, so app
+  // global properties (`$t`, `$terr`, `$route`, ...) don't resolve in them and
+  // throw at runtime; bind them in setup instead (`useI18n()`, `useNuxtApp()`).
+  vue: {
+    vapor: true,
   },
 
   // Dev server port. NUXT_PORT comes from the root .env so a git worktree can
@@ -202,6 +239,43 @@ export default defineNuxtConfig({
   },
 
   hooks: {
+    // @nuxtjs/mdc (installed by @nuxt/content) adds a template nodeTransform,
+    // `viteMDCSlot`, that reads `context.nodeTransforms` on every node. Vue's
+    // vapor compiler context has no such field (it keeps them under
+    // `context.options`), so every `<script setup vapor>` component fails to
+    // compile with "Cannot read properties of undefined (reading '0')". Skip the
+    // transform for vapor compiles: it only rewrites `<MDCSlot>` and
+    // `<slot mdc-unwrap>`, which no component here uses (content markdown is
+    // rendered by mdc's own vdom components, unaffected). This runs on
+    // `vite:extendConfig`, which fires after mdc registers its transform on
+    // `vite:extend`.
+    // TECH-DEBT(mdc-vapor-node-transform): remove once @nuxtjs/mdc guards for
+    // the vapor compiler context.
+    'vite:extendConfig': (config) => {
+      // See `devSsrNodeVue` above. The client and SSR passes share one plugin
+      // list, so insert it once.
+      const viteConfig = config as { plugins?: unknown[] };
+      viteConfig.plugins ??= [];
+      if (!viteConfig.plugins.includes(devSsrNodeVue)) {
+        viteConfig.plugins.unshift(devSsrNodeVue);
+      }
+
+      const compilerOptions = (config as { vue?: { template?: { compilerOptions?: { nodeTransforms?: Array<(...args: never[]) => unknown> } } } })
+        .vue?.template?.compilerOptions;
+      const transforms = compilerOptions?.nodeTransforms;
+      if (!transforms) { return; }
+      compilerOptions.nodeTransforms = transforms.map((transform) => {
+        if (transform.name !== 'viteMDCSlot') { return transform; }
+        // Keep the name: the transform locates itself by it.
+        const vaporSafe = {
+          viteMDCSlot(node: unknown, context: { nodeTransforms?: unknown[] }) {
+            if (!Array.isArray(context.nodeTransforms)) { return undefined; }
+            return (transform as (...args: unknown[]) => unknown)(node, context);
+          },
+        }.viteMDCSlot;
+        return vaporSafe as typeof transform;
+      });
+    },
     // Re-register @vite-pwa/nuxt's dev-server route markers. The module pushes them
     // only when `vite:serverCreated` fires with `isServer: false`, but
     // `experimental.viteEnvironmentApi` (on by default at compatibilityVersion 5)

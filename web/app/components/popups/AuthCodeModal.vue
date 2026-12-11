@@ -134,7 +134,7 @@
   </app-modal>
 </template>
 
-<script setup lang="ts">
+<script setup vapor lang="ts">
 import { beginPasswordReset, completeEmailChange, completePasswordReset, validatePasswordResetCode, verifyEmail } from '@mybiblelog/shared';
 import AppModal from '~/components/popups/AppModal.vue';
 import { ApiError, UnknownApiError } from '~/helpers/api-error';
@@ -159,7 +159,7 @@ const authStore = useAuthStore();
 const toastStore = useToastStore();
 const localePath = useLocalePath();
 const router = useRouter();
-const { $http } = useNuxtApp();
+const { $http, $terr } = useNuxtApp();
 
 const code = ref('');
 const newPassword = ref('');
