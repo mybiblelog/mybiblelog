@@ -12,6 +12,7 @@ const liveServerTests = [
   'mobile-app',
   'passage-notes',
   'passage-note-tags',
+  'reading-goals',
   'reminders',
   'scripture',
   'settings',

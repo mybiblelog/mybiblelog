@@ -5,6 +5,7 @@ import { createMemoryFeedbackRepository } from './feedback.repository';
 import { createMemoryLogEntryRepository } from './log-entry.repository';
 import { createMemoryPassageNoteRepository } from './passage-note.repository';
 import { createMemoryPassageNoteTagRepository } from './passage-note-tag.repository';
+import { createMemoryReadingGoalRepository } from './reading-goal.repository';
 import { createMemoryUserRepository } from './user.repository';
 import type { MemoryStore } from './store';
 
@@ -14,6 +15,7 @@ export const createMemoryRepositories = (store: MemoryStore): Repositories => ({
   logEntries: createMemoryLogEntryRepository(store),
   passageNotes: createMemoryPassageNoteRepository(store),
   passageNoteTags: createMemoryPassageNoteTagRepository(store),
+  readingGoals: createMemoryReadingGoalRepository(store),
   dailyReminders: createMemoryDailyReminderRepository(store),
   feedback: createMemoryFeedbackRepository(store),
   emails: createMemoryEmailRepository(store),

@@ -188,6 +188,7 @@ export {
   type AuthSession,
   type ResendVerificationResult,
 } from './auth/api.js';
+export * from './reading-goals/index.js';
 export type { HttpClient, ApiResponse } from './platform/http-client.js';
 export { identityTranslator, type Translator } from './platform/translator.js';
 
