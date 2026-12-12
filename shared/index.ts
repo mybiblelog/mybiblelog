@@ -49,8 +49,15 @@ export {
 } from './log-entry/verse-input.js';
 export {
   buildMonthGrid,
+  getMonthPickerBounds,
+  isPickerYearSelectable,
+  isPickerMonthSelectable,
+  getYearPage,
+  YEAR_PAGE_SIZE,
   type MonthGridDay,
   type BuildMonthGridInput,
+  type MonthPickerBounds,
+  type GetMonthPickerBoundsInput,
 } from './insights/calendar.js';
 export {
   buildLineChartGeometry,

@@ -1,13 +1,14 @@
-import dayjs from "dayjs";
+import dayjs, { type Dayjs } from "dayjs";
 import { useMemo, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { Bible } from "@mybiblelog/shared";
+import { Bible, getMonthPickerBounds } from "@mybiblelog/shared";
 import {
   AnimatedList,
   Button,
   IconButton,
   LogEntryRow,
+  MonthYearPickerSheet,
   Screen,
   ScreenHeader,
   Text,
@@ -74,6 +75,23 @@ export default function Calendar() {
   const today = useMemo(() => dayjs().format("YYYY-MM-DD"), []);
   const [selectedMonth, setSelectedMonth] = useState(() => dayjs());
   const [selectedDay, setSelectedDay] = useState<string>(today);
+  const [monthPickerOpen, setMonthPickerOpen] = useState(false);
+
+  const showMonth = (month: Dayjs) => {
+    setSelectedMonth(month);
+    setSelectedDay(month.date(1).format("YYYY-MM-DD"));
+  };
+
+  // The picker reaches back to the oldest year the user has data for: their
+  // earliest log entry or their tracker start date, whichever is older.
+  const lookBackDate = settings?.lookBackDate;
+  const monthPickerBounds = useMemo(() => {
+    let earliestEntryDate: string | undefined;
+    for (const e of entries ?? []) {
+      if (!earliestEntryDate || e.date < earliestEntryDate) earliestEntryDate = e.date;
+    }
+    return getMonthPickerBounds({ today, earliestDates: [earliestEntryDate, lookBackDate] });
+  }, [entries, lookBackDate, today]);
 
   const dailyGoal = settings?.dailyVerseCountGoal ?? 0;
 
@@ -176,17 +194,15 @@ export default function Calendar() {
               padded
               eyebrow={yearLabel}
               title={monthName}
+              onPressTitle={() => setMonthPickerOpen(true)}
+              titleAccessibilityLabel={`${monthName} ${yearLabel}. ${t("calendar_choose_another_month")}`}
               style={styles.monthHeader}
               right={
                 <View style={styles.monthNav}>
                   <IconButton
                     name="chevron-back"
                     accessibilityLabel={t("calendar_prev_month")}
-                    onPress={() => {
-                      const next = dayjs(selectedMonth).subtract(1, "month");
-                      setSelectedMonth(next);
-                      setSelectedDay(next.date(1).format("YYYY-MM-DD"));
-                    }}
+                    onPress={() => showMonth(dayjs(selectedMonth).subtract(1, "month"))}
                   />
 
                   <Button
@@ -202,11 +218,7 @@ export default function Calendar() {
                   <IconButton
                     name="chevron-forward"
                     accessibilityLabel={t("calendar_next_month")}
-                    onPress={() => {
-                      const next = dayjs(selectedMonth).add(1, "month");
-                      setSelectedMonth(next);
-                      setSelectedDay(next.date(1).format("YYYY-MM-DD"));
-                    }}
+                    onPress={() => showMonth(dayjs(selectedMonth).add(1, "month"))}
                   />
                 </View>
               }
@@ -350,6 +362,18 @@ export default function Calendar() {
       />
 
       {overlays}
+
+      <MonthYearPickerSheet
+        visible={monthPickerOpen}
+        year={selectedMonth.year()}
+        month={selectedMonth.month() + 1}
+        bounds={monthPickerBounds}
+        onClose={() => setMonthPickerOpen(false)}
+        onSelect={(year, month) => {
+          setMonthPickerOpen(false);
+          showMonth(dayjs(`${year}-${String(month).padStart(2, "0")}-01`));
+        }}
+      />
     </Screen>
   );
 }

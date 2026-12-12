@@ -510,6 +510,13 @@ export const de = {
   calendar_open_bible_failed: "Die Bibel-App konnte nicht geöffnet werden.",
   calendar_prev_month: "Vorheriger Monat",
   calendar_next_month: "Nächster Monat",
+  calendar_choose_another_month: "Anderen Monat auswählen",
+  calendar_choose_month: "Monat auswählen",
+  calendar_choose_year: "Jahr auswählen",
+  calendar_prev_year: "Vorheriges Jahr",
+  calendar_next_year: "Nächstes Jahr",
+  calendar_prev_years: "Frühere Jahre",
+  calendar_next_years: "Spätere Jahre",
   calendar_day_verses_read: "%{count} Verse gelesen",
 
   dismiss: "Verwerfen",

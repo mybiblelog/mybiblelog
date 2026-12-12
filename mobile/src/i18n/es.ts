@@ -503,6 +503,13 @@ export const es = {
   calendar_open_bible_failed: "No se pudo abrir la Biblia.",
   calendar_prev_month: "Mes anterior",
   calendar_next_month: "Mes siguiente",
+  calendar_choose_another_month: "Elegir otro mes",
+  calendar_choose_month: "Elegir mes",
+  calendar_choose_year: "Elegir año",
+  calendar_prev_year: "Año anterior",
+  calendar_next_year: "Año siguiente",
+  calendar_prev_years: "Años anteriores",
+  calendar_next_years: "Años posteriores",
   calendar_day_verses_read: "%{count} versículos leídos",
 
   dismiss: "Descartar",

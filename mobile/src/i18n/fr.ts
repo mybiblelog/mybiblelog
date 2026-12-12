@@ -507,6 +507,13 @@ export const fr = {
   calendar_open_bible_failed: "Impossible d'ouvrir l'application biblique.",
   calendar_prev_month: "Mois précédent",
   calendar_next_month: "Mois suivant",
+  calendar_choose_another_month: "Choisir un autre mois",
+  calendar_choose_month: "Choisir le mois",
+  calendar_choose_year: "Choisir l'année",
+  calendar_prev_year: "Année précédente",
+  calendar_next_year: "Année suivante",
+  calendar_prev_years: "Années précédentes",
+  calendar_next_years: "Années suivantes",
   calendar_day_verses_read: "%{count} versets lus",
 
   dismiss: "Ignorer",

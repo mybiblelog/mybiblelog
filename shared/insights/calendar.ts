@@ -94,3 +94,66 @@ export const buildMonthGrid = (input: BuildMonthGridInput): MonthGridDay[] => {
     ...buildNextMonthDays(input.year, input.month, lastDate),
   ];
 };
+
+/**
+ * Selectable range for a month/year jump picker. `minYear` reaches back to the
+ * oldest year the user has data for; nothing after the current month is
+ * selectable, since there is nothing to look at there yet.
+ */
+export type MonthPickerBounds = {
+  minYear: number;
+  maxYear: number;
+  /** Last selectable month (1-12) in `maxYear`. */
+  maxMonth: number;
+};
+
+export type GetMonthPickerBoundsInput = {
+  /** Today as YYYY-MM-DD. */
+  today: string;
+  /** Candidate early dates (YYYY-MM-DD), e.g. the earliest log entry and the tracker start date. */
+  earliestDates?: ReadonlyArray<string | null | undefined>;
+};
+
+export const getMonthPickerBounds = ({
+  today,
+  earliestDates = [],
+}: GetMonthPickerBoundsInput): MonthPickerBounds => {
+  const todayDate = dayjs(today);
+  const maxYear = todayDate.year();
+  let minYear = maxYear;
+  for (const date of earliestDates) {
+    if (!date) continue;
+    const year = dayjs(date).year();
+    if (Number.isFinite(year) && year < minYear) minYear = year;
+  }
+  return { minYear, maxYear, maxMonth: todayDate.month() + 1 };
+};
+
+export const isPickerYearSelectable = (bounds: MonthPickerBounds, year: number): boolean =>
+  year >= bounds.minYear && year <= bounds.maxYear;
+
+export const isPickerMonthSelectable = (
+  bounds: MonthPickerBounds,
+  year: number,
+  month: number,
+): boolean =>
+  isPickerYearSelectable(bounds, year) && (year < bounds.maxYear || month <= bounds.maxMonth);
+
+/** Number of years shown per page in a picker's year grid (a 3×4 or 4×3 grid). */
+export const YEAR_PAGE_SIZE = 12;
+
+/**
+ * The page of years that contains `year`. Pages are anchored so `anchorYear`
+ * (normally the current year) is the last cell of its page; the first page a
+ * user sees then ends at the present and older pages step back from there.
+ */
+export const getYearPage = (
+  year: number,
+  anchorYear: number,
+  pageSize: number = YEAR_PAGE_SIZE,
+): number[] => {
+  const pagesBack = Math.ceil((anchorYear - year) / pageSize);
+  const lastYear = anchorYear - pagesBack * pageSize;
+  const firstYear = lastYear - pageSize + 1;
+  return Array.from({ length: pageSize }, (_, index) => firstYear + index);
+};

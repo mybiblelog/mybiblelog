@@ -486,6 +486,13 @@ export const ko = {
   calendar_open_bible_failed: "성경 앱을 열 수 없습니다.",
   calendar_prev_month: "이전 달",
   calendar_next_month: "다음 달",
+  calendar_choose_another_month: "다른 월 선택",
+  calendar_choose_month: "월 선택",
+  calendar_choose_year: "연도 선택",
+  calendar_prev_year: "이전 연도",
+  calendar_next_year: "다음 연도",
+  calendar_prev_years: "이전 연도들",
+  calendar_next_years: "이후 연도들",
   calendar_day_verses_read: "%{count}구절 읽음",
 
   dismiss: "닫기",

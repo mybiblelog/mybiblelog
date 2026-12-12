@@ -32,4 +32,27 @@ describe("ScreenHeader", () => {
     await renderWithProviders(<ScreenHeader title="Notes" right={<Text>New</Text>} />);
     expect(screen.getByText("New")).toBeTruthy();
   });
+
+  it("leaves the title non-interactive by default", async () => {
+    await renderWithProviders(<ScreenHeader title="Calendar" />);
+    expect(screen.queryByTestId("screen-header.title")).toBeNull();
+  });
+
+  it("makes the eyebrow+title block a button when onPressTitle is given", async () => {
+    const onPressTitle = jest.fn();
+    await renderWithProviders(
+      <ScreenHeader
+        eyebrow="2026"
+        title="December"
+        onPressTitle={onPressTitle}
+        titleAccessibilityLabel="December 2026. Choose another month"
+      />
+    );
+    const button = screen.getByTestId("screen-header.title");
+    expect(button.props.accessibilityLabel).toBe("December 2026. Choose another month");
+    expect(screen.getByText("2026")).toBeTruthy();
+    expect(screen.getByText("December")).toBeTruthy();
+    await fireEvent.press(button);
+    expect(onPressTitle).toHaveBeenCalledTimes(1);
+  });
 });

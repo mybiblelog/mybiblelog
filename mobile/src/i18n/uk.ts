@@ -500,6 +500,13 @@ export const uk = {
   calendar_open_bible_failed: "Не вдалося відкрити додаток Біблії.",
   calendar_prev_month: "Попередній місяць",
   calendar_next_month: "Наступний місяць",
+  calendar_choose_another_month: "Вибрати інший місяць",
+  calendar_choose_month: "Вибрати місяць",
+  calendar_choose_year: "Вибрати рік",
+  calendar_prev_year: "Попередній рік",
+  calendar_next_year: "Наступний рік",
+  calendar_prev_years: "Попередні роки",
+  calendar_next_years: "Наступні роки",
   calendar_day_verses_read: "%{count} віршів прочитано",
 
   dismiss: "Закрити",

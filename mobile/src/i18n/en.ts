@@ -488,6 +488,13 @@ export const en = {
   calendar_open_bible_failed: "Unable to open Bible app.",
   calendar_prev_month: "Previous month",
   calendar_next_month: "Next month",
+  calendar_choose_another_month: "Choose another month",
+  calendar_choose_month: "Choose month",
+  calendar_choose_year: "Choose year",
+  calendar_prev_year: "Previous year",
+  calendar_next_year: "Next year",
+  calendar_prev_years: "Earlier years",
+  calendar_next_years: "Later years",
   calendar_day_verses_read: "%{count} verses read",
 
   dismiss: "Dismiss",
