@@ -21,6 +21,7 @@ import type { ApiErrorDetail } from '~/helpers/api-error';
 import mapFormErrors from '~/helpers/map-form-errors';
 import { useAuthStore } from '~/stores/auth';
 import { postAuthEvent } from '~/composables/auth-channel';
+import { useAnalytics } from '~/composables/useAnalytics';
 
 definePageMeta({ middleware: ['auth'], auth: 'guest' });
 
@@ -47,6 +48,7 @@ onMounted(async () => {
 
   try {
     await verifyEmail($http, { email, code });
+    useAnalytics().track('email_verified', { via: 'link' });
     // If successful, automatically log the user in
     await authStore.refreshUser();
     // Notify any tab waiting on the code modal for this flow.

@@ -1063,6 +1063,7 @@ describe('auth handlers (unit)', () => {
         locale: 'en',
       });
       expect(typeof (result.body?.data as { token: string }).token).toBe('string');
+      expect((result.body?.data as { isNewUser: boolean }).isNewUser).toBe(true);
       expect(result.cookies?.find((c) => c.name === AUTH_COOKIE_NAME)?.value).toEqual(expect.any(String));
     });
 
@@ -1079,6 +1080,7 @@ describe('auth handlers (unit)', () => {
       );
 
       expect((result.body?.data as { token?: string })?.token).toBeUndefined();
+      expect((result.body?.data as { isNewUser: boolean }).isNewUser).toBe(false);
       expect(result.cookies?.find((c) => c.name === AUTH_COOKIE_NAME)?.value).toEqual(expect.any(String));
     });
 

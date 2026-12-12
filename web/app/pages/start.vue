@@ -61,6 +61,8 @@ import PreferredBibleVersionForm from '~/components/forms/settings/PreferredBibl
 import GetStartedModal from '~/components/popups/GetStartedModal.vue';
 import PillProgressBar from '~/components/ui/PillProgressBar.vue';
 import { useUserSettingsStore } from '~/stores/user-settings';
+import { useAnalytics } from '~/composables/useAnalytics';
+import type { OnboardingStepName } from '~/analytics/events';
 
 definePageMeta({ middleware: ['auth', 'start-redirect'] });
 
@@ -74,6 +76,12 @@ const userSettings = computed(() => userSettingsStore.settings);
 const progressTab = ref(0);
 const totalSteps = 4;
 const showGetStartedModal = ref(false);
+const stepNames: OnboardingStepName[] = ['welcome', 'canon', 'daily_goal', 'bible_version'];
+const analytics = useAnalytics();
+
+watch(progressTab, (step) => {
+  analytics.track('onboarding_step_viewed', { step, step_name: stepNames[step]! });
+}, { immediate: true });
 
 onMounted(() => {
   userSettingsStore.loadSettings();
@@ -81,6 +89,7 @@ onMounted(() => {
 
 function handleNext() {
   if (progressTab.value === totalSteps - 1) {
+    analytics.track('onboarding_completed', {});
     showGetStartedModal.value = true;
   }
   else if (progressTab.value < totalSteps - 1) {

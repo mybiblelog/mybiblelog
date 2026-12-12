@@ -5,6 +5,7 @@ Reference material for developing and operating My Bible Log. See the [root READ
 ## Web & API
 
 - **[Web & API Development](web-api.md)** — setup, environment variables, running multiple worktrees side by side, debugging, testing, custom scripts, HTTPS on localhost, and deployment.
+- **[Product Analytics](analytics.md)** — why web events go through a vendor-neutral layer, the activation funnel, and how to set up GA4 reports.
 - **[Google OAuth2](oauth.md)** — configuring Google sign-in for web and mobile.
 - **[Bible Integrations](bible-integrations.md)** — adding a new Bible translation or reading app.
 - **[Tech Debt Register](tech-debt.md)** — workarounds waiting on upstream fixes and deferred follow-ups, with removal conditions.

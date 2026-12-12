@@ -27,6 +27,7 @@
 
 <script setup lang="ts">
 import { resendVerificationEmail } from '@mybiblelog/shared';
+import { useAnalytics } from '~/composables/useAnalytics';
 import { ApiError, UnknownApiError } from '~/helpers/api-error';
 
 const props = withDefaults(defineProps<{
@@ -87,6 +88,9 @@ async function onResend() {
     );
     startCountdown(secondsUntilCanRetry);
     lastResult.value = success ? 'sent' : null;
+    if (success) {
+      useAnalytics().track('verification_code_resent', {});
+    }
   }
   catch (err) {
     const error = err instanceof ApiError ? err : new UnknownApiError();

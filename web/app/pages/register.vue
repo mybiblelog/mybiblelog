@@ -58,6 +58,7 @@ import type { ApiErrorDetail } from '~/helpers/api-error';
 import mapFormErrors from '~/helpers/map-form-errors';
 import { useAuthStore } from '~/stores/auth';
 import { useAuthCodeStore } from '~/stores/auth-code';
+import { useAnalytics } from '~/composables/useAnalytics';
 
 definePageMeta({ middleware: ['auth'], auth: 'guest' });
 
@@ -70,6 +71,7 @@ const authStore = useAuthStore();
 const authCodeStore = useAuthCodeStore();
 const config = useRuntimeConfig();
 const { $http, $terr } = useNuxtApp();
+const analytics = useAnalytics();
 
 // Fetch once on the server and transfer via the Nuxt payload so the client reuses
 // the same result. A plain top-level `await $http.get()` would re-run on hydration
@@ -107,10 +109,12 @@ const onSubmit = async () => {
   if (submitting.value) { return; }
   submitting.value = true;
   email.value = email.value.trim();
+  analytics.track('register_submitted', { method: 'password' });
   try {
     await register($http, { email: email.value, password: password.value, locale: locale.value });
   }
   catch (err) {
+    analytics.track('register_failed', { method: 'password' });
     errors.value = (err instanceof ApiError ? mapFormErrors(err) : null) ?? mapFormErrors(new UnknownApiError());
     return;
   }
@@ -119,6 +123,10 @@ const onSubmit = async () => {
   }
 
   formSubmitted.value = true;
+  analytics.track('register_completed', {
+    method: 'password',
+    verification_required: Boolean(config.public.requireEmailVerification),
+  });
 
   if (!config.public.requireEmailVerification) {
     try {

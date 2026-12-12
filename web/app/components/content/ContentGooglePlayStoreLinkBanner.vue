@@ -10,6 +10,7 @@
         target="_blank"
         rel="noopener noreferrer"
         class="mbl-button mbl-button--primary mbl-button--glow"
+        @click="onClick"
       >
         {{ t('get_the_app') }}
       </a>
@@ -18,9 +19,17 @@
 </template>
 
 <script setup lang="ts">
+import { useAnalytics } from '~/composables/useAnalytics';
+
 const productionUrl = 'https://play.google.com/store/apps/details?id=com.mybiblelog.app';
 
 const { t } = useI18n();
+const route = useRoute();
+const analytics = useAnalytics();
+
+function onClick() {
+  analytics.track('mobile_app_link_clicked', { store: 'google_play', placement: `content:${route.path}` });
+}
 </script>
 
 <style scoped>

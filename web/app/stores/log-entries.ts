@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import {
+  Bible,
   deleteLogEntryRequest,
   evaluateAchievement,
   fetchLogEntries,
@@ -13,6 +14,7 @@ import {
 } from '@mybiblelog/shared';
 import { useAchievementsStore } from '~/stores/achievements';
 import { useUserSettingsStore } from '~/stores/user-settings';
+import { useAnalytics } from '~/composables/useAnalytics';
 import dayjs from 'dayjs';
 
 export type { CreateLogEntryInput, LogEntry, UpdateLogEntryInput };
@@ -79,9 +81,16 @@ export const useLogEntriesStore = defineStore('log-entries', {
       const http = useHttp();
       const before = this.currentLogEntries;
       const bookIndex = getBookIndexFromVerseId(input.startVerseId);
+      // Only trustworthy once the full list has loaded.
+      const isFirst = this.isLoaded && this.logEntries.length === 0;
 
       const created = await postLogEntry(http, input);
       this.logEntries.push(created);
+
+      useAnalytics().track('log_entry_created', {
+        verse_count: Bible.countRangeVerses(created.startVerseId, created.endVerseId),
+        is_first: isFirst,
+      });
 
       applyAchievement(bookIndex, before, this.currentLogEntries);
 
@@ -125,6 +134,7 @@ export const useLogEntriesStore = defineStore('log-entries', {
       }
 
       this.logEntries = this.logEntries.filter(le => le.id !== logEntryId);
+      useAnalytics().track('log_entry_deleted', {});
 
       await refreshReadingSuggestions();
       if (date) {
