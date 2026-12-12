@@ -326,7 +326,7 @@ function PassageButton({
         press.animatedStyle,
       ]}
     >
-      <Text variant="bodyStrong" style={styles.passageLabel}>
+      <Text variant="bodyStrong" numberOfLines={1} style={styles.passageLabel}>
         {label}
       </Text>
       <Icon name="create-outline" size={16} color="mutedText" />
@@ -370,9 +370,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xs,
   },
-  // Long labels ("Additions to Esther 1:1–2:3") wrap instead of being clipped
-  // by the edit icon and the row's trash button.
-  passageLabel: { flexShrink: 1 },
+  // flex: 1, not intrinsic width: Android under-measures some bold strings
+  // ("Additions to Esther"), wrapping the last word onto a clipped second line.
+  passageLabel: { flex: 1 },
   contentInput: { minHeight: 110, textAlignVertical: "top" },
   charCount: { textAlign: "right", marginTop: -spacing.sm },
   pillRow: { flexDirection: "row", flexWrap: "wrap", gap: spacing.xs },

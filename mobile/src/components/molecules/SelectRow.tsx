@@ -51,7 +51,12 @@ export function SelectRow({
           press.animatedStyle,
         ]}
       >
-        <Text variant="bodyStrong" color={hasValue ? "text" : "mutedText"}>
+        <Text
+          variant="bodyStrong"
+          color={hasValue ? "text" : "mutedText"}
+          numberOfLines={1}
+          style={styles.value}
+        >
           {hasValue ? String(value) : placeholder}
         </Text>
         <Icon name="chevron-down" size={16} color="mutedText" />
@@ -70,6 +75,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: radius.xl,
     paddingHorizontal: spacing.sm,
+    gap: spacing.sm,
   },
+  // flex: 1, not intrinsic width: Android under-measures some bold strings
+  // ("Additions to Esther"), wrapping the last word onto a clipped second line.
+  value: { flex: 1 },
   disabled: { opacity: 0.5 },
 });
