@@ -11,7 +11,7 @@
         <span class="pwa-prompt__text">{{ t('new_version') }}</span>
         <div class="pwa-prompt__actions">
           <button
-            class="mbl-button mbl-button--primary mbl-button--small"
+            class="mbl-button mbl-button--primary mbl-button--sm"
             type="button"
             data-testid="pwa-reload"
             @click="pwa?.updateServiceWorker()"
@@ -19,7 +19,7 @@
             {{ t('reload') }}
           </button>
           <button
-            class="mbl-button mbl-button--small"
+            class="mbl-button mbl-button--sm"
             type="button"
             data-testid="pwa-refresh-dismiss"
             @click="pwa?.cancelPrompt()"
@@ -56,7 +56,7 @@
         <span class="pwa-prompt__text">{{ t('install_prompt') }}</span>
         <div class="pwa-prompt__actions">
           <button
-            class="mbl-button mbl-button--primary mbl-button--small"
+            class="mbl-button mbl-button--primary mbl-button--sm"
             type="button"
             data-testid="pwa-install"
             @click="pwa?.install()"
@@ -64,7 +64,7 @@
             {{ t('install') }}
           </button>
           <button
-            class="mbl-button mbl-button--small"
+            class="mbl-button mbl-button--sm"
             type="button"
             data-testid="pwa-install-dismiss"
             @click="pwa?.cancelInstall()"
