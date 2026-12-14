@@ -301,7 +301,7 @@ export const pt = {
     "Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.",
   api_error_validation_error: "Houve um erro com sua solicitação",
   api_error_required: "Um(a) %{field} é obrigatório",
-  api_error_is_invalid: "Por favor, insira um(a) %{field} válido",
+  api_error_not_valid: "Por favor, insira um(a) %{field} válido",
   api_error_unique: "Este(a) %{field} já está em uso",
   api_error_min_length: "Deve ter %{minlength} ou mais caracteres",
   api_error_max_length: "Deve ter %{maxlength} ou menos caracteres",
@@ -321,6 +321,10 @@ export const pt = {
   api_error_email_not_verified: "Email não verificado",
   api_error_verification_code_expired: "Código de verificação expirado",
   api_error_passage_conflict: "A referência da passagem não corresponde ao intervalo de versículos",
+  api_error_tag_in_use: "Esta tag ainda é usada por uma ou mais notas",
+  api_error_unauthenticated: "Faça login para continuar",
+  api_error_unauthorized: "Você não tem permissão para fazer isso",
+  api_error_internal_server_error: "Algo deu errado do nosso lado. Por favor, tente novamente.",
 
   upgrade_required_title: "Atualização necessária",
   upgrade_required_message:

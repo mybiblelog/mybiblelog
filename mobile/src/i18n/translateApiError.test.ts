@@ -28,6 +28,13 @@ describe("translateApiError", () => {
     });
   });
 
+  it.each(["not_valid", "tag_in_use", "unauthenticated", "unauthorized", "internal_server_error"])(
+    "has a message for the API code %s",
+    (code) => {
+      expect(translateApiError(t, { field: null, code })).toContain(`api_error_${code}`);
+    }
+  );
+
   it("returns null for an unknown code", () => {
     expect(translateApiError(t, { field: null, code: "totally_made_up" })).toBeNull();
     expect(t).not.toHaveBeenCalled();

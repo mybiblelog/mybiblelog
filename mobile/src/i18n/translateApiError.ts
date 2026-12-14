@@ -11,7 +11,7 @@ const API_ERROR_MESSAGE_KEYS = {
   network_error: "api_error_network_error",
   validation_error: "api_error_validation_error",
   required: "api_error_required",
-  is_invalid: "api_error_is_invalid",
+  not_valid: "api_error_not_valid",
   unique: "api_error_unique",
   min_length: "api_error_min_length",
   max_length: "api_error_max_length",
@@ -31,6 +31,10 @@ const API_ERROR_MESSAGE_KEYS = {
   email_not_verified: "api_error_email_not_verified",
   verification_code_expired: "api_error_verification_code_expired",
   passage_conflict: "api_error_passage_conflict",
+  tag_in_use: "api_error_tag_in_use",
+  unauthenticated: "api_error_unauthenticated",
+  unauthorized: "api_error_unauthorized",
+  internal_server_error: "api_error_internal_server_error",
 } satisfies Record<string, TranslationKey>;
 
 type TFn = (key: TranslationKey, options?: Record<string, unknown>) => string;
