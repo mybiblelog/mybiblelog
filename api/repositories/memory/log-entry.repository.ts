@@ -1,6 +1,7 @@
 import { ObjectId } from 'mongodb';
 import type { LogEntryDocument } from '../../mongo/documents';
-import { assertValidDate, assertValidRange, toLogEntryRecord, type LogEntryRepository } from '../log-entry.repository';
+import { toLogEntryRecord, type LogEntryRepository } from '../log-entry.repository';
+import { assertValidLogEntryDate as assertValidDate, assertValidLogEntryRange as assertValidRange } from '../helpers/validators';
 import type { LogEntryInput, LogEntryRecord } from '../helpers/types';
 import { compareValues, oid, removeWhere, sameId, type MemoryStore } from './store';
 

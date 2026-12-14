@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "cross-env NODE_ENV=development nodemon --exec tsx server.ts --watch . --watch ../shared --watch ../.env --ext ts,js,json",
     "build": "tsc -p tsconfig.build.json",
-    "postbuild": "cp -r services/email/assets dist/services/email/assets",
+    "postbuild": "cp -r services/email/assets dist/services/email/assets && cp -r sqlite/migrations dist/sqlite/",
     "start": "cross-env NODE_ENV=production node dist/server.js",
     "test": "vitest run",
     "test:unit": "vitest run --project unit",
@@ -16,6 +16,7 @@
     "test:watch": "vitest",
     "test:repositories": "vitest run --project repositories",
     "test:repositories:memory": "vitest run --project repositories-memory",
+    "test:repositories:sqlite": "cross-env DATA_STORE=sqlite vitest run --project repositories",
     "type-check": "tsc --noEmit",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -25,7 +26,8 @@
     "script:restore": "tsx ./scripts/restore.ts",
     "script:delete-test-users": "tsx ./scripts/delete-test-users.ts",
     "script:delete-stranded-data": "tsx ./scripts/delete-stranded-data.ts",
-    "script:migrate": "tsx ./scripts/migrate.ts"
+    "script:migrate": "tsx ./scripts/migrate.ts",
+    "db:generate": "drizzle-kit generate"
   },
   "author": "Aaron Smith",
   "license": "MIT",
@@ -38,6 +40,7 @@
     "cross-env": "^10.1.0",
     "dayjs": "^1.11.18",
     "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.45.4",
     "form-data": "^4.0.4",
     "google-auth-library": "^10.9.0",
     "hono": "^5.0.0",
@@ -55,6 +58,7 @@
     "@types/nodemailer": "^7.0.5",
     "@types/xml": "^1.0.11",
     "@types/xml2js": "^0.4.14",
+    "drizzle-kit": "^0.31.11",
     "nodemon": "^3.1.10",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3",

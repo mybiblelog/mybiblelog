@@ -23,9 +23,13 @@ const envSchema = z.object({
   EMAIL_SENDING_DOMAIN: z.string(),
   EMAIL_UNSUBSCRIBE_ADDRESS: z.email(),
   RESEND_API_KEY: z.string(),
-  // `memory` keeps all data in process memory (lost on restart); see docs/web-api.md.
-  DATA_STORE: z.enum(['mongo', 'memory']).default('mongo'),
+  // `memory` keeps all data in process memory (lost on restart); `sqlite` needs
+  // no external database either. See docs/web-api.md.
+  DATA_STORE: z.enum(['mongo', 'memory', 'sqlite']).default('mongo'),
   MONGODB_URI: z.string().optional(),
+  // A file path, or ':memory:' for a throwaway database. Processes that must
+  // share data (a dev server and the API test runner) need a file.
+  SQLITE_PATH: z.string().default(':memory:'),
   GOOGLE_CLIENT_ID: z.string(),
   GOOGLE_CLIENT_SECRET: z.string(),
   GOOGLE_REDIRECT: z.string(),
@@ -65,6 +69,7 @@ const initConfig = () => {
     emailUnsubscribeAddress: result.data.EMAIL_UNSUBSCRIBE_ADDRESS,
     resendApiKey: result.data.RESEND_API_KEY,
     dataStore: result.data.DATA_STORE,
+    sqlitePath: result.data.SQLITE_PATH,
     mongo: { uri: result.data.MONGODB_URI ?? '' },
     google: {
       clientId: result.data.GOOGLE_CLIENT_ID,

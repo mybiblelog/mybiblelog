@@ -5,7 +5,7 @@ import { NotFoundError } from '../../http/errors/http-errors';
 import type { AdminUserListQuery, UserCreateInput, UserRecord } from '../../repositories/helpers/types';
 import {
   getRepos,
-  findRawDoc,
+  getStoredPasswordHash,
   ensureIndexes,
   clearCollections,
   uniqueEmail,
@@ -99,10 +99,10 @@ describe('user.repository', () => {
     it('stores a bcrypt hash rather than the plaintext password', async () => {
       const user = await createUser();
 
-      const doc = await findRawDoc('users', user.id);
-      expect(doc?.password).toBeTruthy();
-      expect(doc?.password).not.toBe('password123');
-      expect(doc?.password?.startsWith('$2')).toBe(true);
+      const password = await getStoredPasswordHash(user.id);
+      expect(password).toBeTruthy();
+      expect(password).not.toBe('password123');
+      expect(password?.startsWith('$2')).toBe(true);
     });
 
     it('verifyPassword matches the correct password and rejects a wrong one', async () => {
@@ -335,13 +335,13 @@ describe('user.repository', () => {
     it('applies a partial patch without touching the password (no pre-save re-hash)', async () => {
       const { users } = await getRepos();
       const created = await createUser();
-      const hashBefore = (await findRawDoc('users', created.id))?.password;
+      const hashBefore = await getStoredPasswordHash(created.id);
 
       const settings = await users.updateSettings(created.id, { dailyVerseCountGoal: 100 });
 
       expect(settings.dailyVerseCountGoal).toBe(100);
       expect(settings.locale).toBe('en'); // untouched fields preserved
-      const hashAfter = (await findRawDoc('users', created.id))?.password;
+      const hashAfter = await getStoredPasswordHash(created.id);
       expect(hashAfter).toBe(hashBefore);
     });
 

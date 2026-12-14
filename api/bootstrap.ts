@@ -2,13 +2,13 @@ import type { Hono } from 'hono';
 import { getRequestListener } from '@hono/node-server';
 
 import { getConfig } from './config';
-import { ensureIndexes } from './mongo/useCollections';
-import useRepositories from './repositories/useRepositories';
+import { initDatabase } from './repositories/useRepositories';
 import initReminderService from './services/reminder.service';
 import buildApp from './app';
 import useEmailService from './services/email/email-service';
 
-export { closeConnection } from './mongo/useCollections';
+// Named closeConnection for scripts/start-single-process.mjs.
+export { closeDatabase as closeConnection } from './repositories/useRepositories';
 
 // Adapts the app's fetch handler to a Node `(req, res)` listener, for callers
 // that own their own `http.Server` (scripts/start-single-process.mjs).
@@ -22,12 +22,8 @@ export const bootApi = async (): Promise<Hono> => {
   if (getConfig().dataStore === 'memory') {
     console.log('Using in-memory data store; data is lost on restart');
   }
-  else {
-    // make sure the database connection is established
-    await useRepositories();
-    // Build the unique/text indexes the data layer relies on.
-    await ensureIndexes();
-  }
+  // Connect and build the indexes/schema the data layer relies on.
+  await initDatabase();
   const emailService = await useEmailService();
   await initReminderService({ emailService });
   return buildApp();

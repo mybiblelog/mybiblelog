@@ -114,3 +114,6 @@ web/i18n/locales/crowdin/
 
 # Mobile screenshots for store listing
 mobile/screenshots
+
+# Local SQLite databases (DATA_STORE=sqlite)
+api/.data/
