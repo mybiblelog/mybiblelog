@@ -160,6 +160,22 @@ describe("pushing the wizard's settings on sign-in", () => {
     });
   });
 
+  it("keeps the local Bible version when the server sends one this build doesn't know", async () => {
+    await withFreshModules(async ({ store }) => {
+      mockGetSettings.mockResolvedValue({ preferredBibleVersion: "NOT_A_VERSION" });
+      store.initUserSettings();
+      await flush();
+      const before = readySettings(store)?.preferredBibleVersion;
+
+      mockAuthStatus = "authenticated";
+      mockAuthListener?.();
+      await flush();
+
+      expect(mockGetSettings).toHaveBeenCalled();
+      expect(readySettings(store)?.preferredBibleVersion).toBe(before);
+    });
+  });
+
   it("pulls server settings when nothing was staged", async () => {
     await withFreshModules(async ({ store }) => {
       store.initUserSettings();

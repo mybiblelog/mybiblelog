@@ -303,7 +303,7 @@ export const uk = {
     "Не вдалося підключитися до сервера. Перевірте з'єднання та спробуйте ще раз.",
   api_error_validation_error: "Виникла помилка з вашим запитом",
   api_error_required: "Це поле обов'язкове",
-  api_error_is_invalid: "Будь ласка, введіть дійсне значення",
+  api_error_not_valid: "Будь ласка, введіть дійсне значення",
   api_error_unique: "Це значення вже використовується",
   api_error_min_length: "Має бути %{minlength} або більше символів",
   api_error_max_length: "Має бути %{maxlength} або менше символів",
@@ -325,6 +325,11 @@ export const uk = {
   api_error_email_not_verified: "Email не підтверджений",
   api_error_verification_code_expired: "Код підтвердження застарів",
   api_error_passage_conflict: "Посилання на уривок не відповідає діапазону віршів",
+  api_error_tag_in_use: "Цей тег усе ще використовується в одній або кількох нотатках",
+  api_error_unauthenticated: "Будь ласка, увійдіть, щоб продовжити",
+  api_error_unauthorized: "У вас немає дозволу на цю дію",
+  api_error_internal_server_error:
+    "Щось пішло не так на нашому боці. Будь ласка, спробуйте ще раз.",
 
   upgrade_required_title: "Потрібне оновлення",
   upgrade_required_message: "Для подальшого використання сервісу потрібна новіша версія додатку.",

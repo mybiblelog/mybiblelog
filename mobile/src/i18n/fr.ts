@@ -305,7 +305,7 @@ export const fr = {
     "Impossible de joindre le serveur. Veuillez vérifier votre connexion et réessayer.",
   api_error_validation_error: "Il y a eu une erreur avec votre requête",
   api_error_required: "Ce champ est requis",
-  api_error_is_invalid: "Veuillez entrer une valeur valide",
+  api_error_not_valid: "Veuillez entrer une valeur valide",
   api_error_unique: "Cette valeur est déjà utilisée",
   api_error_min_length: "Doit contenir %{minlength} caractères ou plus",
   api_error_max_length: "Doit contenir %{maxlength} caractères ou moins",
@@ -325,6 +325,10 @@ export const fr = {
   api_error_email_not_verified: "Email non vérifié",
   api_error_verification_code_expired: "Code de vérification expiré",
   api_error_passage_conflict: "La référence du passage ne correspond pas à la plage de versets",
+  api_error_tag_in_use: "Ce tag est encore utilisé par une ou plusieurs notes",
+  api_error_unauthenticated: "Veuillez vous connecter pour continuer",
+  api_error_unauthorized: "Vous n'avez pas la permission de faire cela",
+  api_error_internal_server_error: "Une erreur est survenue de notre côté. Veuillez réessayer.",
 
   upgrade_required_title: "Mise à jour requise",
   upgrade_required_message:
