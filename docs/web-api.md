@@ -1,6 +1,6 @@
 # Web & API Development
 
-Setup, environment variables, debugging, testing, and deployment for the `web` (Nuxt) and `api` (Express) projects.
+Setup, environment variables, debugging, testing, and deployment for the `web` (Nuxt) and `api` (Hono) projects.
 
 ## Getting Started
 
@@ -12,7 +12,7 @@ $ nvm use 26.13.0
 # install root project dependencies
 $ npm install
 
-# install nuxt and express (/api) project dependencies
+# install nuxt and api (/api) project dependencies
 $ npm run heroku-prebuild
 
 # make sure MongoDB is running
@@ -24,9 +24,9 @@ $ cp .env.example .env
 
 # serve each with hot reload, in separate terminals
 # (one shared terminal interleaves their output and disrupts hot reload)
-# express api project served at localhost:8080
+# hono api project served at localhost:8080
 $ npm run dev:api
-# web project served at localhost:3000, proxies /api/* requests to express api
+# web project served at localhost:3000, proxies /api/* requests to the api
 $ npm run dev:web
 
 # build both for production and launch servers
@@ -105,13 +105,27 @@ Attach (API Prod):
 
 ## Testing
 
-Be sure the local dev server is running before running these scripts against it.
+The API tests need MongoDB (`docker compose up -d`) but no running API server. Use a local MongoDB instance rather than Atlas: it is much faster and avoids wasting Atlas resources.
 
-Also be sure to connect to a local MongoDB instance when running the dev server locally. This dramatically increases test speed and avoids wasting Atlas resources.
+The API suites are split into Vitest projects (`api/vitest.config.ts`):
+
+- `unit`: no database, no HTTP. Handlers are called directly with fake dependencies.
+- `integration`: HTTP-level tests through `requestApi` in `api/test/helpers.ts`. By default they run **in-process**: requests go straight into the Hono app's fetch handler (`app.request()`), with no server, socket or port, against a dedicated `mybiblelog_api_test` database that is dropped before and after each run. With `API_TEST_MODE=live` the same tests send real HTTP to the API at `TEST_API_URL` (for example, a dev server or a deployment), which must run with `REQUIRE_EMAIL_VERIFICATION=false` and shares its database with the tests.
+- `repositories`: the data layer against a dedicated `mybiblelog_repo_test` database.
+
+Under Vitest (`NODE_ENV=test`), passwords are hashed at bcrypt's minimum cost, because hashing at full cost dominated the integration run time.
 
 ```bash
-# Run Vitest API tests against the Express app
+# Run all API tests (unit, in-process integration, repositories)
 $ npm run test:api
+
+# Run one project
+$ npm run -w api test:unit
+$ npm run -w api test:integration
+$ npm run -w api test:repositories
+
+# Run the integration suites over HTTP against a running API (npm run dev:api)
+$ npm run -w api test:integration:live
 
 # Run Playwright E2E tests against the Nuxt app
 $ npm run test:e2e
@@ -160,11 +174,11 @@ Additionally, the API server has its own production HTTPS redirect middleware in
 
 ## Deployment (Heroku)
 
-In production the API and the Nuxt app run in a **single Node process**: the Procfile runs `scripts/start-single-process.mjs`, which boots the Express API (Mongo connection, indexes, email + reminder services), imports the Nitro request handler (built with the `node-listener` preset, which exports a handler instead of self-listening), and serves both from one HTTP server on `$PORT` — `/api` requests go straight to Express, everything else to Nitro. This exists because the 512MB dyno was running two Node processes (duplicated V8 baseline plus an npm/npm-run-all wrapper tree) and every `/api` request paid a proxy hop through Nitro; one process cuts memory roughly in half and removes the hop for browser traffic.
+In production the API and the Nuxt app run in a **single Node process**: the Procfile runs `scripts/start-single-process.mjs`, which boots the Hono API (Mongo connection, indexes, email + reminder services), imports the Nitro request handler (built with the `node-listener` preset, which exports a handler instead of self-listening), and serves both from one HTTP server on `$PORT` — `/api` requests go straight to the API, everything else to Nitro. This exists because the 512MB dyno was running two Node processes (duplicated V8 baseline plus an npm/npm-run-all wrapper tree) and every `/api` request paid a proxy hop through Nitro; one process cuts memory roughly in half and removes the hop for browser traffic.
 
-The launcher also keeps a **loopback-only Express listener on `API_PORT` (default 8080)**: SSR-internal fetches of `/api/**` route through Nitro's internal router and hit the baked `/api/**` proxy routeRule targeting `localhost:8080`, so that port must answer even in single-process mode. Only SSR-initiated API calls pay this loopback hop — the same hop they paid in the two-process topology.
+The launcher also keeps a **loopback-only API listener on `API_PORT` (default 8080)**: SSR-internal fetches of `/api/**` route through Nitro's internal router and hit the baked `/api/**` proxy routeRule targeting `localhost:8080`, so that port must answer even in single-process mode. Only SSR-initiated API calls pay this loopback hop — the same hop they paid in the two-process topology.
 
-In development the two-process topology remains (`npm run dev:api` and `npm run dev:web`, each in its own terminal): Nuxt dev server on 3000 proxying `/api` to the Express dev server on 8080. Because the proxy routeRule is kept in production builds, the same build artifact also works in the legacy two-process topology, so rollback is just a script flip: `npm run start:legacy` (or point the Procfile at it).
+In development the two-process topology remains (`npm run dev:api` and `npm run dev:web`, each in its own terminal): Nuxt dev server on 3000 proxying `/api` to the API dev server on 8080. Because the proxy routeRule is kept in production builds, the same build artifact also works in the legacy two-process topology, so rollback is just a script flip: `npm run start:legacy` (or point the Procfile at it).
 
 For deployment to Heroku, ensure these env vars are set before pushing:
 

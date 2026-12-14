@@ -8,9 +8,9 @@ import { resetConfig } from '../config';
  * test temporarily set an environment variable, force a re-parse, and drive code
  * that branches on configuration (e.g. REQUIRE_EMAIL_VERIFICATION).
  *
- * IMPORTANT: this only affects code running in this Vitest process. The supertest
- * suites talk to a separate API server over HTTP, so these helpers do nothing for
- * them — use them only with directly-invoked handlers/helpers.
+ * IMPORTANT: this only affects code running in this Vitest process. The HTTP
+ * integration suites may run against a separate API server (API_TEST_MODE=live),
+ * so use these helpers only with directly-invoked handlers/helpers.
  *
  * Usage:
  *   afterEach(restoreEnvConfig);

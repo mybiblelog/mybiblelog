@@ -187,6 +187,31 @@ describe('passage-notes.test.js', () => {
       }
     });
 
+    it('matches every tag sent as a repeated filterTags param', async () => {
+      const testUser = await createTestUser();
+      try {
+        const tags = await createPassageNoteTags(testUser, [tag1, tag2]);
+
+        const bothTags = await requestApi
+          .post('/api/passage-notes')
+          .set('Authorization', `Bearer ${testUser.token}`)
+          .send({ ...passageNote1, tags: [tags[0].id, tags[1].id] });
+        await requestApi
+          .post('/api/passage-notes')
+          .set('Authorization', `Bearer ${testUser.token}`)
+          .send({ ...passageNote1, tags: [tags[0].id] });
+
+        const response = await requestApi
+          .get(`/api/passage-notes?filterTags=${tags[0].id}&filterTags=${tags[1].id}&filterTagMatching=all`)
+          .set('Authorization', `Bearer ${testUser.token}`);
+        expect(response.status).toBe(200);
+        expect(response.body.data.map((note: { id: string }) => note.id)).toEqual([bothTags.body.data.id]);
+      }
+      finally {
+        await deleteTestUser(testUser);
+      }
+    });
+
     it('can filter by passages', async () => {
       const testUser = await createTestUser();
       try {

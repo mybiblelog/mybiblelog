@@ -49,6 +49,7 @@ const init = async () => {
 
       cachedBrandLogoAttachment = {
         filename: 'brand.png',
+        // TECH-DEBT(cloudflare-workers-blockers): reads the logo from disk.
         content: fs.readFileSync(brandLogoAssetPath),
         contentId: brandLogoCid,
       };

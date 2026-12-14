@@ -110,14 +110,14 @@ Permanent design decisions and constraints don't belong here, even when they're 
 
 ## Internal follow-ups
 
-### api-live-server-tests-ci
+### cloudflare-workers-blockers
 
-- **Where:** `api/vitest.unit.config.ts`, `.github/workflows/api-ci.yml`
-- **Why:** 12 API suites call a running API through `api/test/helpers.ts`, and `test:repositories` needs MongoDB. API CI runs only the server-free suites (`test:unit`) and the repository suite against the in-memory backend (`test:repositories:memory`), so the live-server suites and the Mongo-backed repository run don't gate merges.
-- **Remove when:** API CI starts a Mongo service container and the API, then runs `npm test` and `test:repositories`.
-- **Check:** `git grep -n "TECH-DEBT(api-live-server-tests-ci)"`.
+- **Where:** `api/mongo/useCollections.ts`, `api/repositories/helpers/user-auth.ts`, `api/repositories/user.repository.ts`, `api/http/handlers/sitemap.ts`, `api/services/email/email-service.ts`, `api/services/reminder.service.ts`
+- **Why:** the API runs on Hono, which can deploy to Cloudflare Workers, but these pieces only work on Node. The `mongodb` driver needs a raw TCP socket. `bcrypt` is a native addon (bcryptjs or WebCrypto would work). The sitemap and email logo read files from disk at runtime. The reminder service runs on `setInterval` (Workers would use a Cron Trigger). Deploying to Workers was deferred when Express was replaced.
+- **Remove when:** each site runs on Workers, or Workers deployment is dropped as a goal.
+- **Check:** `git grep -n "TECH-DEBT(cloudflare-workers-blockers)"`.
 - **Tracking:** none.
-- **Added:** 2026-11-16
+- **Added:** 2026-12-08
 
 ### usfm-client-migration
 

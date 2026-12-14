@@ -35,6 +35,6 @@ Do not flag:
 - Generic "consider adding rate limiting" / "consider adding CSRF
   protection" suggestions with no evidence a specific endpoint lacks
   existing protection already applied at the middleware level — check
-  `api/express/router.ts` wiring before flagging.
+  `api/app.ts` and `api/http/router.ts` wiring before flagging.
 - Theoretical vulnerabilities in test-only code under `api/test/` or
   `e2e/` that never runs against production data.

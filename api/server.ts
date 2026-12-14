@@ -1,71 +1,30 @@
 #!/usr/bin/env node
 
-import http from 'node:http';
-import debug from 'debug';
+import { serve } from '@hono/node-server';
 
 import { getConfig } from './config';
 import bootApi from './bootstrap';
 
-// Normalize a port into a number, string, or false.
-const normalizePort = (val: string) => {
-  const port = parseInt(val, 10);
-  if (isNaN(port)) {
-    return val; // named pipe
-  }
-  if (port >= 0) {
-    return port; // port number
-  }
-  return false;
-};
-
-const onListening = (server: http.Server) => () => {
-  const addr = server.address()!;
-  const bind =
-    typeof addr === 'string' ?
-      'pipe ' + addr :
-      'port ' + addr.port;
-  debug('Listening on ' + bind);
-};
-
 const startServer = async () => {
-  const port = normalizePort(getConfig().apiPort || '8080');
-
-  const onError = (error: any) => {
-    if (error.syscall !== 'listen') {
-      throw error;
-    }
-
-    const bind =
-      typeof port === 'string' ?
-        'Pipe ' + port :
-        'Port ' + port;
-
-    // handle specific listen errors with friendly messages
-    switch (error.code) {
-    case 'EACCES':
-      console.error(bind + ' requires elevated privileges');
-      process.exit(1);
-      break; // eslint rule
-    case 'EADDRINUSE':
-      console.error(bind + ' is already in use');
-      process.exit(1);
-      break; // eslint rule
-    default:
-      throw error;
-    }
-  };
-
+  const port = parseInt(getConfig().apiPort || '8080', 10);
   const app = await bootApi();
 
-  app.set('port', port);
+  const server = serve({ fetch: app.fetch, port }, (info) => {
+    console.log(`API listening on port ${info.port}`);
+  });
 
-  // Create HTTP server.
-  const server = http.createServer(app);
-
-  // Listen on provided port, on all network interfaces.
-  server.on('error', onError);
-  server.on('listening', onListening(server));
-  server.listen(port);
+  server.on('error', (error: NodeJS.ErrnoException) => {
+    // handle specific listen errors with friendly messages
+    if (error.code === 'EACCES') {
+      console.error(`Port ${port} requires elevated privileges`);
+      process.exit(1);
+    }
+    if (error.code === 'EADDRINUSE') {
+      console.error(`Port ${port} is already in use`);
+      process.exit(1);
+    }
+    throw error;
+  });
 };
 
 startServer();
