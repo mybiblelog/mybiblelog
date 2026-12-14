@@ -302,9 +302,9 @@ export const uk = {
   api_error_network_error:
     "Не вдалося підключитися до сервера. Перевірте з'єднання та спробуйте ще раз.",
   api_error_validation_error: "Виникла помилка з вашим запитом",
-  api_error_required: "Поле %{field} обов'язкове",
-  api_error_is_invalid: "Будь ласка, введіть дійсну %{field}",
-  api_error_unique: "Це %{field} вже використовується",
+  api_error_required: "Це поле обов'язкове",
+  api_error_is_invalid: "Будь ласка, введіть дійсне значення",
+  api_error_unique: "Це значення вже використовується",
   api_error_min_length: "Має бути %{minlength} або більше символів",
   api_error_max_length: "Має бути %{maxlength} або менше символів",
   api_error_review: "Будь ласка, перегляньте.",

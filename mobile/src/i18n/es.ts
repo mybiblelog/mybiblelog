@@ -302,9 +302,9 @@ export const es = {
   api_error_network_error:
     "No se puede llegar al servidor. Por favor verifica tu conexión e intenta de nuevo.",
   api_error_validation_error: "Hubo un error con su solicitud",
-  api_error_required: "Se requiere un %{field}",
-  api_error_is_invalid: "Por favor ingrese un %{field} válido",
-  api_error_unique: "Este %{field} ya está en uso",
+  api_error_required: "Este campo es obligatorio",
+  api_error_is_invalid: "Por favor ingrese un valor válido",
+  api_error_unique: "Este valor ya está en uso",
   api_error_min_length: "Debe tener %{minlength} o más caracteres",
   api_error_max_length: "Debe tener %{maxlength} o menos caracteres",
   api_error_review: "Por favor revise.",

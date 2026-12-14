@@ -304,9 +304,9 @@ export const fr = {
   api_error_network_error:
     "Impossible de joindre le serveur. Veuillez vérifier votre connexion et réessayer.",
   api_error_validation_error: "Il y a eu une erreur avec votre requête",
-  api_error_required: "Un(e) %{field} est requis(e)",
-  api_error_is_invalid: "Veuillez entrer un(e) %{field} valide",
-  api_error_unique: "Ce(tte) %{field} est déjà utilisé(e)",
+  api_error_required: "Ce champ est requis",
+  api_error_is_invalid: "Veuillez entrer une valeur valide",
+  api_error_unique: "Cette valeur est déjà utilisée",
   api_error_min_length: "Doit contenir %{minlength} caractères ou plus",
   api_error_max_length: "Doit contenir %{maxlength} caractères ou moins",
   api_error_review: "Veuillez revoir.",
