@@ -1,9 +1,13 @@
 import type { LocaleCode } from '../platform/i18n.ts';
 import type { Resources } from './resources.ts';
 
-export { namespaces, type Namespace, type Resources } from './resources.ts';
+export type { Namespace, Resources } from './resources.ts';
 
 /**
+ * Imported by path, not through the package barrel: Metro doesn't split
+ * dynamic imports, so a barrel export would put every locale's web UI strings
+ * in the mobile bundle.
+ *
  * One literal dynamic import per locale, so bundlers can split each locale into
  * its own chunk and Metro (which rejects computed import paths) can still parse
  * this file.

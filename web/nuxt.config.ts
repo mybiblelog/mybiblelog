@@ -246,6 +246,7 @@ export default defineNuxtConfig({
     // Pre-bundle CJS deps discovered at runtime to avoid dev-server page reloads
     optimizeDeps: {
       include: [
+        '@formatjs/icu-messageformat-parser',
         '@vue/devtools-core',
         '@vue/devtools-kit',
         'dayjs',
@@ -255,9 +256,12 @@ export default defineNuxtConfig({
         'dayjs/locale/ko',
         'dayjs/locale/pt',
         'dayjs/locale/uk',
+        'dayjs/plugin/customParseFormat',
         'dayjs/plugin/duration',
+        'dayjs/plugin/localizedFormat',
         'dayjs/plugin/relativeTime',
         'dayjs/plugin/weekday',
+        'intl-messageformat',
         'workbox-window',
       ],
     },
