@@ -32,7 +32,10 @@ export const authOauthRoutes: RouteDefinition[] = [
       request: { body: googleVerifyBodySchema },
       response: {
         description: 'Google OAuth2 verification successful',
-        schema: z.object({ token: z.string().optional() }),
+        schema: z.object({
+          token: z.string().optional(),
+          isNewUser: z.boolean().describe('True when this sign-in created the account'),
+        }),
       },
       setsAuthCookie: true,
       errors: [400],

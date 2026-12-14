@@ -11,6 +11,7 @@
 <script setup lang="ts">
 import { localStore } from '~/helpers/app-storage';
 import { useAuthStore } from '~/stores/auth';
+import { useAnalytics } from '~/composables/useAnalytics';
 
 definePageMeta({ middleware: ['auth'], auth: 'guest' });
 
@@ -39,11 +40,15 @@ onMounted(async () => {
       const loginLocale = localStore.get('loginLanguage');
       const userLocale = loginLocale || defaultLocale;
 
-      await $http.post('/api/auth/oauth2/google/verify', {
+      const { data } = await $http.post<{ isNewUser?: boolean }>('/api/auth/oauth2/google/verify', {
         code,
         state,
         locale: userLocale,
       });
+
+      if (data?.isNewUser) {
+        useAnalytics().track('register_completed', { method: 'google', verification_required: false });
+      }
 
       // Reload user now that auth cookie should be set
       await authStore.refreshUser();

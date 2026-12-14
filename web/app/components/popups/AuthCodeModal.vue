@@ -135,6 +135,7 @@
 </template>
 
 <script setup lang="ts">
+import { useAnalytics } from '~/composables/useAnalytics';
 import { beginPasswordReset, completeEmailChange, completePasswordReset, validatePasswordResetCode, verifyEmail } from '@mybiblelog/shared';
 import AppModal from '~/components/popups/AppModal.vue';
 import { ApiError, UnknownApiError } from '~/helpers/api-error';
@@ -253,6 +254,7 @@ function showVerifiedNotice() {
 
 async function submitVerify() {
   await verifyEmail($http, { email: store.email, code: code.value });
+  useAnalytics().track('email_verified', { via: 'code' });
   await showVerifiedNotice();
   await completeSignedIn();
 }

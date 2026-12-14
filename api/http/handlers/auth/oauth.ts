@@ -55,7 +55,7 @@ export const verifyGoogleOauth: RouteHandler = async (req, deps) => {
     const token = generateUserJWT(existingUser);
     return {
       status: 200,
-      body: { data: { token: isWebClient(req) ? undefined : token } },
+      body: { data: { token: isWebClient(req) ? undefined : token, isNewUser: false } },
       cookies: [authCookie(token)],
     };
   }
@@ -74,7 +74,7 @@ export const verifyGoogleOauth: RouteHandler = async (req, deps) => {
   const token = generateUserJWT(user);
   return {
     status: 200,
-    body: { data: { token: isWebClient(req) ? undefined : token } },
+    body: { data: { token: isWebClient(req) ? undefined : token, isNewUser: true } },
     cookies: [authCookie(token)],
   };
 };

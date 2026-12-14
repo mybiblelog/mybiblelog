@@ -1,6 +1,7 @@
 import { Bible } from '@mybiblelog/shared';
 import { useUserSettingsStore } from '~/stores/user-settings';
 import { useJustOpenedStore } from '~/stores/just-opened';
+import { useAnalytics } from '~/composables/useAnalytics';
 
 /**
  * Opens the user's preferred Bible reading site in a new tab, then prompts
@@ -9,10 +10,12 @@ import { useJustOpenedStore } from '~/stores/just-opened';
 export function useOpenInBible() {
   const userSettingsStore = useUserSettingsStore();
   const justOpenedStore = useJustOpenedStore();
+  const analytics = useAnalytics();
 
   function openReadingUrl(bookIndex: number, chapterIndex: number) {
     const url = userSettingsStore.getReadingUrl(bookIndex, chapterIndex);
     window.open(url, '_blank', 'noopener,noreferrer');
+    analytics.track('open_in_bible_clicked', { bible_app: userSettingsStore.settings.preferredBibleApp });
   }
 
   function openChapterInBible(bookIndex: number, chapterIndex: number) {

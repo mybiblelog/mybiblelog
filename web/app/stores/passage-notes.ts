@@ -11,6 +11,7 @@ import {
   type UpdatePassageNoteInput,
 } from '@mybiblelog/shared';
 import { usePassageNoteTagsStore } from '~/stores/passage-note-tags';
+import { useAnalytics } from '~/composables/useAnalytics';
 
 export type { PassageNote, PassageNotesQuery };
 
@@ -162,6 +163,10 @@ export const usePassageNotesStore = defineStore('passage-notes', {
       const http = useHttp();
       const passageNoteTagsStore = usePassageNoteTagsStore();
       const created = await createPassageNote(http, newPassageNote);
+      useAnalytics().track('passage_note_created', {
+        has_tags: Boolean(newPassageNote.tags?.length),
+        passage_count: newPassageNote.passages?.length ?? 0,
+      });
       await Promise.all([
         this.hasLoadedOnce ? this.loadPassageNotesPage() : Promise.resolve(),
         refreshPassageNoteTags(passageNoteTagsStore),
