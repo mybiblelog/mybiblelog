@@ -96,6 +96,17 @@ export interface ReadingGoalDocument {
   updatedAt: Date;
 }
 
+export interface ReadingPlanEnrollmentDocument {
+  _id: ObjectId;
+  owner: ObjectId;
+  /** A catalogue plan id from `@mybiblelog/shared` (`READING_PLANS`). */
+  planId: string;
+  startDate: string;
+  active: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
 /** Passage subdocuments carry their own `_id` (Mongoose did not set `_id: false`). */
 export interface PassageSubdocument {
   _id: ObjectId;

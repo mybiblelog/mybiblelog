@@ -237,6 +237,22 @@ export interface ReadingGoalInput {
   active: boolean;
 }
 
+export interface ReadingPlanEnrollmentRecord {
+  id: string;
+  ownerId: string;
+  planId: string;
+  startDate: string;
+  active: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface ReadingPlanEnrollmentInput {
+  planId: string;
+  startDate: string;
+  active: boolean;
+}
+
 export interface DailyReminderRecord {
   id: string;
   ownerId: string;

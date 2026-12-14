@@ -7,6 +7,7 @@ import { createLogEntryRepository } from './log-entry.repository';
 import { createPassageNoteRepository } from './passage-note.repository';
 import { createPassageNoteTagRepository } from './passage-note-tag.repository';
 import { createReadingGoalRepository } from './reading-goal.repository';
+import { createReadingPlanEnrollmentRepository } from './reading-plan-enrollment.repository';
 import { createUserRepository } from './user.repository';
 import { createMemoryRepositories } from './memory';
 import { getMemoryStore } from './memory/store';
@@ -17,6 +18,7 @@ const createMongoRepositories = (collections: Collections) => ({
   passageNotes: createPassageNoteRepository(collections),
   passageNoteTags: createPassageNoteTagRepository(collections),
   readingGoals: createReadingGoalRepository(collections),
+  readingPlanEnrollments: createReadingPlanEnrollmentRepository(collections),
   dailyReminders: createDailyReminderRepository(collections),
   feedback: createFeedbackRepository(collections),
   emails: createEmailRepository(collections),

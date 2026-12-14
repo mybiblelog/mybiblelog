@@ -11,6 +11,7 @@ const main = async (): Promise<void> => {
     passageNotes,
     passageNoteTags,
     readingGoals,
+    readingPlanEnrollments,
     users,
     feedback,
   } = await useCollections();
@@ -23,6 +24,7 @@ const main = async (): Promise<void> => {
   await passageNotes.deleteMany({});
   await passageNoteTags.deleteMany({});
   await readingGoals.deleteMany({});
+  await readingPlanEnrollments.deleteMany({});
   await users.deleteMany({});
   await feedback.deleteMany({});
 
