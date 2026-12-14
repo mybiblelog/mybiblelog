@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { router } from "expo-router";
 import { spacing, TOUCH_TARGET } from "@/src/design";
 import { useT } from "@/src/i18n/LocaleProvider";
-import { IconButton, Text } from "../atoms";
+import { Icon, IconButton, Text } from "../atoms";
 
 export type ScreenHeaderProps = {
   /** The screen's one top-level heading. */
@@ -20,6 +20,13 @@ export type ScreenHeaderProps = {
   back?: boolean;
   /** Overrides the chevron's default `router.back()`. */
   onBack?: () => void;
+  /**
+   * Makes the eyebrow+title block a button (with a trailing chevron), e.g. to
+   * open a month/year picker from the Calendar's month heading.
+   */
+  onPressTitle?: () => void;
+  /** Screen-reader label for the pressable title; defaults to the title text. */
+  titleAccessibilityLabel?: string;
   /** Trailing actions — buttons, a spinner, month nav. */
   right?: ReactNode;
   /**
@@ -45,11 +52,41 @@ export function ScreenHeader({
   subtitle,
   back = false,
   onBack,
+  onPressTitle,
+  titleAccessibilityLabel,
   right,
   padded = false,
   style,
 }: ScreenHeaderProps) {
   const t = useT();
+
+  const titleText = (
+    <Text
+      variant="title"
+      numberOfLines={1}
+      style={[styles.titleText, eyebrow ? styles.titleShrunk : undefined]}
+    >
+      {title}
+    </Text>
+  );
+
+  const titleBlock = (
+    <>
+      {eyebrow ? (
+        <Text variant="label" color="mutedText" numberOfLines={1} style={styles.eyebrow}>
+          {eyebrow}
+        </Text>
+      ) : null}
+      {onPressTitle ? (
+        <View style={styles.pressableTitleRow}>
+          {titleText}
+          <Icon name="chevron-down" size={eyebrow ? 16 : 20} color="mutedText" />
+        </View>
+      ) : (
+        titleText
+      )}
+    </>
+  );
 
   return (
     <View style={[padded && styles.padded, style]}>
@@ -68,14 +105,22 @@ export function ScreenHeader({
         ) : null}
 
         <View style={styles.titleWrap}>
-          {eyebrow ? (
-            <Text variant="label" color="mutedText" numberOfLines={1} style={styles.eyebrow}>
-              {eyebrow}
-            </Text>
-          ) : null}
-          <Text variant="title" numberOfLines={1} style={eyebrow ? styles.titleShrunk : undefined}>
-            {title}
-          </Text>
+          {onPressTitle ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={
+                titleAccessibilityLabel ?? (eyebrow ? `${title} ${eyebrow}` : title)
+              }
+              testID="screen-header.title"
+              onPress={onPressTitle}
+              hitSlop={8}
+              style={({ pressed }) => [styles.pressableTitle, pressed && styles.pressed]}
+            >
+              {titleBlock}
+            </Pressable>
+          ) : (
+            titleBlock
+          )}
           {subtitle ? (
             <Text variant="subtitle" color="mutedText" style={styles.subtitle}>
               {subtitle}
@@ -120,5 +165,11 @@ const styles = StyleSheet.create({
   // governed by `trailing`, unchanged from screens with a plain title.
   eyebrow: { fontSize: 12, lineHeight: 14 },
   titleShrunk: { fontSize: 20, lineHeight: 20 },
+  // Lets a long localized month name truncate instead of pushing the chevron
+  // (and the trailing nav) out of the row.
+  titleText: { flexShrink: 1 },
+  pressableTitle: { alignSelf: "flex-start", maxWidth: "100%" },
+  pressableTitleRow: { flexDirection: "row", alignItems: "center", gap: spacing["3xs"] },
+  pressed: { opacity: 0.6 },
   subtitle: { marginTop: spacing["3xs"] },
 });

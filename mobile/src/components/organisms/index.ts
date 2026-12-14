@@ -22,6 +22,7 @@ export { useLogEntryOverlays } from "./LogEntryOverlays";
 export { useSyncRefreshControl } from "./useSyncRefreshControl";
 export { LogEntryRow } from "./LogEntryRow";
 export { MenuSheet } from "./MenuSheet";
+export { MonthYearPickerSheet } from "./MonthYearPickerSheet";
 export type { MenuAction } from "./MenuSheet";
 export { NoteCard } from "./NoteCard";
 export { NoteEditorModal } from "./NoteEditorModal";

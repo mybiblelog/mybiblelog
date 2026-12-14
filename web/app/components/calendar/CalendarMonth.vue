@@ -1,7 +1,21 @@
 <template>
   <div class="calendar-month">
     <div class="calendar-month-header">
-      <calendar-date-indicator :selected-date="selectedDate" class="calendar-month-header-selected-month" />
+      <div ref="pickerRootRef" class="calendar-month-header-selected-month">
+        <calendar-date-indicator
+          ref="indicatorRef"
+          :selected-date="selectedDate"
+          :expanded="pickerOpen"
+          @open="togglePicker"
+        />
+        <calendar-month-picker
+          v-if="pickerOpen"
+          :year="year"
+          :month="month"
+          :bounds="pickerBounds"
+          @select="selectMonth"
+        />
+      </div>
       <calendar-date-selector
         :current-date="todayStr"
         :selected-date="selectedDate"
@@ -27,9 +41,10 @@
 
 <script setup lang="ts">
 import dayjs from 'dayjs';
-import { buildMonthGrid } from '@mybiblelog/shared';
+import { buildMonthGrid, getMonthPickerBounds } from '@mybiblelog/shared';
 import CalendarMonthDayItem from '~/components/calendar/CalendarMonthDayItem.vue';
 import CalendarDateIndicator from '~/components/calendar/CalendarDateIndicator.vue';
+import CalendarMonthPicker from '~/components/calendar/CalendarMonthPicker.vue';
 import CalendarDateSelector from '~/components/calendar/CalendarDateSelector.vue';
 import CalendarWeekdays from '~/components/calendar/CalendarWeekdays.vue';
 import type { DateVerseCounts } from '~/stores/date-verse-counts';
@@ -38,6 +53,8 @@ const props = defineProps<{
   getDateVerseCounts: (date: string) => DateVerseCounts;
   dailyVerseCountGoal: number;
   trackerStartDate?: string;
+  /** Earliest log entry date (YYYY-MM-DD); with the tracker start, sets how far back the month picker reaches. */
+  earliestDate?: string;
 }>();
 
 const emit = defineEmits<{ daySelected: [date: string | null] }>();
@@ -63,6 +80,36 @@ function selectDate(newDate: ReturnType<typeof dayjs>) {
   selectDay(firstMonthDay);
 }
 
+const pickerOpen = ref(false);
+const pickerRootRef = ref<HTMLElement | null>(null);
+const indicatorRef = ref<{ $el: HTMLElement } | null>(null);
+
+const pickerBounds = computed(() => getMonthPickerBounds({
+  today: todayStr,
+  earliestDates: [props.earliestDate, props.trackerStartDate],
+}));
+
+function togglePicker() {
+  pickerOpen.value = !pickerOpen.value;
+}
+
+function closePicker({ restoreFocus = false } = {}) {
+  if (!pickerOpen.value) { return; }
+  pickerOpen.value = false;
+  if (restoreFocus) { indicatorRef.value?.$el.focus(); }
+}
+
+function selectMonth(pickedYear: number, pickedMonth: number) {
+  closePicker({ restoreFocus: true });
+  selectDate(dayjs(`${pickedYear}-${String(pickedMonth).padStart(2, '0')}-01`));
+}
+
+useClickOutside(
+  computed(() => (pickerOpen.value ? pickerRootRef.value : null)),
+  () => closePicker(),
+);
+useEscapeKey(() => closePicker({ restoreFocus: true }), pickerOpen);
+
 function selectDay(date: string | null) {
   selectedDay.value = date ?? '';
   emit('daySelected', date);
@@ -72,6 +119,8 @@ function selectDay(date: string | null) {
 <style scoped>
 .calendar-month { position: relative; color: var(--mbl-text); }
 .calendar-month ol, .calendar-month li { padding: 0; margin: 0; list-style: none; }
+
+.calendar-month-header-selected-month { position: relative; }
 
 .calendar-month-header {
   display: flex;
@@ -84,8 +133,8 @@ function selectDay(date: string | null) {
 @media screen and (max-width: 380px) {
   .calendar-month-header {
     flex-direction: column;
-    text-align: center;
     align-items: stretch;
+    gap: var(--mbl-space-xs);
   }
 }
 
