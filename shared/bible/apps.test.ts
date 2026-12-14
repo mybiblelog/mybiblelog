@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { BibleApps, BibleVersions, getAppReadingUrl } from './apps.js';
-import { defaultLocaleBibleVersions } from './translations.js';
+import { BibleApps, BibleVersions, getAppReadingUrl } from './apps.ts';
+import { defaultLocaleBibleVersions } from './translations.ts';
 
 describe('getAppReadingUrl - Logos (ref.ly)', () => {
   // Book indices: Romans = 45, 1 Corinthians = 46, Song of Songs = 22.

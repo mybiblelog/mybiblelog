@@ -1,4 +1,4 @@
-import Bible from '../bible/index.js';
+import Bible from '../bible/index.ts';
 
 /**
  * Pure state machine for the log-entry editor form.

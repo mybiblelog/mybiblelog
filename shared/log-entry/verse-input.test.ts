@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import Bible from '../bible/index.js';
-import { coerceVerseRange, formatVerseRange, parseVerseInput } from './verse-input.js';
+import Bible from '../bible/index.ts';
+import { coerceVerseRange, formatVerseRange, parseVerseInput } from './verse-input.ts';
 
 const john316 = Bible.makeVerseId(43, 3, 16);
 const john318 = Bible.makeVerseId(43, 3, 18);

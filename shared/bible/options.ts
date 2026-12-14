@@ -1,4 +1,4 @@
-import Bible from './index.js';
+import Bible from './index.ts';
 
 /**
  * A selectable Bible book, decoupled from any UI framework.

@@ -5,7 +5,7 @@
   "description": "My Bible Log API",
   "main": "server.ts",
   "scripts": {
-    "dev": "cross-env NODE_ENV=development nodemon --exec tsx server.ts --watch . --watch ../.env --ext ts,js,json",
+    "dev": "cross-env NODE_ENV=development nodemon --exec tsx server.ts --watch . --watch ../shared --watch ../.env --ext ts,js,json",
     "build": "tsc -p tsconfig.build.json",
     "postbuild": "cp -r services/email/assets dist/services/email/assets",
     "start": "cross-env NODE_ENV=production node dist/server.js",

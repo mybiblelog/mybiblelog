@@ -28,9 +28,9 @@ jobs:
             package-lock.json
             mobile/package-lock.json
 
-      # mobile depends on @mybiblelog/shared via file:../shared; shared is a
-      # root workspace whose prepare script builds its dist/, and its compiled
-      # output resolves @babel/runtime from the root node_modules.
+      # mobile depends on @mybiblelog/shared via file:../shared and bundles its
+      # TypeScript source, whose imports (dayjs, @babel/runtime) resolve from
+      # the root node_modules.
       - name: Install workspace dependencies
         run: npm ci
 

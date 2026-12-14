@@ -1,4 +1,4 @@
-import Bible from '../bible/index.js';
+import Bible from '../bible/index.ts';
 
 /**
  * Pure domain rules about log-entry completion and achievements. These were

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import Bible from '../bible/index.js';
+import Bible from '../bible/index.ts';
 import {
   evaluateAchievement,
   getBookIndexFromVerseId,
   isBibleComplete,
   isBookComplete,
-} from './rules.js';
+} from './rules.ts';
 
 const OBADIAH = 31; // single chapter, 21 verses — easiest book to complete
 

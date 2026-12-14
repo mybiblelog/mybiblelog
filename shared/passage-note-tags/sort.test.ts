@@ -10,7 +10,7 @@ import {
   rgbToHue,
   sortPassageNoteTags,
   type SortablePassageNoteTag,
-} from './sort.js';
+} from './sort.ts';
 
 const tag = (overrides: Partial<SortablePassageNoteTag> & { id: number | string }): SortablePassageNoteTag => ({ ...overrides });
 

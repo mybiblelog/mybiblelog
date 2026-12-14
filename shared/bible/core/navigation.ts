@@ -1,5 +1,5 @@
-import { makeVerseId, parseVerseId, type VerseId } from './encoding.js';
-import { getAllBooks, getBookChapterCount, getBookCount, getBooksForCanon, getChapterVerseCount } from './metadata.js';
+import { makeVerseId, parseVerseId, type VerseId } from './encoding.ts';
+import { getAllBooks, getBookChapterCount, getBookCount, getBooksForCanon, getChapterVerseCount } from './metadata.ts';
 
 /**
  * Returns the next verseId. Especially used to jump from
