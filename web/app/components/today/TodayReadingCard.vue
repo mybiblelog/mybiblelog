@@ -63,7 +63,7 @@
       <footer v-if="unreadItems.length && card.kind !== 'tracker'" class="today-card__footer">
         <button
           type="button"
-          class="mbl-button mbl-button--small"
+          class="mbl-button mbl-button--sm"
           :disabled="busy"
           data-testid="today-reading-card-log-all"
           @click="logItems(unreadItems)"

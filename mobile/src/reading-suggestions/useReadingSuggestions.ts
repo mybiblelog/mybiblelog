@@ -22,9 +22,13 @@ export type DisplayReadingSuggestion = {
 const capitalize = (word: string): string => word.charAt(0).toUpperCase() + word.slice(1);
 
 /**
- * Reading suggestions for the Today screen (web `reading-suggestions` store
- * equivalent). Pure derivation of the log entries — the shared algorithm
- * returns structured context which is mapped to display strings here.
+ * Reading suggestions for the Today screen. Pure derivation of the log
+ * entries — the shared algorithm returns structured context which is mapped
+ * to display strings here.
+ *
+ * TECH-DEBT(mobile-today-reading-cards): web builds Today from
+ * `buildTodayCards` (goals, plans and the tracker); mobile still shows only
+ * these tracker suggestions.
  *
  * @param entries the user's log entries (pass the full list; entries outside
  *   the look-back window are the caller's concern, matching web
