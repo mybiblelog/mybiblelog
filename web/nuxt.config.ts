@@ -1,5 +1,4 @@
 import { execSync } from 'node:child_process';
-import type { IncomingMessage, ServerResponse } from 'node:http';
 import { resolve } from 'node:path';
 import { config as loadEnv } from 'dotenv';
 import { locales as sharedLocales, getLocaleCodes } from '../shared/platform/i18n.ts';
@@ -27,7 +26,7 @@ const resolveAppVersion = (): string => {
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  compatibilityDate: '2025-01-01',
+  compatibilityDate: '2026-12-01',
   future: {
     compatibilityVersion: 5,
   },
@@ -91,6 +90,8 @@ export default defineNuxtConfig({
   // node-listener doesn't enable static asset serving (unlike node-server,
   // which sets it in the preset) — without serveStatic, /_nuxt/* falls through
   // to the SSR renderer and 404s.
+  // TECH-DEBT(nitro-v3-migration): Nitro v3 has no node-listener; its
+  // node-middleware preset exports `middleware` instead.
   $production: {
     nitro: {
       preset: 'node-listener',
@@ -139,6 +140,13 @@ export default defineNuxtConfig({
       alwaysRedirect: true,
       redirectOn: 'root',
     },
+    experimental: {
+      // One regex route per page for the six prefixed locales
+      // (`/:locale(de|es|...)/faq`) instead of a copy per locale. That shrinks
+      // the client route table from ~210 records to ~65. App code never reads
+      // locale-suffixed route names (`faq___de`), which these routes don't have.
+      compactRoutes: true,
+    },
   },
 
   pwa: {
@@ -163,16 +171,15 @@ export default defineNuxtConfig({
     client: {
       installPrompt: true,
     },
-    // Serve the manifest + a (minimal) service worker in `nuxt dev` so the PWA
-    // is testable without a production build. The production workbox
-    // runtimeCaching below does not apply to the dev SW.
+    // Serve the manifest + service worker in `nuxt dev` so the PWA is testable
+    // without a production build. The dev worker is also /sw.js and gets the
+    // same runtimeCaching as production.
     devOptions: {
       enabled: true,
       suppressWarnings: true,
       navigateFallback: '/',
-      type: 'module',
     },
-    workbox: {
+    generateSW: {
       navigateFallback: null,
       globPatterns: [],
       runtimeCaching: [
@@ -202,45 +209,62 @@ export default defineNuxtConfig({
   },
 
   hooks: {
-    // Re-register @vite-pwa/nuxt's dev-server route markers. The module pushes them
-    // only when `vite:serverCreated` fires with `isServer: false`, but
-    // `experimental.viteEnvironmentApi` (on by default at compatibilityVersion 5)
-    // collapses the client and SSR Vite servers into one and fires the hook a single
-    // time with `isServer: true`, so all of them are skipped. Without a marker, Nuxt's
-    // Vite dev handler classifies the URL as a non-Vite route and diverts it past the
-    // transform middleware — and the dev worker, its workbox runtime, and the
-    // suppress-warnings stub are all virtual modules that only the transform middleware
-    // can serve, so `nuxt dev` registers no service worker at all. The handlers are
-    // never invoked (Connect matches on the pathname, and /dev-sw.js carries a query
-    // string) — only their presence in the stack matters. Production is unaffected: the
-    // built worker is a real /sw.js asset.
-    // TECH-DEBT(vite-pwa-dev-sw-route-markers): remove once @vite-pwa/nuxt relaxes its
-    // `if (isServer) return` guard.
-    'vite:serverCreated': (viteServer) => {
-      // app.baseURL is the default '/'; Vite's own `base` is /_nuxt/ in dev, so it
-      // cannot be used here.
-      const routes = [
-        '/manifest.webmanifest',
-        '/dev-sw.js?dev-sw',
-        '/workbox-',
-        '/suppress-warnings.js',
-      ];
-      for (const route of routes) {
-        if (viteServer.middlewares.stack.some(layer => layer.route === route)) { continue; }
-        viteServer.middlewares.stack.push({
-          route,
-          handle: (_req: IncomingMessage, _res: ServerResponse, next: () => void) => next(),
-        });
+    // The default layout loads its popups on first open and prefetches them
+    // itself for signed-in users (app/layouts/default.vue). Nuxt would otherwise
+    // add a <link rel="prefetch"> for every one, and anonymous visitors, who
+    // rarely open any, would download them all anyway.
+    // That covers the popups' shared chunks and CSS too, which have their own
+    // manifest entries. Pages are unaffected: <NuxtLink> prefetches their chunks
+    // at runtime, not through these hints.
+    'build:manifest': (manifest) => {
+      const queue = Object.keys(manifest).filter(key => manifest[key]?.src?.startsWith('components/popups/'));
+      const seen = new Set<string>();
+      while (queue.length) {
+        const key = queue.pop()!;
+        const chunk = manifest[key];
+        if (!chunk || seen.has(key) || chunk.isEntry) { continue; }
+        seen.add(key);
+        chunk.prefetch = false;
+        queue.push(...(chunk.imports ?? []), ...(chunk.css ?? []), ...(chunk.assets ?? []));
       }
+    },
+    // @vite-pwa/nuxt appends `**/_payload.json` to globPatterns whenever any
+    // route is prerendered. Here the only one is @nuxt/content's SQL dump, which
+    // has no payload, so the glob never matches and the build fails on
+    // workbox's strict glob check. Precaching is off anyway (`globPatterns: []`).
+    // TECH-DEBT(vite-pwa-payload-glob): drop once the module adds the glob only
+    // for prerendered pages.
+    'pwa:beforeBuildServiceWorker': (options) => {
+      options.generateSW.globPatterns = options.generateSW.globPatterns?.filter(pattern => pattern !== '**/_payload.json');
     },
   },
 
   vite: {
-    // Pre-bundle CJS deps discovered at runtime to avoid dev-server page reloads
+    // Pre-bundle deps Vite would otherwise discover at runtime, which makes the
+    // dev server reload the page (and can fail an in-flight e2e step). The
+    // Shiki/MDC set comes from @nuxt/content's highlighter, imported on the
+    // first render after a fresh `.nuxt`.
     optimizeDeps: {
       include: [
-        '@vue/devtools-core',
-        '@vue/devtools-kit',
+        '@shikijs/core',
+        '@shikijs/engine-javascript',
+        '@shikijs/engine-oniguruma',
+        '@shikijs/langs/css',
+        '@shikijs/langs/html',
+        '@shikijs/langs/javascript',
+        '@shikijs/langs/json',
+        '@shikijs/langs/jsx',
+        '@shikijs/langs/markdown',
+        '@shikijs/langs/mdc',
+        '@shikijs/langs/shellscript',
+        '@shikijs/langs/tsx',
+        '@shikijs/langs/typescript',
+        '@shikijs/langs/vue',
+        '@shikijs/langs/yaml',
+        '@shikijs/themes/github-dark',
+        '@shikijs/themes/github-light',
+        '@shikijs/transformers',
+        '@vite-pwa/workbox-window',
         'dayjs',
         'dayjs/locale/de',
         'dayjs/locale/es',
@@ -251,12 +275,13 @@ export default defineNuxtConfig({
         'dayjs/plugin/duration',
         'dayjs/plugin/relativeTime',
         'dayjs/plugin/weekday',
-        'workbox-window',
+        'remark-emoji',
+        'shiki/wasm',
       ],
     },
     build: {
-      // modulepreload is supported by 96%+ of browsers; polyfill not worth the
-      // sourcemap warning it generates in Vite 7
+      // modulepreload is supported by 96%+ of browsers; the polyfill isn't worth
+      // the sourcemap warning it generates
       modulePreload: { polyfill: false },
     },
   },
@@ -264,20 +289,28 @@ export default defineNuxtConfig({
   // Disable telemetry
   telemetry: false,
 
+  // Since Nuxt 4.7, DevTools is a separate install (`@nuxt/devtools`, a web
+  // devDependency). Without it, Nuxt injects `@nuxt/devtools-onboard` in dev,
+  // whose hidden `role="dialog"` panel makes e2e `getByRole('dialog')` lookups
+  // match two elements. Keep the package installed, or set `enabled: false`.
+  devtools: { enabled: true },
+
   // Exactly one copy of `vue` must be installed. With two (e.g. Nuxt requiring a
   // newer Vue than the hoisted one, so npm nests a second copy under nuxt/), the
   // Nitro trace splits them into .nitro/vue@x and leaves a top-level `vue/`
   // without index.mjs: every SSR route 500s with ERR_MODULE_NOT_FOUND, and with
   // `externalVue: false` Pinia lands on the other copy (`nuxtApp.$pinia`
-  // undefined). Only the built server shows it; `nuxt dev` is unaffected. The
-  // root package.json `overrides` keep vue/@vue/server-renderer on one version
-  // — bump that range together with Nuxt's own `vue` requirement.
+  // undefined). Only the built server shows it; `nuxt dev` is unaffected. When
+  // upgrading Nuxt, raise web/package.json's `vue` and `@vue/server-renderer`
+  // ranges to Nuxt's own `vue` requirement (`npm view nuxt dependencies.vue`)
+  // and check `npm ls vue` shows a single version.
   //
   // Two 4.5 features are settled as "no":
   //
   // `experimental.ssrStreaming` — streaming commits status and headers with the
-  // first byte, which breaks server/plugins/security-headers.ts: it generates the
-  // CSP nonce and rewrites `response.body` in `beforeResponse`, long after those
+  // first byte, which breaks server/plugins/security-headers.ts: it nonces the
+  // whole document in `render:document`, which never fires for a streamed
+  // response, and sets the CSP header in `beforeResponse`, long after those
   // bytes are gone. Un-nonced hydration scripts would then be blocked outright,
   // since nonce-aware browsers ignore the `'unsafe-inline'` fallback. Content
   // pages also redirect (index.vue) and throw 404s ([slug].vue) after an await,
@@ -292,12 +325,5 @@ export default defineNuxtConfig({
     // requests run concurrently (Playwright fullyParallel) because the synchronous
     // unctx context stack is a shared global that gets corrupted across async boundaries.
     asyncContext: true,
-    // compatibilityVersion 5 turns Nitro auto-imports off, and since Nuxt 4.6.2
-    // that also strips them from `#imports` in the server bundle. @nuxtjs/i18n's
-    // server runtime still imports `useRuntimeConfig` from `#imports`, so the
-    // build fails without this (nuxt-modules/i18n#4175).
-    // TECH-DEBT(nuxt-i18n-nitro-auto-imports): drop it once i18n imports from
-    // `nitropack/runtime` instead.
-    nitroAutoImports: true,
   },
 });

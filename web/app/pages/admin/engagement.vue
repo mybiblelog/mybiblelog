@@ -79,7 +79,6 @@ import EngagementChart from '~/components/admin/EngagementChart.vue';
 import { useDialogStore } from '~/stores/dialog';
 
 definePageMeta({ middleware: ['auth'], auth: 'admin' });
-useHead({ meta: [{ name: 'robots', content: 'noindex' }] });
 
 interface EngagementRow {
   date: string;

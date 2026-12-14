@@ -162,7 +162,6 @@ import { useUserSettingsStore } from '~/stores/user-settings';
 import { useLogEntriesStore } from '~/stores/log-entries';
 
 definePageMeta({ middleware: ['auth'] });
-useHead({ meta: [{ name: 'robots', content: 'noindex' }] });
 
 const hydrated = useHydrated();
 const saving = ref(false);

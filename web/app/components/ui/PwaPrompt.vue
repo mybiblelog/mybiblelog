@@ -93,10 +93,10 @@ type PwaPromptKind = 'refresh' | 'offline-ready' | 'install' | null;
 
 // Single source of truth for which card is shown; precedence is refresh > offline-ready > install.
 const promptKind = computed<PwaPromptKind>(() => {
-  // needRefresh fires spuriously in dev: the dev worker is /dev-sw.js?dev-sw while a
-  // build serves /sw.js, and `npm run -w web dev` and `preview` share port 3000, so a
-  // leftover registration reports `isExternal`/`waiting` and trips the prompt. There is
-  // no such thing as a new release in dev, so never offer the reload there.
+  // needRefresh fires spuriously in dev: `npm run -w web dev` and `preview` share port
+  // 3000 and both serve a different /sw.js, so a worker left over from one shows up as
+  // `waiting` in the other and trips the prompt. There is no such thing as a new release
+  // in dev, so never offer the reload there.
   if (pwa?.needRefresh && !import.meta.dev) { return 'refresh'; }
   // Offline readiness is meaningless without an account (nothing's been logged
   // yet) and out of place on content pages (marketing/legal pages, not the app).

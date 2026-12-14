@@ -152,7 +152,6 @@ definePageMeta({ contentPage: true });
 const route = useRoute();
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
-const config = useRuntimeConfig();
 
 const bookIndex = Bible.getBookIndexBySlug(String(route.params.book ?? ''));
 const guide = getBookGuide(bookIndex);
@@ -206,7 +205,7 @@ const position = siblingIndices.indexOf(bookIndex);
 const previousBook = bookLink(siblingIndices[position - 1]);
 const nextBook = bookLink(siblingIndices[position + 1]);
 
-const siteUrl = config.public.siteUrl as string;
+const siteUrl = useSiteUrl();
 const localeSegment = locale.value === 'en' ? '' : `/${locale.value}`;
 const path = `/books-of-the-bible/${Bible.getBookSlug(bookIndex)}`;
 const pageUrl = `${siteUrl}${localeSegment}${path}`;

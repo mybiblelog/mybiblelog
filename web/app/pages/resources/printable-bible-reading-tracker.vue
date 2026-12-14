@@ -72,10 +72,9 @@ import { Bible } from '@mybiblelog/shared';
 import { useUserSettingsStore } from '~/stores/user-settings';
 
 const { locale, t } = useI18n();
-const config = useRuntimeConfig();
 const userSettingsStore = useUserSettingsStore();
 
-const siteUrl = config.public.siteUrl as string;
+const siteUrl = useSiteUrl();
 
 const includeDeuterocanonical = ref(userSettingsStore.settings.includeDeuterocanonical);
 watch(() => userSettingsStore.settings.includeDeuterocanonical, (value) => {

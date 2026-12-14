@@ -204,7 +204,6 @@ import CaretLeftIcon from '~/components/svg/CaretLeftIcon.vue';
 import CaretRightIcon from '~/components/svg/CaretRightIcon.vue';
 
 definePageMeta({ middleware: ['auth'], auth: 'admin' });
-useHead({ meta: [{ name: 'robots', content: 'noindex' }] });
 
 interface AdminUser {
   _id: string;
