@@ -1,32 +1,9 @@
 <template>
   <div class="book-name-grid">
-    <div class="book-name-grid__tabs" role="tablist">
-      <button
-        v-for="group in groups"
-        :id="`book-name-grid-tab-${group.testament}`"
-        :key="group.testament"
-        type="button"
-        role="tab"
-        class="book-name-grid__tab"
-        :class="{ 'is-selected': group.testament === testament }"
-        :aria-selected="group.testament === testament"
-        :aria-controls="`book-name-grid-panel-${group.testament}`"
-        :data-testid="`passage-picker-testament-${group.testament}`"
-        @click="testament = group.testament"
-      >
+    <section v-for="group in groups" :key="group.testament" class="book-name-grid__testament">
+      <h3 class="book-name-grid__heading">
         {{ group.testament === 'old' ? t('old_testament') : t('new_testament') }}
-      </button>
-    </div>
-    <!-- v-show keeps every book in the DOM, so a hidden testament's buttons stay findable. -->
-    <section
-      v-for="group in groups"
-      v-show="group.testament === testament"
-      :id="`book-name-grid-panel-${group.testament}`"
-      :key="group.testament"
-      role="tabpanel"
-      :aria-labelledby="`book-name-grid-tab-${group.testament}`"
-      class="book-name-grid__testament"
-    >
+      </h3>
       <div class="book-name-grid__flow">
         <button
           v-for="book in group.books"
@@ -71,11 +48,6 @@ const groups = computed(() => getBookGroups(
   testament: group.testament,
   books: group.runs.flatMap(run => run.books),
 })));
-
-// Open on the testament of the passage being edited, if any.
-const testament = ref<'old' | 'new'>(
-  groups.value.find(group => group.books.some(book => book.value === props.current))?.testament ?? 'old',
-);
 </script>
 
 <i18n lang="json">
@@ -112,55 +84,31 @@ const testament = ref<'old' | 'new'>(
 </i18n>
 
 <style scoped>
-.book-name-grid__tabs {
-  display: flex;
-  gap: var(--mbl-space-3xs);
-  margin-bottom: var(--mbl-space-sm);
-  padding: var(--mbl-space-3xs);
-  border-radius: var(--mbl-radius-pill);
-  background: var(--mbl-bg-muted);
+.book-name-grid__testament + .book-name-grid__testament {
+  margin-top: var(--mbl-space-md);
 }
 
-.book-name-grid__tab {
-  flex: 1;
-  padding: 0.45em 0.85em;
-  border: 0;
-  border-radius: var(--mbl-radius-pill);
-  background: none;
-  color: var(--mbl-text-muted);
-  font: inherit;
-  font-size: 0.875rem;
+.book-name-grid__heading {
+  margin: 0 0 var(--mbl-space-xs);
+  font-size: 0.75rem;
   font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mbl-text-muted);
 }
 
-.book-name-grid__tab:hover {
-  color: var(--mbl-text-strong);
-}
-
-.book-name-grid__tab.is-selected {
-  background: var(--mbl-bg);
-  color: var(--mbl-text-strong);
-  box-shadow: var(--mbl-shadow-1);
-}
-
-.book-name-grid__tab:focus-visible {
-  outline: none;
-  box-shadow: var(--mbl-focus-ring);
-}
-
+/* Two columns read down, then across, so Bible order stays easy to follow. */
 .book-name-grid__flow {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--mbl-border);
+  column-count: 2;
+  column-gap: var(--mbl-space-md);
 }
 
 .book-name-grid__book {
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: 2.75rem;
+  min-height: 2.5rem;
+  break-inside: avoid;
   padding: 0 var(--mbl-space-sm);
   border: 0;
   border-bottom: 1px solid var(--mbl-border);
