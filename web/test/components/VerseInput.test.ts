@@ -6,7 +6,7 @@ import { Bible, formatVerseRange } from '@mybiblelog/shared';
 import VerseInput from '~/components/forms/VerseInput.vue';
 import GridSelector from '~/components/forms/GridSelector.vue';
 import TapRangeSelector from '~/components/forms/TapRangeSelector.vue';
-import PassageSelector from '~/components/forms/PassageSelector.vue';
+import PassagePicker from '~/components/forms/PassagePicker.vue';
 
 // John 3:16 as the component's own formatter would render it, so the parser
 // round-trips it back to the same verse id.
@@ -92,17 +92,23 @@ describe('VerseInput (multi-verse mode)', () => {
     expect(wrapper.emitted('update:modelValue')).toBeUndefined();
   });
 
-  it('applies the range emitted by the passage selector change handler', async () => {
+  it('opens the passage picker on the current value and applies what it commits', async () => {
     const wrapper = mount(VerseInput, { props: { multiVerse: true } });
+    await wrapper.get('input.verse-input__input').setValue(john316Text);
 
-    const passageSelector = wrapper.findComponent(PassageSelector);
-    expect(passageSelector.exists()).toBe(true);
-    await passageSelector.vm.$emit('change', { startVerseId: john316to18Start, endVerseId: john316to18End });
+    expect(wrapper.findComponent(PassagePicker).exists()).toBe(false);
+    await wrapper.get('.verse-input__pick-button').trigger('click');
+
+    const picker = wrapper.findComponent(PassagePicker);
+    expect(picker.exists()).toBe(true);
+    expect(picker.props('initial')).toEqual({ startVerseId: john316, endVerseId: john316 });
+
+    await picker.vm.$emit('commit', { startVerseId: john316to18Start, endVerseId: john316to18End });
 
     const emitted = wrapper.emitted('update:modelValue');
-    expect(emitted).toBeTruthy();
     expect(emitted!.at(-1)![0]).toEqual({ startVerseId: john316to18Start, endVerseId: john316to18End });
     expect((wrapper.get('input.verse-input__input').element as HTMLInputElement).value).toBe(john316to18Text);
+    expect(wrapper.findComponent(PassagePicker).exists()).toBe(false);
   });
 });
 

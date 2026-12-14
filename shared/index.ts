@@ -42,6 +42,14 @@ export {
   type FilterAndSortBookOptions,
 } from './bible/options.ts';
 export {
+  getBookGenre,
+  getBookGroups,
+  type BookGenre,
+  type BookGroupBook,
+  type BookGenreRun,
+  type BookTestamentGroup,
+} from './bible/genres.ts';
+export {
   parseVerseInput,
   coerceVerseRange,
   formatVerseRange,
@@ -205,7 +213,9 @@ export { identityTranslator, type Translator } from './platform/translator.ts';
 // imported then re-exported.
 import * as PassageSelection from './log-entry/passage-selection.ts';
 import * as LogEntryEditorMachine from './log-entry/editor-machine.ts';
-export { PassageSelection, LogEntryEditorMachine };
+import * as PassagePicker from './log-entry/passage-picker.ts';
+export { PassageSelection, LogEntryEditorMachine, PassagePicker };
+export type { PassagePickerState, PassagePickerScreen } from './log-entry/passage-picker.ts';
 export type { LogEntryEditorModel } from './log-entry/editor-machine.ts';
 export type {
   PassageSelectionState,
