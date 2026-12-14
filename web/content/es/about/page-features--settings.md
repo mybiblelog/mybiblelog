@@ -1,5 +1,5 @@
 ---
-dateModified: "2026-10-12"
+dateModified: "2026-12-13"
 seo:
   title: "Configuración: meta diaria, recordatorios y exportación"
   description: "Fija tu meta diaria de lectura bíblica, elige tu traducción y app bíblica preferidas, activa los correos de recordatorio y exporta o importa tu registro de lectura."
@@ -47,19 +47,15 @@ Si terminaste toda la Biblia y quieres empezar de cero, pon la Fecha de Inicio e
 
 No se borra nada. Todos tus registros siguen ahí y puedes consultarlos cuando quieras desde la página Calendario.
 
-### Versión preferida de la Biblia
+### Enlaces de lectura
 
-Puedes elegir la traducción con la que prefieres leer. Los enlaces de lectura abrirán justo esa traducción en tu app.
+Elija la aplicación o el sitio web que se abre al tocar un enlace de lectura y, después, una traducción. La lista solo muestra las traducciones que ofrece esa aplicación, así que un enlace siempre abre la traducción que eligió.
 
-¿No encuentras la traducción que usas? Pídela con [este formulario](/es/feedback).
+Algunas aplicaciones abren una sola edición (USCCB abre la New American Bible Revised Edition y JW.org la Traducción del Nuevo Mundo), y Olive Tree abre la traducción que elija dentro de la aplicación. Con ellas no hay que elegir traducción. Los libros deuterocanónicos se abren en una edición que los incluye.
 
-### App bíblica preferida
+Su elección se guarda en su cuenta, así que se aplica en todos sus dispositivos. Si una aplicación no se puede abrir en un dispositivo (por ejemplo, la aplicación YouVersion en el navegador de una computadora), los enlaces allí abren su sitio web u otro sitio con su traducción, y un breve aviso lo indica.
 
-Puedes elegir qué app o sitio web se abre cuando haces clic en un enlace de lectura.
-
-Este ajuste se guarda en cada dispositivo y no en tu cuenta, así que puedes usar una app en el celular y otra en la computadora.
-
-¿No encuentras la app o el sitio que usas? Pídelo con [este formulario](/es/feedback).
+Si falta una traducción, aplicación o sitio web que desea usar, solicítelo con [este formulario](/es/feedback).
 
 ## Correos de recordatorio diario
 

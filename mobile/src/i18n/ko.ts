@@ -419,10 +419,27 @@ export const ko = {
     "추적할 책을 선택하세요. 제2경전은 가톨릭 정경 순서에 따라 구약 책들 사이에 추가되며 읽기 진도에 포함됩니다.",
   settings_reading_daily_goal_title: "일일 구절 목표",
   settings_reading_look_back_date_title: "추적기 시작일",
-  settings_reading_preferred_bible_version_title: "선호하는 성경 번역본",
-  settings_reading_preferred_bible_app_title: "선호하는 성경 앱",
-  settings_reading_local_only_notice:
-    "이 설정을 계정에 동기화하려면 로그인하세요. (선호하는 성경 앱은 이 기기에만 저장됩니다.)",
+  settings_reading_local_only_notice: "로그인하면 이 설정이 계정에 동기화됩니다.",
+  settings_reading_links_title: "읽기 링크",
+  settings_reading_links_info:
+    "읽기 링크는 이 앱 또는 웹사이트에서 이 번역본으로 열립니다. 로그인하면 선택 사항이 계정에 저장되어 모든 기기에 적용됩니다.",
+  reading_app_label: "구절을 열 곳",
+  reading_version_label: "번역본",
+  reading_app_translation_count: "번역본 %{count}개",
+  reading_app_fixed_edition: "%{edition}만",
+  reading_app_in_app: "앱에서 번역본 선택",
+  reading_app_fixed_note: "%{app}은(는) 항상 %{edition}을(를) 엽니다.",
+  reading_app_in_app_note: "%{app}은(는) 앱 안에서 선택한 번역본을 엽니다.",
+  reading_version_not_offered:
+    "%{app}에서는 %{version}을(를) 제공하지 않습니다. 다른 번역본이나 다른 앱을 선택하세요.",
+  reading_deuterocanonical_note:
+    "제2경전은 선택한 번역본과 관계없이 해당 책이 포함된 판본으로 열립니다.",
+  reading_link_version_unsupported:
+    "%{app}에서 %{version}을(를) 제공하지 않아 %{substitute}에서 열었습니다. 설정 > 읽기에서 변경할 수 있습니다.",
+  reading_link_app_unavailable:
+    "이 기기에서는 %{app}을(를) 열 수 없어 %{version}을(를) %{substitute}에서 열었습니다.",
+  reading_link_version_unavailable:
+    "아직 %{version}을(를) 제공하는 읽기 앱이 없어 %{substitute}에서 %{substitute_version}을(를) 열었습니다.",
 
   settings_reading_reminder_title: "매일 읽기 알림",
   settings_reading_reminder_toggle: "매일 성경 읽기를 알려주세요",
@@ -466,9 +483,6 @@ export const ko = {
   onboarding_goal_increase: "하루 구절 수 늘리기",
   onboarding_goal_change_hint: "이 설정은 언제든지 바꿀 수 있습니다.",
   onboarding_bible_title: "성경 설정",
-  onboarding_bible_translation_label: "My Bible Log에서 성경을 열 때, 이 번역본으로 읽고 싶습니다:",
-  onboarding_bible_app_label:
-    "My Bible Log에서 성경 구절을 열 때 이 앱 또는 성경 사이트에서 열고 싶습니다:",
   onboarding_bible_change_hint: "이 설정은 언제든지 바꿀 수 있습니다.",
   onboarding_reminder_title: "매일 알림",
   onboarding_reminder_description:

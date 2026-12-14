@@ -419,10 +419,27 @@ export const en = {
     "Choose which books to track. Deuterocanonical books are added among the Old Testament books, following the Catholic canonical order, and are counted in your reading progress.",
   settings_reading_daily_goal_title: "Daily Verse Count Goal",
   settings_reading_look_back_date_title: "Tracker Start Date",
-  settings_reading_preferred_bible_version_title: "Preferred Bible Version",
-  settings_reading_preferred_bible_app_title: "Preferred Bible App",
-  settings_reading_local_only_notice:
-    "Sign in to sync these settings to your account. (Preferred Bible App is device-only.)",
+  settings_reading_local_only_notice: "Sign in to sync these settings to your account.",
+  settings_reading_links_title: "Reading Links",
+  settings_reading_links_info:
+    "Reading links open this app or website, in this translation. When you're signed in, your choice is saved to your account and applies on all your devices.",
+  reading_app_label: "Open passages in",
+  reading_version_label: "Translation",
+  reading_app_translation_count: "%{count} translations",
+  reading_app_fixed_edition: "%{edition} only",
+  reading_app_in_app: "translation chosen in the app",
+  reading_app_fixed_note: "%{app} always opens the %{edition}.",
+  reading_app_in_app_note: "%{app} opens the translation you choose inside the app.",
+  reading_version_not_offered:
+    "%{app} doesn't offer %{version}. Choose another translation, or another app.",
+  reading_deuterocanonical_note:
+    "Deuterocanonical books open in an edition that includes them, whatever translation you choose.",
+  reading_link_version_unsupported:
+    "%{app} doesn't offer %{version}, so it opened in %{substitute}. You can change this in Settings > Reading.",
+  reading_link_app_unavailable:
+    "%{app} can't open on this device, so %{version} opened in %{substitute}.",
+  reading_link_version_unavailable:
+    "No reading app offers %{version} yet, so %{substitute_version} opened in %{substitute}.",
 
   settings_reading_reminder_title: "Daily Reading Reminder",
   settings_reading_reminder_toggle: "Remind me to read every day",
@@ -466,10 +483,6 @@ export const en = {
   onboarding_goal_increase: "Increase verses per day",
   onboarding_goal_change_hint: "You can change this setting at any time.",
   onboarding_bible_title: "Bible Settings",
-  onboarding_bible_translation_label:
-    "When I open the Bible from My Bible Log, I want to read this translation:",
-  onboarding_bible_app_label:
-    "When I open a passage from My Bible Log, I want it to open in this app or website:",
   onboarding_bible_change_hint: "You can change these settings at any time.",
   onboarding_reminder_title: "Daily Reminder",
   onboarding_reminder_description:

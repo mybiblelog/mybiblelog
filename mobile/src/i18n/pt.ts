@@ -429,10 +429,27 @@ export const pt = {
     "Escolha quais livros acompanhar. Os livros deuterocanônicos são adicionados entre os livros do Antigo Testamento, seguindo a ordem canônica católica, e são contados no seu progresso de leitura.",
   settings_reading_daily_goal_title: "Meta Diária de Versículos",
   settings_reading_look_back_date_title: "Data de Início do Rastreador",
-  settings_reading_preferred_bible_version_title: "Versão da Bíblia Preferida",
-  settings_reading_preferred_bible_app_title: "Aplicativo de Bíblia Preferido",
-  settings_reading_local_only_notice:
-    "Entre para sincronizar essas configurações com sua conta. (O aplicativo de Bíblia preferido é somente do dispositivo.)",
+  settings_reading_local_only_notice: "Entre na sua conta para sincronizar essas configurações.",
+  settings_reading_links_title: "Links de leitura",
+  settings_reading_links_info:
+    "Os links de leitura abrem este aplicativo ou site, nesta tradução. Com login, sua escolha é salva na sua conta e vale para todos os seus dispositivos.",
+  reading_app_label: "Abrir passagens em",
+  reading_version_label: "Tradução",
+  reading_app_translation_count: "%{count} traduções",
+  reading_app_fixed_edition: "somente %{edition}",
+  reading_app_in_app: "tradução escolhida no aplicativo",
+  reading_app_fixed_note: "%{app} sempre abre a %{edition}.",
+  reading_app_in_app_note: "%{app} abre a tradução que você escolher dentro do aplicativo.",
+  reading_version_not_offered:
+    "%{app} não oferece %{version}. Escolha outra tradução ou outro aplicativo.",
+  reading_deuterocanonical_note:
+    "Os livros deuterocanônicos abrem em uma edição que os inclui, seja qual for a tradução escolhida.",
+  reading_link_version_unsupported:
+    "%{app} não oferece %{version}, então a passagem foi aberta em %{substitute}. Você pode alterar isso em Configurações > Leitura.",
+  reading_link_app_unavailable:
+    "%{app} não pode ser aberto neste dispositivo, então %{version} foi aberta em %{substitute}.",
+  reading_link_version_unavailable:
+    "Nenhum aplicativo de leitura oferece %{version} ainda, então %{substitute_version} foi aberta em %{substitute}.",
 
   settings_reading_reminder_title: "Lembrete de leitura diária",
   settings_reading_reminder_toggle: "Lembre-me de ler todos os dias",
@@ -476,10 +493,6 @@ export const pt = {
   onboarding_goal_increase: "Aumentar versículos por dia",
   onboarding_goal_change_hint: "Você pode alterar esta configuração a qualquer momento.",
   onboarding_bible_title: "Configurações da Bíblia",
-  onboarding_bible_translation_label:
-    "Quando abro a Bíblia do My Bible Log, quero ler esta tradução:",
-  onboarding_bible_app_label:
-    "Quando abro uma passagem do My Bible Log, quero que ela abra neste aplicativo ou site:",
   onboarding_bible_change_hint: "Você pode alterar essas configurações a qualquer momento.",
   onboarding_reminder_title: "Lembrete diário",
   onboarding_reminder_description:

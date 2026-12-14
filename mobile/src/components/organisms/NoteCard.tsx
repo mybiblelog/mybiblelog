@@ -1,11 +1,9 @@
 import { Bible, displayTimeSince, linkifyText, type PassageNote } from "@mybiblelog/shared";
 import { Linking, Pressable, StyleSheet, View } from "react-native";
-import { openPassageInBible } from "@/src/bible/openInBible";
+import { useOpenPassageInBible } from "@/src/bible/useOpenPassageInBible";
 import { spacing } from "@/src/design";
 import { useLocale, useT } from "@/src/i18n/LocaleProvider";
 import { useTagsList } from "@/src/stores/passageNoteTags";
-import { useSettingsValue } from "@/src/stores/userSettings";
-import { useToast } from "@/src/toast/ToastProvider";
 import { IconButton } from "../atoms/IconButton";
 import { TagPill } from "../atoms/TagPill";
 import { Text } from "../atoms/Text";
@@ -22,8 +20,7 @@ export function NoteCard({ note, onPressMenu, testID }: Props) {
   const t = useT();
   const { locale } = useLocale();
   const tags = useTagsList();
-  const settings = useSettingsValue();
-  const { showToast } = useToast();
+  const openWithNotice = useOpenPassageInBible();
 
   const noteTags = note.tags
     .map((id) => tags.find((tag) => tag.id === id))
@@ -34,15 +31,7 @@ export function NoteCard({ note, onPressMenu, testID }: Props) {
   const editedAt = note.updatedAt ?? note.createdAt;
 
   const handleOpenPassage = (startVerseId: number, endVerseId: number) => {
-    void (async () => {
-      const ok = await openPassageInBible(startVerseId, endVerseId, {
-        preferredBibleApp: settings?.preferredBibleApp,
-        preferredBibleVersion: settings?.preferredBibleVersion,
-      });
-      if (!ok) {
-        showToast({ type: "error", message: t("calendar_open_bible_failed") });
-      }
-    })();
+    openWithNotice(startVerseId, endVerseId);
   };
 
   return (

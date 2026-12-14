@@ -25,7 +25,10 @@ const SAVED = {
   preferredBibleApp: "BIBLEGATEWAY",
 };
 
-function seed({ authenticated = true }: { authenticated?: boolean } = {}) {
+function seed({
+  authenticated = true,
+  settings = {},
+}: { authenticated?: boolean; settings?: Partial<typeof SAVED> } = {}) {
   useConnectivityStore.setState({ isOnline: true });
   useAuthStore.setState({
     state: authenticated
@@ -33,7 +36,7 @@ function seed({ authenticated = true }: { authenticated?: boolean } = {}) {
       : { status: "unauthenticated" },
   });
   useUserSettingsStore.setState({
-    state: { status: "ready", settings: { ...SAVED }, isRefreshingFromServer: false },
+    state: { status: "ready", settings: { ...SAVED, ...settings }, isRefreshingFromServer: false },
   });
 }
 
@@ -122,39 +125,62 @@ describe("Reading settings screen", () => {
     expect(mockUpdateSettings).not.toHaveBeenCalled();
   });
 
-  it("stages a picked Bible version and only saves it on Save", async () => {
+  it("stages a picked translation and only saves it, with the app, on Save", async () => {
     mockUpdateSettings.mockResolvedValue({ ...SAVED, preferredBibleVersion: "ESV" });
-    const { getByTestId, getByText } = await renderWithProviders(<ReadingSettings />);
+    const { getByTestId } = await renderWithProviders(<ReadingSettings />);
 
-    await fireEvent.press(getByTestId("settings-reading.bible-version-select"));
-    await fireEvent.press(getByText("English Standard Version (ESV)"));
+    await fireEvent.press(getByTestId("settings-reading.version-select"));
+    await fireEvent.press(getByTestId("settings-reading.version-option-ESV"));
 
     // Picking an option stages the choice; Save turns on but nothing is stored.
     expect(mockUpdateSettings).not.toHaveBeenCalled();
     expect(mockSaveLocalUserSettings).not.toHaveBeenCalled();
     expect(
-      getByTestId("settings-reading.bible-version-save").props.accessibilityState.disabled
+      getByTestId("settings-reading.reading-links-save").props.accessibilityState.disabled
     ).toBe(false);
 
     await act(async () => {
-      await fireEvent.press(getByTestId("settings-reading.bible-version-save"));
+      await fireEvent.press(getByTestId("settings-reading.reading-links-save"));
     });
-    expect(mockUpdateSettings).toHaveBeenCalledWith({ preferredBibleVersion: "ESV" });
+    expect(mockUpdateSettings).toHaveBeenCalledWith({
+      preferredBibleApp: "BIBLEGATEWAY",
+      preferredBibleVersion: "ESV",
+    });
   });
 
-  it("saves device-only settings locally, never to the server", async () => {
-    const { getByTestId, getByText } = await renderWithProviders(<ReadingSettings />);
+  it("saves the reading app to the server", async () => {
+    mockUpdateSettings.mockResolvedValue({ ...SAVED, preferredBibleApp: "LOGOS" });
+    const { getByTestId } = await renderWithProviders(<ReadingSettings />);
 
-    await fireEvent.press(getByTestId("settings-reading.bible-app-select"));
-    await fireEvent.press(getByText("Logos"));
+    await fireEvent.press(getByTestId("settings-reading.app-select"));
+    await fireEvent.press(getByTestId("settings-reading.app-option-LOGOS"));
     await act(async () => {
-      await fireEvent.press(getByTestId("settings-reading.bible-app-save"));
+      await fireEvent.press(getByTestId("settings-reading.reading-links-save"));
     });
 
+    expect(mockUpdateSettings).toHaveBeenCalledWith({
+      preferredBibleApp: "LOGOS",
+      preferredBibleVersion: "KJV",
+    });
+  });
+
+  it("lists only the translations the picked app offers, and won't save a pair it lacks", async () => {
+    seed({ settings: { preferredBibleVersion: "NABRE" } });
+    const { getByTestId, queryByTestId } = await renderWithProviders(<ReadingSettings />);
+
+    await fireEvent.press(getByTestId("settings-reading.app-select"));
+    await fireEvent.press(getByTestId("settings-reading.app-option-BLUELETTERBIBLE"));
+
+    expect(getByTestId("settings-reading.version-not-offered")).toBeTruthy();
+    await fireEvent.press(getByTestId("settings-reading.version-select"));
+    expect(queryByTestId("settings-reading.version-option-NABRE")).toBeNull();
+    expect(getByTestId("settings-reading.version-option-KJV")).toBeTruthy();
+
+    await act(async () => {
+      await fireEvent.press(getByTestId("settings-reading.reading-links-save"));
+    });
     expect(mockUpdateSettings).not.toHaveBeenCalled();
-    expect(mockSaveLocalUserSettings).toHaveBeenCalledWith(
-      expect.objectContaining({ preferredBibleApp: "LOGOS" })
-    );
+    expect(mockSaveLocalUserSettings).not.toHaveBeenCalled();
   });
 
   it("saves the canon choice to the server", async () => {

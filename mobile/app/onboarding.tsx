@@ -1,4 +1,4 @@
-import { Bible, bibleAppNames } from "@mybiblelog/shared";
+import { Bible, getDefaultBibleApp, isVersionSupportedByApp } from "@mybiblelog/shared";
 import dayjs from "dayjs";
 import { router } from "expo-router";
 import { useState } from "react";
@@ -11,16 +11,14 @@ import {
   IconButton,
   InputField,
   OnboardingFrame,
+  ReadingAppPicker,
   Screen,
-  SelectRow,
-  SelectSheet,
   StepProgressDots,
   Text,
 } from "@/src/components";
 import { spacing } from "@/src/design";
 import { formatLongDate } from "@/src/i18n/date";
 import { useLocale, useT } from "@/src/i18n/LocaleProvider";
-import { bibleVersionOptions } from "@/src/settings/bibleVersionOptions";
 import { DAILY_GOAL_RANGE } from "@/src/settings/dailyGoalRange";
 import { getGoalPlan } from "@/src/progress/outlook";
 import { onboardingActions } from "@/src/stores/onboarding";
@@ -434,16 +432,16 @@ function BibleStep({
 }) {
   const t = useT();
   const [version, setVersion] = useState(initialVersion);
-  const [app, setApp] = useState(initialApp);
-  const [versionOpen, setVersionOpen] = useState(false);
-  const [appOpen, setAppOpen] = useState(false);
-
-  const bibleAppOptions = Object.entries(bibleAppNames).map(([value, label]) => ({ value, label }));
-  const versionLabel = bibleVersionOptions.find((o) => o.value === version)?.label ?? version;
-  const appLabel = bibleAppOptions.find((o) => o.value === app)?.label ?? app;
+  // Suggest the app this device opens by default until the reader has chosen one.
+  const [app, setApp] = useState(
+    () =>
+      initialApp ||
+      getDefaultBibleApp(Platform.OS === "android" ? "android" : "ios", initialVersion)
+  );
+  const valid = isVersionSupportedByApp(app, version);
 
   async function handleNext() {
-    if (!version || !app) return;
+    if (!valid) return;
     await userSettingsActions.setLocalSettingsWithPendingSync({
       preferredBibleVersion: version,
       preferredBibleApp: app,
@@ -459,26 +457,12 @@ function BibleStep({
         </Text>
 
         <Card style={styles.fieldGroup}>
-          <Text variant="label" color="mutedText">
-            {t("onboarding_bible_translation_label")}
-          </Text>
-          <SelectRow
-            value={versionLabel}
-            placeholder={t("settings_select_option")}
-            onPress={() => setVersionOpen(true)}
-            testID="onboarding.bible-version-select"
-          />
-        </Card>
-
-        <Card style={styles.fieldGroup}>
-          <Text variant="label" color="mutedText">
-            {t("onboarding_bible_app_label")}
-          </Text>
-          <SelectRow
-            value={appLabel}
-            placeholder={t("settings_select_option")}
-            onPress={() => setAppOpen(true)}
-            testID="onboarding.bible-app-select"
+          <ReadingAppPicker
+            app={app}
+            version={version}
+            onChangeApp={setApp}
+            onChangeVersion={setVersion}
+            testIDPrefix="onboarding"
           />
         </Card>
 
@@ -491,29 +475,12 @@ function BibleStep({
             label={t("onboarding_continue")}
             testID="onboarding.bible-next"
             fullWidth
-            disabled={!version || !app}
+            disabled={!valid}
             onPress={() => void handleNext()}
           />
           <Button label={t("back")} variant="ghost" size="sm" onPress={onBack} />
         </View>
       </ScrollView>
-
-      <SelectSheet
-        visible={versionOpen}
-        title={t("onboarding_bible_translation_label")}
-        options={bibleVersionOptions}
-        selectedValue={version || null}
-        onSelect={(v) => setVersion(String(v))}
-        onClose={() => setVersionOpen(false)}
-      />
-      <SelectSheet
-        visible={appOpen}
-        title={t("onboarding_bible_app_label")}
-        options={bibleAppOptions}
-        selectedValue={app || null}
-        onSelect={(v) => setApp(String(v))}
-        onClose={() => setAppOpen(false)}
-      />
     </View>
   );
 }

@@ -22,6 +22,7 @@ describe('settings.test.js', () => {
         expect(response.body.data).toHaveProperty('dailyVerseCountGoal');
         expect(response.body.data).toHaveProperty('lookBackDate');
         expect(response.body.data).toHaveProperty('preferredBibleVersion');
+        expect(response.body.data).toHaveProperty('preferredBibleApp', null);
         expect(response.body.data).toHaveProperty('startPage');
         expect(response.body.data).toHaveProperty('locale');
 
@@ -140,6 +141,8 @@ describe('settings.test.js', () => {
       { name: 'lookBackDate not a valid date string', settings: { lookBackDate: 'not-a-date' } },
       { name: 'lookBackDate not a real calendar date', settings: { lookBackDate: '2024-02-30' } },
       { name: 'preferredBibleVersion not recognized', settings: { preferredBibleVersion: 'NOT_A_VERSION' } },
+      { name: 'preferredBibleApp not recognized', settings: { preferredBibleApp: 'NOT_AN_APP' } },
+      { name: 'preferredBibleApp lacks preferredBibleVersion', settings: { preferredBibleApp: 'BLUELETTERBIBLE', preferredBibleVersion: 'NABRE' } },
       { name: 'startPage not allowed', settings: { startPage: 'not-a-page' } },
       { name: 'passageNoteTagSortOrder not allowed', settings: { passageNoteTagSortOrder: 'not-a-sort-order' } },
       { name: 'locale not supported', settings: { locale: 'xx' } },

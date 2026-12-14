@@ -2,11 +2,10 @@ import { AppState, Linking, Platform } from "react-native";
 import {
   Bible,
   BibleApps,
-  type BibleApps as BibleAppsType,
-  type BibleVersions,
-  getAppReadingUrl,
-  getDefaultBibleVersion,
-  isBibleVersionKey,
+  bibleApps,
+  getReadingLink,
+  type ReadingLink,
+  type ReadingPlatform,
 } from "@mybiblelog/shared";
 import { justOpenedActions } from "@/src/stores/justOpened";
 
@@ -15,14 +14,8 @@ export type OpenInBiblePrefs = {
   preferredBibleVersion?: string;
 };
 
-function defaultBibleAppForDevice(): keyof typeof BibleAppsType {
-  // Prefer the native YouVersion deep link on Android (matches Nuxt intent).
-  if (Platform.OS === "android") return BibleApps.YOUVERSIONAPP;
-  return BibleApps.BIBLEGATEWAY;
-}
-
-function isBibleAppKey(s: string): s is keyof typeof BibleAppsType {
-  return Object.prototype.hasOwnProperty.call(BibleApps, s);
+function readingPlatform(): ReadingPlatform {
+  return Platform.OS === "android" ? "android" : "ios";
 }
 
 let pendingPromptSub: ReturnType<typeof AppState.addEventListener> | null = null;
@@ -51,54 +44,66 @@ function promptWhenForegrounded(startVerseId: number, endVerseId: number): void 
   });
 }
 
-function normalizeBibleApp(app?: string): keyof typeof BibleAppsType {
-  if (app && isBibleAppKey(app)) return app;
-  return defaultBibleAppForDevice();
-}
-
-function normalizeBibleVersion(version?: string): keyof typeof BibleVersions {
-  // util expects one of the BibleVersions enum keys/values; fall back to default.
-  if (version && isBibleVersionKey(version)) return version;
-  return getDefaultBibleVersion();
-}
-
 /**
  * Opens the user's preferred Bible app/site to the passage's starting chapter,
  * then raises the "Just Opened" prompt (via the just-opened store) once the user
  * returns to the app, so they can log the reading — mirroring web's
  * `useOpenInBible`.
  * `endVerseId` is only carried into that prompt; the reading link itself always
- * targets the start chapter. Returns `false` (without prompting) if nothing
- * could be opened.
+ * targets the start chapter. Resolves to the link that opened — whose
+ * `substitution` says when it isn't the reader's own app and translation — or
+ * `null` (without prompting) if nothing could be opened.
  */
 export async function openPassageInBible(
   startVerseId: number,
   endVerseId: number,
   prefs: OpenInBiblePrefs
-): Promise<boolean> {
+): Promise<ReadingLink | null> {
   const start = Bible.parseVerseId(startVerseId);
-  if (!start.book || !start.chapter) return false;
+  if (!start.book || !start.chapter) return null;
 
-  const app = normalizeBibleApp(prefs.preferredBibleApp);
-  const version = normalizeBibleVersion(prefs.preferredBibleVersion);
-
-  const primaryUrl = getAppReadingUrl(app, version, start.book, start.chapter);
-
-  // Fallback to web if a deep link fails.
-  const fallbackApp = app === BibleApps.YOUVERSIONAPP ? BibleApps.BIBLECOM : BibleApps.BIBLEGATEWAY;
-  const fallbackUrl = getAppReadingUrl(fallbackApp, version, start.book, start.chapter);
+  const platform = readingPlatform();
+  const primary = getReadingLink(
+    prefs.preferredBibleApp || undefined,
+    prefs.preferredBibleVersion || undefined,
+    start.book,
+    start.chapter,
+    platform
+  );
 
   try {
-    await Linking.openURL(primaryUrl);
+    await Linking.openURL(primary.url);
     promptWhenForegrounded(startVerseId, endVerseId);
-    return true;
+    return primary;
   } catch {
+    // The app isn't installed (or its deep link failed): open its website, or
+    // Bible Gateway, in the same translation where that site offers it.
+    const fallbackApp = bibleApps[primary.app].webEquivalent ?? BibleApps.BIBLEGATEWAY;
+    const fallback = getReadingLink(
+      fallbackApp,
+      primary.version,
+      start.book,
+      start.chapter,
+      platform
+    );
+    const requested = primary.substitution ?? {
+      requestedApp: primary.app,
+      requestedVersion: primary.version,
+    };
+    const link: ReadingLink = {
+      ...fallback,
+      substitution: {
+        reason: fallback.substitution?.reason ?? "app-unavailable-on-platform",
+        requestedApp: requested.requestedApp,
+        requestedVersion: requested.requestedVersion,
+      },
+    };
     try {
-      await Linking.openURL(fallbackUrl);
+      await Linking.openURL(link.url);
       promptWhenForegrounded(startVerseId, endVerseId);
-      return true;
+      return link;
     } catch {
-      return false;
+      return null;
     }
   }
 }

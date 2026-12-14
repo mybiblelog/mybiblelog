@@ -431,10 +431,28 @@ export const uk = {
     "Виберіть, які книги відстежувати. Второканонічні книги додаються серед книг Старого Завіту за католицьким канонічним порядком і враховуються у вашому прогресі читання.",
   settings_reading_daily_goal_title: "Щоденна ціль з віршів",
   settings_reading_look_back_date_title: "Дата початку відстеження",
-  settings_reading_preferred_bible_version_title: "Бажаний переклад Біблії",
-  settings_reading_preferred_bible_app_title: "Бажаний додаток для Біблії",
   settings_reading_local_only_notice:
-    "Увійдіть, щоб синхронізувати ці налаштування з вашим обліковим записом. (Бажаний додаток для Біблії зберігається лише на цьому пристрої.)",
+    "Увійдіть, щоб синхронізувати ці налаштування з обліковим записом.",
+  settings_reading_links_title: "Посилання для читання",
+  settings_reading_links_info:
+    "Посилання для читання відкривають цей застосунок або сайт у цьому перекладі. Якщо ви ввійшли, вибір зберігається у вашому обліковому записі й діє на всіх ваших пристроях.",
+  reading_app_label: "Відкривати уривки в",
+  reading_version_label: "Переклад",
+  reading_app_translation_count: "перекладів: %{count}",
+  reading_app_fixed_edition: "лише %{edition}",
+  reading_app_in_app: "переклад обирається в застосунку",
+  reading_app_fixed_note: "%{app} завжди відкриває %{edition}.",
+  reading_app_in_app_note: "%{app} відкриває переклад, обраний у самому застосунку.",
+  reading_version_not_offered:
+    "%{app} не пропонує %{version}. Оберіть інший переклад або інший застосунок.",
+  reading_deuterocanonical_note:
+    "Девтероканонічні книги відкриваються у виданні, що їх містить, незалежно від обраного перекладу.",
+  reading_link_version_unsupported:
+    "%{app} не пропонує %{version}, тому уривок відкрито в %{substitute}. Змінити це можна в Налаштування > Читання.",
+  reading_link_app_unavailable:
+    "%{app} не відкривається на цьому пристрої, тому %{version} відкрито в %{substitute}.",
+  reading_link_version_unavailable:
+    "Жоден застосунок для читання ще не пропонує %{version}, тому %{substitute_version} відкрито в %{substitute}.",
 
   settings_reading_reminder_title: "Щоденне нагадування про читання",
   settings_reading_reminder_toggle: "Нагадувати мені читати щодня",
@@ -478,10 +496,6 @@ export const uk = {
   onboarding_goal_increase: "Збільшити кількість віршів на день",
   onboarding_goal_change_hint: "Ви можете змінити це налаштування в будь-який час.",
   onboarding_bible_title: "Налаштування Біблії",
-  onboarding_bible_translation_label:
-    "Коли я відкриваю Біблію з My Bible Log, я хочу читати цей переклад:",
-  onboarding_bible_app_label:
-    "Коли я відкриваю уривок з My Bible Log, я хочу, щоб він відкрився в цій програмі або на веб-сайті:",
   onboarding_bible_change_hint: "Ви можете змінити ці налаштування в будь-який час.",
   onboarding_reminder_title: "Щоденне нагадування",
   onboarding_reminder_description:

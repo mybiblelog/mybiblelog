@@ -92,72 +92,30 @@
     <p>{{ t('look_back_date.info.4') }}</p>
     <hr>
     <h3 class="mbl-title mbl-title--5">
-      {{ t('preferred_bible_version.title') }}
+      {{ t('reading_links.title') }}
     </h3>
-    <div class="mbl-field mbl-field--addons">
+    <p>{{ t('reading_links.info.1') }}</p>
+    <reading-app-picker
+      v-model:app="form.preferredBibleApp"
+      v-model:version="form.preferredBibleVersion"
+      :disabled="!hydrated"
+    />
+    <div class="mbl-field">
       <div class="mbl-control">
-        <div class="mbl-select">
-          <select v-model="form.preferredBibleVersion" data-testid="settings-bible-version-select" :disabled="!hydrated">
-            <option value="" disabled>
-              {{ t('select_an_option') }}
-            </option>
-            <optgroup v-for="group in groupedBibleVersionOptions" :key="group.locale" :label="group.label">
-              <option v-for="option in group.options" :key="option.value" :value="option.value">
-                {{ option.text }}
-              </option>
-            </optgroup>
-          </select>
-        </div>
-      </div>
-      <div class="mbl-control">
-        <button class="mbl-button mbl-button--primary" data-testid="settings-bible-version-save" :disabled="!hydrated || saving" @click="savePreferredBibleVersion">
+        <button class="mbl-button mbl-button--primary" data-testid="settings-reading-links-save" :disabled="!hydrated || saving" @click="saveReadingLinks">
           {{ t('save') }}
         </button>
       </div>
     </div>
-    <div v-if="preferredBibleVersionError" class="mbl-help mbl-help--danger">
-      {{ preferredBibleVersionError }}
-    </div>
-    <p>{{ t('preferred_bible_version.info.1') }}</p>
-    <hr>
-    <h3 class="mbl-title mbl-title--5">
-      {{ t('preferred_bible_app.title') }}
-    </h3>
-    <div class="mbl-field mbl-field--addons">
-      <div class="mbl-control">
-        <div class="mbl-select">
-          <select v-model="form.preferredBibleApp" data-testid="settings-bible-app-select" :disabled="!hydrated">
-            <option value="" disabled>
-              {{ t('select_an_option') }}
-            </option>
-            <option v-for="option in bibleAppOptions" :key="option.value" :value="option.value">
-              {{ option.text }}
-            </option>
-          </select>
-        </div>
-      </div>
-      <div class="mbl-control">
-        <button class="mbl-button mbl-button--primary" data-testid="settings-bible-app-save" :disabled="!hydrated || saving" @click="savePreferredBibleApp">
-          {{ t('save') }}
-        </button>
-      </div>
-    </div>
-    <div v-if="preferredBibleAppError" class="mbl-help mbl-help--danger">
-      {{ preferredBibleAppError }}
-    </div>
-    <p>{{ t('preferred_bible_app.info.1') }}</p>
-    <div class="mbl-message">
-      <div class="mbl-message__body">
-        {{ t('preferred_bible_app.callout.1') }}
-        {{ t('preferred_bible_app.callout.2') }}
-      </div>
+    <div v-if="readingLinksError" class="mbl-help mbl-help--danger">
+      {{ readingLinksError }}
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { LocaleCode } from '@mybiblelog/shared';
-import { Bible, bibleVersionNames, bibleAppOptions, localeVersionGroups, displayDate } from '@mybiblelog/shared';
+import { Bible, displayDate, getCurrentReadingPlatform, getDefaultBibleApp, isVersionSupportedByApp } from '@mybiblelog/shared';
+import ReadingAppPicker from '~/components/forms/settings/ReadingAppPicker.vue';
 import { useUserSettingsStore } from '~/stores/user-settings';
 import { useLogEntriesStore } from '~/stores/log-entries';
 
@@ -167,7 +125,7 @@ useHead({ meta: [{ name: 'robots', content: 'noindex' }] });
 const hydrated = useHydrated();
 const saving = ref(false);
 
-const { t, locale, locales } = useI18n();
+const { t, locale } = useI18n();
 const userSettingsStore = useUserSettingsStore();
 const logEntriesStore = useLogEntriesStore();
 
@@ -181,7 +139,7 @@ const form = reactive({
   dailyVerseCountGoal: settings.value.dailyVerseCountGoal,
   lookBackDate: settings.value.lookBackDate,
   preferredBibleVersion: settings.value.preferredBibleVersion,
-  preferredBibleApp: settings.value.preferredBibleApp,
+  preferredBibleApp: settings.value.preferredBibleApp ?? '',
   canon: toCanon(settings.value.includeDeuterocanonical) as Canon,
 });
 
@@ -189,25 +147,15 @@ watch(settings, (s) => {
   form.dailyVerseCountGoal = s.dailyVerseCountGoal;
   form.lookBackDate = s.lookBackDate;
   form.preferredBibleVersion = s.preferredBibleVersion;
-  form.preferredBibleApp = s.preferredBibleApp;
+  // Before the reader picks an app, show the one this device opens by default.
+  form.preferredBibleApp = s.preferredBibleApp ?? (hydrated.value ? getDefaultBibleApp(getCurrentReadingPlatform(), s.preferredBibleVersion) : '');
   form.canon = toCanon(s.includeDeuterocanonical);
 }, { immediate: true });
 
-const groupedBibleVersionOptions = computed(() => {
-  const localeNames = new Map((locales.value as Array<{ code: LocaleCode; name: string }>).map(l => [l.code, l.name]));
-  const localeCodes = Object.keys(localeVersionGroups) as LocaleCode[];
-
-  return [...localeCodes]
-    .sort((a, b) => {
-      if (a === locale.value) { return -1; }
-      if (b === locale.value) { return 1; }
-      return 0;
-    })
-    .map(localeCode => ({
-      locale: localeCode,
-      label: localeNames.get(localeCode) ?? localeCode,
-      options: localeVersionGroups[localeCode].map(value => ({ value, text: bibleVersionNames[value as keyof typeof bibleVersionNames] })),
-    }));
+watch(hydrated, (isHydrated) => {
+  if (isHydrated && !form.preferredBibleApp) {
+    form.preferredBibleApp = getDefaultBibleApp(getCurrentReadingPlatform(), form.preferredBibleVersion);
+  }
 });
 
 const bibleReadingDays = computed(() => {
@@ -248,18 +196,15 @@ const { error: lookBackDateError, submit: saveLookBackDate } = useSettingsWizard
   errorMessage: () => t('messaging.unable_to_save_look_back_date'),
 });
 
-const { error: preferredBibleVersionError, submit: savePreferredBibleVersion } = useSettingsWizardStep({
+const { error: readingLinksError, submit: saveReadingLinks } = useSettingsWizardStep({
   saving,
-  save: () => userSettingsStore.updateSettings({ preferredBibleVersion: form.preferredBibleVersion as never }),
-  successMessage: () => t('messaging.preferred_bible_version_saved_successfully'),
-  errorMessage: () => t('messaging.unable_to_save_preferred_bible_version'),
-});
-
-const { error: preferredBibleAppError, submit: savePreferredBibleApp } = useSettingsWizardStep({
-  saving,
-  save: () => userSettingsStore.updateSettings({ preferredBibleApp: form.preferredBibleApp as never }),
-  successMessage: () => t('messaging.preferred_bible_app_saved_successfully'),
-  errorMessage: () => t('messaging.unable_to_save_preferred_bible_app'),
+  validate: () => isVersionSupportedByApp(form.preferredBibleApp, form.preferredBibleVersion),
+  save: () => userSettingsStore.updateSettings({
+    preferredBibleApp: form.preferredBibleApp as never,
+    preferredBibleVersion: form.preferredBibleVersion as never,
+  }),
+  successMessage: () => t('messaging.reading_links_saved_successfully'),
+  errorMessage: () => t('messaging.unable_to_save_reading_links'),
 });
 </script>
 
@@ -278,7 +223,6 @@ select {
   "en": {
     "reading": "Reading",
     "save": "Save",
-    "select_an_option": "Select an Option",
     "canon": {
       "title": "Canon",
       "option": {
@@ -306,20 +250,10 @@ select {
         "4": "For example, if you just read the entire Bible once, you can set your Tracker Start Date to today to start reading it again."
       }
     },
-    "preferred_bible_version": {
-      "title": "Preferred Bible Version",
+    "reading_links": {
+      "title": "Reading Links",
       "info": {
-        "1": "External reading links will open this Bible translation in your preferred reading app."
-      }
-    },
-    "preferred_bible_app": {
-      "title": "Preferred Bible App",
-      "info": {
-        "1": "External reading links will open this website or app."
-      },
-      "callout": {
-        "1": "This setting is saved on this device rather than on your account.",
-        "2": "This means you can use different apps or websites for different devices."
+        "1": "Reading links open this app or website, in this translation. Your choice is saved to your account, so it applies on all your devices."
       }
     },
     "messaging": {
@@ -329,16 +263,13 @@ select {
       "unable_to_save_daily_verse_count_goal": "Unable to save. Please enter a number between 1 and 1111.",
       "look_back_date_saved_successfully": "Tracker start date saved successfully.",
       "unable_to_save_look_back_date": "Unable to save. Please enter a date no later than tomorrow.",
-      "preferred_bible_version_saved_successfully": "Preferred Bible version saved successfully.",
-      "unable_to_save_preferred_bible_version": "Unable to save.",
-      "preferred_bible_app_saved_successfully": "Preferred Bible app saved successfully for this device.",
-      "unable_to_save_preferred_bible_app": "Unable to save."
+      "reading_links_saved_successfully": "Reading links saved successfully.",
+      "unable_to_save_reading_links": "Unable to save. Choose a translation that this app offers."
     }
   },
   "de": {
     "reading": "Lesen",
     "save": "Speichern",
-    "select_an_option": "Eine Option auswählen",
     "canon": {
       "title": "Kanon",
       "option": {
@@ -366,20 +297,10 @@ select {
         "4": "Wenn Sie beispielsweise gerade die ganze Bibel einmal gelesen haben, können Sie Ihr Tracker-Startdatum auf heute setzen, um sie erneut zu lesen."
       }
     },
-    "preferred_bible_version": {
-      "title": "Bibelversion bevorzugt",
+    "reading_links": {
+      "title": "Leselinks",
       "info": {
-        "1": "Externe Leselinks öffnen diese Bibelübersetzung in Ihrer bevorzugten Lese-App."
-      }
-    },
-    "preferred_bible_app": {
-      "title": "Bibel-App bevorzugt",
-      "info": {
-        "1": "Externe Leselinks öffnen diese Website oder App."
-      },
-      "callout": {
-        "1": "Diese Einstellung wird auf diesem Gerät gespeichert, anstatt auf Ihrem Konto.",
-        "2": "Dies bedeutet, dass Sie für verschiedene Geräte verschiedene Apps oder Websites verwenden können."
+        "1": "Leselinks öffnen diese App oder Website in dieser Übersetzung. Ihre Auswahl wird in Ihrem Konto gespeichert und gilt daher auf allen Ihren Geräten."
       }
     },
     "messaging": {
@@ -389,16 +310,13 @@ select {
       "unable_to_save_daily_verse_count_goal": "Nicht gespeichert. Bitte geben Sie eine Zahl zwischen 1 und 1111 ein.",
       "look_back_date_saved_successfully": "Tracker-Startdatum erfolgreich gespeichert.",
       "unable_to_save_look_back_date": "Nicht gespeichert. Bitte geben Sie ein Datum nicht später als morgen ein.",
-      "preferred_bible_version_saved_successfully": "Bibelversion bevorzugt erfolgreich gespeichert.",
-      "unable_to_save_preferred_bible_version": "Nicht gespeichert.",
-      "preferred_bible_app_saved_successfully": "Bibel-App bevorzugt erfolgreich für dieses Gerät gespeichert.",
-      "unable_to_save_preferred_bible_app": "Nicht gespeichert."
+      "reading_links_saved_successfully": "Leselinks erfolgreich gespeichert.",
+      "unable_to_save_reading_links": "Nicht gespeichert. Wählen Sie eine Übersetzung, die diese App anbietet."
     }
   },
   "es": {
     "reading": "Lectura",
     "save": "Guardar",
-    "select_an_option": "Seleccionar una opción",
     "canon": {
       "title": "Canon",
       "option": {
@@ -426,20 +344,10 @@ select {
         "4": "Por ejemplo, si acaba de leer toda la Biblia una vez, puede establecer su Fecha de Inicio del Rastreador para hoy para comenzar a leerla nuevamente."
       }
     },
-    "preferred_bible_version": {
-      "title": "Versión de la Biblia Preferida",
+    "reading_links": {
+      "title": "Enlaces de lectura",
       "info": {
-        "1": "Los enlaces de lectura externos abrirán esta traducción de la Biblia en su aplicación de lectura preferida."
-      }
-    },
-    "preferred_bible_app": {
-      "title": "Aplicación de Biblia Preferida",
-      "info": {
-        "1": "Los enlaces de lectura externos abrirán este sitio web o aplicación."
-      },
-      "callout": {
-        "1": "Esta configuración se guarda en este dispositivo en lugar de en su cuenta.",
-        "2": "Esto significa que puede usar aplicaciones o sitios web diferentes para dispositivos diferentes."
+        "1": "Los enlaces de lectura abren esta aplicación o sitio web, en esta traducción. Su elección se guarda en su cuenta, así que se aplica en todos sus dispositivos."
       }
     },
     "messaging": {
@@ -449,16 +357,13 @@ select {
       "unable_to_save_daily_verse_count_goal": "No se puede guardar. Por favor ingrese un número entre 1 y 1111.",
       "look_back_date_saved_successfully": "Fecha de inicio del rastreador guardada con éxito.",
       "unable_to_save_look_back_date": "No se puede guardar. Por favor ingrese una fecha no posterior a mañana.",
-      "preferred_bible_version_saved_successfully": "Versión de la Biblia preferida guardada con éxito.",
-      "unable_to_save_preferred_bible_version": "No se puede guardar.",
-      "preferred_bible_app_saved_successfully": "Aplicación de Biblia preferida guardada con éxito para este dispositivo.",
-      "unable_to_save_preferred_bible_app": "No se puede guardar."
+      "reading_links_saved_successfully": "Enlaces de lectura guardados con éxito.",
+      "unable_to_save_reading_links": "No se puede guardar. Elija una traducción que ofrezca esta aplicación."
     }
   },
   "fr": {
     "reading": "Lecture",
     "save": "Enregistrer",
-    "select_an_option": "Sélectionner une option",
     "canon": {
       "title": "Canon",
       "option": {
@@ -486,20 +391,10 @@ select {
         "4": "Par exemple, si vous avez lu toute la Bible une fois, vous pouvez définir votre Date de Début du Suivi à aujourd'hui pour la relire."
       }
     },
-    "preferred_bible_version": {
-      "title": "Version de la Bible préférée",
+    "reading_links": {
+      "title": "Liens de lecture",
       "info": {
-        "1": "Les liens de lecture externe ouvriront cette traduction de la Bible dans votre application de lecture préférée."
-      }
-    },
-    "preferred_bible_app": {
-      "title": "Application de la Bible préférée",
-      "info": {
-        "1": "Les liens de lecture externe ouvriront ce site web ou cette application."
-      },
-      "callout": {
-        "1": "Ce paramètre est enregistré sur cet appareil plutôt que sur votre compte.",
-        "2": "Cela signifie que vous pouvez utiliser différentes applications ou sites web pour différents appareils."
+        "1": "Les liens de lecture ouvrent cette application ou ce site, dans cette traduction. Votre choix est enregistré sur votre compte et s'applique donc à tous vos appareils."
       }
     },
     "messaging": {
@@ -509,16 +404,13 @@ select {
       "unable_to_save_daily_verse_count_goal": "Impossible d'enregistrer. Veuillez entrer un nombre entre 1 et 1111.",
       "look_back_date_saved_successfully": "Date de début du suivi enregistrée avec succès.",
       "unable_to_save_look_back_date": "Impossible d'enregistrer. Veuillez saisir une date au plus tard demain.",
-      "preferred_bible_version_saved_successfully": "Version préférée de la Bible enregistrée avec succès.",
-      "unable_to_save_preferred_bible_version": "Impossible d'enregistrer.",
-      "preferred_bible_app_saved_successfully": "Application de la Bible préférée enregistrée avec succès pour cet appareil.",
-      "unable_to_save_preferred_bible_app": "Impossible d'enregistrer."
+      "reading_links_saved_successfully": "Liens de lecture enregistrés avec succès.",
+      "unable_to_save_reading_links": "Impossible d'enregistrer. Choisissez une traduction proposée par cette application."
     }
   },
   "ko": {
     "reading": "읽기",
     "save": "저장",
-    "select_an_option": "옵션 선택",
     "canon": {
       "title": "정경",
       "option": {
@@ -546,20 +438,10 @@ select {
         "4": "예를 들어 성경 전체를 완독한 이후, 추적기 시작일을 오늘로 설정해 읽기를 다시 시작할 수 있습니다."
       }
     },
-    "preferred_bible_version": {
-      "title": "선호 성경 번역본",
+    "reading_links": {
+      "title": "읽기 링크",
       "info": {
-        "1": "외부 읽기 링크를 누를 때 선택한 번역본이 선호하는 성경 앱에서 열립니다."
-      }
-    },
-    "preferred_bible_app": {
-      "title": "선호 성경 앱",
-      "info": {
-        "1": "외부 읽기 링크가 이 홈페이지 또는 앱에서 열립니다."
-      },
-      "callout": {
-        "1": "이 설정은 계정이 아닌 이 기기에 저장됩니다.",
-        "2": "각 기기마다 서로 다른 앱이나 웹사이트를 사용할 수 있습니다."
+        "1": "읽기 링크는 이 앱 또는 웹사이트에서 이 번역본으로 열립니다. 선택 사항은 계정에 저장되어 모든 기기에 적용됩니다."
       }
     },
     "messaging": {
@@ -569,16 +451,13 @@ select {
       "unable_to_save_daily_verse_count_goal": "저장할 수 없습니다. 1~1111 사이의 숫자를 입력해 주세요.",
       "look_back_date_saved_successfully": "추적기 시작일이 저장되었습니다.",
       "unable_to_save_look_back_date": "저장할 수 없습니다. 내일 안쪽의 날짜를 입력해 주세요.",
-      "preferred_bible_version_saved_successfully": "선호 성경 번역본이 저장되었습니다.",
-      "unable_to_save_preferred_bible_version": "저장할 수 없습니다.",
-      "preferred_bible_app_saved_successfully": "선호 성경 앱이 이 기기에 저장되었습니다.",
-      "unable_to_save_preferred_bible_app": "저장할 수 없습니다."
+      "reading_links_saved_successfully": "읽기 링크가 저장되었습니다.",
+      "unable_to_save_reading_links": "저장할 수 없습니다. 이 앱에서 제공하는 번역본을 선택하세요."
     }
   },
   "pt": {
     "reading": "Leitura",
     "save": "Salvar",
-    "select_an_option": "Selecionar uma Opção",
     "canon": {
       "title": "Cânon",
       "option": {
@@ -606,20 +485,10 @@ select {
         "4": "Por exemplo, se você acabou de ler a Bíblia inteira uma vez, pode definir sua Data de Início do Rastreador como hoje para começar a lê-la novamente."
       }
     },
-    "preferred_bible_version": {
-      "title": "Versão da Bíblia Preferida",
+    "reading_links": {
+      "title": "Links de leitura",
       "info": {
-        "1": "Links externos de leitura abrirão esta tradução da Bíblia em seu aplicativo de leitura preferido."
-      }
-    },
-    "preferred_bible_app": {
-      "title": "Aplicativo da Bíblia Preferido",
-      "info": {
-        "1": "Links externos de leitura abrirão este site ou aplicativo."
-      },
-      "callout": {
-        "1": "Esta configuração é salva neste dispositivo em vez de em sua conta.",
-        "2": "Isso significa que você pode usar aplicativos ou sites diferentes para dispositivos diferentes."
+        "1": "Os links de leitura abrem este aplicativo ou site, nesta tradução. Sua escolha é salva na sua conta, então vale para todos os seus dispositivos."
       }
     },
     "messaging": {
@@ -629,16 +498,13 @@ select {
       "unable_to_save_daily_verse_count_goal": "Não foi possível salvar. Por favor, insira um número entre 1 e 1111.",
       "look_back_date_saved_successfully": "Data de início do rastreador salva com sucesso.",
       "unable_to_save_look_back_date": "Não é possível salvar. Por favor, insira uma data até amanhã no máximo.",
-      "preferred_bible_version_saved_successfully": "Versão preferida da Bíblia salva com sucesso.",
-      "unable_to_save_preferred_bible_version": "Não é possível salvar.",
-      "preferred_bible_app_saved_successfully": "Aplicativo preferido da Bíblia salvo com sucesso para este dispositivo.",
-      "unable_to_save_preferred_bible_app": "Não é possível salvar."
+      "reading_links_saved_successfully": "Links de leitura salvos com sucesso.",
+      "unable_to_save_reading_links": "Não é possível salvar. Escolha uma tradução que este aplicativo ofereça."
     }
   },
   "uk": {
     "reading": "Читання",
     "save": "Зберегти",
-    "select_an_option": "Вибрати опцію",
     "canon": {
       "title": "Канон",
       "option": {
@@ -666,20 +532,10 @@ select {
         "4": "Наприклад, якщо ви вже прочитали всю Біблію один раз, ви можете встановити свою дату початку відстеження на сьогодні, щоб почати читати її знову."
       }
     },
-    "preferred_bible_version": {
-      "title": "Обрана версія Біблії",
+    "reading_links": {
+      "title": "Посилання для читання",
       "info": {
-        "1": "Зовнішні посилання для читання відкриватимуть цей переклад Біблії у вашому улюбленому читальному додатку."
-      }
-    },
-    "preferred_bible_app": {
-      "title": "Обрана програма для читання Біблії",
-      "info": {
-        "1": "Зовнішні посилання для читання відкриватимуть цей веб-сайт або додаток."
-      },
-      "callout": {
-        "1": "Це налаштування зберігається на цьому пристрої, а не на вашому обліковому записі.",
-        "2": "Це означає, що ви можете використовувати різні програми або веб-сайти для різних пристроїв."
+        "1": "Посилання для читання відкривають цей застосунок або сайт у цьому перекладі. Ваш вибір зберігається у вашому обліковому записі, тож діє на всіх ваших пристроях."
       }
     },
     "messaging": {
@@ -689,10 +545,8 @@ select {
       "unable_to_save_daily_verse_count_goal": "Не вдалося зберегти. Будь ласка, введіть число від 1 до 1111.",
       "look_back_date_saved_successfully": "Дата початку відстеження успішно збережена.",
       "unable_to_save_look_back_date": "Не вдалося зберегти. Будь ласка, введіть дату, яка не пізніше завтра.",
-      "preferred_bible_version_saved_successfully": "Обрану версію Біблії успішно збережено.",
-      "unable_to_save_preferred_bible_version": "Не вдалося зберегти.",
-      "preferred_bible_app_saved_successfully": "Обрану програму для читання Біблії успішно збережено для цього пристрою.",
-      "unable_to_save_preferred_bible_app": "Не вдалося зберегти."
+      "reading_links_saved_successfully": "Посилання для читання успішно збережено.",
+      "unable_to_save_reading_links": "Не вдалося зберегти. Оберіть переклад, який пропонує цей застосунок."
     }
   }
 }

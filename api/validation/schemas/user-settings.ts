@@ -1,9 +1,10 @@
 import { z } from 'zod';
-import { BibleVersions, getLocaleCodes } from '@mybiblelog/shared';
+import { BibleApps, BibleVersions, getLocaleCodes } from '@mybiblelog/shared';
 import { StartPages, PassageNoteTagSortOrders } from '../constants';
 import { dateString } from '../primitives';
 
 const bibleVersionKeys = Object.keys(BibleVersions);
+const bibleAppKeys = Object.keys(BibleApps);
 const localeCodes = getLocaleCodes();
 
 export const userSettingsBaseSchema = z.object({
@@ -12,6 +13,9 @@ export const userSettingsBaseSchema = z.object({
     .describe('YYYY-MM-DD date from which reading progress is counted'),
   preferredBibleVersion: z.string().refine((value) => bibleVersionKeys.includes(value))
     .describe(`Bible translation used for reading links: one of ${bibleVersionKeys.join(', ')}`),
+  preferredBibleApp: z.string().refine((value) => bibleAppKeys.includes(value)).nullable()
+    .describe(`App or website reading links open in: one of ${bibleAppKeys.join(', ')}, or null for each device's default. `
+      + 'Must offer preferredBibleVersion.'),
   startPage: z.string().refine((value) => (StartPages as readonly string[]).includes(value))
     .describe(`Page shown after sign-in: one of ${StartPages.join(', ')}`),
   passageNoteTagSortOrder: z.string().refine((value) => (PassageNoteTagSortOrders as readonly string[]).includes(value))

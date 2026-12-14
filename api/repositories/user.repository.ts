@@ -25,6 +25,7 @@ export const USER_SETTINGS_KEYS: (keyof UserSettingsRecord)[] = [
   'dailyVerseCountGoal',
   'lookBackDate',
   'preferredBibleVersion',
+  'preferredBibleApp',
   'startPage',
   'passageNoteTagSortOrder',
   'locale',
@@ -36,6 +37,7 @@ export const toUserSettingsRecord = (settings: UserSettingsDocument): UserSettin
     dailyVerseCountGoal: settings.dailyVerseCountGoal,
     lookBackDate: settings.lookBackDate,
     preferredBibleVersion: settings.preferredBibleVersion,
+    preferredBibleApp: settings.preferredBibleApp ?? null,
     startPage: settings.startPage,
     passageNoteTagSortOrder: settings.passageNoteTagSortOrder,
     locale: settings.locale,
@@ -463,10 +465,10 @@ export const createUserRepository = ({ users }: Collections) => {
     },
 
     async updateSettings(userId: string, patch: Partial<UserSettingsRecord>): Promise<UserSettingsRecord> {
-      const set: Record<string, string | number | boolean> = {};
+      const set: Record<string, string | number | boolean | null> = {};
       for (const key of USER_SETTINGS_KEYS) {
         if (typeof patch[key] !== 'undefined') {
-          set[`settings.${key}`] = patch[key] as string | number | boolean;
+          set[`settings.${key}`] = patch[key] as string | number | boolean | null;
         }
       }
 

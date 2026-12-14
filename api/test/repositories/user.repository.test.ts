@@ -352,6 +352,18 @@ describe('user.repository', () => {
       const settings = await users.updateSettings(created.id, {});
       expect(settings.dailyVerseCountGoal).toBe(created.settings.dailyVerseCountGoal);
     });
+
+    it('stores the reading app, and can clear it back to null', async () => {
+      const { users } = await getRepos();
+      const created = await createUser();
+      expect(created.settings.preferredBibleApp).toBeNull();
+
+      const set = await users.updateSettings(created.id, { preferredBibleApp: 'LOGOS' });
+      expect(set.preferredBibleApp).toBe('LOGOS');
+
+      const cleared = await users.updateSettings(created.id, { preferredBibleApp: null });
+      expect(cleared.preferredBibleApp).toBeNull();
+    });
   });
 
   describe('deletion and counting', () => {
