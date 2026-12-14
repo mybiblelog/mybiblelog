@@ -1,0 +1,59 @@
+{
+  "insightsLayoutPage": {
+    "insights": "Insights"
+  },
+  "insightsPage": {
+    "description": "Each square is a day over the past year. Greener squares mean more verses read."
+  },
+  "insightsBooksPage": {
+    "description": "How recently you last read from each book of the Bible."
+  },
+  "insightsFrequencyPage": {
+    "description": "How much you've read from each book within a timeframe."
+  },
+  "insightsTrendPage": {
+    "description": "Verses read each day over your chosen time window."
+  },
+  "bookFrequencyChart": {
+    "metric": "Metric",
+    "raw_counts": "Verse counts",
+    "proportional": "Proportional",
+    "most_read": "Most read",
+    "least_read": "Least read"
+  },
+  "bookRecencyList": {
+    "whole_bible": "Whole Bible",
+    "most_recent": "Most recent",
+    "least_recent": "Least recent",
+    "less_recent": "Less recent",
+    "more_recent": "More recent",
+    "not_read": "Not read",
+    "not_read_in_timeframe": "Not read in timeframe"
+  },
+  "contributionHeatmap": {
+    "less": "Less",
+    "more": "More"
+  },
+  "dailyVersesChart": {
+    "window": "Time window",
+    "metric": "Show",
+    "metric_daily": "Daily reading",
+    "metric_avg3": "3-day average",
+    "metric_avg7": "7-day average",
+    "chart_label_avg": "Average verses read per day",
+    "avg_verses_per_day": "{count} verses/day (average)",
+    "chart_label": "Verses read per day"
+  },
+  "sections": {
+    "activity": "Activity",
+    "frequency": "Frequency",
+    "trend": "Trend"
+  },
+  "verses_read": "{count, plural, one {{count} verse read} other {{count} verses read}}",
+  "book_controls": {
+    "all_time": "All time",
+    "bible_order": "Bible order",
+    "sort_by": "Sort by",
+    "timeframe": "Timeframe"
+  }
+}

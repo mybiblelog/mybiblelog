@@ -1,0 +1,276 @@
+{
+  "settingsLayoutPage": {
+    "settings": "Settings"
+  },
+  "settingsPage": {
+    "you_can_change_your_password_below": "You can change your password below.",
+    "you_are_in_control": "You are in control of your data. You can delete your account and all data associated with it.",
+    "learn_more": "Learn More",
+    "sessions": "Sessions",
+    "log_out_all_description": "Sign out of My Bible Log on every other device. Your current device stays signed in. Do this if you've used a shared computer or think someone else may have access to your account.",
+    "log_out_all": "Log Out All Sessions",
+    "log_out_all_confirm": "This will sign you out of My Bible Log on all other devices. You will stay signed in here.",
+    "log_out_all_confirm_button": "Log Out All Sessions",
+    "log_out_all_success": "All other sessions have been logged out.",
+    "log_out_all_error": "Unable to log out other sessions. Please try again later."
+  },
+  "settingsDeleteAccountPage": {
+    "description": "You are in control of your data. You can delete your account and all data associated with it:",
+    "list": {
+      "account": "This will permanently delete your account and personal settings.",
+      "log_entries": "This will permanently delete your log entries.",
+      "notes": "This will permanently delete your notes and custom tags.",
+      "export": "You must export your log entries before you delete your account if you wish to keep them.",
+      "permanent": "This action cannot be reversed."
+    },
+    "understand": {
+      "log_entries": "I understand that this will delete all of my log entry data.",
+      "export": "I understand that I can currently export my log entry data for my own use, which I cannot do after deleting my account.",
+      "notes": "I understand that this will delete all of my notes and tags.",
+      "permanent": "I understand that this action is permanent and cannot be reversed."
+    },
+    "delete_my_account": "Delete My Account",
+    "unable_to_delete": "Unable to delete account. Please try again later."
+  },
+  "settingsEmailPage": {
+    "checking_current_email_settings": "Checking current email settings...",
+    "your_current_email_is": "Your current email address is:",
+    "your_requested_email_is": "You requested to change your email address to:",
+    "check_your_new_email": "Please check your new email address to confirm the change. You may need to refresh this page afterward.",
+    "you_can_cancel": "You can also cancel your email change request to keep your current email.",
+    "cancel_request": "Cancel Request",
+    "enter_new_email": "Enter your new email along with your current password.",
+    "you_will_receive_an_email": "You will receive an email at the new address to confirm the change.",
+    "no_password_message": "Your account was created with Google and does not have a password.",
+    "must_set_password": "To change your email address, you first need to create a password.",
+    "confirm_new_password": "Confirm Password",
+    "set_password": "Set Password",
+    "please_enter_a_password": "Please enter a password.",
+    "new_email": "New Email",
+    "enter_your_current_password": "Enter your current password.",
+    "your_request_was_cancelled": "Your email change request was cancelled.",
+    "unable_to_cancel_request": "Unable to cancel request. It may already be fulfilled.",
+    "something_went_wrong": "Something went wrong. Please try again."
+  },
+  "settingsExportPage": {
+    "you_can_download": "You can download your data in different formats.",
+    "reading_log_title": "Reading Log",
+    "reading_log_info_1": "You can export your log entries as a spreadsheet (CSV file).",
+    "reading_log_info_2": "This file can be imported into My Bible Log or opened in a spreadsheet program.",
+    "reading_log_cta": "Export Reading Log CSV",
+    "reading_log_filename": "My_Bible_Log_Reading_Log_Export_{today}.csv",
+    "notes_title": "Notes",
+    "notes_info": "While exported notes cannot be automatically imported into My Bible Log, you can always re-create notes and tags manually.",
+    "notes_text_title": "Notes Text File",
+    "notes_text_info": "You can export your notes in a text file.",
+    "notes_text_cta": "Export Notes Text",
+    "notes_text_filename": "My_Bible_Log_Notes_Export_{today}.txt",
+    "notes_json_title": "Notes JSON File",
+    "notes_json_info": "You also have the option of exporting your notes as a JSON file.",
+    "notes_json_cta": "Export Notes JSON",
+    "notes_json_filename": "My_Bible_Log_Notes_Export_{today}.json",
+    "notes_export_title": "My Bible Log Notes Export",
+    "notes_export_heading_notes": "NOTES",
+    "notes_export_heading_tags": "TAGS",
+    "notes_export_heading_passages": "PASSAGES"
+  },
+  "settingsImportPage": {
+    "you_can_import": "You can import a reading log CSV file to My Bible Log.",
+    "choose_a_file": "Choose a file...",
+    "import_progress": "Log Import Progress",
+    "passage": "Passage",
+    "status": "Status",
+    "no_entries": "No log entries to show.",
+    "status_invalid": "Invalid",
+    "status_todo": "To Do",
+    "status_checking": "Checking",
+    "status_already_exists": "Already Exists",
+    "status_importing": "Importing Now",
+    "status_imported": "Imported",
+    "unable_to_parse": "Unable to parse file {filename}. Make sure the format is correct.",
+    "unable_to_parse_any": "Unable to parse any log entries from uploaded files.",
+    "too_many_rows": "Your file has {count} rows, which is more than the maximum of {max}. Please split it into smaller files and try again.",
+    "success": "Successfully processed {count} log entries.",
+    "error_creating": "There was a problem creating the log entries.",
+    "tracker_start_message_1": "Your imported file includes log entries before your Tracker Start Date. Most pages will ignore these entries when showing your progress.",
+    "tracker_start_message_2": "Would you like to update your Tracker Start Date to {startDate} to include these entries?",
+    "update_tracker_start_date": "Update Tracker Start Date",
+    "keep_tracker_start_date": "Keep Current Tracker Start Date",
+    "tracker_start_updated": "Tracker start date updated successfully."
+  },
+  "settingsPasswordPage": {
+    "password_changed_successfully": "Password changed successfully."
+  },
+  "settingsReadingPage": {
+    "canon": {
+      "title": "Canon",
+      "info": {
+        "1": "Choose which books to track. Deuterocanonical books are added among the Old Testament books, following the Catholic canonical order, and are counted in your reading progress."
+      }
+    },
+    "daily_verse_count_goal": {
+      "title": "Daily Verse Count Goal",
+      "info": {
+        "1": "This is the number of verses you want to read each day.",
+        "2": "If you read {dailyVerseCountGoal} verses a day, you will read the whole Bible in {bibleReadingDays} days."
+      }
+    },
+    "look_back_date": {
+      "title": "Tracker Start Date",
+      "early_entries_alert": "Your earliest log entry is on {date}. Log entries before your Tracker Start Date are not counted in your progress.",
+      "info": {
+        "1": "My Bible Log will ignore your log entries before this date when counting your progress.",
+        "2": "Log entries before this date still exist, and can be viewed and updated at any time.",
+        "3": "This allows you to restart your Bible reading progress at any time.",
+        "4": "For example, if you just read the entire Bible once, you can set your Tracker Start Date to today to start reading it again."
+      }
+    },
+    "preferred_bible_version": {
+      "title": "Preferred Bible Version",
+      "info": {
+        "1": "External reading links will open this Bible translation in your preferred reading app."
+      }
+    },
+    "preferred_bible_app": {
+      "title": "Preferred Bible App",
+      "info": {
+        "1": "External reading links will open this website or app."
+      },
+      "callout": {
+        "1": "This setting is saved on this device rather than on your account.",
+        "2": "This means you can use different apps or websites for different devices."
+      }
+    },
+    "messaging": {
+      "look_back_date_saved_successfully": "Tracker start date saved successfully.",
+      "unable_to_save_look_back_date": "Unable to save. Please enter a date no later than tomorrow.",
+      "preferred_bible_version_saved_successfully": "Preferred Bible version saved successfully.",
+      "preferred_bible_app_saved_successfully": "Preferred Bible app saved successfully for this device."
+    }
+  },
+  "settingsReminderPage": {
+    "info": {
+      "p1a": "You can set a time to receive a daily reminder email.",
+      "p1b": "You must check the checkbox below and save your preferences to begin receiving emails.",
+      "p2a": "If you no longer wish to receive these emails, simply uncheck the box below and save your preferences.",
+      "p2b": "You can also click the \"unsubscribe\" link in an email to opt out.",
+      "p3": "If you don't click a link in these emails for 3 days in a row, your daily reminder will be automatically disabled to make sure we're not sending you unwanted emails."
+    },
+    "form": {
+      "i_want_to_receive_a_daily_reminder_email": "I want to receive a daily reminder email.",
+      "reminder_time": "Reminder Time",
+      "save_preferences": "Save Preferences"
+    },
+    "messaging": {
+      "please_choose_a_time": "Please choose a time to receive a reminder",
+      "reminder_settings_updated_successfully": "Reminder settings updated successfully.",
+      "an_unknown_error_occurred": "An unknown error occurred."
+    }
+  },
+  "settingsStartPage": {
+    "start_page_saved": "Preferred start page saved successfully.",
+    "start_page_info": "This page will be displayed when you first log in to My Bible Log."
+  },
+  "startPage": {
+    "start_page": {
+      "save_and_continue": "Save and Continue",
+      "save_and_finish": "Save and Finish",
+      "welcome": {
+        "button": "Personalize My Settings"
+      }
+    }
+  },
+  "dailyReminderUnsubscribePage": {
+    "unsubscribe": "Unsubscribe",
+    "success": "Success! The email address {email} has been unsubscribed from daily reminder emails.",
+    "update_preferences": "Update Preferences",
+    "client_error": {
+      "title": "Error encountered while trying to unsubscribe.",
+      "p1": "The unsubscribe link that was used to reach this page is probably expired.",
+      "p2": "This happens when someone has unsubscribed then subscribed again, creating a new subscription.",
+      "p3": "Please follow the unsubscribe link in the most recent email or update your preferences."
+    },
+    "server_error": {
+      "p1": "The unsubscribe link that was used to reach this page is expired.",
+      "p2": "This happens when someone has unsubscribed then subscribed again, creating a new subscription.",
+      "p3": "Please follow the unsubscribe link in the most recent email or sign in to update your preferences."
+    },
+    "unsubscribing_you": "Unsubscribing you from daily reminder emails...",
+    "there_was_an_error": "There was an error during the unsubscribe process."
+  },
+  "canonSelectionForm": {
+    "start_page": {
+      "canon": {
+        "title": "Choose Your Canon",
+        "description": "Which books of the Bible would you like to track? This determines the books shown and the total amount of Scripture your progress is measured against.",
+        "total_verses": "Total verses",
+        "common": {
+          "description": "The 66 books shared by all Christian Bibles, from Genesis to Revelation."
+        },
+        "deuterocanonical": {
+          "description": "Adds the deuterocanonical books among the Old Testament books, following the Catholic canonical order."
+        }
+      }
+    }
+  },
+  "dailyVerseCountGoalForm": {
+    "start_page": {
+      "daily_verse_count_goal": {
+        "title": "Daily Reading Goal",
+        "description": "How many verses do you want to read each day? My Bible Log will show your progress toward this goal.",
+        "i_want_to": "I want to...",
+        "read_in_year": "Read the Bible in a year",
+        "read_by_specific_date": "Read the Bible by a specific date",
+        "read_at_own_pace": "Read at my own pace",
+        "goal_finish_date": "Goal Finish Date",
+        "finish_on": "Finish on",
+        "daily_verse_count": "Verses to read each day"
+      }
+    }
+  },
+  "getStartedStep": {
+    "start_page": {
+      "get_started": {
+        "title": "Get Started",
+        "description": "You're all set up! It's time to start reading.",
+        "button": "Let's Go"
+      }
+    }
+  },
+  "preferredBibleVersionForm": {
+    "start_page": {
+      "preferred_bible_version": {
+        "title": "Bible Settings",
+        "translation_label": "When I open the Bible from My Bible Log, I want to read this translation:",
+        "app_label": "When I open a passage from My Bible Log, I want it to open in this app or website:",
+        "change_hint": "You can change these settings at any time."
+      }
+    },
+    "messaging": {
+      "preferred_bible_settings_saved_successfully": "Bible settings saved successfully."
+    }
+  },
+  "welcomeStep": {
+    "start_page": {
+      "welcome": {
+        "description": "Let's personalize your settings so you can get the most out of the app.",
+        "skip_personalization": "Skip Personalization"
+      }
+    }
+  },
+  "sections": {
+    "start_page": "Start Page",
+    "reading": "Reading",
+    "reminder": "Reminder",
+    "export": "Export",
+    "import": "Import",
+    "delete_account": "Delete Account"
+  },
+  "messages": {
+    "canon_saved": "Canon saved successfully.",
+    "goal_saved": "Daily verse count goal saved successfully.",
+    "invalid_goal": "Unable to save. Please enter a number between 1 and 1111."
+  },
+  "change_hint": "You can change this setting at any time.",
+  "welcome_title": "Welcome to your new My Bible Log account!"
+}

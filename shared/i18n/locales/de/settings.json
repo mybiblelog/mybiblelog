@@ -1,0 +1,276 @@
+{
+  "settingsLayoutPage": {
+    "settings": "Einstellungen"
+  },
+  "settingsPage": {
+    "you_can_change_your_password_below": "Sie können Ihr Passwort unten ändern.",
+    "you_are_in_control": "Sie haben die Kontrolle über Ihre Daten. Sie können Ihr Konto und alle mit ihm verbundenen Daten löschen.",
+    "learn_more": "Mehr erfahren",
+    "sessions": "Sitzungen",
+    "log_out_all_description": "Melden Sie sich auf allen anderen Geräten von My Bible Log ab. Ihr aktuelles Gerät bleibt angemeldet. Tun Sie dies, wenn Sie einen gemeinsam genutzten Computer verwendet haben oder vermuten, dass jemand anderes Zugriff auf Ihr Konto hat.",
+    "log_out_all": "Von allen Sitzungen abmelden",
+    "log_out_all_confirm": "Dadurch werden Sie auf allen anderen Geräten von My Bible Log abgemeldet. Auf diesem Gerät bleiben Sie angemeldet.",
+    "log_out_all_confirm_button": "Von allen Sitzungen abmelden",
+    "log_out_all_success": "Alle anderen Sitzungen wurden abgemeldet.",
+    "log_out_all_error": "Andere Sitzungen konnten nicht abgemeldet werden. Bitte versuchen Sie es später erneut."
+  },
+  "settingsDeleteAccountPage": {
+    "description": "Sie haben die Kontrolle über Ihre Daten. Sie können Ihr Konto und alle mit ihm verbundenen Daten löschen:",
+    "list": {
+      "account": "Dies wird Ihr Konto und Ihre persönlichen Einstellungen dauerhaft löschen.",
+      "log_entries": "Dies wird Ihre Einträge im Journal dauerhaft löschen.",
+      "notes": "Dies wird Ihre Notizen und benutzerdefinierten Tags dauerhaft löschen.",
+      "export": "Sie müssen Ihre Einträge im Journal exportieren, bevor Sie Ihr Konto löschen, wenn Sie sie beibehalten möchten.",
+      "permanent": "Diese Aktion kann nicht rückgängig gemacht werden."
+    },
+    "understand": {
+      "log_entries": "Ich verstehe, dass dies alle Daten meiner Einträge im Journal löscht.",
+      "export": "Ich verstehe, dass ich derzeit meine Einträge im Journal für meine eigene Verwendung exportieren kann, was ich nicht nach dem Löschen meines Kontos tun kann.",
+      "notes": "Ich verstehe, dass dies alle meine Notizen und Tags dauerhaft löscht.",
+      "permanent": "Ich verstehe, dass diese Aktion dauerhaft ist und nicht rückgängig gemacht werden kann."
+    },
+    "delete_my_account": "Mein Konto löschen",
+    "unable_to_delete": "Das Konto kann nicht gelöscht werden. Bitte versuchen Sie es später erneut."
+  },
+  "settingsEmailPage": {
+    "checking_current_email_settings": "Aktuelle E-Mail-Einstellungen werden überprüft...",
+    "your_current_email_is": "Ihre aktuelle E-Mail-Adresse ist:",
+    "your_requested_email_is": "Sie haben angefragt, Ihre E-Mail-Adresse zu ändern zu:",
+    "check_your_new_email": "Bitte überprüfen Sie Ihre neue E-Mail-Adresse, um den Wechsel zu bestätigen. Möglicherweise müssen Sie diese Seite später aktualisieren.",
+    "you_can_cancel": "Sie können auch Ihre E-Mail-Änderungsanfrage stornieren, um Ihre aktuelle E-Mail-Adresse beizubehalten.",
+    "cancel_request": "Anfrage stornieren",
+    "enter_new_email": "Geben Sie Ihre neue E-Mail-Adresse sowie Ihr aktuelles Passwort ein.",
+    "you_will_receive_an_email": "Sie erhalten eine E-Mail an der neuen Adresse, um den Wechsel zu bestätigen.",
+    "no_password_message": "Ihr Konto wurde mit Google erstellt und hat kein Passwort.",
+    "must_set_password": "Um Ihre E-Mail-Adresse zu ändern, müssen Sie zunächst ein Passwort erstellen.",
+    "confirm_new_password": "Passwort bestätigen",
+    "set_password": "Passwort festlegen",
+    "please_enter_a_password": "Bitte geben Sie ein Passwort ein.",
+    "new_email": "Neue E-Mail-Adresse",
+    "enter_your_current_password": "Geben Sie Ihr aktuelles Passwort ein.",
+    "your_request_was_cancelled": "Ihre E-Mail-Änderungsanfrage wurde storniert.",
+    "unable_to_cancel_request": "Die Anfrage konnte nicht storniert werden. Möglicherweise wurde sie bereits ausgeführt.",
+    "something_went_wrong": "Etwas ist schiefgegangen. Bitte versuchen Sie es erneut."
+  },
+  "settingsExportPage": {
+    "you_can_download": "Sie können Ihre Daten in verschiedenen Formaten herunterladen.",
+    "reading_log_title": "Journal",
+    "reading_log_info_1": "Sie können Ihre Journal-Einträge als Tabelle (CSV-Datei) exportieren.",
+    "reading_log_info_2": "Diese Datei kann in My Bible Log importiert oder in einem Tabellenkalkulationsprogramm geöffnet werden.",
+    "reading_log_cta": "Journal als CSV exportieren",
+    "reading_log_filename": "My_Bible_Log_Journal_Export_{today}.csv",
+    "notes_title": "Notizen",
+    "notes_info": "Obwohl exportierte Notizen nicht automatisch in My Bible Log importiert werden können, können Sie Notizen und Tags immer manuell neu erstellen.",
+    "notes_text_title": "Notizen Textdatei",
+    "notes_text_info": "Sie können Ihre Notizen in einer Textdatei exportieren.",
+    "notes_text_cta": "Notizen Text exportieren",
+    "notes_text_filename": "My_Bible_Log_Notizen_Export_{today}.txt",
+    "notes_json_title": "Notizen JSON Datei",
+    "notes_json_info": "Sie können Ihre Notizen auch als JSON-Datei exportieren.",
+    "notes_json_cta": "Notizen JSON exportieren",
+    "notes_json_filename": "My_Bible_Log_Notizen_Export_{today}.json",
+    "notes_export_title": "My Bible Log Notizen Export",
+    "notes_export_heading_notes": "NOTIZEN",
+    "notes_export_heading_tags": "TAGS",
+    "notes_export_heading_passages": "PASSAGES"
+  },
+  "settingsImportPage": {
+    "you_can_import": "Sie können ein CSV-Datei mit Journal-Einträgen importieren.",
+    "choose_a_file": "Datei auswählen...",
+    "import_progress": "Import-Fortschritt",
+    "passage": "Passage",
+    "status": "Status",
+    "no_entries": "Keine Einträge.",
+    "status_invalid": "Ungültig",
+    "status_todo": "Zu tun",
+    "status_checking": "Überprüfen",
+    "status_already_exists": "Bereits vorhanden",
+    "status_importing": "Wird importiert",
+    "status_imported": "Importiert",
+    "unable_to_parse": "Datei {filename} kann nicht analysiert werden.",
+    "unable_to_parse_any": "Keine Einträge gefunden.",
+    "too_many_rows": "Ihre Datei enthält {count} Zeilen, mehr als das Maximum von {max}. Bitte teilen Sie sie in kleinere Dateien auf und versuchen Sie es erneut.",
+    "success": "{count} Einträge verarbeitet.",
+    "error_creating": "Fehler beim Erstellen der Einträge.",
+    "tracker_start_message_1": "Datei enthält Einträge vor dem Tracker-Startdatum.",
+    "tracker_start_message_2": "Tracker-Startdatum auf {startDate} aktualisieren?",
+    "update_tracker_start_date": "Tracker-Startdatum aktualisieren",
+    "keep_tracker_start_date": "Beibehalten",
+    "tracker_start_updated": "Tracker-Startdatum aktualisiert."
+  },
+  "settingsPasswordPage": {
+    "password_changed_successfully": "Passwort erfolgreich geändert."
+  },
+  "settingsReadingPage": {
+    "canon": {
+      "title": "Kanon",
+      "info": {
+        "1": "Wählen Sie, welche Bücher verfolgt werden. Deuterokanonische Bücher werden gemäß der katholischen kanonischen Reihenfolge zwischen die Bücher des Alten Testaments eingefügt und in Ihrem Lesefortschritt gezählt."
+      }
+    },
+    "daily_verse_count_goal": {
+      "title": "Tägliche Verszahl Ziel",
+      "info": {
+        "1": "Dies ist die Anzahl der Versetze, die Sie jeden Tag lesen möchten.",
+        "2": "Wenn Sie {dailyVerseCountGoal} Versetze jeden Tag lesen, lesen Sie die ganze Bibel in {bibleReadingDays} Tagen."
+      }
+    },
+    "look_back_date": {
+      "title": "Tracker-Startdatum",
+      "early_entries_alert": "Ihr frühester Journaleintrag ist vom {date}. Einträge vor Ihrem Tracker-Startdatum werden nicht in Ihrem Fortschritt gezählt.",
+      "info": {
+        "1": "My Bible Log wird Ihre Einträge im Journal vor diesem Datum nicht beim Berechnen Ihres Fortschritts berücksichtigen.",
+        "2": "Einträge im Journal vor diesem Datum existieren weiterhin und können jederzeit angesehen und aktualisiert werden.",
+        "3": "Dies ermöglicht es Ihnen, Ihren Bibel-Lesefortschritt jederzeit neu zu starten.",
+        "4": "Wenn Sie beispielsweise gerade die ganze Bibel einmal gelesen haben, können Sie Ihr Tracker-Startdatum auf heute setzen, um sie erneut zu lesen."
+      }
+    },
+    "preferred_bible_version": {
+      "title": "Bibelversion bevorzugt",
+      "info": {
+        "1": "Externe Leselinks öffnen diese Bibelübersetzung in Ihrer bevorzugten Lese-App."
+      }
+    },
+    "preferred_bible_app": {
+      "title": "Bibel-App bevorzugt",
+      "info": {
+        "1": "Externe Leselinks öffnen diese Website oder App."
+      },
+      "callout": {
+        "1": "Diese Einstellung wird auf diesem Gerät gespeichert, anstatt auf Ihrem Konto.",
+        "2": "Dies bedeutet, dass Sie für verschiedene Geräte verschiedene Apps oder Websites verwenden können."
+      }
+    },
+    "messaging": {
+      "look_back_date_saved_successfully": "Tracker-Startdatum erfolgreich gespeichert.",
+      "unable_to_save_look_back_date": "Nicht gespeichert. Bitte geben Sie ein Datum nicht später als morgen ein.",
+      "preferred_bible_version_saved_successfully": "Bibelversion bevorzugt erfolgreich gespeichert.",
+      "preferred_bible_app_saved_successfully": "Bibel-App bevorzugt erfolgreich für dieses Gerät gespeichert."
+    }
+  },
+  "settingsReminderPage": {
+    "info": {
+      "p1a": "Sie können eine Uhrzeit für die tägliche Erinnerungs-E-Mail festlegen.",
+      "p1b": "Sie müssen das Kästchen unten ankreuzen und Ihre Einstellungen speichern, um E-Mails zu erhalten.",
+      "p2a": "Wenn Sie diese E-Mails nicht mehr erhalten möchten, entfernen Sie einfach das Kästchen unten und speichern Sie Ihre Einstellungen.",
+      "p2b": "Sie können auch den Link \"abbestellen\" in einer E-Mail klicken, um sich abzumelden.",
+      "p3": "Wenn Sie 3 Tage in Folge keinen Link in diesen E-Mails anklicken, wird Ihre tägliche Erinnerung automatisch deaktiviert, damit wir Ihnen keine unerwünschten E-Mails senden."
+    },
+    "form": {
+      "i_want_to_receive_a_daily_reminder_email": "Ich möchte eine tägliche Erinnerungs-E-Mail erhalten.",
+      "reminder_time": "Erinnerungszeit",
+      "save_preferences": "Einstellungen speichern"
+    },
+    "messaging": {
+      "please_choose_a_time": "Bitte wählen Sie eine Uhrzeit für die Erinnerung.",
+      "reminder_settings_updated_successfully": "Erinnerungseinstellungen erfolgreich aktualisiert.",
+      "an_unknown_error_occurred": "Ein unbekannter Fehler ist aufgetreten."
+    }
+  },
+  "settingsStartPage": {
+    "start_page_saved": "Bevorzugte Startseite erfolgreich gespeichert.",
+    "start_page_info": "Diese Seite wird angezeigt, wenn Sie sich zum ersten Mal bei My Bible Log anmelden."
+  },
+  "startPage": {
+    "start_page": {
+      "save_and_continue": "Speichern und Fortfahren",
+      "save_and_finish": "Speichern und Fertigstellen",
+      "welcome": {
+        "button": "Meine Einstellungen personalisieren"
+      }
+    }
+  },
+  "dailyReminderUnsubscribePage": {
+    "unsubscribe": "Abmelden",
+    "success": "Erfolg! Die E-Mail-Adresse {email} wurde von den täglichen Erinnerungs-E-Mails abgemeldet.",
+    "update_preferences": "Einstellungen aktualisieren",
+    "client_error": {
+      "title": "Fehler beim Versuch der Abmeldung aufgetreten.",
+      "p1": "Der Abmeldelink, der verwendet wurde, um diese Seite zu erreichen, ist wahrscheinlich abgelaufen.",
+      "p2": "Dies geschieht, wenn jemand sich abgemeldet hat und dann erneut angemeldet hat und so ein neues Abonnement erstellt hat.",
+      "p3": "Bitte folgen Sie dem Abmeldelink in der neuesten E-Mail oder aktualisieren Sie Ihre Einstellungen."
+    },
+    "server_error": {
+      "p1": "Der Abmeldelink, der verwendet wurde, um diese Seite zu erreichen, ist abgelaufen.",
+      "p2": "Dies geschieht, wenn jemand sich abgemeldet hat und dann erneut angemeldet hat und so ein neues Abonnement erstellt hat.",
+      "p3": "Bitte folgen Sie dem Abmeldelink in der neuesten E-Mail oder melden Sie sich an, um Ihre Einstellungen zu aktualisieren."
+    },
+    "unsubscribing_you": "Abmeldung von täglichen Erinnerungsmails...",
+    "there_was_an_error": "Es ist ein Fehler während des Abmeldeprozesses aufgetreten."
+  },
+  "canonSelectionForm": {
+    "start_page": {
+      "canon": {
+        "title": "Wählen Sie Ihren Kanon",
+        "description": "Welche Bücher der Bibel möchten Sie verfolgen? Dies bestimmt die angezeigten Bücher und die Gesamtmenge der Schrift, an der Ihr Fortschritt gemessen wird.",
+        "total_verses": "Verse insgesamt",
+        "common": {
+          "description": "Die 66 Bücher, die alle christlichen Bibeln gemeinsam haben, von Genesis bis Offenbarung."
+        },
+        "deuterocanonical": {
+          "description": "Fügt die deuterokanonischen Bücher gemäß der katholischen kanonischen Reihenfolge zwischen die Bücher des Alten Testaments ein."
+        }
+      }
+    }
+  },
+  "dailyVerseCountGoalForm": {
+    "start_page": {
+      "daily_verse_count_goal": {
+        "title": "Tägliches Leseziel",
+        "description": "Wie viele Verse möchten Sie jeden Tag lesen? My Bible Log zeigt Ihnen Ihren Fortschritt zu diesem Ziel.",
+        "i_want_to": "Ich möchte...",
+        "read_in_year": "Die Bibel in einem Jahr lesen",
+        "read_by_specific_date": "Die Bibel bis zu einem bestimmten Datum lesen",
+        "read_at_own_pace": "In meinem eigenen Tempo lesen",
+        "goal_finish_date": "Ziel-Fertigstellungsdatum",
+        "finish_on": "Fertig am",
+        "daily_verse_count": "Verse pro Tag zu lesen"
+      }
+    }
+  },
+  "getStartedStep": {
+    "start_page": {
+      "get_started": {
+        "title": "Loslegen",
+        "description": "Sie sind fertig eingerichtet! Es ist Zeit, mit dem Lesen zu beginnen.",
+        "button": "Los geht's"
+      }
+    }
+  },
+  "preferredBibleVersionForm": {
+    "start_page": {
+      "preferred_bible_version": {
+        "title": "Bibel-Einstellungen",
+        "translation_label": "Wenn ich die Bibel von My Bible Log öffne, möchte ich diese Übersetzung lesen:",
+        "app_label": "Wenn ich eine Passage von My Bible Log öffne, möchte ich, dass sie in dieser App oder Website geöffnet wird:",
+        "change_hint": "Sie können diese Einstellungen jederzeit ändern."
+      }
+    },
+    "messaging": {
+      "preferred_bible_settings_saved_successfully": "Bibel-Einstellungen erfolgreich gespeichert."
+    }
+  },
+  "welcomeStep": {
+    "start_page": {
+      "welcome": {
+        "description": "Lassen Sie uns Ihre Einstellungen personalisieren, damit Sie das Beste aus der App herausholen können.",
+        "skip_personalization": "Personalisierung überspringen"
+      }
+    }
+  },
+  "sections": {
+    "start_page": "Startseite",
+    "reading": "Lesen",
+    "reminder": "Erinnerung",
+    "export": "Exportieren",
+    "import": "Importieren",
+    "delete_account": "Konto löschen"
+  },
+  "messages": {
+    "canon_saved": "Kanon erfolgreich gespeichert.",
+    "goal_saved": "Tägliche Verszahl Ziel erfolgreich gespeichert.",
+    "invalid_goal": "Nicht gespeichert. Bitte geben Sie eine Zahl zwischen 1 und 1111 ein."
+  },
+  "change_hint": "Sie können diese Einstellung jederzeit ändern.",
+  "welcome_title": "Willkommen in Ihrem neuen My Bible Log-Konto!"
+}

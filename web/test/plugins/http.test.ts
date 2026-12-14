@@ -7,7 +7,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { FetchError } from 'ofetch';
 import type { HttpClient } from '@mybiblelog/shared';
-import { ApiError } from '~/helpers/api-error';
+import { ApiError } from '@mybiblelog/shared';
 
 // `defineNuxtPlugin`/`useRequestHeaders`/`$fetch` are Nuxt auto-imports that
 // http.ts references as bare globals; stub them the same way test/setup.ts

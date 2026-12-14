@@ -6,7 +6,7 @@
       </h2>
       <div class="mbl-button-group mbl-button-group--start">
         <NuxtLink class="mbl-button" :to="localePath('notes')">
-          {{ t('notes') }}
+          {{ tc('nav.notes') }}
           <caret-right-icon style="margin-left: 0.2rem;" />
         </NuxtLink>
         <button class="mbl-button mbl-button--primary" :disabled="!hydrated" data-testid="tag-new" @click="openNewTagEditor">
@@ -18,7 +18,7 @@
     <div class="tag-sort-row">
       <div class="mbl-field mbl-field--addons mbl-field--flush">
         <div class="mbl-control">
-          <span class="mbl-button mbl-button--static">{{ t('sort_by') }}</span>
+          <span class="mbl-button mbl-button--static">{{ tc('sort.label') }}</span>
         </div>
         <div class="mbl-control mbl-control--expanded">
           <div class="mbl-select">
@@ -27,10 +27,10 @@
                 {{ t('sort_az') }}
               </option>
               <option value="createdAt:descending">
-                {{ t('sort_newest_first') }}
+                {{ tc('sort.newest_first') }}
               </option>
               <option value="createdAt:ascending">
-                {{ t('sort_oldest_first') }}
+                {{ tc('sort.oldest_first') }}
               </option>
               <option value="noteCount:descending">
                 {{ t('sort_most_notes') }}
@@ -85,10 +85,10 @@
               {{ t('notes_count', { count: tag.noteCount ?? 0 }) }}
             </button>
             <button class="mbl-button mbl-button--sm" :disabled="!hydrated" data-testid="tag-edit" @click="openEditTagEditor(tag)">
-              {{ t('edit') }}
+              {{ tc('actions.edit') }}
             </button>
             <button class="mbl-button mbl-button--sm" :disabled="!hydrated" data-testid="tag-delete" @click="deleteTag(tag.id)">
-              {{ t('delete') }}
+              {{ tc('actions.delete') }}
             </button>
           </div>
         </div>
@@ -115,11 +115,12 @@ import { usePassageNoteTagsStore } from '~/stores/passage-note-tags';
 import { usePassageNoteTagEditorStore } from '~/stores/passage-note-tag-editor';
 import { useDialogStore } from '~/stores/dialog';
 import { useToastStore } from '~/stores/toast';
-import { encodePassageNotesQueryToRoute } from '~/helpers/passage-notes-route-query';
-import { ApiError } from '~/helpers/api-error';
+import { encodePassageNotesQueryToRoute, ApiError } from '@mybiblelog/shared';
 
 definePageMeta({ middleware: ['auth'] });
-const { t, te } = useI18n();
+const { t } = useTranslation('notes', { keyPrefix: 'tagsPage' });
+const { te: hasApiError } = useTranslation('errors', { keyPrefix: 'api_error' });
+const { t: tc } = useTranslation('common');
 const { $terr } = useNuxtApp();
 useHead({ title: () => t('note_tags') });
 
@@ -204,8 +205,7 @@ async function deleteTag(id: string) {
 function deleteErrorMessage(error: unknown): string {
   const detail = error instanceof ApiError ? error.errors[0] : null;
   if (!detail) { return t('tag_not_deleted'); }
-  const key = `api_error.${detail.code}`;
-  return te(key) ? $terr(detail) : t('tag_not_deleted');
+  return hasApiError(detail.code) ? $terr(detail) : t('tag_not_deleted');
 }
 </script>
 
@@ -292,155 +292,3 @@ function deleteErrorMessage(error: unknown): string {
   padding: 0 var(--mbl-space-xs);
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "note_tags": "Note Tags",
-    "notes": "Notes",
-    "new": "New",
-    "edit": "Edit",
-    "delete": "Delete",
-    "no_tags": "No Tags",
-    "search_placeholder": "Search tags",
-    "no_matching_tags": "No matching tags",
-    "sort_by": "Sort",
-    "sort_az": "A-Z",
-    "sort_newest_first": "Newest First",
-    "sort_oldest_first": "Oldest First",
-    "sort_most_notes": "Most Notes",
-    "sort_fewest_notes": "Fewest Notes",
-    "sort_color": "Color",
-    "notes_count": "Notes: {count}",
-    "confirm_delete_tag": "Are you sure you want to delete this tag?",
-    "cannot_delete_tag_in_use": "Cannot delete a tag that is still being used by notes.",
-    "tag_not_deleted": "The tag could not be deleted."
-  },
-  "de": {
-    "note_tags": "Notiz-Tags",
-    "notes": "Notizen",
-    "new": "Neu",
-    "edit": "Bearbeiten",
-    "delete": "Löschen",
-    "no_tags": "Keine Tags",
-    "search_placeholder": "Tags suchen",
-    "no_matching_tags": "Keine passenden Tags",
-    "sort_by": "Sortieren",
-    "sort_az": "A-Z",
-    "sort_newest_first": "Neueste zuerst",
-    "sort_oldest_first": "Älteste zuerst",
-    "sort_most_notes": "Meiste Notizen",
-    "sort_fewest_notes": "Wenigste Notizen",
-    "sort_color": "Farbe",
-    "notes_count": "Notizen: {count}",
-    "confirm_delete_tag": "Sicher löschen?",
-    "cannot_delete_tag_in_use": "Tag wird noch verwendet.",
-    "tag_not_deleted": "Tag konnte nicht gelöscht werden."
-  },
-  "es": {
-    "note_tags": "Etiquetas",
-    "notes": "Notas",
-    "new": "Nuevo",
-    "edit": "Editar",
-    "delete": "Eliminar",
-    "no_tags": "Sin etiquetas",
-    "search_placeholder": "Buscar etiquetas",
-    "no_matching_tags": "Sin coincidencias",
-    "sort_by": "Ordenar",
-    "sort_az": "A-Z",
-    "sort_newest_first": "Más nuevas",
-    "sort_oldest_first": "Más antiguas",
-    "sort_most_notes": "Más notas",
-    "sort_fewest_notes": "Menos notas",
-    "sort_color": "Color",
-    "notes_count": "Notas: {count}",
-    "confirm_delete_tag": "¿Eliminar?",
-    "cannot_delete_tag_in_use": "Etiqueta en uso.",
-    "tag_not_deleted": "No se pudo eliminar."
-  },
-  "fr": {
-    "note_tags": "Étiquettes",
-    "notes": "Notes",
-    "new": "Nouveau",
-    "edit": "Éditer",
-    "delete": "Supprimer",
-    "no_tags": "Pas d'étiquettes",
-    "search_placeholder": "Rechercher des étiquettes",
-    "no_matching_tags": "Aucun résultat",
-    "sort_by": "Trier",
-    "sort_az": "A-Z",
-    "sort_newest_first": "Plus récentes",
-    "sort_oldest_first": "Plus anciennes",
-    "sort_most_notes": "Plus de notes",
-    "sort_fewest_notes": "Moins de notes",
-    "sort_color": "Couleur",
-    "notes_count": "Notes: {count}",
-    "confirm_delete_tag": "Confirmer?",
-    "cannot_delete_tag_in_use": "Tag utilisé.",
-    "tag_not_deleted": "Impossible."
-  },
-  "ko": {
-    "note_tags": "노트 태그",
-    "notes": "노트",
-    "new": "추가",
-    "edit": "편집",
-    "delete": "삭제",
-    "no_tags": "태그 없음",
-    "search_placeholder": "태그 검색",
-    "no_matching_tags": "일치하는 태그 없음",
-    "sort_by": "정렬",
-    "sort_az": "가나다순",
-    "sort_newest_first": "최신순",
-    "sort_oldest_first": "오래된순",
-    "sort_most_notes": "노트 많은 순",
-    "sort_fewest_notes": "노트 적은 순",
-    "sort_color": "색상",
-    "notes_count": "노트: {count}",
-    "confirm_delete_tag": "삭제?",
-    "cannot_delete_tag_in_use": "사용 중입니다.",
-    "tag_not_deleted": "삭제 불가."
-  },
-  "pt": {
-    "note_tags": "Marcadores",
-    "notes": "Notas",
-    "new": "Novo",
-    "edit": "Editar",
-    "delete": "Apagar",
-    "no_tags": "Sem marcadores",
-    "search_placeholder": "Pesquisar marcadores",
-    "no_matching_tags": "Sem correspondências",
-    "sort_by": "Ordenar",
-    "sort_az": "A-Z",
-    "sort_newest_first": "Mais recentes",
-    "sort_oldest_first": "Mais antigas",
-    "sort_most_notes": "Mais notas",
-    "sort_fewest_notes": "Menos notas",
-    "sort_color": "Cor",
-    "notes_count": "Notas: {count}",
-    "confirm_delete_tag": "Confirmar?",
-    "cannot_delete_tag_in_use": "Tag em uso.",
-    "tag_not_deleted": "Não excluído."
-  },
-  "uk": {
-    "note_tags": "Теги",
-    "notes": "Нотатки",
-    "new": "Новий",
-    "edit": "Редагувати",
-    "delete": "Видалити",
-    "no_tags": "Немає тегів",
-    "search_placeholder": "Пошук тегів",
-    "no_matching_tags": "Нічого не знайдено",
-    "sort_by": "Сортувати",
-    "sort_az": "A-Z",
-    "sort_newest_first": "Найновіші",
-    "sort_oldest_first": "Найстаріші",
-    "sort_most_notes": "Найбільше нотаток",
-    "sort_fewest_notes": "Найменше нотаток",
-    "sort_color": "Колір",
-    "notes_count": "Нотатки: {count}",
-    "confirm_delete_tag": "Видалити?",
-    "cannot_delete_tag_in_use": "Тег використовується.",
-    "tag_not_deleted": "Не видалено."
-  }
-}
-</i18n>

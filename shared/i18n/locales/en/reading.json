@@ -1,0 +1,8 @@
+{
+  "reading_suggestion": {
+    "new_testament": "Read something new in the New Testament",
+    "old_testament": "Read something new in the Old Testament",
+    "wisdom": "Read something new in the Wisdom books",
+    "date_you_read_passage": "{display_date} you read {passage}"
+  }
+}

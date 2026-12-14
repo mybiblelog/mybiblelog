@@ -1,0 +1,36 @@
+{
+  "todayPage": {
+    "new_verses_read": "{read} / {goal} new verses",
+    "no_entries": "No Entries",
+    "view_all_reading": "View All Reading",
+    "reading_suggestions": "Reading Suggestions",
+    "no_suggestions": "No Suggestions",
+    "recent_notes": "Recent Notes",
+    "no_recent_notes": "No Notes",
+    "view_all_notes": "View All Notes"
+  },
+  "justOpenedModal": {
+    "just_opened": "Just Opened",
+    "you_opened": "You opened {passage} to read."
+  },
+  "appAchievements": {
+    "ok": "OK",
+    "achievement": {
+      "book_complete": {
+        "title": "Book Complete!",
+        "message": "Congratulations! You have completed {bookName}!"
+      },
+      "bible_complete": {
+        "title": "Bible Complete!",
+        "message": "🎉 Amazing! You have completed reading the entire Bible! 🎉"
+      }
+    }
+  },
+  "readingTrackerResetCard": {
+    "header": "You've read the whole Bible!",
+    "message": "Want to start over? Set your Tracker Start Date to today to begin tracking fresh.",
+    "start_fresh": "Start Fresh",
+    "error_saving": "Unable to reset your Tracker Start Date. Please try again.",
+    "success_message": "Your tracker start date is set to the current date. You are now tracking your Bible reading from the start."
+  }
+}

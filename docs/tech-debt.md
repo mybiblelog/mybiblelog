@@ -127,3 +127,25 @@ Permanent design decisions and constraints don't belong here, even when they're 
 - **Check:** `git grep -n "TECH-DEBT(usfm-client-migration)"`.
 - **Tracking:** none.
 - **Added:** 2026-11-02
+
+### mobile-shared-i18n
+
+- **Where:** `mobile/src/i18n/sharedMessages.ts`, `mobile/src/i18n/index.ts`, `mobile/src/i18n/<locale>.ts`
+- **Why:** mobile reads only the `errors` and `reading` strings from `shared/i18n`, converted to i18n-js placeholders, because those have no plurals. Its other strings are still its own i18n-js tables with their own Crowdin flow. Moving it fully onto the shared ICU catalog with react-i18next needs an ICU runtime on device, and whether the shipped Hermes has `Intl.PluralRules` (or needs `@formatjs/intl-pluralrules`) hasn't been checked on a device (see [overview.md](i18n/overview.md#mobile-and-the-shared-catalog)).
+- **Remove when:** mobile renders from `shared/i18n` namespaces through react-i18next + i18next-icu, `mobile/src/i18n/<locale>.ts` and `crowdin.mobile.yml` are gone, and `sharedMessages.ts` is deleted.
+- **Check:** `git grep -n "TECH-DEBT(mobile-shared-i18n)"`.
+- **Tracking:** none.
+- **Added:** 2026-12-08
+
+### crowdin-namespace-migration
+
+- **Where:** the Crowdin project (no code). [`crowdin.yml`](../crowdin.yml) now maps `shared/i18n/locales/en/*.json`; the project still holds the old single bundle, `web/i18n/locales/crowdin/en.json`.
+- **Why:** Crowdin treats the namespace files as new sources, so the repo's translations have to be uploaded onto them once before translators continue. The project's files also need ICU message syntax, and the mobile file loses the 31 `api_error_*` / `reading_suggestion_*` keys mobile now reads from shared. None of this can be done from the repo.
+- **Remove when:** a maintainer has run, from the repository root with `CROWDIN_PROJECT_ID` / `CROWDIN_PERSONAL_TOKEN` set:
+  1. `crowdin upload sources`, then `crowdin upload translations` (the repo holds every translation the old bundle had).
+  2. `crowdin download`, and `git status shared/i18n/locales` shows no changes.
+  3. In the Crowdin UI: set the JSON files' message syntax to ICU (not `email.json`); confirm translation memory has the strings; pre-translate from TM anything translated in Crowdin but never downloaded; delete the old `web/i18n/locales/crowdin/en.json` source.
+  4. For mobile: `npm run -w web i18n:export-crowdin-mobile`, then `crowdin upload sources --config crowdin.mobile.yml`.
+- **Check:** the Crowdin project's file list shows `shared/i18n/locales/en/*.json` and no `crowdin/en.json`.
+- **Tracking:** none.
+- **Added:** 2026-12-08

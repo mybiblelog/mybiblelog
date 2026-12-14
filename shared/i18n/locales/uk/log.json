@@ -1,0 +1,62 @@
+{
+  "logPage": {
+    "log": "Журнал читання",
+    "add_entry": "Додати",
+    "query_manager": {
+      "open": "Пошук | Фільтр | Сортування",
+      "reset_button": "Скинути параметри перегляду"
+    },
+    "query_summary": {
+      "none": {
+        "entries": "Немає записів",
+        "results": "Немає результатів"
+      },
+      "showing_all": {
+        "entries": "{count, plural, one {Показано {total} запис} few {Показано {total} записи} many {Показано {total} записів} other {Показано {total} записів}}",
+        "results": "{count, plural, one {Показано {total} результат} few {Показано {total} результати} many {Показано {total} результатів} other {Показано {total} результатів}}"
+      },
+      "showing_range": {
+        "entries": "{count, plural, one {Показано {first}–{last} із {total} запису} few {Показано {first}–{last} із {total} записів} many {Показано {first}–{last} із {total} записів} other {Показано {first}–{last} із {total} записів}}",
+        "results": "{count, plural, one {Показано {first}–{last} із {total} результату} few {Показано {first}–{last} із {total} результатів} many {Показано {first}–{last} із {total} результатів} other {Показано {first}–{last} із {total} результатів}}"
+      }
+    }
+  },
+  "logEntry": {
+    "verse": "{count, plural, one {вірш} few {вірші} many {віршів} other {вірша}}",
+    "all": "всі",
+    "new": "{count, plural, one {новий} few {нові} many {нові} other {нові}}"
+  },
+  "logEntriesQueryManager": {
+    "reset_confirm": "Ви впевнені, що хочете скинути налаштування пошуку / фільтра / сортування?",
+    "first_date": "Перша дата",
+    "last_date": "Остання дата",
+    "page_size_option": "{n}+"
+  },
+  "logEntryEditorForm": {
+    "preview_passage": "попередній перегляд пасажу",
+    "book": "Книга",
+    "choose_book": "Виберіть",
+    "start_chapter": "Почати розділ",
+    "choose_start_chapter": "Виберіть",
+    "start_verse": "Почати вірш",
+    "choose_start_verse": "Виберіть",
+    "end_chapter": "Закінчити розділ",
+    "choose_end_chapter": "Виберіть",
+    "end_verse": "Закінчити вірш",
+    "choose_end_verse": "Виберіть",
+    "could_not_save": "Не вдалося зберегти запис."
+  },
+  "logEntryEditorModal": {
+    "edit_entry": "Редагувати запис",
+    "add": "Додати",
+    "messaging": {
+      "are_you_sure_close_editor": "Ви впевнені, що хочете закрити редактор? Всі незбережені зміни будуть втрачені.",
+      "entry_before_tracker_start_date": "Цей запис датований до вашої дати початку відстеження і не буде враховуватись у вашому прогресі читання."
+    }
+  },
+  "logEntryActions": {
+    "continue_reading": "Продовжити читання",
+    "confirm_delete": "Ви впевнені, що хочете видалити цей запис?",
+    "delete_failed": "Не вдалося видалити запис."
+  }
+}

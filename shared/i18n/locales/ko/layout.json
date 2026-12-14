@@ -1,0 +1,50 @@
+{
+  "appDialog": {
+    "ok": "확인",
+    "confirm": "확인"
+  },
+  "siteNav": {
+    "insights": "통계",
+    "about": "소개",
+    "settings": "설정",
+    "admin": "관리자",
+    "users": "사용자",
+    "feedback": "피드백",
+    "engagement": "참여",
+    "log_out": "로그아웃"
+  },
+  "languageSwitcher": {
+    "choose_language": "언어 선택"
+  },
+  "themeSwitcher": {
+    "theme": "테마",
+    "choose_theme": "테마 선택",
+    "light": "라이트",
+    "dark": "다크",
+    "system": "시스템"
+  },
+  "pageFooter": {
+    "faq": "자주 묻는 질문",
+    "guides": "기능 및 가이드",
+    "contribute": "기여하기",
+    "android_app": "안드로이드 앱",
+    "code_on_github": "GitHub 코드",
+    "privacy_policy": "개인정보처리방침",
+    "terms_and_conditions": "이용약관"
+  },
+  "actionMenu": {
+    "open_menu": "메뉴 열기"
+  },
+  "pwaPrompt": {
+    "new_version": "새 버전이 있습니다.",
+    "reload": "새로고침",
+    "offline_ready": "앱이 오프라인에서 사용할 준비가 되었습니다.",
+    "install_prompt": "기기에 My Bible Log를 설치하세요.",
+    "install": "설치"
+  },
+  "resendVerificationEmail": {
+    "resend_verification_email": "인증 이메일 다시 보내기",
+    "verification_email_sent": "인증 이메일을 보냈습니다.",
+    "verification_email_failed": "인증 이메일을 다시 보낼 수 없습니다. 나중에 다시 시도해 주세요."
+  }
+}

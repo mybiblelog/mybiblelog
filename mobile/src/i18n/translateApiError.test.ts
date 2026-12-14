@@ -16,7 +16,7 @@ describe("translateApiError", () => {
     expect(out).toContain("api_error_invalid_login");
   });
 
-  it("passes properties through for interpolation, but not the raw field name", () => {
+  it("passes properties (but not the raw field name) through for interpolation", () => {
     translateApiError(t, {
       field: "password",
       code: "min_length",

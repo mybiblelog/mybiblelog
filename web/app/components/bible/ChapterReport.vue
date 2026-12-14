@@ -53,7 +53,8 @@ const emit = defineEmits<{
   viewReadingLogForChapter: [bookIndex: number, chapterIndex: number];
 }>();
 
-const { t, locale } = useI18n();
+const { t, locale } = useTranslation('progress', { keyPrefix: 'chapterReport' });
+const { t: tc } = useTranslation('common');
 const { openChapterInBible } = useOpenInBible();
 
 const sheetTitle = computed(() => {
@@ -67,19 +68,19 @@ function openActionSheet() {
     title: sheetTitle.value,
     actions: [
       {
-        label: t('open_bible'),
+        label: tc('log_actions.open_bible'),
         callback: () => openChapterInBible(props.report.bookIndex, props.report.chapterIndex),
       },
       {
-        label: t('log_reading'),
+        label: tc('log_actions.log_reading'),
         callback: () => emit('createLogEntry', props.report.bookIndex, props.report.chapterIndex),
       },
       {
-        label: t('take_note'),
+        label: tc('log_actions.take_note'),
         callback: () => emit('takeNoteOnChapter', props.report.bookIndex, props.report.chapterIndex),
       },
       {
-        label: t('view_notes'),
+        label: tc('log_actions.view_notes'),
         callback: () => emit('viewNotesForChapter', props.report.bookIndex, props.report.chapterIndex),
       },
       {
@@ -148,57 +149,3 @@ function openActionSheet() {
   white-space: nowrap;
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "open_bible": "Open Bible",
-    "log_reading": "Log Reading",
-    "take_note": "Take Note",
-    "view_notes": "View Notes",
-    "view_reading_log": "View Reading Log"
-  },
-  "de": {
-    "open_bible": "Bibel öffnen",
-    "log_reading": "Lesen protokollieren",
-    "take_note": "Notiz hinzufügen",
-    "view_notes": "Notizen ansehen",
-    "view_reading_log": "Lesejournal ansehen"
-  },
-  "es": {
-    "open_bible": "Abrir en la Biblia",
-    "log_reading": "Agregar lectura a registro",
-    "take_note": "Tomar nota",
-    "view_notes": "Ver notas",
-    "view_reading_log": "Ver registro de lectura"
-  },
-  "fr": {
-    "open_bible": "Ouvrir dans la Bible",
-    "log_reading": "Ajouter lecture à registre",
-    "take_note": "Prendre note",
-    "view_notes": "Voir les notes",
-    "view_reading_log": "Voir le journal de lecture"
-  },
-  "ko": {
-    "open_bible": "성경 열기",
-    "log_reading": "기록 추가",
-    "take_note": "노트 작성",
-    "view_notes": "노트 보기",
-    "view_reading_log": "기록 보기"
-  },
-  "pt": {
-    "open_bible": "Ler na Biblia",
-    "log_reading": "Adicionar leitura a registro",
-    "take_note": "Tomar nota",
-    "view_notes": "Ver notas",
-    "view_reading_log": "Ver registro de leitura"
-  },
-  "uk": {
-    "open_bible": "Читати в Біблії",
-    "log_reading": "Додати читання до журналу",
-    "take_note": "Записати",
-    "view_notes": "Переглянути записи",
-    "view_reading_log": "Переглянути журнал читання"
-  }
-}
-</i18n>

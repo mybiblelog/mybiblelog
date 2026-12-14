@@ -4,7 +4,7 @@
       <div class="mbl-level">
         <div class="mbl-level-left">
           <h1 class="mbl-title">
-            {{ t('sign_in') }}
+            {{ ta('sign_in') }}
           </h1>
         </div>
         <div class="mbl-level-right">
@@ -25,18 +25,18 @@
       />
       <form @submit.prevent="onSubmit">
         <div class="mbl-field">
-          <label class="mbl-label">{{ t('email') }}</label>
+          <label class="mbl-label">{{ tc('form.email') }}</label>
           <div class="mbl-control">
-            <input v-model="email" class="mbl-input" type="text" :placeholder="t('email')" :class="{ 'mbl-input--danger': errors.email }">
+            <input v-model="email" class="mbl-input" type="text" :placeholder="tc('form.email')" :class="{ 'mbl-input--danger': errors.email }">
           </div>
           <p v-if="errors.email" class="mbl-help mbl-help--danger">
             {{ $terr(errors.email) }}
           </p>
         </div>
         <div class="mbl-field">
-          <label class="mbl-label">{{ t('password') }}</label>
+          <label class="mbl-label">{{ tc('form.password') }}</label>
           <div class="mbl-control">
-            <input v-model="password" class="mbl-input" type="password" :placeholder="t('password')" :class="{ 'mbl-input--danger': errors.password }">
+            <input v-model="password" class="mbl-input" type="password" :placeholder="tc('form.password')" :class="{ 'mbl-input--danger': errors.password }">
             <p v-if="errors.password" class="mbl-help mbl-help--danger">
               {{ $terr(errors.password) }}
             </p>
@@ -44,7 +44,7 @@
         </div>
         <div class="mbl-button-group">
           <button :disabled="!mounted || submitting" class="mbl-button mbl-button--primary">
-            {{ t('sign_in') }}
+            {{ ta('sign_in') }}
           </button>
           <button
             :disabled="!mounted || submitting"
@@ -66,18 +66,18 @@
 <script setup lang="ts">
 import GoogleLoginButton from '~/components/forms/GoogleLoginButton.vue';
 import ResendVerificationEmail from '~/components/ui/ResendVerificationEmail.vue';
-import { ApiError, UnknownApiError } from '~/helpers/api-error';
-import type { ApiErrorDetail } from '~/helpers/api-error';
-import mapFormErrors from '~/helpers/map-form-errors';
+import { ApiError, UnknownApiError, type ApiErrorDetail, mapFormErrors } from '@mybiblelog/shared';
 import { localStore } from '~/helpers/app-storage';
 import { useAuthStore } from '~/stores/auth';
 import { useAuthCodeStore } from '~/stores/auth-code';
 
 definePageMeta({ middleware: ['auth'], auth: 'guest' });
 
-const { t } = useI18n();
+const { t, locale } = useTranslation('auth', { keyPrefix: 'loginPage' });
+const { t: ta } = useTranslation('auth');
+const { t: tc } = useTranslation('common');
 
-useHead({ title: () => t('sign_in'), meta: [{ name: 'robots', content: 'noindex' }] });
+useHead({ title: () => ta('sign_in'), meta: [{ name: 'robots', content: 'noindex' }] });
 const localePath = useLocalePath();
 const route = useRoute();
 const router = useRouter();
@@ -124,7 +124,6 @@ const showResendVerification = computed(() => {
 
 // Persist the user's locale for the Google OAuth flow
 if (import.meta.client) {
-  const { locale } = useI18n();
   watch(locale, (val) => { localStore.set('loginLanguage', val); }, { immediate: true });
 }
 
@@ -158,64 +157,3 @@ const openPasswordReset = () => {
   margin-top: var(--mbl-space-xl);
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "sign_in": "Sign In",
-    "need_an_account": "Need an account?",
-    "email": "Email",
-    "password": "Password",
-    "forgot_your_password": "I forgot my password",
-    "session_expired": "Your session has expired. Please sign in again."
-  },
-  "de": {
-    "sign_in": "Anmelden",
-    "need_an_account": "Benötigen Sie ein Konto?",
-    "email": "E-Mail",
-    "password": "Passwort",
-    "forgot_your_password": "Ich habe mein Passwort vergessen",
-    "session_expired": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an."
-  },
-  "es": {
-    "sign_in": "Iniciar sesión",
-    "need_an_account": "¿Necesitas una cuenta?",
-    "email": "Correo electrónico",
-    "password": "Contraseña",
-    "forgot_your_password": "Olvidé mi contraseña",
-    "session_expired": "Tu sesión ha expirado. Por favor, inicia sesión de nuevo."
-  },
-  "fr": {
-    "sign_in": "Se connecter",
-    "need_an_account": "Besoin d'un compte?",
-    "email": "Email",
-    "password": "Mot de passe",
-    "forgot_your_password": "J'ai oublié mon mot de passe",
-    "session_expired": "Votre session a expiré. Veuillez vous reconnecter."
-  },
-  "ko": {
-    "sign_in": "로그인",
-    "need_an_account": "계정이 없으신가요?",
-    "email": "이메일",
-    "password": "비밀번호",
-    "forgot_your_password": "비밀번호를 잊어버렸어요",
-    "session_expired": "세션이 만료되었습니다. 다시 로그인해 주세요."
-  },
-  "pt": {
-    "sign_in": "Entrar",
-    "need_an_account": "Precisa de uma conta?",
-    "email": "E-mail",
-    "password": "Senha",
-    "forgot_your_password": "Esqueci minha senha",
-    "session_expired": "Sua sessão expirou. Por favor, faça login novamente."
-  },
-  "uk": {
-    "sign_in": "Увійти",
-    "need_an_account": "Потрібен обліковий запис?",
-    "email": "Електронна пошта",
-    "password": "Пароль",
-    "forgot_your_password": "Я забув пароль",
-    "session_expired": "Термін дії вашого сеансу закінчився. Будь ласка, увійдіть знову."
-  }
-}
-</i18n>

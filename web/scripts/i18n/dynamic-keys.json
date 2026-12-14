@@ -1,0 +1,96 @@
+{
+  "../../shared/i18n/describe.ts": {
+    "key": [
+      "errors.api_error.*"
+    ]
+  },
+  "helpers/feedback-form.ts": {
+    "*": [
+      "feedback.form.email_not_valid",
+      "feedback.form.email_required",
+      "feedback.form.message_required"
+    ]
+  },
+  "components/layout/SiteNav.vue": {
+    "labelKey": [
+      "about",
+      "insights",
+      "users",
+      "feedback",
+      "engagement"
+    ]
+  },
+  "components/forms/LogEntryEditorForm.vue": {
+    "code": [
+      "*"
+    ]
+  },
+  "pages/log.vue": {
+    "`query_summary.none.${noun}`": [
+      "query_summary.none.*"
+    ],
+    "`query_summary.showing_all.${noun}`": [
+      "query_summary.showing_all.*"
+    ],
+    "`query_summary.showing_range.${noun}`": [
+      "query_summary.showing_range.*"
+    ]
+  },
+  "pages/notes.vue": {
+    "`query_summary.none.${noun}`": [
+      "query_summary.none.*"
+    ],
+    "`query_summary.showing_all.${noun}`": [
+      "query_summary.showing_all.*"
+    ],
+    "`query_summary.showing_range.${noun}`": [
+      "query_summary.showing_range.*"
+    ]
+  },
+  "pages/tags.vue": {
+    "detail.code": [
+      "*"
+    ]
+  },
+  "components/popups/PassageNoteEditorModal.vue": {
+    "formError.value.code": [
+      "*"
+    ]
+  },
+  "components/popups/PassageNoteTagEditorModal.vue": {
+    "editorError.value.code": [
+      "*"
+    ]
+  },
+  "components/insights/DailyVersesChart.vue": {
+    "opt.label": [
+      "metric_daily",
+      "metric_avg3",
+      "metric_avg7"
+    ]
+  },
+  "pages/books-of-the-bible/index.vue": {
+    "`book_groups.${section.name}`": [
+      "book_groups.*"
+    ]
+  },
+  "pages/books-of-the-bible/[book].vue": {
+    "`book_groups.${guide.section}`": [
+      "book_groups.*"
+    ]
+  },
+  "pages/admin/feedback.vue": {
+    "key": [
+      "kind_*"
+    ]
+  },
+  "components/admin/EngagementChart.vue": {
+    "group.titleKey": [
+      "group_totals_title",
+      "group_platforms_title"
+    ],
+    "def.labelKey": [
+      "series_*"
+    ]
+  }
+}

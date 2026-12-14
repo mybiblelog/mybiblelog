@@ -1,16 +1,19 @@
 import type { Ref } from 'vue';
+import {
+  applyDraftQuery,
+  initDraftQuery,
+  isDraftDirty,
+  setDraftFields,
+  syncDraftFromApplied,
+  type DraftQueryState,
+} from '@mybiblelog/shared';
 
 /**
- * Manages the "draft vs. applied" editing model shared by the query-manager
- * components (log entries, passage notes). A `draft` is edited freely; it is
- * only pushed to the parent via `emit('apply', …)` when the user applies it,
- * and reset via `emit('cancel')` on cancel. `isDirty` compares the draft to the
- * last-applied `baseline` with a stable JSON deep-equal.
- *
- * `normalize` turns a (possibly partial) applied query into a fully-populated,
- * canonically-ordered draft object. It must be idempotent — it is the single
- * source of truth for defaults, key order, and per-field coercion, so the
- * JSON deep-equal stays reliable.
+ * Vue wrapper around the shared draft-query transitions, used by the
+ * query-manager components (log entries, passage notes). The draft is pushed to
+ * the parent via `emit('apply', …)` when the user applies it, and reset via
+ * `emit('cancel')` on cancel. See `shared/query/draft-query.ts` for the rules
+ * `normalize` must follow.
  */
 export function useDraftQuery<T extends object>(
   getAppliedQuery: () => Partial<T> | null | undefined,
@@ -20,32 +23,37 @@ export function useDraftQuery<T extends object>(
     (event: 'cancel'): void;
   },
 ) {
-  const baseline = ref(normalize(getAppliedQuery())) as Ref<T>;
-  const draft = ref(normalize(getAppliedQuery())) as Ref<T>;
+  const initial = initDraftQuery(getAppliedQuery(), normalize);
+  const baseline = ref(initial.baseline) as Ref<T>;
+  const draft = ref(initial.draft) as Ref<T>;
 
-  const isDirty = computed(() => JSON.stringify(draft.value) !== JSON.stringify(baseline.value));
+  const current = (): DraftQueryState<T> => ({ draft: draft.value, baseline: baseline.value });
+  const commit = (state: DraftQueryState<T>) => {
+    baseline.value = state.baseline;
+    draft.value = state.draft;
+  };
+
+  const isDirty = computed(() => isDraftDirty(current()));
 
   function setDraft(update: Partial<T>) {
-    draft.value = { ...draft.value, ...update };
+    draft.value = setDraftFields(current(), update).draft;
   }
 
   function resetDraftToApplied() {
-    baseline.value = normalize(getAppliedQuery());
-    draft.value = normalize(getAppliedQuery());
+    commit(initDraftQuery(getAppliedQuery(), normalize));
   }
 
   // Keep the draft in sync when the parent pushes a new applied query, but only
   // while the user has no in-progress edits — otherwise their draft is clobbered.
   watch(getAppliedQuery, () => {
-    if (isDirty.value) { return; }
-    resetDraftToApplied();
+    const next = syncDraftFromApplied(current(), getAppliedQuery(), normalize);
+    if (next.draft !== draft.value) { commit(next); }
   }, { deep: true });
 
   function applyDraft() {
-    const update = normalize(draft.value);
-    baseline.value = normalize(update);
-    draft.value = normalize(update);
-    emit('apply', update);
+    const { state, applied } = applyDraftQuery(current(), normalize);
+    commit(state);
+    emit('apply', applied);
   }
 
   function cancelDraft() {

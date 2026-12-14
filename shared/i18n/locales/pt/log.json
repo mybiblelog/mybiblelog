@@ -1,0 +1,62 @@
+{
+  "logPage": {
+    "log": "Diário de Leitura",
+    "add_entry": "Adicionar",
+    "query_manager": {
+      "open": "Buscar | Filtrar | Ordenar",
+      "reset_button": "Reiniciar opções de visualização"
+    },
+    "query_summary": {
+      "none": {
+        "entries": "Nenhuma entrada",
+        "results": "Nenhum resultado"
+      },
+      "showing_all": {
+        "entries": "{count, plural, one {Exibindo {total} entrada} other {Exibindo {total} entradas}}",
+        "results": "{count, plural, one {Exibindo {total} resultado} other {Exibindo {total} resultados}}"
+      },
+      "showing_range": {
+        "entries": "{count, plural, one {Exibindo {first}–{last} de {total} entrada} other {Exibindo {first}–{last} de {total} entradas}}",
+        "results": "{count, plural, one {Exibindo {first}–{last} de {total} resultado} other {Exibindo {first}–{last} de {total} resultados}}"
+      }
+    }
+  },
+  "logEntry": {
+    "verse": "{count, plural, one {versículo} other {versículos}}",
+    "all": "todas",
+    "new": "novos"
+  },
+  "logEntriesQueryManager": {
+    "reset_confirm": "Tem certeza de que deseja reiniciar as configurações de busca / filtro / ordenação?",
+    "first_date": "Primeira data",
+    "last_date": "Última data",
+    "page_size_option": "{n}+"
+  },
+  "logEntryEditorForm": {
+    "preview_passage": "visualização do trecho",
+    "book": "Livro",
+    "choose_book": "Escolher Livro",
+    "start_chapter": "Iniciar Capítulo",
+    "choose_start_chapter": "Escolher Capítulo",
+    "start_verse": "Versículo Inicial",
+    "choose_start_verse": "Escolher Versículo",
+    "end_chapter": "Capítulo Final",
+    "choose_end_chapter": "Escolher Capítulo",
+    "end_verse": "Versículo Final",
+    "choose_end_verse": "Escolher Versículo",
+    "could_not_save": "A entrada não pôde ser salva."
+  },
+  "logEntryEditorModal": {
+    "edit_entry": "Editar Entrada",
+    "add": "Adicionar",
+    "messaging": {
+      "are_you_sure_close_editor": "Tem certeza de que deseja fechar o editor? Todas as modificações não salvas serão perdidas.",
+      "entry_before_tracker_start_date": "Esta entrada é anterior à sua Data de Início do Rastreador e não será contada no seu progresso de leitura."
+    }
+  },
+  "logEntryActions": {
+    "continue_reading": "Continuar lendo",
+    "confirm_delete": "Tem certeza de que deseja excluir esta entrada?",
+    "delete_failed": "A entrada do registro não pôde ser excluída."
+  }
+}

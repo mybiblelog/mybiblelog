@@ -1,0 +1,36 @@
+{
+  "todayPage": {
+    "new_verses_read": "{read} / {goal} versículos nuevos",
+    "no_entries": "No hay entradas",
+    "view_all_reading": "Ver toda la lectura",
+    "reading_suggestions": "Sugerencias de Lectura",
+    "no_suggestions": "No hay sugerencias",
+    "recent_notes": "Notas Recientes",
+    "no_recent_notes": "Sin Notas",
+    "view_all_notes": "Ver Todas las Notas"
+  },
+  "justOpenedModal": {
+    "just_opened": "Recién abierto",
+    "you_opened": "Abriste {passage} para leer."
+  },
+  "appAchievements": {
+    "ok": "OK",
+    "achievement": {
+      "book_complete": {
+        "title": "¡Libro completado!",
+        "message": "¡Felicitaciones! Has completado {bookName}!"
+      },
+      "bible_complete": {
+        "title": "¡Biblia completada!",
+        "message": "🎉 ¡Increíble! Has completado la lectura de toda la Biblia! 🎉"
+      }
+    }
+  },
+  "readingTrackerResetCard": {
+    "header": "¡Has leído toda la Biblia!",
+    "message": "¿Quieres empezar de nuevo? Establece tu Fecha de Inicio del Rastreador a hoy para empezar a rastrear desde cero.",
+    "start_fresh": "Empezar de nuevo",
+    "error_saving": "No se pudo restablecer tu Fecha de Inicio del Rastreador. Por favor, inténtalo de nuevo.",
+    "success_message": "Tu fecha de inicio del rastreador está configurada para la fecha actual. Ahora estás rastreando tu lectura de la Biblia desde el principio."
+  }
+}

@@ -35,6 +35,18 @@ function installNuxtDefaults() {
     locales: Vue.ref([]),
   }));
 
+  // `t` echoes the bare key (no namespace/prefix) and `te` defers to the
+  // current `useI18n` stub, so tests that override `useI18n` also cover
+  // components that call `useTranslation`.
+  vi.stubGlobal('useTranslation', () => {
+    const i18n = (globalThis as unknown as { useI18n: () => Record<string, unknown> }).useI18n();
+    const translate = i18n.t as (key: string, ...args: unknown[]) => string;
+    const t = Object.assign((key: string, ...args: unknown[]) => translate(key, ...args), {
+      resolveKey: (key: string) => key,
+    });
+    return { t, te: i18n.te, locale: i18n.locale, i18n };
+  });
+
   vi.stubGlobal('useRuntimeConfig', () => ({
     public: {
       siteUrl: 'https://example.test',

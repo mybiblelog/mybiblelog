@@ -1,0 +1,79 @@
+{
+  "progressPage": {
+    "progress": "진도",
+    "your_reading_settings": {
+      "title": "나의 읽기 설정",
+      "description": "아래 설정에 기반해 읽기 진도를 계산 및 표시합니다.",
+      "update_settings": "설정 변경",
+      "tracker_start_date": "추적기 시작일",
+      "start_date": "시작일",
+      "daily_verse_count_goal": "일일 구절 목표"
+    },
+    "your_progress_so_far": {
+      "title": "현재까지의 진도",
+      "total_bible_verses": "성경 전체 구절 수",
+      "verses_read": "읽은 구절 수",
+      "verses_remaining": "남은 구절 수",
+      "percent_complete": "완료율"
+    },
+    "your_outlook": {
+      "historical": {
+        "title": "전체 기간 전망",
+        "description": "{startDate} 이후 읽기 습관을 바탕으로, 성경을 완독하는 데 얼마나 걸릴까요?"
+      },
+      "30_day": {
+        "title": "최근 30일 전망",
+        "description": "지난 30일간의 읽기 습관을 바탕으로, 성경을 완독하는 데 얼마나 걸릴까요?"
+      },
+      "7_day": {
+        "title": "최근 7일 전망",
+        "description": "지난 7일간의 읽기 습관을 바탕으로, 성경을 완독하는 데 얼마나 걸릴까요?"
+      },
+      "today": {
+        "title": "오늘의 전망",
+        "description": "오늘 읽은 분량을 바탕으로, 성경을 완독하는 데 얼마나 걸릴까요?"
+      },
+      "days_since_start_date": "{startDate} 이후 경과일",
+      "verses_read": "읽은 구절 수",
+      "average_daily_verses_read": "일일 평균 읽은 구절 수",
+      "days_to_finish_at_this_rate": "현재 속도로 완독까지 남은 일수",
+      "date_to_finish_at_this_rate": "현재 속도로 완독 예상일"
+    },
+    "set_a_goal": {
+      "title": "목표 설정",
+      "description": "성경 완독 목표일을 선택하면 매일 몇 구절을 읽어야 하는지 역산하여 표시해줍니다.",
+      "goal_finish_date": "목표달성일",
+      "goal_finish_date_error": "목표 일자는 미래여야 합니다.",
+      "days_to_finish_by_goal": "목표까지 남은 일수",
+      "verses_required_each_day": "매일 읽어야 할 구절 수"
+    },
+    "never": "해당 없음"
+  },
+  "checklistPage": {
+    "reading_log": "읽기 일지",
+    "logged_before_today": "이 장은 오늘 이전에 기록되었습니다. 달력 페이지에서 이전 기록을 수정할 수 있습니다.",
+    "logged_in_longer_passage": "이 장은 더 긴 본문의 일부로 기록되어 여기서 선택을 해제할 수 없습니다. 달력 페이지에서 해당 기록을 수정할 수 있습니다.",
+    "unable_to_mark_complete": "해당 장을 읽기 완료로 표시할 수 없습니다.",
+    "unable_to_mark_incomplete": "해당 장을 읽지 않음으로 표시할 수 없습니다."
+  },
+  "bibleReport": {
+    "progress": "진도",
+    "note": "노트"
+  },
+  "bookReport": {
+    "book_notes": "권별 노트",
+    "book_reading": "권별 기록"
+  },
+  "chapterReport": {
+    "view_reading_log": "기록 보기"
+  },
+  "bookSortToggle": {
+    "order": "책 순서",
+    "traditional": "성경 순서",
+    "alphabetical_short": "가나다"
+  },
+  "testamentToggle": {
+    "whole_bible": "성경 전체",
+    "whole_bible_short": "성경"
+  }
+}

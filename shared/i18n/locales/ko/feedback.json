@@ -1,0 +1,22 @@
+{
+  "floatingFeedbackButton": {
+    "are_you_sure_close": "피드백 양식을 닫을까요? 저장하지 않은 변경 내용이 사라집니다."
+  },
+  "form": {
+    "bug_report": "버그 신고",
+    "email_not_valid": "올바른 이메일 주소를 입력해 주세요.",
+    "email_required": "이메일을 입력해 주세요.",
+    "feature_request": "기능 제안",
+    "feedback_details": "피드백 내용",
+    "feedback_form": "피드백 양식",
+    "feedback_submitted": "피드백이 성공적으로 제출되었습니다. 감사합니다!",
+    "general_comment": "일반 의견",
+    "intro_p1": "이 양식을 통해 My Bible Log에 대한 피드백을 보내주세요.",
+    "intro_p2": "버그 신고, 기능 제안, 일반 의견 모두 환영합니다.",
+    "message_required": "피드백 내용을 입력해 주세요.",
+    "submit_feedback": "피드백 제출하기",
+    "what_kind": "어떤 종류의 피드백인가요?",
+    "your_email": "이메일"
+  },
+  "give_feedback": "피드백 보내기"
+}

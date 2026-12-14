@@ -1,0 +1,36 @@
+{
+  "todayPage": {
+    "new_verses_read": "{read} / {goal} nouveaux versets",
+    "no_entries": "Pas d'entrées",
+    "view_all_reading": "Voir toute la lecture",
+    "reading_suggestions": "Suggestions de Lecture",
+    "no_suggestions": "Aucune suggestion",
+    "recent_notes": "Notes Récentes",
+    "no_recent_notes": "Aucune Note",
+    "view_all_notes": "Voir Toutes les Notes"
+  },
+  "justOpenedModal": {
+    "just_opened": "Ouvert à l'instant",
+    "you_opened": "Vous avez ouvert {passage} pour lire."
+  },
+  "appAchievements": {
+    "ok": "D'accord",
+    "achievement": {
+      "book_complete": {
+        "title": "Livre terminé!",
+        "message": "Félicitations! Vous avez terminé {bookName}!"
+      },
+      "bible_complete": {
+        "title": "Bible terminée!",
+        "message": "🎉 Incroyable! Vous avez terminé de lire toute la Bible! 🎉"
+      }
+    }
+  },
+  "readingTrackerResetCard": {
+    "header": "Vous avez lu toute la Bible !",
+    "message": "Vous voulez recommencer ? Définissez votre Date de Début du Suivi à aujourd'hui pour recommencer à suivre.",
+    "start_fresh": "Recommencer",
+    "error_saving": "Impossible de réinitialiser votre Date de Début du Suivi. Veuillez réessayer.",
+    "success_message": "Votre date de début du suivi est définie sur la date actuelle. Vous suivez maintenant votre lecture de la Bible depuis le début."
+  }
+}

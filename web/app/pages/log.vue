@@ -27,7 +27,7 @@
           <div class="mbl-box log-page__query-manager-box">
             <div class="log-page__query-manager-actions">
               <button v-if="hasAppliedViewOptions" class="mbl-button mbl-button--light mbl-button--sm" type="button" @click="resetViewOptions">
-                {{ t('query_manager.reset') }}
+                {{ tc('actions.reset') }}
               </button>
             </div>
             <log-entries-query-manager
@@ -46,7 +46,7 @@
             <template v-else-if="!pagedLogEntries.length">
               <div class="mbl-empty-state">
                 <div class="mbl-text-center">
-                  {{ t('results.no_results') }}
+                  {{ tc('status.no_results') }}
                 </div>
               </div>
             </template>
@@ -57,13 +57,13 @@
                 </div>
 
                 <div v-if="pagerTotalPages > 1" class="log-page__results-pager">
-                  <div class="mbl-field mbl-field--addons mbl-field--flush" role="group" :aria-label="t('pagination.label')">
+                  <div class="mbl-field mbl-field--addons mbl-field--flush" role="group" :aria-label="tc('pagination.label')">
                     <p class="mbl-control">
                       <button
                         class="mbl-button mbl-button--sm mbl-button--light"
                         type="button"
                         :disabled="pagerPage <= 1"
-                        :aria-label="t('pagination.prev')"
+                        :aria-label="tc('pagination.prev')"
                         @click="onPageChanged(pagerPage - 1)"
                       >
                         <caret-left-icon width="10px" height="18px" fill="currentColor" />
@@ -73,11 +73,11 @@
                       <div class="mbl-select mbl-select--sm">
                         <select
                           :value="pagerPage"
-                          :aria-label="t('pagination.page')"
+                          :aria-label="tc('pagination.page')"
                           @change="onPageChanged(Number(($event.target as HTMLSelectElement).value))"
                         >
                           <option v-for="p in pagerTotalPages" :key="p" :value="p">
-                            {{ t('pagination.page') }} {{ p }}
+                            {{ tc('pagination.page') }} {{ p }}
                           </option>
                         </select>
                       </div>
@@ -87,7 +87,7 @@
                         class="mbl-button mbl-button--sm mbl-button--light"
                         type="button"
                         :disabled="pagerPage >= pagerTotalPages"
-                        :aria-label="t('pagination.next')"
+                        :aria-label="tc('pagination.next')"
                         @click="onPageChanged(pagerPage + 1)"
                       >
                         <caret-right-icon width="10px" height="18px" fill="currentColor" />
@@ -123,7 +123,7 @@
         </section>
       </div>
 
-      <app-modal :open="showQueryManagerModal" :title="t('query_manager.title')" @close="closeQueryManagerModal">
+      <app-modal :open="showQueryManagerModal" :title="tc('view_options.title')" @close="closeQueryManagerModal">
         <template #content>
           <log-entries-query-manager
             :applied-query="query"
@@ -137,10 +137,7 @@
 </template>
 
 <script setup lang="ts">
-import { displayDate as sharedDisplayDate } from '@mybiblelog/shared';
-import { decodeLogEntriesRouteQuery, encodeLogEntriesQueryToRoute, defaultLogEntriesQuery } from '~/helpers/log-entries-route-query';
-import { buildResultsSummary } from '~/helpers/results-summary';
-import type { LogEntriesQuery } from '~/helpers/log-entries-route-query';
+import { displayDate as sharedDisplayDate, decodeLogEntriesRouteQuery, encodeLogEntriesQueryToRoute, defaultLogEntriesQuery, buildResultsSummary, type LogEntriesQuery } from '@mybiblelog/shared';
 import LogEntry from '~/components/log/LogEntry.vue';
 import LogEntriesQueryManager from '~/components/log/LogEntriesQueryManager.vue';
 import AppModal from '~/components/popups/AppModal.vue';
@@ -153,7 +150,9 @@ import { useAppInitStore } from '~/stores/app-init';
 
 definePageMeta({ middleware: ['auth'] });
 
-const { t, n, locale } = useI18n();
+const { t, locale, i18n } = useTranslation('log', { keyPrefix: 'logPage' });
+const { n } = i18n;
+const { t: tc } = useTranslation('common');
 const localePath = useLocalePath();
 const route = useRoute();
 const router = useRouter();
@@ -183,13 +182,7 @@ const {
   offsetForPage,
 } = useLogEntriesPaging(query, computed(() => logEntriesStore.logEntries));
 
-const { actionsForLogEntry } = useLogEntryActions(t, {
-  continueReading: false,
-  deleteMessageKeys: {
-    confirm: 'messaging.are_you_sure_delete_entry',
-    failed: 'messaging.log_entry_could_not_be_deleted',
-  },
-});
+const { actionsForLogEntry } = useLogEntryActions({ continueReading: false });
 
 const hasAppliedFilters = computed(() => {
   const q = query.value;
@@ -221,11 +214,11 @@ const querySummary = computed(() => {
   }
 
   if (summary.kind === 'all') {
-    return t(`query_summary.showing_all.${noun}`, { n: summary.total, total: n(summary.total, 'grouped') });
+    return t(`query_summary.showing_all.${noun}`, { count: summary.total, total: n(summary.total, 'grouped') });
   }
 
   return t(`query_summary.showing_range.${noun}`, {
-    n: summary.total,
+    count: summary.total,
     first: n(summary.first, 'grouped'),
     last: n(summary.last, 'grouped'),
     total: n(summary.total, 'grouped'),
@@ -301,312 +294,6 @@ onMounted(async () => {
   }
 });
 </script>
-
-<i18n lang="json">
-{
-  "en": {
-    "log": "Reading Log",
-    "add_entry": "Add",
-    "pagination": {
-      "label": "Pagination",
-      "prev": "Prev",
-      "next": "Next",
-      "page": "Page"
-    },
-    "query_manager": {
-      "open": "Search | Filter | Sort",
-      "title": "View Options",
-      "reset": "Reset",
-      "reset_button": "Reset View Options"
-    },
-    "results": {
-      "loading": "Loading...",
-      "no_results": "No Results"
-    },
-    "open_bible": "Open Bible",
-    "take_note": "Take Note",
-    "view_notes": "View Notes",
-    "edit": "Edit",
-    "delete": "Delete",
-    "messaging": {
-      "are_you_sure_delete_entry": "Are you sure you want to delete this entry?",
-      "log_entry_could_not_be_deleted": "The log entry could not be deleted."
-    },
-    "query_summary": {
-      "none": {
-        "entries": "No log entries",
-        "results": "No results"
-      },
-      "showing_all": {
-        "entries": "Showing {total} entry | Showing {total} entries",
-        "results": "Showing {total} result | Showing {total} results"
-      },
-      "showing_range": {
-        "entries": "Showing {first}–{last} of {total} total entry | Showing {first}–{last} of {total} total entries",
-        "results": "Showing {first}–{last} of {total} total result | Showing {first}–{last} of {total} total results"
-      }
-    }
-  },
-  "de": {
-    "log": "Lesejournal",
-    "add_entry": "Hinzufügen",
-    "pagination": {
-      "label": "Seitennavigation",
-      "prev": "Zurück",
-      "next": "Weiter",
-      "page": "Seite"
-    },
-    "query_manager": {
-      "open": "Suchen | Filtern | Sortieren",
-      "title": "Ansichtsoptionen",
-      "reset": "Zurücksetzen",
-      "reset_button": "Ansichtsoptionen zurücksetzen"
-    },
-    "results": {
-      "loading": "Laden...",
-      "no_results": "Keine Ergebnisse"
-    },
-    "open_bible": "Bibel öffnen",
-    "take_note": "Notiz hinzufügen",
-    "view_notes": "Notizen ansehen",
-    "edit": "Bearbeiten",
-    "delete": "Löschen",
-    "messaging": {
-      "are_you_sure_delete_entry": "Sind Sie sicher, dass Sie diesen Eintrag löschen möchten?",
-      "log_entry_could_not_be_deleted": "Der Eintrag konnte nicht gelöscht werden."
-    },
-    "query_summary": {
-      "none": {
-        "entries": "Keine Einträge",
-        "results": "Keine Ergebnisse"
-      },
-      "showing_all": {
-        "entries": "{total} Eintrag wird angezeigt | {total} Einträge werden angezeigt",
-        "results": "{total} Ergebnis wird angezeigt | {total} Ergebnisse werden angezeigt"
-      },
-      "showing_range": {
-        "entries": "{first}–{last} von {total} Eintrag | {first}–{last} von {total} Einträgen",
-        "results": "{first}–{last} von {total} Ergebnis | {first}–{last} von {total} Ergebnissen"
-      }
-    }
-  },
-  "es": {
-    "log": "Diario de Lectura",
-    "add_entry": "Añadir",
-    "pagination": {
-      "label": "Paginación",
-      "prev": "Anterior",
-      "next": "Siguiente",
-      "page": "Página"
-    },
-    "query_manager": {
-      "open": "Buscar | Filtrar | Ordenar",
-      "title": "Opciones de vista",
-      "reset": "Restablecer",
-      "reset_button": "Restablecer opciones de vista"
-    },
-    "results": {
-      "loading": "Cargando...",
-      "no_results": "Sin resultados"
-    },
-    "open_bible": "Abrir Biblia",
-    "take_note": "Tomar nota",
-    "view_notes": "Ver notas",
-    "edit": "Editar",
-    "delete": "Eliminar",
-    "messaging": {
-      "are_you_sure_delete_entry": "¿Está seguro de que desea eliminar esta entrada?",
-      "log_entry_could_not_be_deleted": "La entrada del diario no se pudo eliminar."
-    },
-    "query_summary": {
-      "none": {
-        "entries": "Sin entradas",
-        "results": "Sin resultados"
-      },
-      "showing_all": {
-        "entries": "Mostrando {total} entrada | Mostrando {total} entradas",
-        "results": "Mostrando {total} resultado | Mostrando {total} resultados"
-      },
-      "showing_range": {
-        "entries": "Mostrando {first}–{last} de {total} entrada | Mostrando {first}–{last} de {total} entradas",
-        "results": "Mostrando {first}–{last} de {total} resultado | Mostrando {first}–{last} de {total} resultados"
-      }
-    }
-  },
-  "fr": {
-    "log": "Journal de lecture",
-    "add_entry": "Ajouter",
-    "pagination": {
-      "label": "Pagination",
-      "prev": "Précédent",
-      "next": "Suivant",
-      "page": "Page"
-    },
-    "query_manager": {
-      "open": "Rechercher | Filtrer | Trier",
-      "title": "Options d'affichage",
-      "reset": "Réinitialiser",
-      "reset_button": "Réinitialiser les options d'affichage"
-    },
-    "results": {
-      "loading": "Chargement...",
-      "no_results": "Aucun résultat"
-    },
-    "open_bible": "Ouvrir la Bible",
-    "take_note": "Prendre une note",
-    "view_notes": "Voir les notes",
-    "edit": "Modifier",
-    "delete": "Supprimer",
-    "messaging": {
-      "are_you_sure_delete_entry": "Êtes-vous sûr de vouloir supprimer cette entrée ?",
-      "log_entry_could_not_be_deleted": "L'entrée du journal n'a pas pu être supprimée."
-    },
-    "query_summary": {
-      "none": {
-        "entries": "Aucune entrée",
-        "results": "Aucun résultat"
-      },
-      "showing_all": {
-        "entries": "Affichage de {total} entrée | Affichage de {total} entrées",
-        "results": "Affichage de {total} résultat | Affichage de {total} résultats"
-      },
-      "showing_range": {
-        "entries": "{first}–{last} sur {total} entrée | {first}–{last} sur {total} entrées",
-        "results": "{first}–{last} sur {total} résultat | {first}–{last} sur {total} résultats"
-      }
-    }
-  },
-  "ko": {
-    "log": "읽기 일지",
-    "add_entry": "추가",
-    "pagination": {
-      "label": "페이지 이동",
-      "prev": "이전",
-      "next": "다음",
-      "page": "페이지"
-    },
-    "query_manager": {
-      "open": "검색 | 필터 | 정렬",
-      "title": "보기 옵션",
-      "reset": "초기화",
-      "reset_button": "보기 옵션 초기화"
-    },
-    "results": {
-      "loading": "불러오는 중...",
-      "no_results": "결과 없음"
-    },
-    "open_bible": "성경 열기",
-    "take_note": "노트 작성",
-    "view_notes": "노트 보기",
-    "edit": "편집",
-    "delete": "삭제",
-    "messaging": {
-      "are_you_sure_delete_entry": "이 항목을 삭제하시겠습니까?",
-      "log_entry_could_not_be_deleted": "일지 항목을 삭제할 수 없습니다."
-    },
-    "query_summary": {
-      "none": {
-        "entries": "일지 항목 없음",
-        "results": "결과 없음"
-      },
-      "showing_all": {
-        "entries": "{total}개 항목 표시",
-        "results": "{total}개 결과 표시"
-      },
-      "showing_range": {
-        "entries": "{total}개 중 {first}–{last} 표시",
-        "results": "{total}개 중 {first}–{last} 표시"
-      }
-    }
-  },
-  "pt": {
-    "log": "Diário de Leitura",
-    "add_entry": "Adicionar",
-    "pagination": {
-      "label": "Paginação",
-      "prev": "Anterior",
-      "next": "Próximo",
-      "page": "Página"
-    },
-    "query_manager": {
-      "open": "Buscar | Filtrar | Ordenar",
-      "title": "Opções de visualização",
-      "reset": "Reiniciar",
-      "reset_button": "Reiniciar opções de visualização"
-    },
-    "results": {
-      "loading": "Carregando...",
-      "no_results": "Nenhum resultado"
-    },
-    "open_bible": "Abrir Bíblia",
-    "take_note": "Fazer anotação",
-    "view_notes": "Ver anotações",
-    "edit": "Editar",
-    "delete": "Excluir",
-    "messaging": {
-      "are_you_sure_delete_entry": "Tem certeza de que deseja excluir esta entrada?",
-      "log_entry_could_not_be_deleted": "A entrada do diário não pôde ser excluída."
-    },
-    "query_summary": {
-      "none": {
-        "entries": "Nenhuma entrada",
-        "results": "Nenhum resultado"
-      },
-      "showing_all": {
-        "entries": "Exibindo {total} entrada | Exibindo {total} entradas",
-        "results": "Exibindo {total} resultado | Exibindo {total} resultados"
-      },
-      "showing_range": {
-        "entries": "Exibindo {first}–{last} de {total} entrada | Exibindo {first}–{last} de {total} entradas",
-        "results": "Exibindo {first}–{last} de {total} resultado | Exibindo {first}–{last} de {total} resultados"
-      }
-    }
-  },
-  "uk": {
-    "log": "Журнал читання",
-    "add_entry": "Додати",
-    "pagination": {
-      "label": "Сторінки",
-      "prev": "Попередня",
-      "next": "Наступна",
-      "page": "Сторінка"
-    },
-    "query_manager": {
-      "open": "Пошук | Фільтр | Сортування",
-      "title": "Параметри перегляду",
-      "reset": "Скинути",
-      "reset_button": "Скинути параметри перегляду"
-    },
-    "results": {
-      "loading": "Завантаження...",
-      "no_results": "Немає результатів"
-    },
-    "open_bible": "Відкрити Біблію",
-    "take_note": "Зробити нотатку",
-    "view_notes": "Переглянути нотатки",
-    "edit": "Редагувати",
-    "delete": "Видалити",
-    "messaging": {
-      "are_you_sure_delete_entry": "Ви впевнені, що хочете видалити цей запис?",
-      "log_entry_could_not_be_deleted": "Запис журналу не вдалося видалити."
-    },
-    "query_summary": {
-      "none": {
-        "entries": "Немає записів",
-        "results": "Немає результатів"
-      },
-      "showing_all": {
-        "entries": "Показано {total} запис | Показано {total} записи | Показано {total} записів",
-        "results": "Показано {total} результат | Показано {total} результати | Показано {total} результатів"
-      },
-      "showing_range": {
-        "entries": "Показано {first}–{last} із {total} запису | Показано {first}–{last} із {total} записів",
-        "results": "Показано {first}–{last} із {total} результату | Показано {first}–{last} із {total} результатів"
-      }
-    }
-  }
-}
-</i18n>
 
 <style scoped>
 /* Layout comes from .content-column--wide; see assets/css/global.css */

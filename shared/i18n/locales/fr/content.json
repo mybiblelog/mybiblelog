@@ -1,0 +1,127 @@
+{
+  "aboutSlugPage": {
+    "back": "Retour à la page d'accueil de My Bible Log",
+    "breadcrumb_about": "Fonctionnalités et guides"
+  },
+  "booksOfTheBiblePage": {
+    "h1": "Livres de la Bible : les 66 livres et les deutérocanoniques, avec chapitres, versets et durée de lecture",
+    "intro_1": "Les Bibles chrétiennes ont en commun {books} : {ot} dans l'Ancien Testament et {nt} dans le Nouveau Testament. Ensemble, ils totalisent {chapters} et {verses}. À une vitesse de lecture moyenne, lire les 66 prend environ {hours}.",
+    "intro_2": "Choisissez un livre ci-dessous pour voir ses chapitres, son nombre de versets, sa durée de lecture et un bref aperçu. Ou découvrez {link} selon différents rythmes.",
+    "intro_2_link": "combien de temps il faut pour lire la Bible",
+    "books_count": "{count, plural, one {{n} livre} other {{n} livres}}",
+    "hours_count": "{count, plural, one {{n} heure} other {{n} heures}}",
+    "testament_heading": "{testament} ({books})",
+    "table": {
+      "book": "Livre"
+    },
+    "callout": {
+      "title": "Suivez chaque livre que vous lisez",
+      "description": "My Bible Log est un suivi de lecture biblique gratuit. Notez les chapitres lus, quel que soit le plan, la prédication ou le groupe, et voyez votre progression dans les 66 livres, et dans les deutérocanoniques si votre Bible les contient.",
+      "item_1": "Cochez les chapitres dans l'ordre de votre choix",
+      "item_2": "Fixez un objectif quotidien et voyez quand vous aurez terminé",
+      "item_3": "Prenez des notes et organisez-les avec des étiquettes",
+      "image_alt": "My Bible Log affichant la progression de lecture dans tous les livres de la Bible"
+    },
+    "dc_heading": "Livres deutérocanoniques ({books})",
+    "dc_intro": "Les Bibles catholiques et orthodoxes comprennent aussi les livres deutérocanoniques, placés parmi les livres de l'Ancien Testament. My Bible Log peut aussi les suivre : activez-les dans vos paramètres de lecture.",
+    "paper_heading": "Vous préférez le papier ?",
+    "paper_text": "Téléchargez gratuitement le {link} avec une case à cocher pour chaque chapitre de la Bible.",
+    "paper_link": "suivi de lecture biblique imprimable",
+    "footnote": "* Les durées de lecture sont des estimations fondées sur le nombre de mots de la Berean Standard Bible (domaine public), une traduction anglaise, à {wpm} mots par minute, la vitesse moyenne de lecture silencieuse d'un adulte pour un texte non littéraire en anglais. Pour les livres deutérocanoniques, le nombre de mots provient des apocryphes de la King James Version de 1611 (domaine public). Votre rythme, votre langue et votre traduction peuvent différer.",
+    "seo": {
+      "title": "Livres de la Bible : 66 livres + deutérocanoniques, chapitres et durée de lecture",
+      "description": "La liste complète des 66 livres de la Bible dans l'ordre, ainsi que des livres deutérocanoniques des Bibles catholiques et orthodoxes, avec le nombre de chapitres et de versets de chacun, la durée de lecture estimée et un bref aperçu de chaque livre."
+    }
+  },
+  "booksOfTheBibleBookPage": {
+    "breadcrumb_label": "Fil d'Ariane",
+    "h1": "{book} : chapitres, versets et durée de lecture",
+    "meta_line": "{testament} · {section} · Livre {n} sur 66",
+    "meta_line_dc": "{testament} · {section}",
+    "stat": {
+      "words": "Mots*"
+    },
+    "about_heading": "À propos de {book}",
+    "well_known": "Passages connus :",
+    "how_long_heading": "Combien de temps faut-il pour lire {book} ?",
+    "how_long_text": "{book} compte {chapters} et {verses}. À une vitesse de lecture moyenne de {wpm} mots par minute pour un adulte, lire {book} en entier prend environ {time}.",
+    "one_sitting": "On peut facilement le lire d'une seule traite.",
+    "chapters_title": "{count, plural, one {{n} chapitre} other {{n} chapitres}}",
+    "days_count": "{count, plural, one {{n} jour} other {{n} jours}}",
+    "pace": {
+      "header_1": "Si vous lisez…",
+      "header_2": "Vous aurez terminé {book} en",
+      "chapters_per_day": "{count, plural, one {{n} chapitre par jour} other {{n} chapitres par jour}}",
+      "minutes_per_day": "{n} minutes par jour"
+    },
+    "callout": {
+      "title": "Suivez votre lecture de {book}",
+      "description": "My Bible Log est un suivi de lecture biblique gratuit. Cochez les chapitres au fur et à mesure, dans l'ordre de votre choix, et regardez votre progression grandir.",
+      "dc_settings": "Les livres deutérocanoniques sont facultatifs : activez-les dans vos paramètres de lecture.",
+      "item_1": "Voyez précisément quels chapitres de {book} vous avez lus",
+      "item_2": "Fixez un objectif quotidien et obtenez une date de fin estimée",
+      "item_3": "Prenez des notes et ajoutez des étiquettes aux passages que vous étudiez",
+      "item_4": "Compatible avec n'importe quel plan de lecture, ou sans plan du tout",
+      "image_alt": "My Bible Log affichant la progression de lecture dans chaque chapitre d'un livre de la Bible"
+    },
+    "chapters_heading": "Les chapitres de {book}",
+    "chapters_intro": "Nombre de versets de chaque chapitre de {book} :",
+    "chapter_label": "{book} {n}",
+    "keep_reading": {
+      "heading": "Continuer à lire",
+      "previous": "Livre précédent :",
+      "next": "Livre suivant :",
+      "all_books": "Les 66 livres de la Bible",
+      "how_long_guide": "Combien de temps faut-il pour lire la Bible ?",
+      "plans_guide": "Plans de lecture de la Bible comparés"
+    },
+    "footnote": "* Le nombre de mots provient de la Berean Standard Bible (domaine public), une traduction anglaise. La durée de lecture suppose {wpm} mots par minute, la vitesse moyenne de lecture silencieuse d'un adulte pour un texte non littéraire en anglais ; votre rythme, votre langue et votre traduction peuvent différer. Le nombre de versets suit la numérotation utilisée par My Bible Log pour le suivi.",
+    "footnote_dc": "* Le nombre de mots provient des apocryphes de la King James Version de 1611 (domaine public), une traduction anglaise. La durée de lecture suppose {wpm} mots par minute, la vitesse moyenne de lecture silencieuse d'un adulte pour un texte non littéraire en anglais ; votre rythme, votre langue et votre traduction peuvent différer. Le nombre de versets suit la numérotation utilisée par My Bible Log pour le suivi.",
+    "seo": {
+      "title": "{book} : {chapters}, résumé et durée de lecture",
+      "description": "Combien de chapitres et de versets compte {book}, combien de temps faut-il pour le lire, et un bref aperçu du livre. Suivez gratuitement votre lecture de {book} avec My Bible Log."
+    }
+  },
+  "resourcesPrintableBibleReadingTrackerPage": {
+    "meta": {
+      "title": "Feuille de suivi de lecture de la Bible imprimable",
+      "description": "Feuille de suivi de lecture de la Bible imprimable gratuite avec des cases à cocher pour chaque chapitre de la Bible."
+    },
+    "print": "Imprimer",
+    "site_title": "My Bible Log",
+    "site_description": "Feuille de suivi de lecture de la Bible gratuite",
+    "content": {
+      "this_is": "Il s'agit d'une feuille de suivi de lecture de la Bible imprimable gratuite avec des cases à cocher pour chaque chapitre de la Bible.",
+      "printer_friendly": "Cette page est adaptée à l'impression.",
+      "download_directly": "Vous pouvez également télécharger la version PDF directement {link}.",
+      "download_pdf_href": "/downloads/feuille-de-suivi-de-lecture-de-la-Bible-imprimable.pdf",
+      "download_pdf_text": "ici",
+      "chapters_in_the_bible": "Chapitres dans la Bible",
+      "there_are_66_books": "Il y a 66 livres dans la Bible, et un total de 1 189 chapitres.",
+      "dc_note": "Les Bibles catholiques et orthodoxes comprennent aussi les {books} livres deutérocanoniques, soit {chapters} chapitres de plus. Cochez « Inclure les livres deutérocanoniques » ci-dessus pour les ajouter à la feuille.",
+      "track_your_progress_online": "Suivez votre progression en ligne",
+      "if_you_would_like": "Consultez l'application et le site Web gratuits {appLink} !",
+      "app_href": "/fr"
+    }
+  },
+  "contentGooglePlayStoreLinkBanner": {
+    "title": "Désormais disponible sur Google Play",
+    "get_the_app": "Obtenir l'application"
+  },
+  "bookGuides": {
+    "chapters_count": "{count, plural, one {{n} chapitre} other {{n} chapitres}}",
+    "verses_count": "{count, plural, one {{n} verset} other {{n} versets}}",
+    "callout": {
+      "note": "Entièrement gratuit. Sans publicité. Inscription par e-mail ou avec Google.",
+      "button": "Commencer gratuitement"
+    },
+    "units": {
+      "hour": "h",
+      "minute": "min"
+    },
+    "reading_time": "Durée de lecture*",
+    "chapters": "Chapitres",
+    "verses": "Versets",
+    "books_of_the_bible": "Livres de la Bible"
+  }
+}

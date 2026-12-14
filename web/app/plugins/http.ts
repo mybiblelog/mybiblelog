@@ -1,7 +1,6 @@
 import { FetchError } from 'ofetch';
-import type { ApiResponse, HttpClient } from '@mybiblelog/shared';
-import { ApiError } from '~/helpers/api-error';
-import type { ApiErrorPayload } from '~/helpers/api-error';
+import type { ApiResponse, HttpClient, ApiErrorPayload } from '@mybiblelog/shared';
+import { ApiError } from '@mybiblelog/shared';
 
 type ApiErrorEnvelope = { error: ApiErrorPayload };
 

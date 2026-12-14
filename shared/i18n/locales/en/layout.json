@@ -1,0 +1,50 @@
+{
+  "appDialog": {
+    "ok": "OK",
+    "confirm": "Confirm"
+  },
+  "siteNav": {
+    "insights": "Insights",
+    "about": "About",
+    "settings": "Settings",
+    "admin": "Admin",
+    "users": "Users",
+    "feedback": "Feedback",
+    "engagement": "Engagement",
+    "log_out": "Log Out"
+  },
+  "languageSwitcher": {
+    "choose_language": "Choose Language"
+  },
+  "themeSwitcher": {
+    "theme": "Theme",
+    "choose_theme": "Choose Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "pageFooter": {
+    "faq": "FAQ",
+    "guides": "Features & Guides",
+    "contribute": "Contribute",
+    "android_app": "Android App",
+    "code_on_github": "Code on GitHub",
+    "privacy_policy": "Privacy Policy",
+    "terms_and_conditions": "Terms and Conditions"
+  },
+  "actionMenu": {
+    "open_menu": "Open menu"
+  },
+  "pwaPrompt": {
+    "new_version": "A new version is available.",
+    "reload": "Reload",
+    "offline_ready": "App ready to work offline.",
+    "install_prompt": "Install My Bible Log on your device.",
+    "install": "Install"
+  },
+  "resendVerificationEmail": {
+    "resend_verification_email": "Resend verification email",
+    "verification_email_sent": "Verification email sent.",
+    "verification_email_failed": "Could not resend verification email. Please try again later."
+  }
+}

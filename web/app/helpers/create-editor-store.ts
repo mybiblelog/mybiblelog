@@ -1,6 +1,14 @@
-import { ApiError, UnknownApiError } from '~/helpers/api-error';
-import type { ApiErrorDetail } from '~/helpers/api-error';
-import mapFormErrors from '~/helpers/map-form-errors';
+import {
+  beginEditorSave,
+  closedEditorSession,
+  editorSaveFailed,
+  endEditorSave,
+  isEditorSessionDirty,
+  openEditorSession,
+  updateEditorSession,
+  type EditorErrors,
+  type EditorSession,
+} from '@mybiblelog/shared';
 import { confirmDiscardIfDirty } from '~/helpers/confirm-discard';
 
 /**
@@ -11,12 +19,15 @@ import { confirmDiscardIfDirty } from '~/helpers/confirm-discard';
  * owns that shell once, with a single error contract: **save never throws**, it
  * always populates `.errors` and returns `null` on failure.
  *
- * It returns Pinia `state` + `actions` building blocks to spread into a concrete
- * `defineStore` call, so each store can still add its own domain getters/actions
- * (e.g. `selectBook`, `updatePassageNote`) alongside the shared shell.
+ * The shell's transitions are the shared `EditorSession` functions
+ * (`shared/platform/editor-session.ts`); this factory adapts them to Pinia's
+ * `this` and adds the web-only discard confirmation. It returns Pinia `state` +
+ * `actions` building blocks to spread into a concrete `defineStore` call, so
+ * each store can still add its own domain getters/actions (e.g. `selectBook`,
+ * `updatePassageNote`) alongside the shared shell.
  */
 
-export type EditorErrors = Record<string, ApiErrorDetail>;
+export type { EditorErrors };
 
 export type EditorCloseOptions = { force?: boolean; confirmMessage?: string };
 
@@ -31,13 +42,7 @@ export type EditorStoreConfig<Model, Result, Payload> = {
   validate?: (model: Model) => boolean;
 };
 
-type BaseEditorState<Model> = {
-  open: boolean;
-  cleanFormValue: string | null;
-  model: Model;
-  errors: EditorErrors;
-  submitting: boolean;
-};
+type BaseEditorState<Model> = EditorSession<Model>;
 
 type ValidatedEditorState<Model> = BaseEditorState<Model> & { isValid: boolean };
 
@@ -64,12 +69,7 @@ export type ValidatedEditorStoreBlocks<Model, Result, Payload> = {
 };
 
 /** The `this` context the shared actions run against once spread into a store. */
-type EditorActionContext<Model> = {
-  open: boolean;
-  cleanFormValue: string | null;
-  model: Model;
-  errors: EditorErrors;
-  submitting: boolean;
+type EditorActionContext<Model> = EditorSession<Model> & {
   isValid?: boolean;
   setErrors(errors: EditorErrors): void;
   $reset(): void;
@@ -90,33 +90,38 @@ export function createEditorStore<Model, Result, Payload>(
 ) {
   const { validate } = config;
 
+  const session = (ctx: EditorActionContext<Model>): EditorSession<Model> => ({
+    open: ctx.open,
+    model: ctx.model,
+    baseline: ctx.baseline,
+    errors: ctx.errors,
+    submitting: ctx.submitting,
+  });
+  const commit = (ctx: EditorActionContext<Model>, next: EditorSession<Model>): void => {
+    ctx.open = next.open;
+    ctx.model = next.model;
+    ctx.baseline = next.baseline;
+    ctx.errors = next.errors;
+    ctx.submitting = next.submitting;
+  };
+
   const state = (): BaseEditorState<Model> | ValidatedEditorState<Model> => {
-    const base: BaseEditorState<Model> = {
-      open: false,
-      cleanFormValue: null,
-      model: config.empty(),
-      errors: {},
-      submitting: false,
-    };
+    const base: BaseEditorState<Model> = closedEditorSession(config.empty());
     return validate ? { ...base, isValid: validate(config.empty()) } : base;
   };
 
   const actions = {
     openEditor(this: EditorActionContext<Model>, payload?: Payload): void {
-      this.model = config.build(payload as Payload);
-      this.cleanFormValue = JSON.stringify(this.model);
-      this.errors = {};
+      commit(this, openEditorSession(config.build(payload as Payload)));
       if (validate) {
         this.isValid = validate(this.model);
       }
-      this.open = true;
     },
 
     async closeEditor(this: EditorActionContext<Model>, options: EditorCloseOptions = {}): Promise<boolean> {
       const { force = false, confirmMessage } = options;
-      const isDirty = Boolean(this.cleanFormValue) && JSON.stringify(this.model) !== this.cleanFormValue;
       if (!force) {
-        const proceed = await confirmDiscardIfDirty(isDirty, confirmMessage);
+        const proceed = await confirmDiscardIfDirty(isEditorSessionDirty(session(this)), confirmMessage);
         if (!proceed) {
           return false;
         }
@@ -127,7 +132,7 @@ export function createEditorStore<Model, Result, Payload>(
     },
 
     updateModel(this: EditorActionContext<Model>, model: Model): void {
-      this.model = clone(model);
+      commit(this, updateEditorSession(session(this), clone(model)));
       if (validate) {
         this.isValid = validate(this.model);
       }
@@ -138,24 +143,23 @@ export function createEditorStore<Model, Result, Payload>(
     },
 
     async save(this: EditorActionContext<Model>): Promise<Result | null> {
-      if (this.submitting) {
+      const saving = beginEditorSave(session(this));
+      if (!saving) {
         return null;
       }
-      this.submitting = true;
+      commit(this, saving);
       try {
         const result = await config.save(this.model);
         if (result) {
           this.$reset();
           return result;
         }
+        commit(this, endEditorSave(session(this)));
         return null;
       }
       catch (err: unknown) {
-        this.setErrors(err instanceof ApiError ? mapFormErrors(err) : mapFormErrors(new UnknownApiError()));
+        commit(this, editorSaveFailed(session(this), err));
         return null;
-      }
-      finally {
-        this.submitting = false;
       }
     },
   };

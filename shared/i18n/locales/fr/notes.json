@@ -1,0 +1,93 @@
+{
+  "notesPage": {
+    "tags": "Tags",
+    "new": "Nouveau",
+    "query_manager": {
+      "open": "Rechercher · Filtrer · Trier"
+    },
+    "query_summary": {
+      "none": {
+        "notes": "Aucune note",
+        "results": "Aucun résultat"
+      },
+      "showing_all": {
+        "notes": "{count, plural, one {{total} note affichée} other {{total} notes affichées}}",
+        "results": "{count, plural, one {{total} résultat affiché} other {{total} résultats affichés}}"
+      },
+      "showing_range": {
+        "notes": "{count, plural, one {{first}–{last} sur {total} note au total affichée} other {{first}–{last} sur {total} notes au total affichées}}",
+        "results": "{count, plural, one {{first}–{last} sur {total} résultat au total affiché} other {{first}–{last} sur {total} résultats au total affichés}}"
+      }
+    }
+  },
+  "tagsPage": {
+    "note_tags": "Étiquettes",
+    "new": "Nouveau",
+    "no_tags": "Pas d'étiquettes",
+    "search_placeholder": "Rechercher des étiquettes",
+    "no_matching_tags": "Aucun résultat",
+    "sort_az": "A-Z",
+    "sort_most_notes": "Plus de notes",
+    "sort_fewest_notes": "Moins de notes",
+    "sort_color": "Couleur",
+    "notes_count": "Notes: {count}",
+    "confirm_delete_tag": "Confirmer?",
+    "cannot_delete_tag_in_use": "Tag utilisé.",
+    "tag_not_deleted": "Impossible."
+  },
+  "passageNotesQueryManager": {
+    "search_text": "Rechercher un texte",
+    "search_placeholder": "Entrez le texte…",
+    "tag_filters": "Filtrer par tags",
+    "tag_select": {
+      "choose": "Choisir des étiquettes…",
+      "clear": "Effacer les étiquettes"
+    },
+    "tag_only_untagged": "Uniquement les notes sans tags",
+    "tag_match": "Correspondance",
+    "tag_match_any": "Tous",
+    "tag_match_all": "Tout",
+    "tag_match_exact": "Exact",
+    "passage_match": "Correspondance",
+    "passage_match_inclusive": "Inclusif",
+    "passage_match_exclusive": "Exclusif",
+    "passage_match_inclusive_description": "Correspond si l’un de ses versets chevauche votre passage de filtre.",
+    "passage_match_exclusive_description": "Correspond si l’un de ses versets se trouve dans votre passage de filtre.",
+    "sort_passage_order": "Ordre des passages"
+  },
+  "passageNoteEditorModal": {
+    "edit_note": "Modifier la note",
+    "passages": "Passages",
+    "add_passage": "Ajouter un passage",
+    "remove": "Supprimer",
+    "no_passages": "Aucun passage",
+    "content": "Contenu",
+    "characters": "caractères",
+    "tags": "Tags",
+    "manage_tags": "Choisir des tags",
+    "no_tags_selected": "Aucune étiquette sélectionnée",
+    "loading": "Chargement",
+    "could_not_save": "La note n'a pas pu être sauvegardée.",
+    "are_you_sure": "Êtes-vous sûr de vouloir supprimer ce passage ?"
+  },
+  "passageNoteManageTagsModal": {
+    "manage_tags": "Choisir des étiquettes",
+    "new": "Créer une étiquette"
+  },
+  "passageNoteTagEditorModal": {
+    "label": "Étiquette",
+    "color": "Couleur",
+    "description": "Description",
+    "edit_tag": "Éditer",
+    "add_tag": "Ajouter",
+    "unknown_error": "Erreur inconnue."
+  },
+  "passageNoteTagSelector": {
+    "create_a_tag_to_select_it_here": "Créez une étiquette pour la sélectionner ici."
+  },
+  "delete_note": {
+    "confirm": "Êtes-vous sûr de vouloir supprimer cette note ?",
+    "failed": "La note n'a pas pu être supprimée."
+  },
+  "new_note": "Nouvelle note"
+}

@@ -1,0 +1,35 @@
+{
+  "daily_reminder": {
+    "subject": "Lembrete do My Bible Log para {{subjectDate}}",
+    "my_bible_log": "My Bible Log",
+    "this_is_your_reminder": "Este é seu e-mail de lembrete diário do My Bible Log.",
+    "you_can_update_preferences": "Você pode atualizar suas preferências de lembrete <a href=\"{{settingsLink}}\">aqui</a>.",
+    "open_my_bible_log": "Abrir My Bible Log",
+    "most_recent_log_entries": "Entradas mais recentes do registro",
+    "no_log_entries_found": "Nenhuma entrada encontrada no registro. É hora de começar a ler!",
+    "date": "Data",
+    "passage": "Passagem",
+    "unsubscribe": "Cancelar inscrição"
+  },
+  "email_update": {
+    "subject": "{{code}} é seu código de confirmação do My Bible Log",
+    "email_update_requested": "A conta do My Bible Log com o endereço de email <strong>{{currentEmail}}</strong> solicitou a alteração do seu endereço de email para <strong>{{newEmail}}</strong>.",
+    "code_intro": "Seu código de confirmação é:",
+    "click_to_confirm": "Insira o código acima ou clique em <a href=\"{{link}}\">este link mágico</a> para confirmar <strong>{{newEmail}}</strong> como o novo email desta conta.",
+    "if_you_did_not_request": "Se você não solicitou a alteração do seu endereço de email do My Bible Log, você pode ignorar esta mensagem."
+  },
+  "email_verification": {
+    "subject": "{{code}} é seu código de verificação do My Bible Log",
+    "code_intro": "Seu código de verificação é:",
+    "click_to_verify": "Insira o código acima ou clique em <a href=\"{{link}}\">este link mágico</a> para verificar seu email."
+  },
+  "password_reset": {
+    "subject": "{{code}} é seu código de redefinição de senha do My Bible Log",
+    "code_intro": "Seu código de redefinição de senha é:",
+    "click_to_reset": "Insira o código acima ou clique em <a href=\"{{link}}\">este link mágico</a> para redefinir sua senha."
+  },
+  "existing_account": {
+    "subject": "Você já tem uma conta",
+    "body": "Alguém tentou criar uma conta do My Bible Log com este endereço de email, mas você já tem uma. Se foi você, <a href=\"{{link}}\">entre aqui</a> — você pode redefinir sua senha nessa página, caso a tenha esquecido. Se não foi você, pode ignorar este email com segurança."
+  }
+}

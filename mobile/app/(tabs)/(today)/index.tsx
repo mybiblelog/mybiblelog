@@ -29,7 +29,7 @@ import type { StoredLogEntry } from "@/src/storage/logEntries";
 import { useDateVerseCountsStore } from "@/src/stores/dateVerseCounts";
 import { useLogEntryList } from "@/src/stores/logEntries";
 import { useSettingsValue } from "@/src/stores/userSettings";
-import { Bible } from "@mybiblelog/shared";
+import { Bible, selectCurrentLogEntries } from "@mybiblelog/shared";
 
 const Separator = () => <View style={styles.separator} />;
 
@@ -80,7 +80,7 @@ export default function Index() {
   // Suggestions derive from entries inside the look-back window (web
   // `currentLogEntries` parity).
   const currentEntries = useMemo(
-    () => (entries ?? []).filter((e) => e.date >= lookBackDate),
+    () => selectCurrentLogEntries(entries ?? [], lookBackDate),
     [entries, lookBackDate]
   );
   const readingSuggestions = useReadingSuggestions(currentEntries, today);

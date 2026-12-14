@@ -1,0 +1,22 @@
+{
+  "floatingFeedbackButton": {
+    "are_you_sure_close": "Tem certeza de que deseja fechar o formulário de feedback? Todas as modificações não salvas serão perdidas."
+  },
+  "form": {
+    "bug_report": "Relatório de Bug",
+    "email_not_valid": "Por favor, insira um email válido.",
+    "email_required": "Por favor, insira seu email.",
+    "feature_request": "Solicitação de Recurso",
+    "feedback_details": "Detalhes do Feedback",
+    "feedback_form": "Formulário de Feedback",
+    "feedback_submitted": "Feedback enviado com sucesso. Obrigado!",
+    "general_comment": "Comentário Geral",
+    "intro_p1": "Use este formulário para enviar feedback para My Bible Log.",
+    "intro_p2": "Relatórios de bugs, solicitações de recursos e comentários gerais são bem-vindos.",
+    "message_required": "Por favor, escreva seu feedback.",
+    "submit_feedback": "Enviar Feedback",
+    "what_kind": "Que tipo de feedback você está enviando?",
+    "your_email": "Seu Email"
+  },
+  "give_feedback": "Enviar feedback"
+}

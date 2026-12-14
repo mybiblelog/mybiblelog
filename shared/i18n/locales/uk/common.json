@@ -1,0 +1,66 @@
+{
+  "app_name": "My Bible Log",
+  "actions": {
+    "save": "Зберегти",
+    "cancel": "Скасувати",
+    "close": "Закрити",
+    "delete": "Видалити",
+    "edit": "Редагувати",
+    "done": "Готово",
+    "dismiss": "Закрити",
+    "reset": "Скинути",
+    "submit": "Надіслати",
+    "apply": "Застосувати",
+    "back": "Назад"
+  },
+  "status": {
+    "loading": "Завантаження...",
+    "unable_to_save": "Не вдалося зберегти.",
+    "no_results": "Немає результатів"
+  },
+  "pagination": {
+    "label": "Навігація сторінками",
+    "page": "Сторінка",
+    "prev": "Попередня",
+    "next": "Наступна"
+  },
+  "sort": {
+    "label": "Сортувати",
+    "newest_first": "Спочатку нові",
+    "oldest_first": "Спочатку старі",
+    "alphabetical": "За алфавітом"
+  },
+  "nav": {
+    "home": "Головна",
+    "today": "Сьогодні",
+    "calendar": "Календар",
+    "notes": "Нотатки",
+    "account": "Обліковий запис",
+    "menu": "Меню",
+    "chapter_checklist": "Список розділів",
+    "bible_books": "Книги Біблії"
+  },
+  "form": {
+    "select_an_option": "Вибрати опцію",
+    "email": "Електронна пошта",
+    "password": "Пароль",
+    "date": "Дата"
+  },
+  "insights": {
+    "last_n_days": "Останні {count} днів",
+    "loading_history": "Завантаження історії читання…",
+    "books": "Книги"
+  },
+  "log_actions": {
+    "take_note": "Записати",
+    "open_bible": "Читати в Біблії",
+    "view_notes": "Переглянути нотатки",
+    "log_reading": "Додати читання до журналу",
+    "add_entry": "Додати запис"
+  },
+  "view_options": {
+    "title": "Параметри перегляду",
+    "filter_by_passage": "Фільтрувати за уривком",
+    "page_size": "Розмір сторінки"
+  }
+}

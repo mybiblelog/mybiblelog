@@ -1,0 +1,50 @@
+{
+  "appDialog": {
+    "ok": "OK",
+    "confirm": "Bestätigen"
+  },
+  "siteNav": {
+    "insights": "Einblicke",
+    "about": "Über",
+    "settings": "Einstellungen",
+    "admin": "Administrator",
+    "users": "Benutzer",
+    "feedback": "Feedback",
+    "engagement": "Engagement",
+    "log_out": "Abmelden"
+  },
+  "languageSwitcher": {
+    "choose_language": "Sprache wählen"
+  },
+  "themeSwitcher": {
+    "theme": "Design",
+    "choose_theme": "Design wählen",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "System"
+  },
+  "pageFooter": {
+    "faq": "FAQ",
+    "guides": "Funktionen & Anleitungen",
+    "contribute": "Mitwirken",
+    "android_app": "Android-App",
+    "code_on_github": "Code auf GitHub",
+    "privacy_policy": "Datenschutzrichtlinie",
+    "terms_and_conditions": "Nutzungsbedingungen"
+  },
+  "actionMenu": {
+    "open_menu": "Menü öffnen"
+  },
+  "pwaPrompt": {
+    "new_version": "Eine neue Version ist verfügbar.",
+    "reload": "Neu laden",
+    "offline_ready": "App ist offline einsatzbereit.",
+    "install_prompt": "Installieren Sie My Bible Log auf Ihrem Gerät.",
+    "install": "Installieren"
+  },
+  "resendVerificationEmail": {
+    "resend_verification_email": "Bestätigungs-E-Mail erneut senden",
+    "verification_email_sent": "Bestätigungs-E-Mail wurde gesendet.",
+    "verification_email_failed": "Bestätigungs-E-Mail konnte nicht gesendet werden. Bitte versuchen Sie es später erneut."
+  }
+}

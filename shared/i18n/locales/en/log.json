@@ -1,0 +1,62 @@
+{
+  "logPage": {
+    "log": "Reading Log",
+    "add_entry": "Add",
+    "query_manager": {
+      "open": "Search | Filter | Sort",
+      "reset_button": "Reset View Options"
+    },
+    "query_summary": {
+      "none": {
+        "entries": "No log entries",
+        "results": "No results"
+      },
+      "showing_all": {
+        "entries": "{count, plural, one {Showing {total} entry} other {Showing {total} entries}}",
+        "results": "{count, plural, one {Showing {total} result} other {Showing {total} results}}"
+      },
+      "showing_range": {
+        "entries": "{count, plural, one {Showing {first}–{last} of {total} total entry} other {Showing {first}–{last} of {total} total entries}}",
+        "results": "{count, plural, one {Showing {first}–{last} of {total} total result} other {Showing {first}–{last} of {total} total results}}"
+      }
+    }
+  },
+  "logEntry": {
+    "verse": "{count, plural, one {verse} other {verses}}",
+    "all": "all",
+    "new": "new"
+  },
+  "logEntriesQueryManager": {
+    "reset_confirm": "Are you sure you want to reset search/filter/sort settings?",
+    "first_date": "First Date",
+    "last_date": "Last Date",
+    "page_size_option": "{n}+"
+  },
+  "logEntryEditorForm": {
+    "preview_passage": "preview passage",
+    "book": "Book",
+    "choose_book": "Choose Book",
+    "start_chapter": "Start Chapter",
+    "choose_start_chapter": "Choose Start Chapter",
+    "start_verse": "Start Verse",
+    "choose_start_verse": "Choose Start Verse",
+    "end_chapter": "End Chapter",
+    "choose_end_chapter": "Choose End Chapter",
+    "end_verse": "End Verse",
+    "choose_end_verse": "Choose End Verse",
+    "could_not_save": "The entry could not be saved."
+  },
+  "logEntryEditorModal": {
+    "edit_entry": "Edit Entry",
+    "add": "Add",
+    "messaging": {
+      "are_you_sure_close_editor": "Are you sure you want to close the editor? All unsaved changes will be lost.",
+      "entry_before_tracker_start_date": "This entry is before your Tracker Start Date and will not be counted in your reading progress."
+    }
+  },
+  "logEntryActions": {
+    "continue_reading": "Continue Reading",
+    "confirm_delete": "Are you sure you want to delete this entry?",
+    "delete_failed": "The log entry could not be deleted."
+  }
+}

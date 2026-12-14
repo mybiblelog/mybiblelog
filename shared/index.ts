@@ -9,7 +9,7 @@ export * from './bible/translations.ts';
 export * from './platform/device.ts';
 export * from './platform/date-helpers.ts';
 export { isISODate } from './platform/iso-date.ts';
-export { computeDateVerseCounts, type DateVerseCounts, type DateVerseCountsMap, type DateVerseCountLogEntry } from './insights/date-verse-counts.ts';
+export { computeDateVerseCounts, recomputeDateVerseCounts, type DateVerseCounts, type DateVerseCountsMap, type DateVerseCountLogEntry } from './insights/date-verse-counts.ts';
 export {
   filterEntriesByDateRange,
   getIntensityLevel,
@@ -196,8 +196,154 @@ export {
   type AuthSession,
   type ResendVerificationResult,
 } from './auth/api.ts';
+export { runWithConcurrencyLimit } from './platform/concurrency.ts';
+export {
+  THEME_MODES,
+  isThemeMode,
+  normalizeThemeMode,
+  resolveTheme,
+  type ThemeMode,
+  type ResolvedTheme,
+} from './platform/theme.ts';
+export { parseCookieHeader } from './platform/cookies.ts';
+export {
+  DEFAULT_BOOK_LIST_PREFS,
+  normalizeBookListPrefs,
+  type BookListPrefs,
+} from './bible/book-list-prefs.ts';
+export { validateFeedbackForm } from './feedback/validation.ts';
+export {
+  default as bibleBookGuides,
+  getBookGuide,
+  formatKeyPassage,
+  type BibleBookGuide,
+  type BibleBookSection,
+} from './bible/book-guides.ts';
+export { MAX_PAGE_SIZE, clamp, parseIntOr, pickEnum } from './query/codec.ts';
+export { buildResultsSummary, type ResultsSummary } from './query/results-summary.ts';
+export {
+  decodeLogEntriesRouteQuery,
+  encodeLogEntriesQueryToRoute,
+  defaultLogEntriesQuery,
+  type LogEntriesQuery,
+  type LogEntriesSortDirection,
+  normalizeDateString,
+} from './log-entry/route-query.ts';
+export {
+  decodePassageNotesRouteQuery,
+  encodePassageNotesQueryToRoute,
+  defaultPassageNotesQuery,
+} from './passage-notes/route-query.ts';
+export {
+  WORDS_PER_MINUTE,
+  getBookWordCount,
+  getBookReadingMinutes,
+  getTotalWordCount,
+  formatReadingTime,
+  getDaysAtChaptersPerDay,
+  getDaysAtMinutesPerDay,
+  type ReadingTimeUnits,
+} from './bible/reading-time.ts';
+export {
+  filterAndSortLogEntries,
+  logEntryPageStarts,
+  groupLogEntriesByDate,
+  offsetForLogEntryPage,
+  paginateLogEntriesByDay,
+  type PageableLogEntry,
+  type LogEntryDayGroup,
+  type LogEntriesPage,
+} from './log-entry/paging.ts';
+export {
+  totalPagesFor,
+  clampPage,
+  paginationFromMeta,
+  type OffsetPagination,
+} from './query/pagination.ts';
+export {
+  initDraftQuery,
+  isDraftDirty,
+  setDraftFields,
+  applyDraftQuery,
+  syncDraftFromApplied,
+  type DraftQueryState,
+  type DraftQueryNormalizer,
+} from './query/draft-query.ts';
+export {
+  passageRangeFromFilter,
+  filterFieldsFromPassageRange,
+  type PassageRangeFilterFields,
+  type PassageFilterRange,
+} from './query/passage-range-filter.ts';
+export {
+  selectTagsByIds,
+  resolvePassageNoteTags,
+  type ResolvableTag,
+  type ResolvedPassageNoteTag,
+  type ResolvePassageNoteTagsOptions,
+} from './passage-note-tags/resolve.ts';
+export {
+  addPassageNoteTag,
+  upsertPassageNoteTag,
+  removePassageNoteTag,
+} from './passage-note-tags/state.ts';
+export {
+  selectCurrentLogEntries,
+  hasLogEntriesOn,
+  upsertById,
+} from './log-entry/selectors.ts';
+export {
+  createDefaultUserSettings,
+  applySettingsUpdate,
+  normalizeServerSettings,
+  type UserSettings,
+  type UserSettingsUpdate,
+  type PreferredBibleApp,
+  type PreferredBibleVersion,
+} from './user-settings/settings.ts';
+export { applyPassageNotesQueryUpdate } from './passage-notes/query-state.ts';
+export {
+  withNewVerseCount,
+  withNewVerseCounts,
+  percentOfGoal,
+  getTodayProgress,
+} from './insights/daily-progress.ts';
+export {
+  LOG_ENTRY_ACTION_KINDS,
+  getContinueReadingRange,
+  buildLogEntryActions,
+  type LogEntryActionKind,
+  type LogEntryActionDescriptor,
+} from './log-entry/actions.ts';
+export {
+  closedEditorSession,
+  openEditorSession,
+  updateEditorSession,
+  isEditorSessionDirty,
+  beginEditorSave,
+  endEditorSave,
+  editorSaveFailed,
+  toEditorErrors,
+  type EditorSession,
+  type EditorErrors,
+} from './platform/editor-session.ts';
+export {
+  runLogEntryMutationEffects,
+  type LogEntryMutation,
+  type LogEntryMutationEffects,
+} from './log-entry/mutation-effects.ts';
 export type { HttpClient, ApiResponse } from './platform/http-client.ts';
-export { identityTranslator, type Translator } from './platform/translator.ts';
+export {
+  ApiError,
+  UnknownApiError,
+  toApiErrorCode,
+  parseApiErrorBody,
+  mapFormErrors,
+  type ApiErrorDetail,
+  type ApiErrorPayload,
+  type ParsedApiErrorPayload,
+} from './platform/api-error.ts';
+export type { Translator } from './platform/translator.ts';
 
 // The passage and editor state machines share transition names (selectBook,
 // etc.), so they are exposed as namespaces rather than flattened.
@@ -218,6 +364,9 @@ export type {
 
 // i18n exports
 export * from './platform/i18n.ts';
+export { ApiErrorCode, ApiErrorDetailCode, ALL_API_ERROR_CODES } from './platform/api-error-codes.ts';
+export { loadLocaleMessages, namespaces, type Namespace, type Resources } from './i18n/index.ts';
+export { apiErrorKey, translateApiError, describeReadingSuggestion } from './i18n/describe.ts';
 
 // Scripture passage types (provider-neutral)
 export type {
@@ -231,6 +380,7 @@ export type {
 // Static data exports
 export { default as bibleBooks } from './bible/static/bible-books.ts';
 export { default as chapterVerses } from './bible/static/chapter-verses/nasb.ts';
+export { default as bibleBookWordCounts } from './bible/static/book-word-counts.ts';
 
 // Type exports
 export type { BibleBook } from './bible/static/bible-books.ts';

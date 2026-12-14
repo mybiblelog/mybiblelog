@@ -1,0 +1,36 @@
+{
+  "todayPage": {
+    "new_verses_read": "{read} / {goal} neue Versetze",
+    "no_entries": "Keine Einträge",
+    "view_all_reading": "Alle Lesungen ansehen",
+    "reading_suggestions": "Lesevorschläge",
+    "no_suggestions": "Keine Vorschläge",
+    "recent_notes": "Letzte Notizen",
+    "no_recent_notes": "Keine Notizen",
+    "view_all_notes": "Alle Notizen ansehen"
+  },
+  "justOpenedModal": {
+    "just_opened": "Gerade geöffnet",
+    "you_opened": "{passage} wurde zum Lesen geöffnet."
+  },
+  "appAchievements": {
+    "ok": "OK",
+    "achievement": {
+      "book_complete": {
+        "title": "Buch abgeschlossen!",
+        "message": "Glückwunsch! Sie haben {bookName} vollständig gelesen!"
+      },
+      "bible_complete": {
+        "title": "Bibel abgeschlossen!",
+        "message": "🎉 Unglaublich! Sie haben die gesamte Bibel gelesen! 🎉"
+      }
+    }
+  },
+  "readingTrackerResetCard": {
+    "header": "Sie haben die ganze Bibel gelesen!",
+    "message": "Möchten Sie von vorne beginnen? Setzen Sie Ihr Tracker-Startdatum auf heute, um neu zu verfolgen.",
+    "start_fresh": "Neu starten",
+    "error_saving": "Das Tracker-Startdatum konnte nicht zurückgesetzt werden. Bitte versuchen Sie es erneut.",
+    "success_message": "Ihr Tracker-Startdatum wurde auf das aktuelle Datum gesetzt. Sie verfolgen jetzt Ihre Bibellesung von Anfang an."
+  }
+}
