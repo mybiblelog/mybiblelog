@@ -1,0 +1,60 @@
+/* PROTOTYPE ONLY: shared styles for pages/prototypes/books-checklist. */
+.proto-toolbar { margin-bottom: var(--mbl-page-header-gap); }
+.proto-plaque { margin-bottom: var(--mbl-space-2xl); }
+.proto-plaque p { text-align: right; }
+
+.proto-card {
+  margin: var(--mbl-space-xs) 0;
+  background: var(--mbl-bg-elevated);
+  border-radius: var(--mbl-radius-lg);
+  box-shadow: var(--mbl-shadow-card);
+  user-select: none;
+}
+.proto-card__button {
+  display: block;
+  width: 100%;
+  padding: var(--mbl-space-xs);
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  border-radius: var(--mbl-radius-lg);
+  cursor: pointer;
+}
+.proto-card__button:hover { background: var(--mbl-bg-hover-light); }
+
+.proto-chevron { display: inline-flex; margin-left: var(--mbl-space-2xs); transition: transform 0.2s; }
+.proto-chevron.flipped { transform: rotate(180deg); }
+
+.proto-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--mbl-space-xs);
+  padding: 0 var(--mbl-space-xs) var(--mbl-space-xs);
+  font-size: 0.8rem;
+  color: var(--mbl-text-subtle);
+}
+
+/* Two-option segmented control, modelled on TestamentToggle. */
+.proto-segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: var(--mbl-space-2xs);
+  margin-bottom: var(--mbl-space-sm);
+  border: 1px solid var(--mbl-border-strong);
+  border-radius: var(--mbl-radius-pill);
+  background: var(--mbl-bg-muted);
+}
+.proto-segmented button {
+  padding: var(--mbl-space-2xs) var(--mbl-space-md);
+  border: none;
+  border-radius: var(--mbl-radius-pill);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+.proto-segmented button.active { background: var(--mbl-link-bright); color: #fff; box-shadow: var(--mbl-shadow-card); }
