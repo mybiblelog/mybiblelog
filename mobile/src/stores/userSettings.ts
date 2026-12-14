@@ -1,4 +1,4 @@
-import type { ServerUserSettings } from "@mybiblelog/shared";
+import { isBibleVersionKey, type ServerUserSettings } from "@mybiblelog/shared";
 import { create } from "zustand";
 import {
   DEFAULT_LOCAL_USER_SETTINGS,
@@ -50,7 +50,11 @@ function applyServerTruth(local: LocalUserSettings, server: ServerUserSettings):
     ...local,
     dailyVerseCountGoal: server.dailyVerseCountGoal ?? local.dailyVerseCountGoal,
     lookBackDate: server.lookBackDate ?? local.lookBackDate,
-    preferredBibleVersion: server.preferredBibleVersion ?? local.preferredBibleVersion,
+    // A version this build doesn't know (added server-side later) is ignored.
+    preferredBibleVersion:
+      server.preferredBibleVersion && isBibleVersionKey(server.preferredBibleVersion)
+        ? server.preferredBibleVersion
+        : local.preferredBibleVersion,
     passageNoteTagSortOrder: server.passageNoteTagSortOrder ?? local.passageNoteTagSortOrder,
     includeDeuterocanonical: server.includeDeuterocanonical ?? local.includeDeuterocanonical,
     // preferredBibleApp stays device-only

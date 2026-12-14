@@ -306,7 +306,7 @@ export const de = {
     "Der Server ist nicht erreichbar. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   api_error_validation_error: "Es gab einen Fehler mit Ihrer Anfrage",
   api_error_required: "Ein %{field} ist erforderlich",
-  api_error_is_invalid: "Bitte geben Sie ein gültiges %{field} ein",
+  api_error_not_valid: "Bitte geben Sie ein gültiges %{field} ein",
   api_error_unique: "Dieses %{field} ist bereits in Verwendung",
   api_error_min_length: "Muss %{minlength} oder mehr Zeichen haben",
   api_error_max_length: "Muss %{maxlength} oder weniger Zeichen haben",
@@ -327,6 +327,11 @@ export const de = {
   api_error_email_not_verified: "Email nicht verifiziert",
   api_error_verification_code_expired: "Verifizierungscode abgelaufen",
   api_error_passage_conflict: "Die Stellenangabe stimmt nicht mit dem Versbereich überein",
+  api_error_tag_in_use: "Dieser Tag wird noch von einer oder mehreren Notizen verwendet",
+  api_error_unauthenticated: "Bitte melden Sie sich an, um fortzufahren",
+  api_error_unauthorized: "Dazu fehlt Ihnen die Berechtigung",
+  api_error_internal_server_error:
+    "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
 
   upgrade_required_title: "Update erforderlich",
   upgrade_required_message:

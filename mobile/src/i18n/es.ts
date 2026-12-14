@@ -303,7 +303,7 @@ export const es = {
     "No se puede llegar al servidor. Por favor verifica tu conexión e intenta de nuevo.",
   api_error_validation_error: "Hubo un error con su solicitud",
   api_error_required: "Se requiere un %{field}",
-  api_error_is_invalid: "Por favor ingrese un %{field} válido",
+  api_error_not_valid: "Por favor ingrese un %{field} válido",
   api_error_unique: "Este %{field} ya está en uso",
   api_error_min_length: "Debe tener %{minlength} o más caracteres",
   api_error_max_length: "Debe tener %{maxlength} o menos caracteres",
@@ -324,6 +324,10 @@ export const es = {
   api_error_email_not_verified: "Correo electrónico no verificado",
   api_error_verification_code_expired: "El código de verificación ha caducado",
   api_error_passage_conflict: "La referencia del pasaje no coincide con el rango de versículos",
+  api_error_tag_in_use: "Esta etiqueta todavía se usa en una o más notas",
+  api_error_unauthenticated: "Inicie sesión para continuar",
+  api_error_unauthorized: "No tiene permiso para hacer eso",
+  api_error_internal_server_error: "Algo salió mal de nuestro lado. Por favor, inténtelo de nuevo.",
 
   upgrade_required_title: "Actualización requerida",
   upgrade_required_message:
