@@ -29,7 +29,10 @@ const DEFAULT_LOG_ENTRIES_QUERY: LogEntriesQuery = {
 function normalizeDateString(value: unknown): string {
   const v = `${value ?? ''}`.trim();
   if (!v) { return ''; }
-  return dayjs(v, 'YYYY-MM-DD', true).isValid() ? v : '';
+  // Strict format parsing needs dayjs's customParseFormat plugin, which isn't
+  // registered globally; check the shape and that the date round-trips instead.
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) { return ''; }
+  return dayjs(v).format('YYYY-MM-DD') === v ? v : '';
 }
 
 export function decodeLogEntriesRouteQuery(routeQuery: RouteQueryLike = {}): LogEntriesQuery {

@@ -98,13 +98,11 @@ export const useLogEntriesStore = defineStore('log-entries', {
 
       const updated = await patchLogEntry(http, input);
 
-      const existing = this.logEntries.find(le => le.id === updated.id);
-      if (existing) {
-        Object.assign(existing, updated);
-      }
-      else {
-        this.logEntries.push(updated);
-      }
+      // Replace rather than mutate: `before` holds the same entry objects, and
+      // mutating one would hide the change from the achievement check.
+      this.logEntries = this.logEntries.some(le => le.id === updated.id)
+        ? this.logEntries.map(le => (le.id === updated.id ? updated : le))
+        : [...this.logEntries, updated];
 
       applyAchievement(bookIndex, before, this.currentLogEntries);
 
