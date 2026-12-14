@@ -18,6 +18,13 @@ const stripI18nBlock = {
   },
 };
 
+// Test files that exercise `import.meta.client`-only branches and so run
+// under `vitest.client.config.ts` instead of this config.
+export const CLIENT_TEST_FILES = [
+  'test/plugins/http-client.test.ts',
+  'test/middleware/close-open-editors-client.test.ts',
+];
+
 export default defineConfig({
   plugins: [stripI18nBlock, vue()],
   resolve: {
@@ -52,12 +59,12 @@ export default defineConfig({
     // `// @vitest-environment happy-dom` docblock at the top of the file.
     environment: 'node',
     include: ['test/**/*.test.ts'],
-    // http.ts's client-only logout branch needs `import.meta.client: true`,
-    // which this project can't provide (see the `define` block above); that
-    // coverage lives in test/plugins/http-client.test.ts, run separately via
-    // `vitest.client.config.ts`. Exclude it here so it isn't also collected
-    // (and misleadingly failing) under this server-context project.
-    exclude: [...configDefaults.exclude, 'test/plugins/http-client.test.ts'],
+    // Client-only code paths need `import.meta.client: true`, which this
+    // project can't provide (see the `define` block above); that coverage
+    // lives in CLIENT_TEST_FILES, run separately via `vitest.client.config.ts`.
+    // Exclude them here so they aren't also collected (and misleadingly
+    // failing) under this server-context project.
+    exclude: [...configDefaults.exclude, ...CLIENT_TEST_FILES],
     setupFiles: ['test/setup.ts'],
     clearMocks: true,
   },
