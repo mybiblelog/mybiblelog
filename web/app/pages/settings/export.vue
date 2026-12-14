@@ -49,9 +49,14 @@
 
 <script setup lang="ts">
 import dayjs from 'dayjs';
-import { Bible, fetchPassageNoteTags, type PassageNote, type PassageNoteTag } from '@mybiblelog/shared';
-import { UnknownApiError } from '~/helpers/api-error';
-import mapFormErrors from '~/helpers/map-form-errors';
+import {
+  Bible,
+  fetchPassageNoteTags,
+  type PassageNote,
+  type PassageNoteTag,
+  UnknownApiError,
+  mapFormErrors,
+} from '@mybiblelog/shared';
 import { useToastStore } from '~/stores/toast';
 import { useLogEntriesStore } from '~/stores/log-entries';
 import { useAppInitStore } from '~/stores/app-init';

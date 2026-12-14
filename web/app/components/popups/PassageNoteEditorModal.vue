@@ -139,8 +139,7 @@
 </template>
 
 <script setup lang="ts">
-import { Bible } from '@mybiblelog/shared';
-import type { ApiErrorDetail } from '~/helpers/api-error';
+import { Bible, type ApiErrorDetail } from '@mybiblelog/shared';
 import AppModal from '~/components/popups/AppModal.vue';
 import PassageSelector from '~/components/forms/PassageSelector.vue';
 import PassageNoteTagPill from '~/components/notes/PassageNoteTagPill.vue';

@@ -61,7 +61,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ApiErrorDetail } from '~/helpers/api-error';
+import type { ApiErrorDetail } from '@mybiblelog/shared';
 import AppModal from '~/components/popups/AppModal.vue';
 import { usePassageNoteTagEditorStore } from '~/stores/passage-note-tag-editor';
 

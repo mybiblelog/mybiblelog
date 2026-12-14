@@ -4,10 +4,10 @@
 // gated behind `import.meta.client`, which is a literal here and can't be
 // flipped mid-file, so that branch is covered separately in
 // test/plugins/http-client.test.ts under vitest.client.config.ts.
+import { ApiError } from '@mybiblelog/shared';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { FetchError } from 'ofetch';
 import type { HttpClient } from '@mybiblelog/shared';
-import { ApiError } from '~/helpers/api-error';
 
 // `defineNuxtPlugin`/`useRequestHeaders`/`$fetch` are Nuxt auto-imports that
 // http.ts references as bare globals; stub them the same way test/setup.ts

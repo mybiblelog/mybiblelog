@@ -135,11 +135,18 @@
 </template>
 
 <script setup lang="ts">
-import { beginPasswordReset, completeEmailChange, completePasswordReset, validatePasswordResetCode, verifyEmail } from '@mybiblelog/shared';
+import {
+  beginPasswordReset,
+  completeEmailChange,
+  completePasswordReset,
+  validatePasswordResetCode,
+  verifyEmail,
+  ApiError,
+  UnknownApiError,
+  type ApiErrorDetail,
+  mapFormErrors,
+} from '@mybiblelog/shared';
 import AppModal from '~/components/popups/AppModal.vue';
-import { ApiError, UnknownApiError } from '~/helpers/api-error';
-import type { ApiErrorDetail } from '~/helpers/api-error';
-import mapFormErrors from '~/helpers/map-form-errors';
 import { useAuthCodeStore } from '~/stores/auth-code';
 import { useAuthStore } from '~/stores/auth';
 import { useToastStore } from '~/stores/toast';

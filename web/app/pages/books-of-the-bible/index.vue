@@ -110,16 +110,16 @@
 </template>
 
 <script setup lang="ts">
-import { Bible } from '@mybiblelog/shared';
-import ContentPageFooter from '~/components/content/PageFooter.vue';
-import ContentAppCallout from '~/components/content/ContentAppCallout.vue';
-import { getBookGuide } from '~/helpers/bible-book-content';
 import {
+  Bible,
+  getBookGuide,
   WORDS_PER_MINUTE,
   formatReadingTime,
   getBookReadingMinutes,
   getTotalWordCount,
-} from '~/helpers/bible-reading-time';
+} from '@mybiblelog/shared';
+import ContentPageFooter from '~/components/content/PageFooter.vue';
+import ContentAppCallout from '~/components/content/ContentAppCallout.vue';
 
 definePageMeta({ contentPage: true });
 

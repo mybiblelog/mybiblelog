@@ -88,21 +88,23 @@
 </template>
 
 <script setup lang="ts">
-import { FEEDBACK_MESSAGE_MAX_LENGTH, postFeedback, type FeedbackInput } from '@mybiblelog/shared';
+import {
+  FEEDBACK_MESSAGE_MAX_LENGTH,
+  postFeedback,
+  type FeedbackInput,
+  ApiError,
+  UnknownApiError,
+  type ApiErrorDetail,
+  mapFormErrors,
+  validateFeedbackForm,
+} from '@mybiblelog/shared';
 import AppModal from '~/components/popups/AppModal.vue';
 import FeedbackIcon from '~/components/svg/FeedbackIcon.vue';
 import { useAuthStore } from '~/stores/auth';
 import { useDialogStore } from '~/stores/dialog';
 import { useFeedbackModalStore } from '~/stores/feedback-modal';
-import { ApiError, UnknownApiError } from '~/helpers/api-error';
-import type { ApiErrorDetail } from '~/helpers/api-error';
-import mapFormErrors from '~/helpers/map-form-errors';
 import { confirmDiscardIfDirty } from '~/helpers/confirm-discard';
-import {
-  clearFeedbackErrorsOnEdit,
-  makeFeedbackFieldError,
-  validateFeedbackForm,
-} from '~/helpers/feedback-form';
+import { clearFeedbackErrorsOnEdit, makeFeedbackFieldError } from '~/helpers/feedback-form';
 
 const { t, te } = useI18n();
 const { $http, $terr } = useNuxtApp();

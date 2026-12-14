@@ -131,10 +131,13 @@
 </template>
 
 <script setup lang="ts">
-import { beginEmailChange } from '@mybiblelog/shared';
-import { ApiError, UnknownApiError } from '~/helpers/api-error';
-import mapFormErrors from '~/helpers/map-form-errors';
-import type { ApiErrorDetail } from '~/helpers/api-error';
+import {
+  beginEmailChange,
+  ApiError,
+  UnknownApiError,
+  mapFormErrors,
+  type ApiErrorDetail,
+} from '@mybiblelog/shared';
 import { useDialogStore } from '~/stores/dialog';
 import { useToastStore } from '~/stores/toast';
 import { useAuthStore } from '~/stores/auth';

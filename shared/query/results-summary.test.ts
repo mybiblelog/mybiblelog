@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildResultsSummary } from '~/helpers/results-summary';
+import { buildResultsSummary } from './results-summary.ts';
 
 describe('buildResultsSummary', () => {
   it('returns none when there are no results', () => {

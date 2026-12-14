@@ -84,9 +84,9 @@
 </template>
 
 <script setup lang="ts">
+import { normalizeDateString, type LogEntriesSortDirection } from '@mybiblelog/shared';
 import VerseInput from '~/components/forms/VerseInput.vue';
 import { useDialogStore } from '~/stores/dialog';
-import { normalizeDateString, type LogEntriesSortDirection } from '~/helpers/log-entries-route-query';
 
 type ManagedDraft = {
   limit: number;

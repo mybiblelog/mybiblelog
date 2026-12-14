@@ -1,8 +1,8 @@
+import { ApiError } from '@mybiblelog/shared';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { setActivePinia, createPinia } from 'pinia';
 import { useLogEntryEditorStore } from '~/stores/log-entry-editor';
 import { useLogEntriesStore } from '~/stores/log-entries';
-import { ApiError } from '~/helpers/api-error';
 import { confirmDiscardIfDirty } from '~/helpers/confirm-discard';
 
 vi.mock('~/helpers/confirm-discard', () => ({
