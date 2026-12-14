@@ -33,31 +33,30 @@ test.describe('Reading goals', () => {
     // The goal shows on Today; log the whole book to complete it.
     await page.goto('/today');
     await waitForHydration(page);
-    await expect(page.getByTestId('reading-goals-section').getByRole('heading')).toHaveText('Goals');
-    const card = page.getByTestId('reading-goal-card');
-    await expect(card.getByTestId('reading-goal-card-title')).toHaveText('Jude this week');
-    await expect(card.getByTestId('reading-goal-card-today')).toContainText('0 / 9 verses');
-    const nextUp = card.getByTestId('reading-goal-card-next-up');
-    await expect(nextUp.getByTestId('reading-goal-next-up-passage')).toHaveText('Jude');
+    await expect(page.getByTestId('today-reading-section').getByRole('heading', { level: 3 })).toHaveText("Today's Reading");
+    const card = page.locator('[data-testid="today-reading-card"][data-kind="goal"]');
+    await expect(card.getByTestId('today-reading-card-title')).toHaveText('Jude this week');
+    await expect(card.getByTestId('today-reading-card-today')).toContainText('0 of 9 verses');
+    await expect(card.getByTestId('log-entry-passage')).toHaveText('Jude');
 
-    // Jude is one chapter, so logging the next-up suggestion completes the goal.
-    await nextUp.getByTestId('reading-goal-next-up-log').click();
-    await page.getByTestId('log-entry-editor-submit').click();
+    // Jude is one chapter, so logging today's reading completes the goal.
+    await card.getByTestId('today-reading-card-log-all').click();
 
     await expect(page.getByTestId('achievements-modal')).toContainText('Goal Complete!');
     await expect(page.getByTestId('achievements-modal')).toContainText('Jude this week');
     await page.getByTestId('achievements-ok').click();
-    await expect(card.getByTestId('reading-goal-status')).toHaveText('Complete');
-    await expect(nextUp).toHaveCount(0);
+    // A finished goal collapses to one line.
+    await expect(card).toHaveAttribute('data-done-today', 'true');
+    await expect(card).toContainText('goal finished!');
 
-    await card.getByTestId('reading-goal-card-title').click();
+    await card.getByTestId('today-reading-card-title').click();
     await expect(page.getByTestId('reading-goal-detail-title')).toHaveText('Jude this week');
     await expect(page.getByTestId('reading-goal-chart')).toBeVisible();
     await expect(page.getByTestId('reading-goal-detail-complete')).toBeVisible();
     await expect(page.getByTestId('reading-goal-detail-average')).toHaveText('25');
 
     // Finished goals move to their own group on the goals page.
-    await page.getByRole('link', { name: 'Goals' }).first().click();
+    await page.getByRole('navigation', { name: 'main navigation' }).getByRole('link', { name: 'My Reading' }).first().click();
     await expect(page.getByTestId('reading-goals-completed').getByTestId('reading-goal-row-title')).toHaveText('Jude this week');
   });
 
@@ -177,7 +176,7 @@ test.describe('Reading goals', () => {
     await page.goto('/today');
 
     await waitForHydration(page);
-    await expect(page.getByTestId('reading-goals')).toHaveCount(0);
+    await expect(page.locator('[data-testid="today-reading-card"][data-kind="goal"]')).toHaveCount(0);
 
     await page.goto('/goals');
 
@@ -201,7 +200,7 @@ test.describe('Reading goals', () => {
 
 test.describe('Reading goals with the deuterocanonical setting', () => {
   const outsideCanonNotices = [
-    'reading-goal-card-outside-canon',
+    'today-reading-card-outside-canon',
     'reading-goal-detail-outside-canon',
   ];
 
@@ -228,7 +227,7 @@ test.describe('Reading goals with the deuterocanonical setting', () => {
     // The goal keeps its book and progress, and every view explains why Tobit can't be logged.
     await page.goto('/today');
     await waitForHydration(page);
-    await expect(page.getByTestId('reading-goal-card-outside-canon')).toContainText('Tobit');
+    await expect(page.getByTestId('today-reading-card-outside-canon')).toContainText('Tobit');
     await page.getByRole('button', { name: 'Add Entry' }).click();
     await expect(page.getByRole('dialog').getByLabel('Book').locator('option', { hasText: 'Tobit' })).toHaveCount(0);
     await page.keyboard.press('Escape');
@@ -253,7 +252,7 @@ test.describe('Reading goals with the deuterocanonical setting', () => {
     await setSettings(api, { includeDeuterocanonical: true });
     await page.goto('/today');
     await waitForHydration(page);
-    await expect(page.getByTestId('reading-goal-card')).toBeVisible();
+    await expect(page.locator('[data-testid="today-reading-card"][data-kind="goal"]')).toBeVisible();
     for (const testId of outsideCanonNotices) {
       await expect(page.getByTestId(testId)).toHaveCount(0);
     }
@@ -287,8 +286,8 @@ test.describe('Reading goals with the deuterocanonical setting', () => {
     await expect(page.getByTestId('reading-goal-detail-outside-canon')).toHaveCount(0);
     await page.goto('/today');
     await waitForHydration(page);
-    await expect(page.getByTestId('reading-goal-card')).toBeVisible();
-    await expect(page.getByTestId('reading-goal-card-outside-canon')).toHaveCount(0);
+    await expect(page.locator('[data-testid="today-reading-card"][data-kind="goal"]')).toBeVisible();
+    await expect(page.getByTestId('today-reading-card-outside-canon')).toHaveCount(0);
   });
 
   test('goal made with the setting off can add deuterocanonical books once it is turned on', async ({ page, api }) => {

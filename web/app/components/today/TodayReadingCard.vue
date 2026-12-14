@@ -49,7 +49,7 @@
           :key="`${item.startVerseId}-${item.endVerseId}`"
           role="listitem"
           :item="item"
-          :checkable="card.kind !== 'tracker'"
+          :checkable="card.kind !== 'tracker' && canLog(item)"
           :busy="busy"
           :context="item.context ? suggestionContext(item.context) : ''"
           :actions="itemActions(item)"
@@ -59,6 +59,13 @@
           {{ t('no_suggestions') }}
         </p>
       </div>
+
+      <reading-goal-outside-canon-note
+        v-if="card.kind === 'goal'"
+        class="today-card__notice"
+        :progress="card.progress"
+        data-testid="today-reading-card-outside-canon"
+      />
 
       <footer v-if="unreadItems.length && card.kind !== 'tracker'" class="today-card__footer">
         <button
@@ -90,6 +97,7 @@ import { Bible, type TodayCard, type TodayItem } from '@mybiblelog/shared';
 import CheckmarkIcon from '~/components/svg/CheckmarkIcon.vue';
 import CompletionBar from '~/components/ui/CompletionBar.vue';
 import ReadingGoalRing from '~/components/goals/ReadingGoalRing.vue';
+import ReadingGoalOutsideCanonNote from '~/components/goals/ReadingGoalOutsideCanonNote.vue';
 import ReadingGoalStatus from '~/components/goals/ReadingGoalStatus.vue';
 import TodayReadingItem from '~/components/today/TodayReadingItem.vue';
 import { useLogEntriesStore } from '~/stores/log-entries';
@@ -186,7 +194,12 @@ const detailsLabel = computed(() => ({
   tracker: t('tracker_details'),
 })[props.card.kind]);
 
-const unreadItems = computed(() => props.card.items.filter(item => !item.read));
+// The log entry form only offers books in the reader's canon, so a passage
+// outside it can be shown but not logged from here.
+const canLog = (item: TodayItem) => userSettingsStore.settings.includeDeuterocanonical
+  || !Bible.isDeuterocanonical(Bible.parseVerseId(item.startVerseId).book);
+
+const unreadItems = computed(() => props.card.items.filter(item => !item.read && canLog(item)));
 
 const logAllLabel = computed(() => {
   const items = unreadItems.value;
@@ -216,7 +229,7 @@ async function logItems(items: TodayItem[]) {
 
 const itemActions = (item: TodayItem) => [
   { label: t('open_bible'), callback: () => openPassageInBible(item) },
-  {
+  ...!canLog(item) ? [] : [{
     label: t('log_reading'),
     callback: () => logEntryEditorStore.openEditor({
       id: null,
@@ -224,7 +237,7 @@ const itemActions = (item: TodayItem) => [
       startVerseId: item.startVerseId,
       endVerseId: item.endVerseId,
     }),
-  },
+  }],
 ];
 </script>
 
@@ -234,6 +247,10 @@ const itemActions = (item: TodayItem) => [
   flex-direction: column;
   overflow: hidden;
   padding: 0;
+}
+
+.today-card__notice {
+  padding: 0 var(--mbl-space-md) var(--mbl-space-xs);
 }
 
 .today-card__header {
@@ -252,12 +269,10 @@ const itemActions = (item: TodayItem) => [
 }
 
 .today-card__title-link {
-  overflow: hidden;
+  overflow-wrap: anywhere;
   color: var(--mbl-text-strong);
   font-weight: 700;
   text-decoration: none;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .today-card__title-link:hover {
@@ -325,10 +340,6 @@ const itemActions = (item: TodayItem) => [
   color: var(--mbl-text-body);
 }
 
-.today-card__collapsed .today-card__title-link {
-  white-space: normal;
-}
-
 .today-card__done-mark {
   display: grid;
   flex: none;
@@ -343,6 +354,11 @@ const itemActions = (item: TodayItem) => [
 @mixin mbl-mobile {
   .today-card__header {
     flex-wrap: wrap;
+  }
+
+  /* The status pill drops below the title instead of squeezing it. */
+  .today-card__heading {
+    flex-basis: calc(100% - 44px - var(--mbl-space-sm));
   }
 
   .today-card__status {
