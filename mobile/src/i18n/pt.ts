@@ -300,9 +300,9 @@ export const pt = {
   api_error_network_error:
     "Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.",
   api_error_validation_error: "Houve um erro com sua solicitação",
-  api_error_required: "Um(a) %{field} é obrigatório",
-  api_error_not_valid: "Por favor, insira um(a) %{field} válido",
-  api_error_unique: "Este(a) %{field} já está em uso",
+  api_error_required: "Este campo é obrigatório",
+  api_error_not_valid: "Por favor, insira um valor válido",
+  api_error_unique: "Este valor já está em uso",
   api_error_min_length: "Deve ter %{minlength} ou mais caracteres",
   api_error_max_length: "Deve ter %{maxlength} ou menos caracteres",
   api_error_review: "Por favor, revise.",

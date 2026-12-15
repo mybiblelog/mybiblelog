@@ -8,9 +8,10 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   const $terr: Terr = (error, componentProperties = {}) => {
     if (typeof error === 'string') { return error; }
-    const { field, code, properties: errorProperties } = error;
+    // `field` is the raw API field name, not user-facing text, so it is never interpolated.
+    const { code, properties: errorProperties } = error;
     const i18n = nuxtApp.$i18n as I18nLike;
-    return i18n.t(`api_error.${code}`, { field, ...(errorProperties ?? {}), ...componentProperties });
+    return i18n.t(`api_error.${code}`, { ...(errorProperties ?? {}), ...componentProperties });
   };
 
   return { provide: { terr: $terr } };

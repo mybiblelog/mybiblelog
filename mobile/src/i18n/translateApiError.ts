@@ -41,17 +41,15 @@ type TFn = (key: TranslationKey, options?: Record<string, unknown>) => string;
 
 /**
  * Translates a single API error detail. Returns `null` when the code has no
- * known message so the caller can decide on a fallback. The detail's `field`
- * and `properties` are passed through for interpolation (e.g. `%{field}`,
- * `%{email}`, `%{minlength}`), matching the web app.
+ * known message so the caller can decide on a fallback. The detail's
+ * `properties` are passed through for interpolation (e.g. `%{email}`,
+ * `%{minlength}`), matching the web app. `field` is not: it is the raw API
+ * field name, which is not fit to show a user.
  */
 export function translateApiError(t: TFn, detail: ApiErrorDetail): string | null {
   const key = API_ERROR_MESSAGE_KEYS[detail.code as keyof typeof API_ERROR_MESSAGE_KEYS];
   if (!key) return null;
-  return t(key, {
-    field: detail.field ?? undefined,
-    ...(detail.properties ?? {}),
-  });
+  return t(key, { ...(detail.properties ?? {}) });
 }
 
 /**

@@ -305,9 +305,9 @@ export const de = {
   api_error_network_error:
     "Der Server ist nicht erreichbar. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   api_error_validation_error: "Es gab einen Fehler mit Ihrer Anfrage",
-  api_error_required: "Ein %{field} ist erforderlich",
-  api_error_not_valid: "Bitte geben Sie ein gültiges %{field} ein",
-  api_error_unique: "Dieses %{field} ist bereits in Verwendung",
+  api_error_required: "Dieses Feld ist erforderlich",
+  api_error_not_valid: "Bitte geben Sie einen gültigen Wert ein",
+  api_error_unique: "Dieser Wert wird bereits verwendet",
   api_error_min_length: "Muss %{minlength} oder mehr Zeichen haben",
   api_error_max_length: "Muss %{maxlength} oder weniger Zeichen haben",
   api_error_review: "Bitte überprüfen Sie.",
