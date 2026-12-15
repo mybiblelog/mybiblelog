@@ -14,6 +14,19 @@ export type AuthUser = {
   email?: string;
   isAdmin?: boolean;
   hasLocalAccount?: boolean;
+  emailVerified?: boolean;
+  /** ISO time after which an unverified account must verify; null when verified or not required. */
+  emailVerificationDeadline?: string | null;
+};
+
+export type EmailVerificationStatus = 'verified' | 'pending' | 'overdue';
+
+export const getEmailVerificationStatus = (user: AuthUser | null, now = new Date()): EmailVerificationStatus => {
+  const deadline = user?.emailVerificationDeadline;
+  if (!deadline) {
+    return 'verified';
+  }
+  return now.getTime() >= new Date(deadline).getTime() ? 'overdue' : 'pending';
 };
 
 export type AuthSession = {
@@ -56,11 +69,16 @@ export const logout = async (http: HttpClient): Promise<void> => {
   await http.post('/api/auth/logout');
 };
 
+/**
+ * A new account comes back signed in. An address that is already registered
+ * comes back with no user: the holder is emailed instead.
+ */
 export const register = async (
   http: HttpClient,
   { email, password, locale }: { email: string; password: string; locale?: string },
-): Promise<void> => {
-  await http.post('/api/auth/register', { email, password, locale });
+): Promise<AuthSession> => {
+  const { data } = await http.post<unknown>('/api/auth/register', { email, password, locale });
+  return toSession(data);
 };
 
 export const verifyEmail = async (

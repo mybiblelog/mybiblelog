@@ -324,6 +324,39 @@ export const createUserRepository = ({ users }: Collections) => {
       return toUserRecord(user);
     },
 
+    /**
+     * Hands an unverified account to whoever just proved they own its email
+     * through Google: links Google, marks the email verified, and drops the
+     * password and every session, which may belong to someone who signed up
+     * with an address they don't own.
+     */
+    async claimUnverifiedAccount(userId: string, googleId: string): Promise<UserRecord> {
+      await users.updateOne(
+        { _id: new ObjectId(userId) },
+        {
+          $set: {
+            googleId,
+            password: null,
+            emailVerificationCode: '',
+            emailVerificationExpires: new Date(0),
+            emailVerificationAttempts: 0,
+            updatedAt: new Date(),
+          },
+          $inc: { tokenVersion: 1 },
+        },
+      );
+      return toUserRecord(await requireDocById(userId));
+    },
+
+    async findUnverifiedCreatedBefore(cutoff: Date): Promise<UserRecord[]> {
+      const found = await users.find({
+        emailVerificationCode: { $ne: '' },
+        googleId: null,
+        createdAt: { $lt: cutoff },
+      }).toArray();
+      return found.map(toUserRecord);
+    },
+
     /** Records a failed email-verification code submission; returns the new count. */
     async recordEmailVerificationAttempt(userId: string): Promise<number> {
       const result = await users.findOneAndUpdate(

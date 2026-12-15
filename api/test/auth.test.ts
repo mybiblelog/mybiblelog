@@ -192,9 +192,9 @@ describe('Auth routes', () => {
     });
 
     it('returns generic success, notifies the holder once, and cools down repeat notices', async () => {
-      // Registering with a taken email must be indistinguishable from a fresh
-      // signup (no `email_in_use` leak). Instead of erroring, the API notifies
-      // the existing account holder — but only once per cooldown window, so a
+      // Registering with a taken email returns success without a session
+      // (no `email_in_use` error). Instead of erroring, the API notifies the
+      // existing account holder — but only once per cooldown window, so a
       // repeated probe can't flood their inbox.
       const testUser = await createTestUser();
 

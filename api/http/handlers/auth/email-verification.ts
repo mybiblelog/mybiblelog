@@ -68,6 +68,9 @@ export const resendEmailVerification: RouteHandler = async (req, deps) => {
   }
   const email = String(rawEmail).trim().toLowerCase();
 
+  // Cap sends per recipient, since anyone can sign up with someone else's address.
+  await deps.rateLimiter.check(req, { maxRequests: 5, windowMs: 24 * HOUR_MS, keyFn: () => `email:${email}` });
+
   const { users } = deps.repositories;
   const user = await users.findByEmail(email);
 

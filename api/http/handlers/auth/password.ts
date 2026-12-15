@@ -1,6 +1,6 @@
 import { ApiErrorDetailCode } from '../../errors/error-codes';
 import { ValidationError } from '../../errors/validation-errors';
-import { generateUserJWT, isCodeValid } from '../../../repositories/helpers/user-auth';
+import { generateUserJWT, isCodeValid, isEmailVerified } from '../../../repositories/helpers/user-auth';
 import { validate } from '../../../validation/validate';
 import {
   changePasswordBodySchema,
@@ -144,7 +144,13 @@ export const completePasswordReset: RouteHandler = async (req, deps) => {
   }
 
   // newPassword is already validated by zod above
-  const updatedUser = await users.completePasswordReset(user.id, newPassword);
+  let updatedUser = await users.completePasswordReset(user.id, newPassword);
+  // The reset code reached this inbox, which proves ownership. The reset also
+  // revokes every session, so an unverified account someone else registered
+  // under this address becomes the owner's.
+  if (!isEmailVerified(updatedUser)) {
+    updatedUser = await users.markEmailVerified(user.id);
+  }
   const token = generateUserJWT(updatedUser);
   return {
     status: 200,

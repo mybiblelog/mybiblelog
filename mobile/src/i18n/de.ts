@@ -672,6 +672,13 @@ export const de = {
     "Dieses Kapitel wurde als Teil eines längeren Abschnitts eingetragen und kann hier nicht abgewählt werden. Sie können diesen Eintrag auf der Kalenderseite bearbeiten.",
   unable_to_mark_complete: "Das Kapitel konnte nicht als abgeschlossen markiert werden.",
   unable_to_mark_incomplete: "Das Kapitel konnte nicht als unvollständig markiert werden.",
+  email_verify_title: "E-Mail bestätigen",
+  email_verify_pending_text:
+    "Bestätigen Sie %{email} bis zum %{date}, um My Bible Log weiter zu nutzen. Nur so können Sie Ihr Konto wiederherstellen.",
+  email_verify_overdue_text:
+    "Bestätigen Sie %{email}, um My Bible Log weiter zu nutzen. Ihr Leseprotokoll ist gespeichert und wartet auf Sie.",
+  email_verify_now: "Jetzt bestätigen",
+  email_verify_change_email: "E-Mail ändern",
   guest_backup_title: "Ihr Leseprotokoll ist nur auf diesem Gerät gespeichert",
   guest_backup_text:
     "Erstellen Sie ein kostenloses Konto, um es zu sichern – so bleibt es erhalten, wenn Sie Ihr Telefon wechseln oder zurücksetzen.",

@@ -637,6 +637,13 @@ export const ko = {
     "이 장은 더 긴 본문의 일부로 기록되어 여기서 선택을 해제할 수 없습니다. 달력 페이지에서 해당 기록을 편집할 수 있습니다.",
   unable_to_mark_complete: "장을 완료로 표시할 수 없습니다.",
   unable_to_mark_incomplete: "장을 미완료로 표시할 수 없습니다.",
+  email_verify_title: "이메일 인증",
+  email_verify_pending_text:
+    "My Bible Log를 계속 사용하려면 %{date}까지 %{email}을(를) 인증해 주세요. 계정을 복구하려면 인증이 필요합니다.",
+  email_verify_overdue_text:
+    "My Bible Log를 계속 사용하려면 %{email}을(를) 인증해 주세요. 읽기 기록은 안전하게 저장되어 있습니다.",
+  email_verify_now: "지금 인증하기",
+  email_verify_change_email: "이메일 변경",
   guest_backup_title: "읽기 기록이 이 기기에만 저장되어 있습니다",
   guest_backup_text: "무료 계정을 만들어 백업하면 휴대폰을 바꾸거나 초기화해도 기록이 유지됩니다.",
   sync_changes_not_saved_one: "변경 사항 1개를 계정에 저장하지 못했습니다.",

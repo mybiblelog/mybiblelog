@@ -93,11 +93,23 @@ export async function emailPasswordLogin(
   }
 }
 
-export const registerAccount = (
+export type RegisterResult =
+  | { ok: true; session: { token: string; email: string } | null }
+  | { ok: false; error: ApiErrorPayload };
+
+/** `session` is null when the address is already registered (its holder is emailed instead). */
+export async function registerAccount(
   email: string,
   password: string,
   locale?: string
-): Promise<AuthOkResult> => okResult(register(authHttp(), { email, password, locale }));
+): Promise<RegisterResult> {
+  try {
+    const { token, user } = await register(authHttp(), { email, password, locale });
+    return { ok: true, session: token && user?.email ? { token, email: user.email } : null };
+  } catch (err) {
+    return { ok: false, error: toErrorPayload(err) };
+  }
+}
 
 export const verifyEmailCode = (email: string, code: string): Promise<AuthTokenResult> =>
   tokenResult(verifyEmail(authHttp(), { email, code }));

@@ -1,8 +1,7 @@
-import { getConfig } from '../../../config';
 import { ApiErrorDetailCode } from '../../errors/error-codes';
 import { ValidationError } from '../../errors/validation-errors';
 import { UnauthorizedError } from '../../errors/http-errors';
-import { generateUserJWT, isEmailVerified, toAuthJSON } from '../../../repositories/helpers/user-auth';
+import { generateUserJWT, isEmailVerificationOverdue, toAuthJSON } from '../../../repositories/helpers/user-auth';
 import { type UserCreateInput } from '../../../repositories/helpers/types';
 import { validate } from '../../../validation/validate';
 import { registerBodySchema } from '../../../validation/schemas/auth';
@@ -55,7 +54,7 @@ export const login: RouteHandler = async (req, deps) => {
     throw new UnauthorizedError([{ code: ApiErrorDetailCode.InvalidLogin, field: null }]);
   }
 
-  if (getConfig().requireEmailVerification && !isEmailVerified(user)) {
+  if (isEmailVerificationOverdue(user)) {
     throw new UnauthorizedError([{ code: ApiErrorDetailCode.VerifyEmail, field: null, properties: { email: user.email } }]);
   }
 
@@ -87,7 +86,8 @@ export const logoutAllSessions: RouteHandler = async (req, deps) => {
   return { status: 200, body: { data: { success: true } }, cookies: [authCookie(token)] };
 };
 
-// POST /auth/register - Create a new local account and enqueue a verification email
+// POST /auth/register - Create a new local account, enqueue a verification email,
+// and sign the new account in so it can be used during the verification grace period.
 export const register: RouteHandler = async (req, deps) => {
   await deps.rateLimiter.check(req, { maxRequests: 5, windowMs: 60 * 1000 });
 
@@ -103,6 +103,16 @@ export const register: RouteHandler = async (req, deps) => {
     await trackClientActivity(users, req, user, { force: true });
     // Enqueue a verification email (returns immediately; send happens off-queue).
     deps.emailService.queueUserEmailVerification(email, user.emailVerificationCode, locale as LocaleCode);
+
+    // Signing in here tells a new address apart from a registered one (which
+    // gets no session); a signup that creates an account and emails the
+    // address is the price of that probe, on top of the IP rate limit.
+    const token = generateUserJWT(user);
+    return {
+      status: 200,
+      body: { data: { success: true, token: isWebClient(req) ? undefined : token, user: toAuthJSON(user) } },
+      cookies: [authCookie(token)],
+    };
   }
   catch (error) {
     if (!isEmailInUseError(error)) {

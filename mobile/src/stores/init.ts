@@ -1,6 +1,7 @@
 import { initConnectivity } from "@/src/stores/connectivity";
 import { initOnboarding } from "@/src/stores/onboarding";
 import { initAuth } from "@/src/stores/auth";
+import { initEmailVerification } from "@/src/stores/emailVerification";
 import { initLogEntries } from "@/src/stores/logEntries";
 import { initNotes } from "@/src/stores/offlineNotes";
 import { initUserSettings } from "@/src/stores/userSettings";
@@ -42,6 +43,7 @@ export function initStores(): void {
     // the race against the auth-transition subscription it sets up.
     initOnboarding();
     initAuth();
+    initEmailVerification();
     initLogEntries();
     // Offline notes: hydrate local notes + subscribe to auth/connectivity so the
     // queue drains and the online list refreshes once reachable.

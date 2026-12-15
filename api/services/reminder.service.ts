@@ -2,6 +2,7 @@ import { getConfig } from '../config';
 import { Bible } from '@mybiblelog/shared';
 import useRepositories from '../repositories/useRepositories';
 import { DailyReminderRecord, UserRecord } from '../repositories/helpers/types';
+import { isEmailVerified } from '../repositories/helpers/user-auth';
 import { buildDailyReminderEmail } from './helpers/build-daily-reminder-email';
 import { EmailService } from './email/email-service';
 
@@ -40,6 +41,12 @@ const init = async ({ emailService }: { emailService: EmailService }) => {
 
     const user = await users.findById(reminder.ownerId);
     if (!user) {
+      return;
+    }
+    // Only verification mail goes to an unproven address, so a signup under
+    // someone else's email can't subscribe them to daily mail.
+    if (!isEmailVerified(user)) {
+      await dailyReminders.skipOccurrence(reminder.id);
       return;
     }
     const recentLogEntries = await getRecentLogEntries(user);

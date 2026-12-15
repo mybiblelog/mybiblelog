@@ -666,6 +666,13 @@ export const fr = {
     "Ce chapitre a été enregistré dans le cadre d'un passage plus long ; il ne peut donc pas être décoché ici. Vous pouvez modifier cette entrée sur la page Calendrier.",
   unable_to_mark_complete: "Impossible de marquer le chapitre comme terminé.",
   unable_to_mark_incomplete: "Impossible de marquer le chapitre comme non terminé.",
+  email_verify_title: "Vérifiez votre e-mail",
+  email_verify_pending_text:
+    "Vérifiez %{email} avant le %{date} pour continuer à utiliser My Bible Log. C'est ce qui vous permet de récupérer votre compte.",
+  email_verify_overdue_text:
+    "Vérifiez %{email} pour continuer à utiliser My Bible Log. Votre journal de lecture est enregistré et vous attend.",
+  email_verify_now: "Vérifier maintenant",
+  email_verify_change_email: "Changer d'e-mail",
   guest_backup_title: "Votre journal de lecture est enregistré uniquement sur cet appareil",
   guest_backup_text:
     "Créez un compte gratuit pour le sauvegarder et le conserver si vous changez ou réinitialisez votre téléphone.",
