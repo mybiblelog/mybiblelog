@@ -1,19 +1,19 @@
-import { makeVerseId, type Segment, type VerseId, type VerseRange } from './core/encoding.js';
+import { makeVerseId, type Segment, type VerseId, type VerseRange } from './core/encoding.ts';
 import {
   getBookChapterCount,
   getBookVerseCount,
   getBooksForCanon,
   getChapterVerseCount,
   getTotalVerseCount,
-} from './core/metadata.js';
+} from './core/metadata.ts';
 import {
   consolidateRanges,
   cropRangeToBookChapter,
   filterRangesByBookChapter,
   filterRangesToCanon,
-} from './core/ranges.js';
-import { generateSegments } from './core/segments.js';
-import { parseVerseId } from './core/encoding.js';
+} from './core/ranges.ts';
+import { generateSegments } from './core/segments.ts';
+import { parseVerseId } from './core/encoding.ts';
 
 /**
  * Precomputed reading-progress snapshot for the whole Bible.

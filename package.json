@@ -25,7 +25,7 @@
     "worktree:env": "node scripts/worktree-env.mjs",
     "build": "npm run build -w api && npm run build -w web",
     "build:web": "npm run -w web build",
-    "heroku-prebuild": "npm install --include=dev && npm install --include=dev -w shared && npm install -w web && npm install -w api",
+    "heroku-prebuild": "npm install --include=dev && npm install -w web && npm install -w api",
     "heroku-postbuild": "npm run build",
     "clean": "npm run clean:root && npm run clean -w api && npm run clean -w web && npm run clean -w shared",
     "clean:root": "rm -rf node_modules playwright-report test-results",

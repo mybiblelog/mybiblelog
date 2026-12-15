@@ -1,4 +1,4 @@
-import type { HttpClient } from '../platform/http-client.js';
+import type { HttpClient } from '../platform/http-client.ts';
 
 /**
  * Data-access functions for log entries, expressed as

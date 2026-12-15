@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import Bible from '../bible/index.js';
-import { computeDateVerseCounts } from './date-verse-counts.js';
+import Bible from '../bible/index.ts';
+import { computeDateVerseCounts } from './date-verse-counts.ts';
 
 test('returns empty counts when no log entries are provided', () => {
   const counts = computeDateVerseCounts([], '2026-06-10', '2026-06-12');

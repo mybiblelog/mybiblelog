@@ -16,7 +16,11 @@
     "sourceMap": true,
     "removeComments": false,
     "noUncheckedIndexedAccess": true,
-    "moduleResolution": "bundler"
+    "moduleResolution": "bundler",
+    // Nothing here is rewritten: shared is never emitted into dist. This only
+    // lets tsc accept the .ts import paths in the shared source it type-checks;
+    // allowImportingTsExtensions would do that too, but requires noEmit.
+    "rewriteRelativeImportExtensions": true
   },
   "include": [
     "**/*.ts"

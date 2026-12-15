@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { ApiResponse, HttpClient } from '../platform/http-client.js';
+import type { ApiResponse, HttpClient } from '../platform/http-client.ts';
 import {
   deleteLogEntryRequest,
   fetchLogEntries,
   patchLogEntry,
   postLogEntry,
   type LogEntry,
-} from './api.js';
+} from './api.ts';
 
 const respond = <T>(data: T): ApiResponse<T> => ({ data });
 

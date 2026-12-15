@@ -6,11 +6,10 @@ export const isMobileOperatingSystem = () => {
   return /Android|webOS|iPhone|iPad|iPod|Opera Mini/i.test(navigator.userAgent);
 };
 
-// These lines allow us to check for unknown properties on the window object.
-interface UnknownBrowserWindow extends Window {
-  [key: string]: unknown;
-}
-declare let window: UnknownBrowserWindow;
+// Lets us check for unknown properties on the window object. Not based on the
+// DOM lib's Window type, so the API, which type-checks this source without DOM
+// types, can compile it.
+declare const window: { [key: string]: unknown };
 
 /**
  * Determine the mobile operating system.
@@ -22,7 +21,7 @@ export const getMobileOperatingSystem = () => {
   if (typeof window === 'undefined') {
     return 'unknown';
   }
-  const userAgent = String(navigator.userAgent || navigator.vendor || window.opera);
+  const userAgent = String(navigator.userAgent || (navigator as { vendor?: string }).vendor || window.opera);
 
   // Windows Phone must come first because its UA also contains "Android"
   if (/windows phone/i.test(userAgent)) {

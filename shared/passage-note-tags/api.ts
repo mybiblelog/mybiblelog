@@ -1,4 +1,4 @@
-import type { HttpClient } from '../platform/http-client.js';
+import type { HttpClient } from '../platform/http-client.ts';
 
 // Server constraints (api/validation/schemas/passage-note-tag.ts).
 export const TAG_LABEL_MAX_LENGTH = 32;

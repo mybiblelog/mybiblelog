@@ -1,7 +1,7 @@
-import Bible from './index.js';
-import { bibleVersions, BibleVersions } from './translations.js';
-import { getMobileOperatingSystem, isMobileOperatingSystem } from '../platform/device.js';
-import type { LocaleCode } from '../platform/i18n.js';
+import Bible from './index.ts';
+import { bibleVersions, BibleVersions } from './translations.ts';
+import { getMobileOperatingSystem, isMobileOperatingSystem } from '../platform/device.ts';
+import type { LocaleCode } from '../platform/i18n.ts';
 
 export {
   BibleVersions,
@@ -11,7 +11,7 @@ export {
   bibleVersionOptions,
   localeVersionGroups,
   getDefaultBibleVersion,
-} from './translations.js';
+} from './translations.ts';
 
 const defaultBibleVersion: keyof typeof BibleVersions = BibleVersions.NASB2020;
 

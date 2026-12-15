@@ -1,3 +1,8 @@
+// Only checked for existence, to skip caching outside a browser. Declared here
+// rather than taken from the DOM lib so the API, which type-checks this source
+// without DOM types, can compile it.
+declare const window: unknown;
+
 const setBrowserCache = (key: string, value: string, expirationInMinutes: number) => {
   if (typeof window === 'undefined') {
     return;
