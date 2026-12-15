@@ -5,6 +5,7 @@ import { ApiError, parseApiErrorBody } from "@/src/api/apiError";
 import { fetchWithTimeout } from "@/src/api/fetchWithTimeout";
 import { getAuthToken, reportUnauthorized } from "@/src/stores/auth";
 import { reportApiReachability } from "@/src/stores/connectivity";
+import { reportEmailVerificationRequired } from "@/src/stores/emailVerification";
 
 /**
  * Mobile implementation of the shared `HttpClient` port (see
@@ -77,7 +78,16 @@ async function request<T>(
   if (!res.ok) {
     // The token may have expired mid-session; have the auth store verify it.
     if (res.status === 401 && options.useSession) reportUnauthorized();
-    throw new ApiError(parseApiErrorBody(json), res.status);
+    const payload = parseApiErrorBody(json);
+    if (
+      res.status === 403 &&
+      options.useSession &&
+      token &&
+      payload.errors.some((detail) => detail.code === "verify_email")
+    ) {
+      reportEmailVerificationRequired(token);
+    }
+    throw new ApiError(payload, res.status);
   }
 
   return { data: json?.data as T, meta: json?.meta };
