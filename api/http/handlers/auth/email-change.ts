@@ -13,7 +13,7 @@ export const beginEmailChange: RouteHandler = async (req, deps) => {
   await deps.rateLimiter.check(req, { maxRequests: 5, windowMs: 60 * 60 * 1000 });
 
   const { users } = deps.repositories;
-  const currentUser = await deps.authenticate(req);
+  const currentUser = await deps.authenticate(req, { allowUnverified: true });
   const { newEmail: rawNewEmail, password } = asRecord(req.body);
 
   // Require string values to prevent NoSQL operator injection. Each failure
@@ -62,7 +62,7 @@ export const beginEmailChange: RouteHandler = async (req, deps) => {
 
 // GET /auth/change-email - Report any in-progress email change for the current user
 export const getEmailChange: RouteHandler = async (req, deps) => {
-  const currentUser = await deps.authenticate(req);
+  const currentUser = await deps.authenticate(req, { allowUnverified: true });
 
   if (currentUser.newEmail) {
     return {
@@ -77,7 +77,7 @@ export const getEmailChange: RouteHandler = async (req, deps) => {
 // DELETE /auth/change-email - Cancel any in-progress email change
 export const cancelEmailChange: RouteHandler = async (req, deps) => {
   try {
-    const currentUser = await deps.authenticate(req);
+    const currentUser = await deps.authenticate(req, { allowUnverified: true });
 
     if (currentUser.newEmail) {
       await deps.repositories.users.cancelEmailUpdate(currentUser.id);

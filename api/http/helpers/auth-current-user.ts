@@ -2,8 +2,9 @@ import jwt from 'jsonwebtoken';
 import { getConfig } from '../../config';
 import useRepositories from '../../repositories/useRepositories';
 import { parseCookieHeader } from './parse-cookie-header';
-import { AUTH_TOKEN_TTL_DAYS } from '../../repositories/helpers/user-auth';
+import { AUTH_TOKEN_TTL_DAYS, isEmailVerificationOverdue } from '../../repositories/helpers/user-auth';
 import { type UserRecord } from '../../repositories/helpers/types';
+import { ApiErrorDetailCode } from '../errors/error-codes';
 import { UnauthenticatedError, UnauthorizedError } from '../errors/http-errors';
 
 /**
@@ -44,13 +45,19 @@ const getTokenFromHeader = (req: AuthRequest): string | null => {
   return cookies[AUTH_COOKIE_NAME] || null;
 };
 
+export const assertEmailVerificationNotOverdue = (user: UserRecord): void => {
+  if (isEmailVerificationOverdue(user)) {
+    throw new UnauthorizedError([{ code: ApiErrorDetailCode.VerifyEmail, field: null, properties: { email: user.email } }]);
+  }
+};
+
 async function authCurrentUser(
   req: AuthRequest,
 ): Promise<UserRecord>;
 
 async function authCurrentUser(
   req: AuthRequest,
-  opts: { optional?: false; adminOnly?: boolean },
+  opts: { optional?: false; adminOnly?: boolean; allowUnverified?: boolean },
 ): Promise<UserRecord>;
 
 async function authCurrentUser(
@@ -58,7 +65,7 @@ async function authCurrentUser(
   opts: { optional: true; adminOnly?: boolean },
 ): Promise<UserRecord | null>;
 
-async function authCurrentUser(req: AuthRequest, { optional = false, adminOnly = false } = {}): Promise<UserRecord | null> {
+async function authCurrentUser(req: AuthRequest, { optional = false, adminOnly = false, allowUnverified = false } = {}): Promise<UserRecord | null> {
   const { jwtSecret, siteUrl } = getConfig();
   const jwtIssuer = new URL(siteUrl).origin;
   const jwtAudience = jwtIssuer;
@@ -129,6 +136,10 @@ async function authCurrentUser(req: AuthRequest, { optional = false, adminOnly =
   }
   if (adminOnly && !user.isAdmin) {
     throw new UnauthorizedError();
+  }
+  // Optional-auth routes stay open: clients read the deadline from GET /auth/user.
+  if (!optional && !allowUnverified) {
+    assertEmailVerificationNotOverdue(user);
   }
   return user;
 }

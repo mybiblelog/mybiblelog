@@ -1,7 +1,8 @@
 import { ApiErrorDetailCode } from '../../errors/error-codes';
 import { ValidationError } from '../../errors/validation-errors';
 import { UnauthorizedError } from '../../errors/http-errors';
-import { generateUserJWT, isEmailVerificationOverdue, toAuthJSON } from '../../../repositories/helpers/user-auth';
+import { generateUserJWT, toAuthJSON } from '../../../repositories/helpers/user-auth';
+import { assertEmailVerificationNotOverdue } from '../../helpers/auth-current-user';
 import { type UserCreateInput } from '../../../repositories/helpers/types';
 import { validate } from '../../../validation/validate';
 import { registerBodySchema } from '../../../validation/schemas/auth';
@@ -54,9 +55,7 @@ export const login: RouteHandler = async (req, deps) => {
     throw new UnauthorizedError([{ code: ApiErrorDetailCode.InvalidLogin, field: null }]);
   }
 
-  if (isEmailVerificationOverdue(user)) {
-    throw new UnauthorizedError([{ code: ApiErrorDetailCode.VerifyEmail, field: null, properties: { email: user.email } }]);
-  }
+  assertEmailVerificationNotOverdue(user);
 
   await trackClientActivity(users, req, user, { force: true });
 
@@ -72,7 +71,7 @@ export const login: RouteHandler = async (req, deps) => {
 
 // POST /auth/logout - Clear the auth cookie
 export const logout: RouteHandler = async (req, deps) => {
-  await deps.authenticate(req);
+  await deps.authenticate(req, { allowUnverified: true });
   return { status: 200, body: { data: true }, cookies: [clearAuthCookie()] };
 };
 
