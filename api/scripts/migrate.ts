@@ -6,6 +6,7 @@ import useCollections, { closeConnection } from '../mongo/useCollections';
 import { CODE_LENGTH } from '../repositories/helpers/verification-codes';
 import { type PlatformActivityDocument } from '../mongo/documents';
 import { ALLOWED_PLATFORMS } from '../http/helpers/platform';
+import { isISODate } from '../validation/iso-date';
 
 // Main — intentionally left uninvoked; uncomment the `main()` call at the bottom to run.
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -50,7 +51,7 @@ const main = async (): Promise<void> => {
   for (const user of usersWithInvalidLookBackDate) {
     console.log(`Migrating user ${user.email} to valid lookBackDate format...`);
     const justDate = (user.settings?.lookBackDate ?? '').split('T')[0];
-    const fixed = justDate && dayjs(justDate, 'YYYY-MM-DD', true).isValid() ? justDate : dayjs().format('YYYY-MM-DD');
+    const fixed = justDate && isISODate(justDate) ? justDate : dayjs().format('YYYY-MM-DD');
     await users.updateOne({ _id: user._id }, { $set: { 'settings.lookBackDate': fixed } });
   }
 

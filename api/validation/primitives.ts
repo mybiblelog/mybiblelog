@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import dayjs from 'dayjs';
 import { Bible } from '@mybiblelog/shared';
 import { isValidObjectId } from '../repositories/helpers/ids';
+import { isISODate } from './iso-date';
 
 /** A well-formed MongoDB ObjectId string. */
 export const objectId = z.string().refine((id) => isValidObjectId(id));
@@ -9,8 +9,8 @@ export const objectId = z.string().refine((id) => isValidObjectId(id));
 /** Route params of the common `/:id` shape. */
 export const objectIdParam = z.object({ id: objectId });
 
-/** A strict `YYYY-MM-DD` date string. */
-export const dateString = z.string().refine((value) => dayjs(value, 'YYYY-MM-DD', true).isValid());
+/** A real calendar date as a strict `YYYY-MM-DD` string. */
+export const dateString = z.string().refine(isISODate);
 
 /** A numeric verse id that exists in the Bible. */
 export const verseId = z.number().int().refine((value) => Bible.verseExists(value));

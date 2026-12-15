@@ -138,6 +138,7 @@ describe('settings.test.js', () => {
       { name: 'dailyVerseCountGoal below minimum', settings: { dailyVerseCountGoal: 0 } },
       { name: 'dailyVerseCountGoal above maximum', settings: { dailyVerseCountGoal: 5000 } },
       { name: 'lookBackDate not a valid date string', settings: { lookBackDate: 'not-a-date' } },
+      { name: 'lookBackDate not a real calendar date', settings: { lookBackDate: '2024-02-30' } },
       { name: 'preferredBibleVersion not recognized', settings: { preferredBibleVersion: 'NOT_A_VERSION' } },
       { name: 'startPage not allowed', settings: { startPage: 'not-a-page' } },
       { name: 'passageNoteTagSortOrder not allowed', settings: { passageNoteTagSortOrder: 'not-a-sort-order' } },

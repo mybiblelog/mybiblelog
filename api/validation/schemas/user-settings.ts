@@ -1,14 +1,14 @@
 import { z } from 'zod';
-import dayjs from 'dayjs';
 import { BibleVersions, getLocaleCodes } from '@mybiblelog/shared';
 import { StartPages, PassageNoteTagSortOrders } from '../constants';
+import { dateString } from '../primitives';
 
 const bibleVersionKeys = Object.keys(BibleVersions);
 const localeCodes = getLocaleCodes();
 
 export const userSettingsBaseSchema = z.object({
   dailyVerseCountGoal: z.number().min(1).max(1111).describe('Number of verses the user aims to read each day (1–1111)'),
-  lookBackDate: z.string().refine((value) => dayjs(value, 'YYYY-MM-DD', true).isValid())
+  lookBackDate: dateString
     .describe('YYYY-MM-DD date from which reading progress is counted'),
   preferredBibleVersion: z.string().refine((value) => bibleVersionKeys.includes(value))
     .describe(`Bible translation used for reading links: one of ${bibleVersionKeys.join(', ')}`),
