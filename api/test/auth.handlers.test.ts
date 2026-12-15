@@ -60,7 +60,7 @@ const mockedVerifyIdToken = vi.mocked(googleIdToken.verifyGoogleIdToken);
 /**
  * Pure unit tests for the framework-agnostic auth handlers. They call the
  * handlers directly with a normalized `HttpRequest` and a fake
- * `RouteDependencies` — no Express, no supertest, no database. The cookie/email/
+ * `RouteDependencies` — no HTTP layer, no database. The cookie/email/
  * rate-limit collaborators are injected, so these tests also cover the behavior
  * that the old bypass-driven integration tests exercised.
  */

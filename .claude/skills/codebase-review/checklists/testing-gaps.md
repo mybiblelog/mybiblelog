@@ -4,8 +4,8 @@ Category: `testing-gaps`. Output format: see `../schema.md`.
 
 Flag:
 - New API route handlers under `api/http/handlers/` with no corresponding
-  Jest integration test in `api/test/` exercising them via `requestApi`
-  (supertest) with real `createTestUser`/`deleteTestUser` setup.
+  Vitest integration test in `api/test/` exercising them via `requestApi`
+  with real `createTestUser`/`deleteTestUser` setup.
 - New exported utility functions in `shared/` with no co-located
   `*.test.ts` unit test.
 - Error paths with no test coverage: a handler that can throw

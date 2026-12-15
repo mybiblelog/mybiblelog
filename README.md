@@ -14,7 +14,7 @@ $ nvm use 26.13.0
 # install root project dependencies
 $ npm install
 
-# install nuxt and express (/api) project dependencies
+# install nuxt and api (/api) project dependencies
 $ npm run heroku-prebuild
 
 # make sure MongoDB is running
@@ -26,9 +26,9 @@ $ cp .env.example .env
 
 # serve each with hot reload, in separate terminals
 # (one shared terminal interleaves their output and disrupts hot reload)
-# express api project served at localhost:8080
+# hono api project served at localhost:8080
 $ npm run dev:api
-# web project served at localhost:3000, proxies /api/* requests to express api
+# web project served at localhost:3000, proxies /api/* requests to the api
 $ npm run dev:web
 ```
 

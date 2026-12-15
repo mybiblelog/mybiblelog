@@ -3,75 +3,28 @@
 The route handlers in `api/http/handlers/` are **framework-agnostic**. Each one is a pure
 function of `(req: HttpRequest, deps: RouteDependencies) => Promise<HttpResult>` that throws
 `AppError` subclasses on failure. An *adapter* is the only framework-specific layer: it maps
-a native request onto `HttpRequest`, invokes the handler, writes the `HttpResult`, and
-translates thrown `AppError`s into the standard `{ error: { code, errors } }` response.
+a native request onto `HttpRequest`, invokes the handler, and writes the `HttpResult`.
 
-The Express adapter (`express.ts`) is the one that is actually wired into the app today. The
-examples below show how the *same* `logEntryRoutes` table would be driven by **Hono** and
-**H3** (the Nuxt nitro server). They are intentionally kept here as documentation rather than
-`.ts` files so that `hono`/`h3` do not need to be installed and the `tsc` build is unaffected.
+The live adapter is Hono (`hono.ts`). Hono was chosen because one app runs on Node (the
+Heroku single-process launcher, via `@hono/node-server`) and on fetch-based runtimes such
+as Cloudflare Workers, and because `app.request()` drives the whole app in-process. The
+HTTP integration tests rely on that to run without a server (see `api/test/helpers.ts`).
+What still blocks a Workers deployment is tracked as `cloudflare-workers-blockers` in
+`docs/tech-debt.md`.
 
-A small shared helper turns a thrown `AppError` into a normalized result. Every adapter can
-reuse it:
+Errors thrown by handlers propagate to `app.onError` in `api/app.ts`, which turns them into
+the standard `{ error: { code, errors } }` response.
 
-```ts
-import { AppError } from '../errors/app-error';
-import { InternalError } from '../errors/internal-error';
-import { type HttpResult } from '../types';
+## Adding another adapter
 
-export const toErrorResult = (err: unknown): HttpResult => {
-  const error = err instanceof AppError ? err : new InternalError();
-  return {
-    status: error.status,
-    body: { error: { code: error.code, errors: error.details } },
-  };
-};
-```
-
-## Hono adapter (example)
-
-```ts
-import { Hono } from 'hono';
-import { logEntryRoutes } from '../routes/log-entries';
-import { createRouteDependencies } from '../dependencies';
-import { type HttpRequest } from '../types';
-import { toErrorResult } from './shared'; // the helper shown above
-
-export const registerHonoRoutes = (app: Hono) => {
-  for (const route of logEntryRoutes) {
-    app.on(route.method, route.path, async (c) => {
-      const httpReq: HttpRequest = {
-        method: c.req.method,
-        params: c.req.param(),
-        query: c.req.query(),                       // Record<string, string>
-        body: c.req.header('content-type')?.includes('application/json')
-          ? await c.req.json().catch(() => undefined)
-          : undefined,
-        headers: Object.fromEntries(c.req.raw.headers),
-      };
-
-      try {
-        const deps = await createRouteDependencies();
-        const result = await route.handler(httpReq, deps);
-        return c.json(result.body, result.status);
-      }
-      catch (err) {
-        const result = toErrorResult(err);
-        return c.json(result.body, result.status);
-      }
-    });
-  }
-};
-```
-
-## H3 / nitro adapter (example)
+Another framework only needs its own version of `registerRoutes`. For example, the same
+route tables could be served by **H3** (the Nuxt nitro server):
 
 ```ts
 import { createRouter, defineEventHandler, getRouterParams, getQuery, readBody, setResponseStatus } from 'h3';
 import { logEntryRoutes } from '../routes/log-entries';
 import { createRouteDependencies } from '../dependencies';
 import { type HttpRequest } from '../types';
-import { toErrorResult } from './shared'; // the helper shown above
 
 export const createH3Router = () => {
   const router = createRouter();
@@ -89,17 +42,10 @@ export const createH3Router = () => {
         headers: Object.fromEntries(event.headers),
       };
 
-      try {
-        const deps = await createRouteDependencies();
-        const result = await route.handler(httpReq, deps);
-        setResponseStatus(event, result.status);
-        return result.body;
-      }
-      catch (err) {
-        const result = toErrorResult(err);
-        setResponseStatus(event, result.status);
-        return result.body;
-      }
+      const deps = await createRouteDependencies();
+      const result = await route.handler(httpReq, deps);
+      setResponseStatus(event, result.status);
+      return result.body;
     });
 
     const method = route.method.toLowerCase() as 'get' | 'post' | 'put' | 'patch' | 'delete';
@@ -110,6 +56,6 @@ export const createH3Router = () => {
 };
 ```
 
-Notice that in every adapter the handler call (`route.handler(httpReq, deps)`) and the error
-translation are identical — only the request-mapping and response-writing differ. That is
-exactly the seam this refactor introduces.
+A real adapter must also apply `result.cookies` (`maxAge` is in milliseconds), handle
+`result.redirect` and `result.raw`, and translate thrown `AppError`s, as `hono.ts` and
+`api/app.ts` do.

@@ -1,6 +1,7 @@
 import path from 'node:path';
 import dotenv from 'dotenv';
 import { afterAll } from 'vitest';
+import { deriveTestDatabaseUri } from '../test-database';
 
 /**
  * Repository test setup. Runs (via Vitest `setupFiles`) before any test module
@@ -22,24 +23,6 @@ dotenv.config({
 
 const REPO_TEST_DB_NAME = 'mybiblelog_repo_test';
 
-/**
- * Derives a dedicated test-database URI from the base `MONGODB_URI`, replacing
- * any database name with `mybiblelog_repo_test` and forcing `authSource=admin`
- * (the docker root user authenticates against the admin database).
- */
-const deriveTestUri = (uri: string): string => {
-  const match = uri.match(/^(mongodb(?:\+srv)?:\/\/[^/?]+)(?:\/[^?]*)?(?:\?(.*))?$/);
-  if (!match) {
-    throw new Error(`Could not parse MONGODB_URI for repository tests: ${uri}`);
-  }
-  const [, schemeAndAuthority, query] = match;
-  const params = new URLSearchParams(query ?? '');
-  if (!params.has('authSource')) {
-    params.set('authSource', 'admin');
-  }
-  return `${schemeAndAuthority}/${REPO_TEST_DB_NAME}?${params.toString()}`;
-};
-
 const baseUri = process.env.MONGODB_URI;
 if (!baseUri) {
   throw new Error('MONGODB_URI is not set; cannot derive the repository test database URI');
@@ -47,7 +30,7 @@ if (!baseUri) {
 
 // Override before `config` is ever imported. `config` loads .env with dotenv's
 // default `override: false`, so the value set here wins.
-process.env.MONGODB_URI = deriveTestUri(baseUri);
+process.env.MONGODB_URI = deriveTestDatabaseUri(baseUri, REPO_TEST_DB_NAME);
 
 // Drop the dedicated test database and release the connection after each test
 // file so dev data stays clean and Vitest can exit without open handles.

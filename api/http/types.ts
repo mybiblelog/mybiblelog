@@ -8,10 +8,9 @@ import { type RateLimiter } from './rate-limit';
 /**
  * A framework-agnostic, normalized representation of an inbound HTTP request.
  *
- * Adapters (Express, Hono, H3, …) are responsible for mapping their native
- * request object onto this shape. `headers` is intentionally typed to be
- * structurally compatible with Express's `req.headers` so that helpers such as
- * `authCurrentUser` accept both a native request and an `HttpRequest`.
+ * Adapters (Hono, H3, …) are responsible for mapping their native request
+ * object onto this shape. `headers` uses lowercase names; values may be arrays
+ * so Node-style `IncomingHttpHeaders` objects are also accepted.
  */
 export interface HttpRequest {
   method: string;
@@ -27,7 +26,8 @@ export interface HttpRequest {
 
 /**
  * Options for a single cookie the handler wants the adapter to set. Mirrors the
- * subset of Express/`h3` cookie options the app uses.
+ * subset of cookie options the app uses. `maxAge` is in milliseconds; the
+ * adapter converts it to the seconds the `Max-Age` attribute expects.
  */
 export interface CookieOptions {
   httpOnly?: boolean;
@@ -157,7 +157,7 @@ export interface RouteDocs {
 /**
  * A documentation-only route descriptor: a path/method paired with `docs`, but
  * no handler. Used to document endpoints that have not been migrated to the
- * framework-agnostic handler pattern yet (e.g. the Express-coupled auth routes),
+ * framework-agnostic handler pattern yet,
  * so their OpenAPI spec is still schema-driven rather than hand-written JSDoc.
  */
 export interface DocumentedRoute {

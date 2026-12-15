@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import jwt from 'jsonwebtoken';
+// TECH-DEBT(cloudflare-workers-blockers): native addon.
 import bcrypt from 'bcrypt';
 import { getConfig } from '../../config';
 import { UserRecord } from './types';
@@ -13,13 +14,17 @@ import { MAX_CODE_ATTEMPTS } from './verification-codes';
  */
 
 const SALT_WORK_FACTOR = 10;
+// bcrypt's minimum cost. Under Vitest, hashing at full cost dominates the
+// integration suites' run time (every test user registers and logs in).
+const TEST_SALT_WORK_FACTOR = 4;
 
 /**
  * Hashes a plaintext password with bcrypt. The user repository calls this
  * before persisting a password; it replaces the User schema's pre-save hook.
  */
 export const hashPassword = (plain: string): Promise<string> => {
-  return bcrypt.hash(plain, SALT_WORK_FACTOR);
+  const rounds = getConfig().nodeEnv === 'test' ? TEST_SALT_WORK_FACTOR : SALT_WORK_FACTOR;
+  return bcrypt.hash(plain, rounds);
 };
 
 // JWT lifetime; the auth cookie max age (authCurrentUser.ts) is derived from

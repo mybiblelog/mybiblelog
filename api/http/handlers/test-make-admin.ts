@@ -14,7 +14,7 @@ import { testMakeAdminBodySchema } from '../../validation/schemas/test-make-admi
  *
  * Gated four ways, each sufficient on its own to refuse:
  *  1. The route is only registered when `isTestAdminSeamEnabled()` (development
- *     + memory store); see `express/router.ts`.
+ *     + memory store); see `http/router.ts`.
  *  2. The handler re-checks that gate, in case it's ever registered elsewhere.
  *  3. `checkTestBypass`: the `x-test-bypass-secret` header must match a
  *     configured secret (never honored in production).

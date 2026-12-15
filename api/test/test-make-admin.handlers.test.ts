@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import request from 'supertest';
 import { withEnvConfig, restoreEnvConfig } from './config-helpers';
 import { makeTestAdmin } from '../http/handlers/test-make-admin';
 import { type HttpRequest, type RouteDependencies } from '../http/types';
@@ -103,10 +102,11 @@ describe('POST /api/test/make-admin registration', () => {
 
   // A non-test-domain body gets 400 from the handler's validation if the route
   // exists, and 404 from the app's fallthrough if it doesn't.
-  const postBadDomain = async () => request(await loadApp())
-    .post('/api/test/make-admin')
-    .set('x-test-bypass-secret', SECRET)
-    .send({ email: 'someone@gmail.com' });
+  const postBadDomain = async () => (await loadApp()).request('/api/test/make-admin', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-test-bypass-secret': SECRET },
+    body: JSON.stringify({ email: 'someone@gmail.com' }),
+  });
 
   it('is not routed outside development + memory', async () => {
     withEnvConfig({ ...ENABLED, DATA_STORE: 'mongo', MONGODB_URI: 'mongodb://localhost:27017' });
