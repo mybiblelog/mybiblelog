@@ -172,12 +172,7 @@ export function useLogEntryOverlays({ entries, presetDate }: Options): LogEntryO
         visible={notePassages !== null}
         initialPassages={notePassages ?? undefined}
         onClose={() => setNotePassages(null)}
-        onSubmit={(input) => {
-          void notesActions.create(input).then((created) => {
-            if (!created) showToast({ type: "error", message: t("note_could_not_save") });
-          });
-          setNotePassages(null);
-        }}
+        onSubmit={async (input) => (await notesActions.create(input)) !== null}
       />
     </>
   );

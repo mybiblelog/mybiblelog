@@ -74,8 +74,15 @@ export default function Notes() {
     );
   }, []);
 
+  // Every branch below renders `overlays` second in a fragment. Moving it would
+  // remount the note editor when the list reloads, discarding an open draft.
   if (showLocalView) {
-    return <OfflineNotesView />;
+    return (
+      <>
+        <OfflineNotesView />
+        {overlays}
+      </>
+    );
   }
 
   const header = (
@@ -126,73 +133,81 @@ export default function Notes() {
 
   if (state.status === "idle" || state.status === "loading") {
     return (
-      <Screen padded>
-        {header}
-        {queryBar}
-        <View style={styles.loadingContainer}>
-          <Spinner />
-          <Text variant="body" color="mutedText">
-            {t("notes_loading")}
-          </Text>
-        </View>
+      <>
+        <Screen padded>
+          {header}
+          {queryBar}
+          <View style={styles.loadingContainer}>
+            <Spinner />
+            <Text variant="body" color="mutedText">
+              {t("notes_loading")}
+            </Text>
+          </View>
+        </Screen>
         {overlays}
-      </Screen>
+      </>
     );
   }
 
   if (state.status === "error") {
     return (
-      <Screen padded>
-        {header}
-        {queryBar}
-        <ErrorState
-          title={t("notes_error_title")}
-          text={translateApiErrorCode(t, state.code)}
-          retryLabel={t("retry")}
-          onRetry={() => void notesActions.loadFirstPage()}
-        />
+      <>
+        <Screen padded>
+          {header}
+          {queryBar}
+          <ErrorState
+            title={t("notes_error_title")}
+            text={translateApiErrorCode(t, state.code)}
+            retryLabel={t("retry")}
+            onRetry={() => void notesActions.loadFirstPage()}
+          />
+        </Screen>
         {overlays}
-      </Screen>
+      </>
     );
   }
 
   const { notes, totalSize, isFetchingMore } = state;
 
   return (
-    <Screen padded testID="screen.notes">
-      {header}
-      {queryBar}
+    <>
+      <Screen padded testID="screen.notes">
+        {header}
+        {queryBar}
 
-      <Text variant="caption" color="mutedText" style={styles.summary}>
-        {t("notes_showing_count", { count: String(notes.length), total: String(totalSize) })}
-      </Text>
+        <Text variant="caption" color="mutedText" style={styles.summary}>
+          {t("notes_showing_count", { count: String(notes.length), total: String(totalSize) })}
+        </Text>
 
-      <AnimatedList
-        data={notes}
-        animateItemLayout={false}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-        contentContainerStyle={[styles.listContent, notes.length === 0 && styles.listContentEmpty]}
-        keyExtractor={(item: PassageNote) => item.id}
-        renderItem={({ item }) => <NoteCard note={item} onPressMenu={openMenu} />}
-        ItemSeparatorComponent={Separator}
-        onEndReachedThreshold={0.4}
-        onEndReached={() => void notesActions.loadMore()}
-        ListFooterComponent={
-          isFetchingMore ? <Spinner size="large" style={styles.footerSpinner} /> : undefined
-        }
-        ListEmptyComponent={
-          <EmptyState
-            icon="document-text-outline"
-            title={t("notes_empty_title")}
-            text={t("notes_empty_text")}
-            ctaLabel={t("notes_new")}
-            onPressCta={openAdd}
-          />
-        }
-      />
-
+        <AnimatedList
+          data={notes}
+          animateItemLayout={false}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+          contentContainerStyle={[
+            styles.listContent,
+            notes.length === 0 && styles.listContentEmpty,
+          ]}
+          keyExtractor={(item: PassageNote) => item.id}
+          renderItem={({ item }) => <NoteCard note={item} onPressMenu={openMenu} />}
+          ItemSeparatorComponent={Separator}
+          onEndReachedThreshold={0.4}
+          onEndReached={() => void notesActions.loadMore()}
+          ListFooterComponent={
+            isFetchingMore ? <Spinner size="large" style={styles.footerSpinner} /> : undefined
+          }
+          ListEmptyComponent={
+            <EmptyState
+              icon="document-text-outline"
+              title={t("notes_empty_title")}
+              text={t("notes_empty_text")}
+              ctaLabel={t("notes_new")}
+              onPressCta={openAdd}
+            />
+          }
+        />
+      </Screen>
       {overlays}
-    </Screen>
+    </>
   );
 }
 
