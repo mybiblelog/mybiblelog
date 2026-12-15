@@ -122,11 +122,6 @@ export default function Index() {
         </View>
       </View>
 
-      <ReadingTrackerResetCard hasEntriesToday={todayEntries.length > 0} />
-      <EmailVerificationAlert />
-      <GuestBackupAlert hasEntries={(entries?.length ?? 0) > 0} />
-      <DailyReminderPromptCard hasEntries={(entries?.length ?? 0) > 0} />
-
       <AnimatedList
         data={loading ? [] : todayEntries}
         refreshControl={refreshControl}
@@ -153,6 +148,14 @@ export default function Index() {
           );
         }}
         ItemSeparatorComponent={Separator}
+        ListHeaderComponent={
+          <>
+            <ReadingTrackerResetCard hasEntriesToday={todayEntries.length > 0} />
+            <EmailVerificationAlert />
+            <GuestBackupAlert hasEntries={(entries?.length ?? 0) > 0} />
+            <DailyReminderPromptCard hasEntries={(entries?.length ?? 0) > 0} />
+          </>
+        }
         ListEmptyComponent={
           loading ? (
             <SkeletonList count={3} />
