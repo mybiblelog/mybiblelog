@@ -6,7 +6,7 @@ import useCollections, { closeConnection } from '../mongo/useCollections';
 import { CODE_LENGTH } from '../repositories/helpers/verification-codes';
 import { type PlatformActivityDocument } from '../mongo/documents';
 import { ALLOWED_PLATFORMS } from '../http/helpers/platform';
-import { isISODate } from '../validation/iso-date';
+import { isISODate } from '@mybiblelog/shared';
 
 // Main — intentionally left uninvoked; uncomment the `main()` call at the bottom to run.
 // eslint-disable-next-line @typescript-eslint/no-unused-vars

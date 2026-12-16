@@ -1,8 +1,7 @@
 import { ObjectId } from 'mongodb';
-import { Bible } from '@mybiblelog/shared';
+import { Bible, isISODate } from '@mybiblelog/shared';
 import type { Collections } from '../mongo/useCollections';
 import type { LogEntryDocument } from '../mongo/documents';
-import { isISODate } from '../validation/iso-date';
 import { LogEntryInput, LogEntryRecord } from './helpers/types';
 
 /** Replaces the LogEntry `date` schema validator. */

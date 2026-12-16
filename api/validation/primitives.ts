@@ -1,7 +1,6 @@
 import { z } from 'zod';
-import { Bible } from '@mybiblelog/shared';
+import { Bible, isISODate } from '@mybiblelog/shared';
 import { isValidObjectId } from '../repositories/helpers/ids';
-import { isISODate } from './iso-date';
 
 /** A well-formed MongoDB ObjectId string. */
 export const objectId = z.string().refine((id) => isValidObjectId(id));

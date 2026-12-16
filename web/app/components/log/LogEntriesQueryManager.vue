@@ -84,10 +84,9 @@
 </template>
 
 <script setup lang="ts">
-import dayjs from 'dayjs';
 import VerseInput from '~/components/forms/VerseInput.vue';
 import { useDialogStore } from '~/stores/dialog';
-import type { LogEntriesSortDirection } from '~/helpers/log-entries-route-query';
+import { normalizeDateString, type LogEntriesSortDirection } from '~/helpers/log-entries-route-query';
 
 type ManagedDraft = {
   limit: number;
@@ -121,12 +120,6 @@ const DEFAULT_DRAFT: ManagedDraft = {
   filterPassageStartVerseId: 0,
   filterPassageEndVerseId: 0,
 };
-
-function normalizeDateString(value: unknown): string {
-  const v = `${value ?? ''}`.trim();
-  if (!v) { return ''; }
-  return dayjs(v, 'YYYY-MM-DD', true).isValid() ? v : '';
-}
 
 function pickManagedQuery(query: AppliedQueryLike | null | undefined): ManagedDraft {
   const q = query || {};

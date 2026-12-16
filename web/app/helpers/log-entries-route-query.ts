@@ -1,4 +1,4 @@
-import dayjs from 'dayjs';
+import { isISODate } from '@mybiblelog/shared';
 import { clamp, parseIntOr, pickEnum, MAX_PAGE_SIZE } from './route-query-codec';
 
 export type LogEntriesSortDirection = 'ascending' | 'descending';
@@ -26,13 +26,9 @@ const DEFAULT_LOG_ENTRIES_QUERY: LogEntriesQuery = {
   filterPassageEndVerseId: 0,
 };
 
-function normalizeDateString(value: unknown): string {
+export function normalizeDateString(value: unknown): string {
   const v = `${value ?? ''}`.trim();
-  if (!v) { return ''; }
-  // Strict format parsing needs dayjs's customParseFormat plugin, which isn't
-  // registered globally; check the shape and that the date round-trips instead.
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) { return ''; }
-  return dayjs(v).format('YYYY-MM-DD') === v ? v : '';
+  return isISODate(v) ? v : '';
 }
 
 export function decodeLogEntriesRouteQuery(routeQuery: RouteQueryLike = {}): LogEntriesQuery {

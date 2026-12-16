@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { isISODate } from '../validation/iso-date';
+import { isISODate } from './iso-date.ts';
 
 describe('isISODate', () => {
   it.each(['2026-01-31', '2024-02-29', '0001-01-01'])('accepts %s', (value) => {
