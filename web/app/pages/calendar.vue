@@ -8,6 +8,7 @@
           :get-date-verse-counts="dateVerseCountsStore.getDateVerseCounts"
           :daily-verse-count-goal="userSettings.dailyVerseCountGoal"
           :tracker-start-date="userSettings.lookBackDate"
+          :earliest-date="earliestEntryDate"
           @day-selected="selectDate"
         />
         <div
@@ -72,6 +73,14 @@ const dateVerseCountsStore = useDateVerseCountsStore();
 
 const userSettings = computed(() => userSettingsStore.settings);
 const currentDate = ref<string | null>(null);
+
+const earliestEntryDate = computed(() => {
+  let earliest: string | undefined;
+  for (const { date } of logEntriesStore.logEntries) {
+    if (!earliest || date < earliest) { earliest = date; }
+  }
+  return earliest;
+});
 
 const entryDate = computed(() => {
   const dateLogEntries = [];

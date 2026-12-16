@@ -26,7 +26,7 @@ export function IconButton({
   testID,
   style,
 }: IconButtonProps) {
-  const press = useScalePress({ disabled, scaleTo: 0.9 });
+  const press = useScalePress({ disabled, scaleTo: 0.9, disabledOpacity: 0.4 });
   return (
     <AnimatedPressable
       accessibilityRole="button"
@@ -38,7 +38,7 @@ export function IconButton({
       onPressOut={press.onPressOut}
       disabled={disabled}
       hitSlop={8}
-      style={[styles.button, press.animatedStyle, disabled && styles.disabled, style]}
+      style={[styles.button, press.animatedStyle, style]}
     >
       <Icon name={name} size={size} color={color} />
     </AnimatedPressable>
@@ -53,5 +53,4 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  disabled: { opacity: 0.4 },
 });

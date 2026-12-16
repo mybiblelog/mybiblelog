@@ -50,8 +50,15 @@ export {
 } from './log-entry/verse-input.ts';
 export {
   buildMonthGrid,
+  getMonthPickerBounds,
+  isPickerYearSelectable,
+  isPickerMonthSelectable,
+  getYearPage,
+  YEAR_PAGE_SIZE,
   type MonthGridDay,
   type BuildMonthGridInput,
+  type MonthPickerBounds,
+  type GetMonthPickerBoundsInput,
 } from './insights/calendar.ts';
 export {
   buildLineChartGeometry,

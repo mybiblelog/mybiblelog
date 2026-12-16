@@ -105,6 +105,64 @@ test.describe('Calendar page', () => {
     await expect(page.locator(`[data-testid="calendar-day"][data-date="${today()}"][data-current-month="true"]`)).toHaveCount(0);
   });
 
+  test('user can jump to a month years back with the month picker', async ({ page, api }) => {
+    // An entry three years back puts that year inside the picker's range.
+    const thisYear = new Date().getFullYear();
+    const targetYear = thisYear - 3;
+    const entryDate = `${targetYear}-03-15`;
+    await seedLogEntries(api, [
+      { date: entryDate, startVerseId: verseId(BOOK.GENESIS, 1, 1), endVerseId: verseId(BOOK.GENESIS, 1, 5) },
+    ]);
+
+    await page.goto('/calendar');
+    await expect(page.getByTestId('calendar-day').first()).toBeVisible();
+
+    await page.getByTestId('calendar-month-picker-toggle').click();
+    const picker = page.getByTestId('calendar-month-picker');
+    await expect(picker).toBeVisible();
+
+    await picker.getByTestId('calendar-month-picker-year-toggle').click();
+    await picker.locator(`[data-testid="calendar-month-picker-year"][data-year="${targetYear}"]`).click();
+    await picker.locator(`[data-testid="calendar-month-picker-month"][data-month="${targetYear}-03"]`).click();
+
+    await expect(picker).toBeHidden();
+    await expect(page.getByTestId('calendar-selected-year')).toHaveText(String(targetYear));
+    await expect(page.locator(`[data-testid="calendar-day"][data-date="${targetYear}-03-01"][data-current-month="true"]`)).toHaveCount(1);
+
+    await page.locator(`[data-testid="calendar-day"][data-date="${entryDate}"]`).click();
+    await expect(page.getByTestId('calendar-selected-verse-count')).toHaveAttribute('data-verse-count', '5');
+  });
+
+  test('the month picker closes on Escape', async ({ page }) => {
+    await page.goto('/calendar');
+    await page.getByTestId('calendar-month-picker-toggle').click();
+    await expect(page.getByTestId('calendar-month-picker')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('calendar-month-picker')).toBeHidden();
+    await expect(page.getByTestId('calendar-month-picker-toggle')).toBeFocused();
+  });
+
+  test('phone-width header keeps the month and nav on one line, with a full-width picker', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/calendar');
+
+    const toggle = page.getByTestId('calendar-month-picker-toggle');
+    await toggle.click();
+    const picker = page.getByTestId('calendar-month-picker');
+    await expect(picker).toBeVisible();
+
+    const toggleBox = (await toggle.boundingBox())!;
+    const nextBox = (await page.getByTestId('calendar-next-month').boundingBox())!;
+    const nextMiddle = nextBox.y + nextBox.height / 2;
+    expect(nextMiddle).toBeGreaterThan(toggleBox.y);
+    expect(nextMiddle).toBeLessThan(toggleBox.y + toggleBox.height);
+
+    const pickerBox = (await picker.boundingBox())!;
+    const headerBox = (await page.locator('.calendar-month-header').boundingBox())!;
+    expect(pickerBox.x).toBeCloseTo(headerBox.x, 0);
+    expect(pickerBox.width).toBeCloseTo(headerBox.width, 0);
+  });
+
   test('days before the tracker start date show the before-tracker-start state', async ({ page, api }) => {
     // Mid-month date, so there's guaranteed to be a current-month day right before it.
     const midMonth = new Date();

@@ -215,3 +215,41 @@ describe("Calendar day selection", () => {
     expect(iconsIn(cell)).toHaveLength(0);
   });
 });
+
+describe("Calendar month picker", () => {
+  it("jumps to a month years back from the header", async () => {
+    const thisYear = dayjs().year();
+    const target = dayjs(`${thisYear - 2}-04-01`);
+    useLogEntriesStore.setState({
+      state: {
+        status: "ready",
+        entries: [
+          {
+            clientId: "c1",
+            date: target.date(9).format("YYYY-MM-DD"),
+            startVerseId: Bible.makeVerseId(1, 1, 1),
+            endVerseId: Bible.makeVerseId(1, 1, 3),
+          },
+        ],
+        isSyncing: false,
+      },
+    } as never);
+
+    await renderWithProviders(<Calendar />);
+
+    await fireEvent.press(screen.getByTestId("screen-header.title"));
+    await fireEvent.press(screen.getByTestId("calendar.month-picker.year-toggle"));
+    await fireEvent.press(screen.getByTestId(`calendar.month-picker.year.${target.year()}`));
+    await fireEvent.press(
+      screen.getByTestId(`calendar.month-picker.month.${target.format("YYYY-MM")}`)
+    );
+
+    // The header (not the closing sheet, which may still be mounted mid-animation)
+    // now names the picked month and year.
+    expect(screen.getByTestId("screen-header.title").props.accessibilityLabel).toContain(
+      String(target.year())
+    );
+    const firstCell = screen.getByTestId(`calendar.day-cell.${target.format("YYYY-MM-DD")}`);
+    expect(firstCell.props.accessibilityState).toMatchObject({ selected: true, disabled: false });
+  });
+});
