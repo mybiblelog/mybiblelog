@@ -46,6 +46,19 @@ describe("MonthYearPickerSheet", () => {
     expect(onSelect).toHaveBeenCalledWith(2025, 11);
   });
 
+  it("opens the year grid on the shown year's page and pages back and forward", async () => {
+    await renderSheet({ year: 2025, month: 5 });
+    const range = () =>
+      screen.getByTestId("calendar.month-picker.year-range").props.children.join("");
+
+    await fireEvent.press(screen.getByTestId("calendar.month-picker.year-toggle"));
+    expect(range()).toBe("2015–2026");
+    await fireEvent.press(screen.getByTestId("calendar.month-picker.prev"));
+    expect(range()).toBe("2003–2014");
+    await fireEvent.press(screen.getByTestId("calendar.month-picker.next"));
+    expect(range()).toBe("2015–2026");
+  });
+
   it("pages back through the year grid to a year far in the past", async () => {
     const { onSelect } = await renderSheet();
     await fireEvent.press(screen.getByTestId("calendar.month-picker.year-toggle"));

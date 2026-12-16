@@ -112,7 +112,13 @@ describe('getYearPage', () => {
   });
 
   it('returns the same page for every year on it', () => {
-    expect(getYearPage(2015, 2026)).toEqual(getYearPage(2020, 2026));
+    const page = getYearPage(2026, 2026);
+    for (const year of page) expect(getYearPage(year, 2026)).toEqual(page);
+  });
+
+  it('steps forward a page from the year after an older page', () => {
+    const olderPage = getYearPage(2014, 2026);
+    expect(getYearPage(olderPage[11]! + 1, 2026)).toEqual(getYearPage(2026, 2026));
   });
 
   it('steps back a whole page for older years', () => {

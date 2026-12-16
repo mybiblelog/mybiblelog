@@ -152,7 +152,7 @@ export const getYearPage = (
   anchorYear: number,
   pageSize: number = YEAR_PAGE_SIZE,
 ): number[] => {
-  const pagesBack = Math.ceil((anchorYear - year) / pageSize);
+  const pagesBack = Math.floor((anchorYear - year) / pageSize);
   const lastYear = anchorYear - pagesBack * pageSize;
   const firstYear = lastYear - pageSize + 1;
   return Array.from({ length: pageSize }, (_, index) => firstYear + index);
