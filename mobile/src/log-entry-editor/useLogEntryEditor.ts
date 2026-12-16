@@ -1,5 +1,10 @@
 import dayjs from "dayjs";
-import { Bible, isISODate, LogEntryEditorMachine, type LogEntryEditorModel } from "@mybiblelog/shared";
+import {
+  Bible,
+  isISODate,
+  LogEntryEditorMachine,
+  type LogEntryEditorModel,
+} from "@mybiblelog/shared";
 import { useCallback, useMemo, useState } from "react";
 import { useIncludeDeuterocanonical } from "@/src/stores/userSettings";
 import type { LogEntry } from "@/src/types/log-entry";
