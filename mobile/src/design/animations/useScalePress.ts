@@ -7,6 +7,11 @@ type Options = {
   scaleTo?: number;
   /** Opacity applied while pressed. Default 0.9. */
   opacityTo?: number;
+  /**
+   * Resting opacity while disabled. Default 1. Set it here, not in a static
+   * style: on device the animated opacity overrides any static one.
+   */
+  disabledOpacity?: number;
   /** When true, no animation is applied (e.g. disabled controls). */
   disabled?: boolean;
 };
@@ -22,7 +27,12 @@ type Options = {
  * Scale uses a spring for a natural pop; opacity uses a short timing so the
  * dim tracks the finger immediately.
  */
-export function useScalePress({ scaleTo = 0.96, opacityTo = 0.9, disabled = false }: Options = {}) {
+export function useScalePress({
+  scaleTo = 0.96,
+  opacityTo = 0.9,
+  disabledOpacity = 1,
+  disabled = false,
+}: Options = {}) {
   const scale = useSharedValue(1);
   const opacity = useSharedValue(1);
 
@@ -47,7 +57,7 @@ export function useScalePress({ scaleTo = 0.96, opacityTo = 0.9, disabled = fals
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
-    opacity: opacity.value,
+    opacity: disabled ? disabledOpacity : opacity.value,
   }));
 
   return { animatedStyle, onPressIn, onPressOut };
