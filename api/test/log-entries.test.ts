@@ -219,6 +219,21 @@ describe('log-entries.test.js', () => {
       }
     });
 
+    it.each(['2026-13-01', '2024-02-30'])('error if the date does not exist (%s)', async (date) => {
+      const testUser = await createTestUser();
+      try {
+        const response = await requestApi
+          .post('/api/log-entries')
+          .set('Authorization', `Bearer ${testUser.token}`)
+          .send({ ...logEntry1, date });
+        expect(response.status).toBe(400);
+        expect(response.body.error.errors).toEqual([{ field: 'date', code: 'not_valid' }]);
+      }
+      finally {
+        await deleteTestUser(testUser);
+      }
+    });
+
     it('error if invalid verse IDs', async () => {
       const testUser = await createTestUser();
       try {

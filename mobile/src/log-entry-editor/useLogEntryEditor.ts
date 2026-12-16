@@ -1,5 +1,10 @@
 import dayjs from "dayjs";
-import { Bible, LogEntryEditorMachine, type LogEntryEditorModel } from "@mybiblelog/shared";
+import {
+  Bible,
+  isISODate,
+  LogEntryEditorMachine,
+  type LogEntryEditorModel,
+} from "@mybiblelog/shared";
 import { useCallback, useMemo, useState } from "react";
 import { useIncludeDeuterocanonical } from "@/src/stores/userSettings";
 import type { LogEntry } from "@/src/types/log-entry";
@@ -71,7 +76,7 @@ export function useLogEntryEditor(init?: Init) {
 
   const derived = useMemo<LogEntryEditorDerived>(() => {
     const { startVerseId, endVerseId } = model;
-    const dateValid = dayjs(value.date, "YYYY-MM-DD", true).isValid();
+    const dateValid = isISODate(value.date);
     const rangeValid =
       typeof startVerseId === "number" &&
       typeof endVerseId === "number" &&

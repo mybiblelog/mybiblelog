@@ -61,6 +61,14 @@ describe("useLogEntryEditor", () => {
     expect(result.current.derived.isDirty).toBe(false);
   });
 
+  it("is invalid when the date does not exist", async () => {
+    const { result } = await renderHook(() => useLogEntryEditor({ date: "2024-02-30" }));
+    await selectGenesisRange(result);
+    expect(result.current.derived.isValid).toBe(false);
+    await act(() => result.current.updateDate("2024-02-29"));
+    expect(result.current.derived.isValid).toBe(true);
+  });
+
   it("serializes to a LogEntry only when valid", async () => {
     const { result } = await renderHook(() => useLogEntryEditor({ date: "2026-06-27" }));
     expect(result.current.toLogEntry()).toBeNull();

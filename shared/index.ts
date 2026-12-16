@@ -8,6 +8,7 @@ export * from './bible/apps.ts';
 export * from './bible/translations.ts';
 export * from './platform/device.ts';
 export * from './platform/date-helpers.ts';
+export { isISODate } from './platform/iso-date.ts';
 export { computeDateVerseCounts, type DateVerseCounts, type DateVerseCountsMap, type DateVerseCountLogEntry } from './insights/date-verse-counts.ts';
 export {
   filterEntriesByDateRange,
