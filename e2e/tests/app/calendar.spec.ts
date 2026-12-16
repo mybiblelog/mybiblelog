@@ -142,6 +142,27 @@ test.describe('Calendar page', () => {
     await expect(page.getByTestId('calendar-month-picker-toggle')).toBeFocused();
   });
 
+  test('phone-width header keeps the month and nav on one line, with a full-width picker', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/calendar');
+
+    const toggle = page.getByTestId('calendar-month-picker-toggle');
+    await toggle.click();
+    const picker = page.getByTestId('calendar-month-picker');
+    await expect(picker).toBeVisible();
+
+    const toggleBox = (await toggle.boundingBox())!;
+    const nextBox = (await page.getByTestId('calendar-next-month').boundingBox())!;
+    const nextMiddle = nextBox.y + nextBox.height / 2;
+    expect(nextMiddle).toBeGreaterThan(toggleBox.y);
+    expect(nextMiddle).toBeLessThan(toggleBox.y + toggleBox.height);
+
+    const pickerBox = (await picker.boundingBox())!;
+    const headerBox = (await page.locator('.calendar-month-header').boundingBox())!;
+    expect(pickerBox.x).toBeCloseTo(headerBox.x, 0);
+    expect(pickerBox.width).toBeCloseTo(headerBox.width, 0);
+  });
+
   test('days before the tracker start date show the before-tracker-start state', async ({ page, api }) => {
     // Mid-month date, so there's guaranteed to be a current-month day right before it.
     const midMonth = new Date();

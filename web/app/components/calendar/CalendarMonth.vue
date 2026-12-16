@@ -127,14 +127,20 @@ function selectDay(date: string | null) {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  padding-bottom: var(--mbl-space-md);
+  padding-bottom: var(--mbl-space-lg);
 }
 
-@media screen and (max-width: 380px) {
-  .calendar-month-header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--mbl-space-xs);
+/* Anchor the picker to the header instead of the month button, so it spans the calendar. */
+@media screen and (max-width: 500px) {
+  .calendar-month-header { position: relative; }
+  .calendar-month-header-selected-month { position: static; }
+
+  .calendar-month-header .calendar-month-picker {
+    top: calc(100% - var(--mbl-space-md) + var(--mbl-space-2xs));
+    right: 0;
+    left: 0;
+    width: auto;
+    max-width: none;
   }
 }
 
