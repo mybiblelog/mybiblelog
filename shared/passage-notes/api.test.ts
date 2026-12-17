@@ -5,6 +5,7 @@ import {
   createPassageNote,
   defaultPassageNotesSort,
   deletePassageNote,
+  fetchAllPassageNotesInRange,
   fetchBookNoteCounts,
   fetchPassageNotesPage,
   parsePassageNote,
@@ -210,5 +211,25 @@ describe('deletePassageNote', () => {
   it('coerces a falsy data field to false', async () => {
     mockedHttpClient.delete.mockResolvedValue({ data: undefined });
     expect(await deletePassageNote(http, '1')).toBe(false);
+  });
+});
+
+describe('fetchAllPassageNotesInRange', () => {
+  beforeEach(() => { vi.resetAllMocks(); });
+
+  it('pages through every note overlapping the passage, in passage order', async () => {
+    const note = (id: number) => ({ id: String(id), content: '', passages: [{ startVerseId: 1, endVerseId: 1 }], tags: [] });
+    mockedHttpClient.get
+      .mockResolvedValueOnce({ data: Array.from({ length: 50 }, (_, i) => note(i)), meta: { pagination: { offset: 0, limit: 50, size: 52 } } })
+      .mockResolvedValueOnce({ data: [note(50), note(51)], meta: { pagination: { offset: 50, limit: 50, size: 52 } } });
+    const notes = await fetchAllPassageNotesInRange(http, { startVerseId: 143003001, endVerseId: 143003036 });
+    expect(notes).toHaveLength(52);
+    expect(mockedHttpClient.get).toHaveBeenCalledTimes(2);
+    const firstUrl = mockedHttpClient.get.mock.calls[0]![0] as string;
+    expect(firstUrl).toContain('filterPassageStartVerseId=143003001');
+    expect(firstUrl).toContain('filterPassageMatching=inclusive');
+    expect(firstUrl).toContain('sortOn=passage');
+    expect(firstUrl).toContain('limit=50');
+    expect(mockedHttpClient.get.mock.calls[1]![0]).toContain('offset=50');
   });
 });

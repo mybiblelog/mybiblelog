@@ -23,3 +23,19 @@ export const getHelloaoTranslationId = (version: keyof typeof BibleVersions, boo
   }
   return bibleVersions[version]?.helloaoId ?? HELLOAO_DEFAULT_TRANSLATION_ID;
 };
+
+/**
+ * Whether {@link getHelloaoTranslationId} serves a different text than the
+ * requested version for this book. Deuterocanonical books always use the KJV
+ * + Apocrypha text, which is a stand-in for every version except the KJV.
+ */
+export const isHelloaoSubstitute = (version: keyof typeof BibleVersions, bookIndex?: number): boolean => {
+  if (bookIndex !== undefined && Bible.isDeuterocanonical(bookIndex)) {
+    return version !== BibleVersions.KJV;
+  }
+  const def = bibleVersions[version];
+  if (!def) {
+    return true;
+  }
+  return def.helloaoId === HELLOAO_DEFAULT_TRANSLATION_ID || def.helloaoSubstitute === true;
+};

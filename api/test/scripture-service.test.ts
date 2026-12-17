@@ -10,7 +10,9 @@ import {
   HELLOAO_DEFAULT_TRANSLATION_ID,
   HELLOAO_DEUTEROCANONICAL_TRANSLATION_ID,
   getHelloaoTranslationId,
+  isHelloaoSubstitute,
 } from '../services/scripture/helloao-translations';
+import { fetchHelloaoChapter } from '../services/scripture/helloao-client';
 
 // getPassageChunk's own upstream-failure test needs fetchHelloaoChapter mocked
 // (rather than stubbing global.fetch), so the upstream failure is simulated at
@@ -243,7 +245,46 @@ describe('getHelloaoTranslationId', () => {
   });
 });
 
+describe('isHelloaoSubstitute', () => {
+  it('is false for versions HelloAO has text for', () => {
+    expect(isHelloaoSubstitute('KJV')).toBe(false);
+    expect(isHelloaoSubstitute('WEB')).toBe(false);
+    expect(isHelloaoSubstitute('LSG')).toBe(false);
+  });
+
+  it('is true for versions served by the default text or a flagged stand-in', () => {
+    expect(isHelloaoSubstitute('NIV')).toBe(true);
+    expect(isHelloaoSubstitute('ESV')).toBe(true);
+    expect(isHelloaoSubstitute('RVR2020')).toBe(true);
+    expect(isHelloaoSubstitute('ELB')).toBe(true);
+  });
+
+  it('is true for deuterocanonical books unless the version is the KJV', () => {
+    const tobit = Bible.getBookIndexByUsfmCode('TOB');
+    expect(isHelloaoSubstitute('LSG', tobit)).toBe(true);
+    expect(isHelloaoSubstitute('KJV', tobit)).toBe(false);
+  });
+});
+
 describe('getPassageChunk', () => {
+  it('reports the requested version and whether the text is a stand-in', async () => {
+    vi.mocked(fetchHelloaoChapter).mockResolvedValueOnce({
+      translation: { englishName: 'Berean Standard Bible', licenseUrl: 'https://example.com/license' },
+      chapter: { number: 1, content: [] },
+    });
+    const chunk = await getPassageChunk({
+      startVerseId: Bible.makeVerseId(1, 1, 1),
+      endVerseId: Bible.makeVerseId(1, 1, 2),
+      bibleVersion: 'NIV',
+    });
+    expect(chunk.translation).toEqual({
+      name: 'Berean Standard Bible',
+      licenseUrl: 'https://example.com/license',
+      requestedVersion: 'NIV',
+      isSubstitute: true,
+    });
+  });
+
   it('propagates an UpstreamServiceError when the upstream fetch fails', async () => {
     await expect(getPassageChunk({
       startVerseId: Bible.makeVerseId(1, 1, 1),

@@ -173,3 +173,32 @@ export const deletePassageNote = async (http: HttpClient, id: string): Promise<b
   const { data } = await http.delete<unknown>(`/api/passage-notes/${id}`);
   return Boolean(data);
 };
+
+/** The API's largest page of notes. */
+const MAX_NOTES_PAGE_SIZE = 50;
+/** Upper bound on pages one passage may load, so a bad page count can't loop forever. */
+const MAX_NOTES_PAGES = 20;
+
+/**
+ * Every note that overlaps a passage, in passage order, paging through the
+ * API's capped page size.
+ */
+export const fetchAllPassageNotesInRange = async (
+  http: HttpClient,
+  range: NotePassage,
+): Promise<PassageNote[]> => {
+  const notes: PassageNote[] = [];
+  for (let page = 0; page < MAX_NOTES_PAGES; page++) {
+    const { notes: pageNotes, meta } = await fetchPassageNotesPage(http, {
+      ...defaultPassageNotesSort(true),
+      filterPassageStartVerseId: range.startVerseId,
+      filterPassageEndVerseId: range.endVerseId,
+      filterPassageMatching: 'inclusive',
+      limit: MAX_NOTES_PAGE_SIZE,
+      offset: page * MAX_NOTES_PAGE_SIZE,
+    });
+    notes.push(...pageNotes);
+    if (pageNotes.length < MAX_NOTES_PAGE_SIZE || notes.length >= meta.size) { break; }
+  }
+  return notes;
+};

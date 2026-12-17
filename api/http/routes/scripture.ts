@@ -19,6 +19,42 @@ const passageQuerySchema = z.object({
   bibleVersion: z.string().optional(),
 });
 
+// Mirrors `ScripturePassageChunk` in @mybiblelog/shared, for the OpenAPI document.
+const verseSegmentSchema = z.union([
+  z.object({
+    kind: z.literal('text'),
+    text: z.string(),
+    wordsOfJesus: z.boolean().optional(),
+    poem: z.number().int().optional().describe('Poetry indent level'),
+  }),
+  z.object({ kind: z.literal('line_break') }),
+]);
+
+const passageBlockSchema = z.union([
+  z.object({ type: z.literal('section_heading'), chapter: z.number().int(), text: z.string() }),
+  z.object({
+    type: z.literal('verse'),
+    chapter: z.number().int(),
+    number: z.number().int(),
+    segments: z.array(verseSegmentSchema),
+  }),
+]);
+
+const passageChunkSchema = z.object({
+  blocks: z.array(passageBlockSchema).describe('Section headings and verses, in reading order'),
+  translation: z.object({
+    name: z.string().describe('The served text\'s own name'),
+    licenseUrl: z.string(),
+    requestedVersion: z.string().describe('The Bible version the text was requested in'),
+    isSubstitute: z.boolean().describe('True when the requested version isn\'t available and another text is served in its place'),
+  }),
+  next: z.object({
+    startVerseId: z.number().int(),
+    endVerseId: z.number().int(),
+    passage: z.string(),
+  }).nullable().describe('Where the passage continues, or null when this chunk ends it'),
+});
+
 export const scriptureRoutes: RouteDefinition[] = [
   {
     method: 'GET',
@@ -31,9 +67,7 @@ export const scriptureRoutes: RouteDefinition[] = [
       response: {
         description:
           'One chunk of passage blocks plus a continuation cursor (`next`: `startVerseId`, `endVerseId` and USFM `passage`) when more chapters remain',
-        // The chunk shape lives in @mybiblelog/shared; documented as an opaque
-        // object rather than re-describing the discriminated block union here.
-        schema: z.unknown(),
+        schema: passageChunkSchema,
       },
       errors: [400, 401, 502],
     },

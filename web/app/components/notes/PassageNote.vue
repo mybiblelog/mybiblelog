@@ -2,8 +2,8 @@
   <div class="passage-note mbl-card mbl-card--list-item" data-testid="passage-note">
     <div class="passage-note--passages" data-testid="passage-note-passages">
       <ul>
-        <li v-for="passage in note.passages" :key="`${passage.startVerseId}-${passage.endVerseId}`">
-          <a :href="readingUrl(passage)" target="_blank" rel="noopener noreferrer">
+        <li v-for="(passage, index) in note.passages" :key="`${passage.startVerseId}-${passage.endVerseId}`">
+          <a :href="readerPath(passage)" data-testid="passage-note-passage-link" @click.prevent="openPreview(index)">
             <strong>{{ displayRange(passage.startVerseId, passage.endVerseId) }}</strong>
           </a>
         </li>
@@ -41,6 +41,7 @@
 <script setup lang="ts">
 import { Bible, displayTimeSince, linkifyText } from '@mybiblelog/shared';
 import PassageNoteTagPill from '~/components/notes/PassageNoteTagPill.vue';
+import { usePassagePreviewStore } from '~/stores/passage-preview';
 
 const props = defineProps<{
   note: {
@@ -51,10 +52,10 @@ const props = defineProps<{
     createdAt?: string;
   };
   actions?: Array<{ label: string; callback: () => void }>;
-  getReadingUrl?: (bookIndex: number, chapterIndex: number) => string;
 }>();
 
 const { locale } = useI18n();
+const localePath = useLocalePath();
 
 const contentSegments = computed(() => linkifyText(props.note.content ?? ''));
 
@@ -62,9 +63,20 @@ function displayRange(startVerseId: number, endVerseId: number) {
   return Bible.displayVerseRange(startVerseId, endVerseId, locale.value);
 }
 
-function readingUrl(passage: { startVerseId: number }) {
+// The link's own target is the chapter in the reader, for opening it in a new
+// tab; a plain click shows the note's passages in a dialog instead.
+function readerPath(passage: { startVerseId: number }) {
   const { book, chapter } = Bible.parseVerseId(passage.startVerseId);
-  return props.getReadingUrl ? props.getReadingUrl(book, chapter) : '#';
+  return localePath({ name: 'read-book-chapter', params: { book, chapter } });
+}
+
+function openPreview(passageIndex: number) {
+  usePassagePreviewStore().openNote({
+    id: props.note.id,
+    content: props.note.content ?? '',
+    passages: props.note.passages ?? [],
+    tags: props.note.tags ?? [],
+  }, passageIndex);
 }
 
 function timeSince(date?: string) {
