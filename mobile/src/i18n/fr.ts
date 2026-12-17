@@ -672,4 +672,31 @@ export const fr = {
   sync_changes_not_saved_one: "1 modification n’a pas pu être enregistrée dans votre compte.",
   sync_changes_not_saved_other:
     "%{count} modifications n’ont pas pu être enregistrées dans votre compte.",
+
+  // In-app reader and note passage sheet (mirrors web reader components)
+  menu_read: "Lire",
+  reader_previous_chapter: "Chapitre précédent",
+  reader_next_chapter: "Chapitre suivant",
+  reader_load_failed: "Impossible de charger ce chapitre.",
+  reader_load_failed_hint:
+    "La lecture dans l’app nécessite une connexion et un compte. Vérifiez votre connexion et réessayez.",
+  reader_retry: "Réessayer",
+  reader_mark_passage_read: "Marquer %{passage} comme lu",
+  reader_logged: "%{passage} enregistré",
+  reader_chapter_label: "Chapitre %{chapter}",
+  reader_substitute: "Votre %{version} n'est pas disponible ici. Affichage : %{name}.",
+  reader_open_in_app: "Ouvrir dans %{app}",
+  reader_notes_none: "Aucune note dans ce chapitre",
+  reader_notes_count_one: "1 note dans ce chapitre",
+  reader_notes_count_other: "%{count} notes dans ce chapitre",
+  reader_new_note: "Nouvelle note sur %{passage}",
+  reader_extend_hint: "Touchez d'autres versets pour modifier la plage.",
+  reader_note_placeholder: "Qu'est-ce qui vous a marqué ?",
+  reader_mark_read: "Marquer comme lu",
+  reader_more_options: "Plus d'options",
+  reader_notes_empty_hint: "Sélectionnez des versets dans le texte pour ajouter une note.",
+  passage_preview_title: "Passages de la note",
+  passage_preview_load_failed: "Impossible de charger ce passage.",
+  passage_preview_logged: "Enregistré",
+  passage_preview_open_in_reader: "Ouvrir dans le lecteur",
 } as const satisfies Record<keyof typeof en, string>;

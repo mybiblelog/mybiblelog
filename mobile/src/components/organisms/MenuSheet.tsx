@@ -14,6 +14,7 @@ export type MenuAction = {
   color?: keyof ThemeColors;
   /** Leading icon. Rows without one still align their label to rows that have it. */
   icon?: IconName;
+  testID?: string;
 };
 
 // Fixed so a row with no icon still lines its label up under rows that have one.
@@ -25,6 +26,7 @@ function MenuRow({ action, onClose }: { action: MenuAction; onClose: () => void 
     <AnimatedPressable
       accessibilityRole="button"
       accessibilityLabel={action.label}
+      testID={action.testID}
       onPress={() => {
         onClose();
         action.onPress();

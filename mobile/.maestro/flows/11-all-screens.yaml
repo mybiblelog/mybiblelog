@@ -54,6 +54,15 @@ tags:
 - tapOn: "Genesis"
 - assertVisible:
     id: "screen.bible.book"
+# The reader's screen id shows while the chapter loads, so this passes even
+# when the scripture provider is slow.
+- tapOn:
+    id: "bible.chapter-tile-1"
+- tapOn:
+    id: "chapter-menu.read"
+- assertVisible:
+    id: "screen.bible.read"
+- back
 - back
 - tapOn:
     id: "bible.progress-link"
