@@ -1,5 +1,5 @@
 import { afterAll, beforeAll } from 'vitest';
-import { API_TEST_DB_NAME, isLiveMode } from './integration-env';
+import { API_TEST_DB_NAME, isLiveMode, isMemoryStore } from './integration-env';
 import { deriveTestDatabaseUri } from './test-database';
 
 /**
@@ -24,13 +24,17 @@ if (!isLiveMode()) {
   process.env.MOBILE_IOS_MIN_VERSION ??= '1.0.0';
   process.env.MOBILE_ANDROID_MIN_VERSION ??= '1.0.0';
 
-  beforeAll(async () => {
-    const { ensureIndexes } = await import('../mongo/useCollections');
-    await ensureIndexes();
-  });
+  if (!isMemoryStore()) {
+    beforeAll(async () => {
+      const { ensureIndexes } = await import('../mongo/useCollections');
+      await ensureIndexes();
+    });
+  }
 }
 
-afterAll(async () => {
-  const { closeConnection } = await import('../mongo/useCollections');
-  await closeConnection();
-});
+if (!isMemoryStore()) {
+  afterAll(async () => {
+    const { closeConnection } = await import('../mongo/useCollections');
+    await closeConnection();
+  });
+}

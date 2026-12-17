@@ -1,7 +1,7 @@
 import path from 'node:path';
 import dotenv from 'dotenv';
 import { MongoClient } from 'mongodb';
-import { API_TEST_DB_NAME, isLiveMode } from './integration-env';
+import { API_TEST_DB_NAME, isLiveMode, isMemoryStore } from './integration-env';
 import { deriveTestDatabaseUri } from './test-database';
 
 const dropTestDatabase = async (uri: string): Promise<void> => {
@@ -21,7 +21,7 @@ const dropTestDatabase = async (uri: string): Promise<void> => {
  * the env files itself (same precedence as setup-env.ts).
  */
 export default async function setup(): Promise<(() => Promise<void>) | void> {
-  if (isLiveMode()) {
+  if (isLiveMode() || isMemoryStore()) {
     return;
   }
   dotenv.config({ path: path.resolve(__dirname, '../../.env'), quiet: true });
