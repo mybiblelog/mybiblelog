@@ -7,9 +7,16 @@ on:
 
 jobs:
   e2e:
-    name: Playwright
+    name: Playwright (${{ matrix.data_store }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # memory keeps the no-MongoDB mode (`npm run test:e2e:memory`) working.
+        data_store: [mongo, memory]
+    env:
+      DATA_STORE: ${{ matrix.data_store }}
     services:
       mongodb:
         image: mongo:7
@@ -36,6 +43,7 @@ jobs:
         run: cp .env.example .env
 
       - name: Migrate database
+        if: matrix.data_store == 'mongo'
         run: npm run script:migrate
 
       # Playwright's webServer config starts the api and web dev servers.
@@ -46,6 +54,6 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.data_store }}
           path: playwright-report/
           retention-days: 14
