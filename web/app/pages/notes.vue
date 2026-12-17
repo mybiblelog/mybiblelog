@@ -106,7 +106,6 @@
             :key="note.id"
             :note="note"
             :actions="actionsForNote(note)"
-            :get-reading-url="getReadingUrl"
           />
         </template>
       </section>
@@ -135,7 +134,6 @@ import SkeletonLoader from '~/components/ui/SkeletonLoader.vue';
 import { usePassageNotesStore } from '~/stores/passage-notes';
 import { usePassageNoteTagsStore } from '~/stores/passage-note-tags';
 import { usePassageNoteEditorStore } from '~/stores/passage-note-editor';
-import { useUserSettingsStore } from '~/stores/user-settings';
 import { useDialogStore } from '~/stores/dialog';
 import { useToastStore } from '~/stores/toast';
 import { defaultPassageNotesSort, type PassageNotesQuery } from '@mybiblelog/shared';
@@ -220,10 +218,6 @@ function closeQueryManagerModal() {
 async function resetViewOptions() {
   closeQueryManagerModal();
   await router.push({ path: '/notes', query: {} });
-}
-
-function getReadingUrl(bookIndex: number, chapterIndex: number) {
-  return useUserSettingsStore().getReadingUrl(bookIndex, chapterIndex);
 }
 
 function actionsForNote(note: PassageNoteRecord) {
