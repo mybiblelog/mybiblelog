@@ -678,4 +678,31 @@ export const de = {
   sync_changes_not_saved_one: "1 Änderung konnte nicht in Ihrem Konto gespeichert werden.",
   sync_changes_not_saved_other:
     "%{count} Änderungen konnten nicht in Ihrem Konto gespeichert werden.",
+
+  // In-app reader and note passage sheet (mirrors web reader components)
+  menu_read: "Lesen",
+  reader_previous_chapter: "Vorheriges Kapitel",
+  reader_next_chapter: "Nächstes Kapitel",
+  reader_load_failed: "Dieses Kapitel konnte nicht geladen werden.",
+  reader_load_failed_hint:
+    "Lesen in der App braucht eine Verbindung und ein Konto. Prüfe deine Verbindung und versuche es erneut.",
+  reader_retry: "Erneut versuchen",
+  reader_mark_passage_read: "%{passage} als gelesen markieren",
+  reader_logged: "%{passage} protokolliert",
+  reader_chapter_label: "Kapitel %{chapter}",
+  reader_substitute: "Deine %{version} kann hier nicht gelesen werden. Angezeigt wird: %{name}.",
+  reader_open_in_app: "In %{app} öffnen",
+  reader_notes_none: "Keine Notizen in diesem Kapitel",
+  reader_notes_count_one: "1 Notiz in diesem Kapitel",
+  reader_notes_count_other: "%{count} Notizen in diesem Kapitel",
+  reader_new_note: "Neue Notiz zu %{passage}",
+  reader_extend_hint: "Tippe auf weitere Verse, um den Bereich zu ändern.",
+  reader_note_placeholder: "Was ist dir aufgefallen?",
+  reader_mark_read: "Als gelesen markieren",
+  reader_more_options: "Weitere Optionen",
+  reader_notes_empty_hint: "Wähle Verse im Text aus, um eine Notiz hinzuzufügen.",
+  passage_preview_title: "Bibelstellen der Notiz",
+  passage_preview_load_failed: "Diese Stelle konnte nicht geladen werden.",
+  passage_preview_logged: "Protokolliert",
+  passage_preview_open_in_reader: "Im Leser öffnen",
 } as const satisfies Record<keyof typeof en, string>;

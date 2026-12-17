@@ -2,7 +2,12 @@ import { useEffect } from "react";
 import { View, useColorScheme } from "react-native";
 import { Stack } from "expo-router";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { AchievementModal, ConfigErrorScreen, JustOpenedModal } from "@/src/components";
+import {
+  AchievementModal,
+  ConfigErrorScreen,
+  JustOpenedModal,
+  PassagePreviewSheet,
+} from "@/src/components";
 import { MISSING_CONFIG } from "@/src/config";
 import { LocaleProvider } from "@/src/i18n/LocaleProvider";
 import {
@@ -80,6 +85,7 @@ function RootLayout() {
               <RootStack onboardingCompleted={onboarding.completed} />
               <AchievementModal />
               <JustOpenedModal />
+              <PassagePreviewSheet />
             </UpgradeGate>
           </ToastProvider>
         </ThemeProvider>
