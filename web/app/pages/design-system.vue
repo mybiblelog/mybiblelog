@@ -763,7 +763,16 @@ onMounted(() => {
   headerObserver.observe(header.value);
 });
 onBeforeUnmount(() => headerObserver?.disconnect());
-watch([theme, proposed], refresh);
+
+// unhead updates <html> some time after nextTick, so watching `theme` would read
+// the previous theme's values; wait for the attribute itself to change.
+let themeObserver: MutationObserver | null = null;
+onMounted(() => {
+  themeObserver = new MutationObserver(refresh);
+  themeObserver.observe(document.documentElement, { attributeFilter: ['data-theme'] });
+});
+onBeforeUnmount(() => themeObserver?.disconnect());
+watch(proposed, refresh);
 watch(font, async () => {
   await refresh();
   // Web fonts load asynchronously; re-read the family name once they are in.
