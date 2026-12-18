@@ -21,9 +21,8 @@ test.describe('Tags page', () => {
   // handleEditorSave's failure branch: `tagEditorStore.savePassageNoteTag()`
   // resolves falsy and the modal must surface an error instead of silently
   // closing. A duplicate label is the one save failure the API produces
-  // naturally (per-user label uniqueness), but the server keys it to the
-  // `label` field rather than the form, so the editor falls back to its
-  // generic "unknown error" message.
+  // naturally (per-user label uniqueness). The server keys it to the `label`
+  // field rather than the form.
   test('a duplicate tag label surfaces an error and keeps the editor open', async ({ page, api }) => {
     await seedTag(api, { label: 'Duplicate Label', color: '#556677' });
 
@@ -33,7 +32,7 @@ test.describe('Tags page', () => {
     await page.getByTestId('tag-editor-color').fill('#112233');
     await page.getByTestId('tag-editor-submit').click();
 
-    await expect(page.locator('.mbl-help--danger')).toContainText('An unknown error occurred');
+    await expect(page.locator('.mbl-help--danger')).toContainText('This value is already in use');
     await expect(page.getByTestId('tag-editor-submit')).toBeVisible();
   });
 

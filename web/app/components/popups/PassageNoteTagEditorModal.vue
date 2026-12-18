@@ -102,7 +102,8 @@ async function handleEditorSave() {
   editorError.value = null;
   const result = await tagEditorStore.savePassageNoteTag();
   if (!result) {
-    editorError.value = tagEditorStore.errors?._form ?? { field: null, code: 'unknown_error' };
+    const { _form, ...fieldErrors } = tagEditorStore.errors;
+    editorError.value = _form ?? Object.values(fieldErrors)[0] ?? { field: null, code: 'unknown_error' };
   }
 }
 
