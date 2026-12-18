@@ -1,6 +1,7 @@
 import { type Context, type Hono } from 'hono';
 import { deleteCookie, setCookie } from 'hono/cookie';
 import { createRouteDependencies } from '../dependencies';
+import { InvalidRequestError } from '../errors/http-errors';
 import { type HttpRequest, type RouteDefinition, type RouteDependencies } from '../types';
 
 /** Reads the request body the way the old Express `json()`/`urlencoded()` parsers did. */
@@ -9,7 +10,13 @@ const readBody = async (c: Context): Promise<unknown> => {
   if (contentType.includes('application/json')) {
     const text = await c.req.text();
     // An empty JSON body parses to `{}`, matching Express's body-parser.
-    return text ? JSON.parse(text) : {};
+    if (!text) { return {}; }
+    try {
+      return JSON.parse(text);
+    }
+    catch {
+      throw new InvalidRequestError();
+    }
   }
   if (contentType.includes('application/x-www-form-urlencoded')) {
     return c.req.parseBody();

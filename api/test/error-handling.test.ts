@@ -51,6 +51,18 @@ describe('Error Handling', () => {
     });
   });
 
+  describe('Malformed JSON bodies', () => {
+    it('returns 400 invalid_request', async () => {
+      const response = await requestApi
+        .post('/api/auth/login')
+        .set('Content-Type', 'application/json')
+        .send('{"email": ');
+
+      expect(response.status).toBe(400);
+      expect(response.body).toEqual({ error: { code: 'invalid_request' } });
+    });
+  });
+
   describe('CORS origin policy', () => {
     it('allows requests with no Origin header', async () => {
       const response = await requestApi.get('/api/non-existent-route');
