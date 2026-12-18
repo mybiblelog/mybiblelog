@@ -61,8 +61,8 @@ background, one or more captures placed and rotated, and localized text.
 published.
 
 - `graphics/layout.json`: the visual design only. Each slide has an `id`, a `kind`
-  (`phone`, uploaded in layout order, 2–8 of them; or the single `feature`
-  graphic, 1024×500), a pixel `size`, a `background` (`color`, an optional CSS
+  (`phone`, uploaded in layout order, 2–8 of them; the single `feature`
+  graphic, 1024×500; or `web`, see below), a pixel `size`, a `background` (`color`, an optional CSS
   `gradient`, an optional `pattern` of `dots`/`diagonal`/`grid`), plus `shapes`,
   `images` and `texts`. Images and shapes are positioned by their centre (`x`,
   `y`) with an optional `rotate`, `rotateX`/`rotateY`, `frame` (a CSS phone bezel)
@@ -81,6 +81,11 @@ npm run play:graphics -- --serve                 # live preview: edit the JSON, 
 npm run play:graphics                            # render every locale
 npm run play:graphics -- --locales de-DE --slides 05-calendar
 ```
+
+The `web` slide `share` is the website's social share image, not a Play asset. It
+renders in English only, straight to its committed `output`
+(`web/public/share.jpg`), so commit that file when it changes. To render it alone:
+`npm run play:graphics -- --locales en-US --slides share`.
 
 Render after every `npm run screenshots:mobile`. The fonts load from Google
 Fonts, so rendering needs a network connection.

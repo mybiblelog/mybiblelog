@@ -9,6 +9,9 @@
 // from one origin. Headless Chromium captures each slide at its exact pixel
 // size; sharp flattens the result, because Play rejects PNGs with alpha.
 //
+// "web" slides go to their committed `output` path instead (the site's
+// share.jpg), in the default language only: the site serves one for all locales.
+//
 // playwright and sharp come from the repo-root node_modules via Node's walk-up
 // resolution (as with scripts/generate-brand-assets.mjs) — do not add them to
 // mobile/package.json.
@@ -28,7 +31,6 @@ import { parseArgs } from "./lib/args.mjs";
 import { run } from "./lib/cli.mjs";
 import { GRAPHICS_DIR, STRINGS_FILE, composedDir, layoutScreenshotSlugs, loadLayout } from "./lib/graphics.mjs";
 import { loadConfig, resolveLocales } from "./lib/metadata.mjs";
-import { pngSize } from "./lib/pngSize.mjs";
 
 const REPO_ROOT = resolve(GRAPHICS_DIR, "..", "..", "..", "..");
 const DEFAULT_PORT = 4610;
@@ -119,6 +121,8 @@ async function capture({ config, layout, locales, slideIds, origin, fullRun }) {
 
       for (const id of slideIds) {
         const slide = layout.slides.find((s) => s.id === id);
+        const isWeb = slide.kind === "web";
+        if (isWeb && locale.play !== config.defaultLanguage) continue;
         const { width, height } = slide.size;
         await page.setViewportSize({ width, height });
         await page.goto(`${origin}/?locale=${encodeURIComponent(locale.play)}&slide=${encodeURIComponent(id)}`);
@@ -133,19 +137,15 @@ async function capture({ config, layout, locales, slideIds, origin, fullRun }) {
         }
 
         const raw = await page.screenshot({ clip: { x: 0, y: 0, width, height } });
-        const outPath = join(outDir, `${id}.png`);
-        await sharp(raw)
-          .flatten({ background: slide.background?.color ?? "#ffffff" })
-          .png()
-          .toFile(outPath);
-
-        const size = pngSize(outPath);
+        const outPath = isWeb ? join(REPO_ROOT, slide.output) : join(outDir, `${id}.png`);
+        const image = sharp(raw).flatten({ background: slide.background?.color ?? "#ffffff" });
+        const size = await (isWeb ? image.jpeg({ quality: 88, mozjpeg: true }) : image.png()).toFile(outPath);
         if (size.width !== width || size.height !== height) {
           console.error(`  ✗ ${id}: rendered ${size.width}x${size.height}, expected ${width}x${height}`);
           failures += 1;
           continue;
         }
-        console.log(`  ✓ ${id} ${width}x${height}`);
+        console.log(`  ✓ ${id} ${width}x${height}${isWeb ? ` → ${slide.output}` : ""}`);
       }
     }
   } finally {

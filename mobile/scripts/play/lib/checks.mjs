@@ -94,6 +94,7 @@ export function checkListings(config, locales, { requireScreenshots = false, scr
 /** Rendered slides go straight to Play, so their declared sizes must already be in spec. */
 function checkLayout(layout, errors) {
   for (const slide of layout.slides) {
+    if (slide.kind === "web") continue; // never uploaded to Play
     const { width, height } = slide.size;
     if (slide.kind === "feature") {
       if (width !== FEATURE_GRAPHIC.width || height !== FEATURE_GRAPHIC.height) {
