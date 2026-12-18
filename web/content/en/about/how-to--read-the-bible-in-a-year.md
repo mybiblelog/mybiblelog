@@ -1,5 +1,5 @@
 ---
-dateModified: "2026-09-24"
+dateModified: "2026-12-18"
 seo:
   title: "How to Read the Bible in a Year: Chapters Per Day & Tips"
   description: "How to read the Bible in a year: how many chapters and verses to read each day, where to start, which order to read in, and how to track your progress."
@@ -26,7 +26,7 @@ The Bible contains a grand total of 31,102 verses. Although the word count of th
 
 That sounds like a lot of reading, but the popular Harry Potter book series contains over 1,000,000 words - that's over 30% more words - and plenty of people have read those seven books. In fact, many people have read them all in a single year.
 
-When you put it into perspective, the Bible is long, but it is absolutely reasonable to read it in a single year. In total, reading the whole Bible takes most people about 51 to 75 hours — see [How Long Does It Take to Read the Bible?](/about/guide--how-long-does-it-take-to-read-the-bible) for a breakdown of all 66 books.
+When you put it into perspective, the Bible is long, but it is absolutely reasonable to read it in a single year. In total, reading the whole Bible takes about 71 hours at a steady, reflective pace — see [How Long Does It Take to Read the Bible?](/about/guide--how-long-does-it-take-to-read-the-bible) for a breakdown of all 66 books.
 
 ## How much of the Bible should I read each day?
 

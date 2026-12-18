@@ -1,16 +1,16 @@
 ---
-dateModified: "2026-09-24"
+dateModified: "2026-12-18"
 seo:
   title: "How to Read the Bible in 2 Years: A Gentle Daily Pace"
-  description: "Read the whole Bible in 2 years with about 1½ chapters, or 4 to 6 minutes, a day. A realistic plan for busy people, with daily targets, a sample schedule, and tips."
+  description: "Read the whole Bible in 2 years with about 1½ chapters, or about 6 minutes, a day. A realistic plan for busy people, with daily targets, a sample schedule, and tips."
 og:
   title: "How to Read the Bible in 2 Years: A Gentle Daily Pace"
-  description: "Read the whole Bible in 2 years with about 1½ chapters, or 4 to 6 minutes, a day. A realistic plan for busy people, with daily targets, a sample schedule, and tips."
+  description: "Read the whole Bible in 2 years with about 1½ chapters, or about 6 minutes, a day. A realistic plan for busy people, with daily targets, a sample schedule, and tips."
 ---
 
 # How to Read the Bible in 2 Years
 
-**To read the whole Bible in 2 years, read about 1½ chapters — roughly 43 verses, or 4 to 6 minutes — a day.** It's a realistic, sustainable pace for busy seasons, new readers, and anyone who wants time to slow down and reflect.
+**To read the whole Bible in 2 years, read about 1½ chapters — roughly 43 verses, or about 6 minutes — a day.** It's a realistic, sustainable pace for busy seasons, new readers, and anyone who wants time to slow down and reflect.
 
 A one-year plan asks for 3 to 4 chapters a day. If you've tried that and fallen behind, a two-year plan might be exactly what you need. Consistency matters more than speed: research from the Center for Bible Engagement associates reading the Bible **four or more days a week** with the greatest life impact, and a shorter daily reading makes that easier to sustain.
 
@@ -20,7 +20,7 @@ A one-year plan asks for 3 to 4 chapters a day. If you've tried that and fallen 
 |---|---:|
 | Chapters | about 1½ a day (about 11 a week) |
 | Verses | about 43 a day |
-| Time | about 4–6 minutes a day |
+| Time | about 6 minutes a day |
 
 Only reading five days a week? Read about 2¼ chapters (60 verses) on each reading day, and you'll still finish in two years.
 
@@ -57,7 +57,7 @@ image-alt: My Bible Log progress bar showing how much of the Bible a user has re
 
 ## Why a 2-year plan works
 
-* **More time to reflect.** At about 5 minutes a day, you have time to re-read a verse, write a note, or pray about what you read.
+* **More time to reflect.** At about 6 minutes a day, you have time to re-read a verse, write a note, or pray about what you read.
 * **Easier to catch up.** Falling a day or two behind costs just a few minutes to make up.
 * **Builds a lasting habit.** A small, repeatable action done in a consistent context is how habits form. Read more in [How to Build a Strong Bible Reading Habit](/about/how-to--build-a-strong-bible-reading-habit).
 

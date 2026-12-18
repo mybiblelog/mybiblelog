@@ -1,16 +1,16 @@
 ---
-dateModified: "2026-09-29"
+dateModified: "2026-12-18"
 seo:
   title: "Lire la Bible en 6 mois : chapitres et minutes par jour"
-  description: "Lisez toute la Bible en 6 mois, à raison d'environ 6 à 7 chapitres (17 à 25 minutes) par jour. Objectifs quotidiens, exemple de programme mensuel et conseils pour tenir le rythme."
+  description: "Lisez toute la Bible en 6 mois, à raison d'environ 6 à 7 chapitres (environ 23 minutes) par jour. Objectifs quotidiens, exemple de programme mensuel et conseils pour tenir le rythme."
 og:
   title: "Lire la Bible en 6 mois : chapitres et minutes par jour"
-  description: "Lisez toute la Bible en 6 mois, à raison d'environ 6 à 7 chapitres (17 à 25 minutes) par jour. Objectifs quotidiens, exemple de programme mensuel et conseils pour tenir le rythme."
+  description: "Lisez toute la Bible en 6 mois, à raison d'environ 6 à 7 chapitres (environ 23 minutes) par jour. Objectifs quotidiens, exemple de programme mensuel et conseils pour tenir le rythme."
 ---
 
 # Comment lire la Bible en 6 mois
 
-**Pour lire toute la Bible en 6 mois, lisez environ 6½ chapitres — à peu près 171 versets, soit 17 à 25 minutes — chaque jour.** C'est le double du rythme d'un plan d'un an, et à peu près la durée d'un épisode de série télévisée par jour.
+**Pour lire toute la Bible en 6 mois, lisez environ 6½ chapitres — à peu près 171 versets, soit environ 23 minutes — chaque jour.** C'est le double du rythme d'un plan d'un an, et à peu près la durée d'un épisode de série télévisée par jour.
 
 Lire la Bible en six mois est un beau défi si vous l'avez déjà lue, si vous voulez mieux voir sa grande histoire ou si vous traversez une période où vous avez plus de temps pour lire, comme un congé sabbatique, un été ou le temps du Carême jusqu'à l'automne.
 
@@ -20,9 +20,9 @@ Lire la Bible en six mois est un beau défi si vous l'avez déjà lue, si vous v
 |---|---:|
 | Chapitres | environ 6½ par jour (46 par semaine) |
 | Versets | environ 171 par jour |
-| Temps | environ 17 à 25 minutes par jour |
+| Temps | environ 23 minutes par jour |
 
-La Bible compte 1 189 chapitres et 31 102 versets. À la vitesse de lecture moyenne d'un adulte, soit 238 mots par minute, la Bible entière prend environ 51 heures. Un rythme plus courant et plus réfléchi prend environ 74 heures. Consultez [Combien de temps faut-il pour lire la Bible ?](/fr/about/guide--how-long-does-it-take-to-read-the-bible) pour le détail livre par livre. Ces estimations reposent sur un texte anglais et peuvent varier dans les traductions françaises.
+La Bible compte 1 189 chapitres et 31 102 versets. À la vitesse de lecture moyenne d'un adulte, soit 238 mots par minute, avec une pause de 1 minute après chaque chapitre, la Bible entière prend environ 71 heures. Consultez [Combien de temps faut-il pour lire la Bible ?](/fr/about/guide--how-long-does-it-take-to-read-the-bible) pour le détail livre par livre. Ces estimations reposent sur un texte anglais et peuvent varier dans les traductions françaises.
 
 Comme la longueur des chapitres varie beaucoup, un objectif quotidien en **versets** d'environ 171 donne un temps de lecture plus régulier que de compter en chapitres.
 
@@ -58,7 +58,7 @@ note: Entièrement gratuit. Sans publicité. Inscription par e-mail ou avec Goog
 
 ## Conseils pour lire la Bible en 6 mois
 
-* **Fractionnez votre lecture.** Deux séances de 10 minutes (matin et soir) sont souvent plus faciles qu'un bloc de 20 minutes.
+* **Fractionnez votre lecture.** Deux séances de 12 minutes (matin et soir) sont souvent plus faciles qu'un bloc de 25 minutes.
 * **Écoutez les jours chargés.** Une Bible audio pendant le trajet ou le sport vous garde dans le rythme. Notez ce que vous avez écouté pour que cela compte.
 * **Utilisez un objectif hebdomadaire.** Visez environ 46 chapitres (ou 1 200 versets) par semaine, pour rattraper un jour chargé pendant le week-end.
 * **Avancez dans les passages difficiles.** Les longues généalogies et les sections législatives passent plus vite qu'on ne le croit. Notez vos questions et revenez-y plus tard.

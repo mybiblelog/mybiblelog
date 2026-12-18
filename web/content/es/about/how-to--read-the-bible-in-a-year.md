@@ -1,5 +1,5 @@
 ---
-dateModified: "2026-09-29"
+dateModified: "2026-12-18"
 seo:
   title: "Cómo leer la Biblia en un año: capítulos al día y consejos"
   description: "Cómo leer la Biblia en un año: cuántos capítulos y versículos leer cada día, por dónde empezar, en qué orden leer y cómo llevar un registro de tu avance."
@@ -26,7 +26,7 @@ En total, la Biblia tiene 31.102 versículos. La cantidad de palabras varía seg
 
 Suena a mucho, pero la saga de Harry Potter supera el millón de palabras —más de un 30 % más— y muchísima gente leyó los siete libros, buena parte de ellos en un solo año.
 
-Visto así, la Biblia es larga, sí, pero leerla en un año es de lo más razonable. En total, leer toda la Biblia lleva a la mayoría de las personas de 51 a 75 horas; consulta [¿Cuánto se tarda en leer la Biblia?](/es/about/guide--how-long-does-it-take-to-read-the-bible) para ver el desglose de los 66 libros.
+Visto así, la Biblia es larga, sí, pero leerla en un año es de lo más razonable. En total, leer toda la Biblia lleva unas 71 horas a un ritmo pausado y reflexivo; consulta [¿Cuánto se tarda en leer la Biblia?](/es/about/guide--how-long-does-it-take-to-read-the-bible) para ver el desglose de los 66 libros.
 
 ## ¿Cuánto debo leer por día?
 

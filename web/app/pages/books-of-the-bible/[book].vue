@@ -46,6 +46,7 @@
           chapters: chaptersText(chapterCount),
           verses: versesText(verseCount),
           wpm: WORDS_PER_MINUTE,
+          chapterMinutes: MINUTES_PER_CHAPTER,
           time: readingTime,
         }) }}
         <template v-if="readingMinutes <= 30">
@@ -126,7 +127,7 @@
       </ul>
 
       <p class="book-footnote">
-        {{ t(isDeuterocanonical ? 'footnote_dc' : 'footnote', { wpm: WORDS_PER_MINUTE }) }}
+        {{ t(isDeuterocanonical ? 'footnote_dc' : 'footnote', { wpm: WORDS_PER_MINUTE, chapterMinutes: MINUTES_PER_CHAPTER }) }}
       </p>
     </article>
     <content-page-footer />
@@ -139,6 +140,7 @@ import ContentPageFooter from '~/components/content/PageFooter.vue';
 import ContentAppCallout from '~/components/content/ContentAppCallout.vue';
 import { formatKeyPassage, getBookGuide, loadBookOverviews } from '~/helpers/bible-book-content';
 import {
+  MINUTES_PER_CHAPTER,
   WORDS_PER_MINUTE,
   formatReadingTime,
   getBookReadingMinutes,
@@ -351,7 +353,7 @@ useContentSeo({
     "about_heading": "About {book}",
     "well_known": "Well-known passages:",
     "how_long_heading": "How long does it take to read {book}?",
-    "how_long_text": "{book} has {chapters} and {verses}. At an average adult reading speed of {wpm} words per minute, reading all of {book} takes about {time}.",
+    "how_long_text": "{book} has {chapters} and {verses}. At an average adult reading speed of {wpm} words per minute, plus {chapterMinutes} min after each chapter to pause and reflect, reading all of {book} takes about {time}.",
     "one_sitting": "You can easily read it in one sitting.",
     "chapters_count": "{n} chapter | {n} chapters",
     "chapters_title": "{n} Chapter | {n} Chapters",
@@ -386,8 +388,8 @@ useContentSeo({
       "how_long_guide": "How long does it take to read the Bible?",
       "plans_guide": "Bible reading plans compared"
     },
-    "footnote": "* Word counts are from the Berean Standard Bible (public domain), an English translation. Reading time assumes {wpm} words per minute, the average adult silent reading speed for English non-fiction; your pace, language, and translation will vary. Verse counts follow the versification My Bible Log uses for tracking.",
-    "footnote_dc": "* Word counts are from the King James Version 1611 Apocrypha (public domain), an English translation. Reading time assumes {wpm} words per minute, the average adult silent reading speed for English non-fiction; your pace, language, and translation will vary. Verse counts follow the versification My Bible Log uses for tracking.",
+    "footnote": "* Word counts are from the Berean Standard Bible (public domain), an English translation. Reading time assumes {wpm} words per minute, the average adult silent reading speed for English non-fiction, plus {chapterMinutes} min per chapter to pause and reflect; your pace, language, and translation will vary. Verse counts follow the versification My Bible Log uses for tracking.",
+    "footnote_dc": "* Word counts are from the King James Version 1611 Apocrypha (public domain), an English translation. Reading time assumes {wpm} words per minute, the average adult silent reading speed for English non-fiction, plus {chapterMinutes} min per chapter to pause and reflect; your pace, language, and translation will vary. Verse counts follow the versification My Bible Log uses for tracking.",
     "units": {
       "hour": "hr",
       "minute": "min"
@@ -427,7 +429,7 @@ useContentSeo({
     "about_heading": "Über {book}",
     "well_known": "Bekannte Stellen:",
     "how_long_heading": "Wie lange dauert es, {book} zu lesen?",
-    "how_long_text": "{book} hat {chapters} und {verses}. Bei einer durchschnittlichen Lesegeschwindigkeit von {wpm} Wörtern pro Minute dauert es etwa {time}, {book} ganz zu lesen.",
+    "how_long_text": "{book} hat {chapters} und {verses}. Bei einer durchschnittlichen Lesegeschwindigkeit von {wpm} Wörtern pro Minute und {chapterMinutes} Min. Pause zum Nachdenken nach jedem Kapitel dauert es etwa {time}, {book} ganz zu lesen.",
     "one_sitting": "Das lässt sich bequem in einem Zug lesen.",
     "chapters_count": "{n} Kapitel",
     "chapters_title": "{n} Kapitel",
@@ -462,8 +464,8 @@ useContentSeo({
       "how_long_guide": "Wie lange dauert es, die Bibel zu lesen?",
       "plans_guide": "Bibelleseplan-Vergleich"
     },
-    "footnote": "* Die Wortzahlen stammen aus der Berean Standard Bible (gemeinfrei), einer englischen Übersetzung. Die Lesezeit geht von {wpm} Wörtern pro Minute aus, der durchschnittlichen stillen Lesegeschwindigkeit Erwachsener bei englischen Sachtexten; Ihr Tempo, Ihre Sprache und Ihre Übersetzung können abweichen. Die Verszahlen folgen der Verszählung, die My Bible Log für das Tracking verwendet.",
-    "footnote_dc": "* Die Wortzahlen stammen aus den Apokryphen der King-James-Bibel von 1611 (gemeinfrei), einer englischen Übersetzung. Die Lesezeit geht von {wpm} Wörtern pro Minute aus, der durchschnittlichen stillen Lesegeschwindigkeit Erwachsener bei englischen Sachtexten; Ihr Tempo, Ihre Sprache und Ihre Übersetzung können abweichen. Die Verszahlen folgen der Verszählung, die My Bible Log für das Tracking verwendet.",
+    "footnote": "* Die Wortzahlen stammen aus der Berean Standard Bible (gemeinfrei), einer englischen Übersetzung. Die Lesezeit geht von {wpm} Wörtern pro Minute aus, der durchschnittlichen stillen Lesegeschwindigkeit Erwachsener bei englischen Sachtexten, zuzüglich {chapterMinutes} Min. Pause zum Nachdenken pro Kapitel; Ihr Tempo, Ihre Sprache und Ihre Übersetzung können abweichen. Die Verszahlen folgen der Verszählung, die My Bible Log für das Tracking verwendet.",
+    "footnote_dc": "* Die Wortzahlen stammen aus den Apokryphen der King-James-Bibel von 1611 (gemeinfrei), einer englischen Übersetzung. Die Lesezeit geht von {wpm} Wörtern pro Minute aus, der durchschnittlichen stillen Lesegeschwindigkeit Erwachsener bei englischen Sachtexten, zuzüglich {chapterMinutes} Min. Pause zum Nachdenken pro Kapitel; Ihr Tempo, Ihre Sprache und Ihre Übersetzung können abweichen. Die Verszahlen folgen der Verszählung, die My Bible Log für das Tracking verwendet.",
     "units": {
       "hour": "Std.",
       "minute": "Min."
@@ -503,7 +505,7 @@ useContentSeo({
     "about_heading": "Acerca de {book}",
     "well_known": "Pasajes conocidos:",
     "how_long_heading": "¿Cuánto se tarda en leer {book}?",
-    "how_long_text": "{book} tiene {chapters} y {verses}. A una velocidad de lectura media de {wpm} palabras por minuto, leer {book} completo lleva unos {time}.",
+    "how_long_text": "{book} tiene {chapters} y {verses}. A una velocidad de lectura media de {wpm} palabras por minuto, más {chapterMinutes} min de pausa para reflexionar tras cada capítulo, leer {book} completo lleva unos {time}.",
     "one_sitting": "Se puede leer con facilidad de una sola vez.",
     "chapters_count": "{n} capítulo | {n} capítulos",
     "chapters_title": "{n} capítulo | {n} capítulos",
@@ -538,8 +540,8 @@ useContentSeo({
       "how_long_guide": "¿Cuánto se tarda en leer la Biblia?",
       "plans_guide": "Planes de lectura bíblica comparados"
     },
-    "footnote": "* El número de palabras procede de la Berean Standard Bible (dominio público), una traducción al inglés. El tiempo de lectura supone {wpm} palabras por minuto, la velocidad media de lectura silenciosa de un adulto con textos no literarios en inglés; tu ritmo, tu idioma y tu traducción pueden variar. El número de versículos sigue la versificación que My Bible Log usa para el seguimiento.",
-    "footnote_dc": "* El número de palabras procede de los apócrifos de la King James Version de 1611 (dominio público), una traducción al inglés. El tiempo de lectura supone {wpm} palabras por minuto, la velocidad media de lectura silenciosa de un adulto con textos no literarios en inglés; tu ritmo, tu idioma y tu traducción pueden variar. El número de versículos sigue la versificación que My Bible Log usa para el seguimiento.",
+    "footnote": "* El número de palabras procede de la Berean Standard Bible (dominio público), una traducción al inglés. El tiempo de lectura supone {wpm} palabras por minuto, la velocidad media de lectura silenciosa de un adulto con textos no literarios en inglés, más {chapterMinutes} min de pausa para reflexionar por capítulo; tu ritmo, tu idioma y tu traducción pueden variar. El número de versículos sigue la versificación que My Bible Log usa para el seguimiento.",
+    "footnote_dc": "* El número de palabras procede de los apócrifos de la King James Version de 1611 (dominio público), una traducción al inglés. El tiempo de lectura supone {wpm} palabras por minuto, la velocidad media de lectura silenciosa de un adulto con textos no literarios en inglés, más {chapterMinutes} min de pausa para reflexionar por capítulo; tu ritmo, tu idioma y tu traducción pueden variar. El número de versículos sigue la versificación que My Bible Log usa para el seguimiento.",
     "units": {
       "hour": "h",
       "minute": "min"
@@ -579,7 +581,7 @@ useContentSeo({
     "about_heading": "À propos de {book}",
     "well_known": "Passages connus :",
     "how_long_heading": "Combien de temps faut-il pour lire {book} ?",
-    "how_long_text": "{book} compte {chapters} et {verses}. À une vitesse de lecture moyenne de {wpm} mots par minute pour un adulte, lire {book} en entier prend environ {time}.",
+    "how_long_text": "{book} compte {chapters} et {verses}. À une vitesse de lecture moyenne de {wpm} mots par minute pour un adulte, plus {chapterMinutes} min de pause pour méditer après chaque chapitre, lire {book} en entier prend environ {time}.",
     "one_sitting": "On peut facilement le lire d'une seule traite.",
     "chapters_count": "{n} chapitre | {n} chapitres",
     "chapters_title": "{n} chapitre | {n} chapitres",
@@ -614,8 +616,8 @@ useContentSeo({
       "how_long_guide": "Combien de temps faut-il pour lire la Bible ?",
       "plans_guide": "Plans de lecture de la Bible comparés"
     },
-    "footnote": "* Le nombre de mots provient de la Berean Standard Bible (domaine public), une traduction anglaise. La durée de lecture suppose {wpm} mots par minute, la vitesse moyenne de lecture silencieuse d'un adulte pour un texte non littéraire en anglais ; votre rythme, votre langue et votre traduction peuvent différer. Le nombre de versets suit la numérotation utilisée par My Bible Log pour le suivi.",
-    "footnote_dc": "* Le nombre de mots provient des apocryphes de la King James Version de 1611 (domaine public), une traduction anglaise. La durée de lecture suppose {wpm} mots par minute, la vitesse moyenne de lecture silencieuse d'un adulte pour un texte non littéraire en anglais ; votre rythme, votre langue et votre traduction peuvent différer. Le nombre de versets suit la numérotation utilisée par My Bible Log pour le suivi.",
+    "footnote": "* Le nombre de mots provient de la Berean Standard Bible (domaine public), une traduction anglaise. La durée de lecture suppose {wpm} mots par minute, la vitesse moyenne de lecture silencieuse d'un adulte pour un texte non littéraire en anglais, plus {chapterMinutes} min de pause pour méditer par chapitre ; votre rythme, votre langue et votre traduction peuvent différer. Le nombre de versets suit la numérotation utilisée par My Bible Log pour le suivi.",
+    "footnote_dc": "* Le nombre de mots provient des apocryphes de la King James Version de 1611 (domaine public), une traduction anglaise. La durée de lecture suppose {wpm} mots par minute, la vitesse moyenne de lecture silencieuse d'un adulte pour un texte non littéraire en anglais, plus {chapterMinutes} min de pause pour méditer par chapitre ; votre rythme, votre langue et votre traduction peuvent différer. Le nombre de versets suit la numérotation utilisée par My Bible Log pour le suivi.",
     "units": {
       "hour": "h",
       "minute": "min"
@@ -655,7 +657,7 @@ useContentSeo({
     "about_heading": "Sobre {book}",
     "well_known": "Passagens conhecidas:",
     "how_long_heading": "Quanto tempo leva para ler {book}?",
-    "how_long_text": "{book} tem {chapters} e {verses}. Com a velocidade média de leitura de um adulto, de {wpm} palavras por minuto, ler {book} inteiro leva cerca de {time}.",
+    "how_long_text": "{book} tem {chapters} e {verses}. Com a velocidade média de leitura de um adulto, de {wpm} palavras por minuto, mais {chapterMinutes} min de pausa para refletir após cada capítulo, ler {book} inteiro leva cerca de {time}.",
     "one_sitting": "Dá para ler tranquilamente de uma só vez.",
     "chapters_count": "{n} capítulo | {n} capítulos",
     "chapters_title": "{n} capítulo | {n} capítulos",
@@ -690,8 +692,8 @@ useContentSeo({
       "how_long_guide": "Quanto tempo leva para ler a Bíblia?",
       "plans_guide": "Planos de leitura da Bíblia comparados"
     },
-    "footnote": "* A contagem de palavras vem da Berean Standard Bible (domínio público), uma tradução em inglês. O tempo de leitura considera {wpm} palavras por minuto, a velocidade média de leitura silenciosa de um adulto em textos não literários em inglês; seu ritmo, seu idioma e sua tradução podem variar. A contagem de versículos segue a versificação que o My Bible Log usa no acompanhamento.",
-    "footnote_dc": "* A contagem de palavras vem dos apócrifos da King James Version de 1611 (domínio público), uma tradução em inglês. O tempo de leitura considera {wpm} palavras por minuto, a velocidade média de leitura silenciosa de um adulto em textos não literários em inglês; seu ritmo, seu idioma e sua tradução podem variar. A contagem de versículos segue a versificação que o My Bible Log usa no acompanhamento.",
+    "footnote": "* A contagem de palavras vem da Berean Standard Bible (domínio público), uma tradução em inglês. O tempo de leitura considera {wpm} palavras por minuto, a velocidade média de leitura silenciosa de um adulto em textos não literários em inglês, mais {chapterMinutes} min de pausa para refletir por capítulo; seu ritmo, seu idioma e sua tradução podem variar. A contagem de versículos segue a versificação que o My Bible Log usa no acompanhamento.",
+    "footnote_dc": "* A contagem de palavras vem dos apócrifos da King James Version de 1611 (domínio público), uma tradução em inglês. O tempo de leitura considera {wpm} palavras por minuto, a velocidade média de leitura silenciosa de um adulto em textos não literários em inglês, mais {chapterMinutes} min de pausa para refletir por capítulo; seu ritmo, seu idioma e sua tradução podem variar. A contagem de versículos segue a versificação que o My Bible Log usa no acompanhamento.",
     "units": {
       "hour": "h",
       "minute": "min"
@@ -731,7 +733,7 @@ useContentSeo({
     "about_heading": "Про книгу: {book}",
     "well_known": "Відомі місця:",
     "how_long_heading": "Скільки часу потрібно, щоб прочитати книгу {book}?",
-    "how_long_text": "У книзі {book}: {chapters} і {verses}. За середньої швидкості читання дорослого — {wpm} слів на хвилину — прочитати всю книгу {book} можна приблизно за {time}.",
+    "how_long_text": "У книзі {book}: {chapters} і {verses}. За середньої швидкості читання дорослого — {wpm} слів на хвилину, плюс {chapterMinutes} хв паузи для роздумів після кожного розділу — прочитати всю книгу {book} можна приблизно за {time}.",
     "one_sitting": "Її легко прочитати за один раз.",
     "chapters_count": "{n} розділ | {n} розділи | {n} розділів",
     "chapters_title": "{n} розділ | {n} розділи | {n} розділів",
@@ -766,8 +768,8 @@ useContentSeo({
       "how_long_guide": "Скільки часу потрібно, щоб прочитати Біблію?",
       "plans_guide": "Порівняння планів читання Біблії"
     },
-    "footnote": "* Кількість слів взято з Berean Standard Bible (суспільне надбання) — англійського перекладу. Час читання розраховано за {wpm} слів на хвилину — середньої швидкості мовчазного читання дорослого під час читання англомовних нехудожніх текстів; ваш темп, мова та переклад можуть відрізнятися. Кількість віршів відповідає нумерації, яку My Bible Log використовує для відстеження.",
-    "footnote_dc": "* Кількість слів взято з апокрифів Біблії короля Якова 1611 року (суспільне надбання) — англійського перекладу. Час читання розраховано за {wpm} слів на хвилину — середньої швидкості мовчазного читання дорослого під час читання англомовних нехудожніх текстів; ваш темп, мова та переклад можуть відрізнятися. Кількість віршів відповідає нумерації, яку My Bible Log використовує для відстеження.",
+    "footnote": "* Кількість слів взято з Berean Standard Bible (суспільне надбання) — англійського перекладу. Час читання розраховано за {wpm} слів на хвилину — середньої швидкості мовчазного читання дорослого під час читання англомовних нехудожніх текстів, плюс {chapterMinutes} хв паузи для роздумів на кожен розділ; ваш темп, мова та переклад можуть відрізнятися. Кількість віршів відповідає нумерації, яку My Bible Log використовує для відстеження.",
+    "footnote_dc": "* Кількість слів взято з апокрифів Біблії короля Якова 1611 року (суспільне надбання) — англійського перекладу. Час читання розраховано за {wpm} слів на хвилину — середньої швидкості мовчазного читання дорослого під час читання англомовних нехудожніх текстів, плюс {chapterMinutes} хв паузи для роздумів на кожен розділ; ваш темп, мова та переклад можуть відрізнятися. Кількість віршів відповідає нумерації, яку My Bible Log використовує для відстеження.",
     "units": {
       "hour": "год",
       "minute": "хв"
@@ -807,7 +809,7 @@ useContentSeo({
     "about_heading": "{book} 소개",
     "well_known": "잘 알려진 구절:",
     "how_long_heading": "{book} 읽는 데 얼마나 걸릴까요?",
-    "how_long_text": "{book}의 분량은 {chapters}, {verses}입니다. 성인 평균 읽기 속도인 분당 {wpm}단어로 계산하면 {book} 전체를 읽는 데 약 {time}이 걸립니다.",
+    "how_long_text": "{book}의 분량은 {chapters}, {verses}입니다. 성인 평균 읽기 속도인 분당 {wpm}단어에 장마다 묵상을 위한 {chapterMinutes}분의 여유를 더해 계산하면 {book} 전체를 읽는 데 약 {time}이 걸립니다.",
     "one_sitting": "한 번에 편하게 읽을 수 있는 분량입니다.",
     "chapters_count": "{n}장",
     "chapters_title": "{n}장",
@@ -842,8 +844,8 @@ useContentSeo({
       "how_long_guide": "성경을 다 읽는 데 얼마나 걸릴까요?",
       "plans_guide": "성경 읽기 계획 비교"
     },
-    "footnote": "* 단어 수는 영어 번역본인 Berean Standard Bible(퍼블릭 도메인)을 기준으로 한 것입니다. 읽는 시간은 영어 비문학 텍스트를 읽는 성인의 평균 묵독 속도인 분당 {wpm}단어를 기준으로 계산했으며, 읽는 속도와 언어, 번역본에 따라 달라질 수 있습니다. 절 수는 My Bible Log가 진도 기록에 사용하는 절 구분을 따릅니다.",
-    "footnote_dc": "* 단어 수는 영어 번역본인 1611년 킹제임스 성경 외경(퍼블릭 도메인)을 기준으로 한 것입니다. 읽는 시간은 영어 비문학 텍스트를 읽는 성인의 평균 묵독 속도인 분당 {wpm}단어를 기준으로 계산했으며, 읽는 속도와 언어, 번역본에 따라 달라질 수 있습니다. 절 수는 My Bible Log가 진도 기록에 사용하는 절 구분을 따릅니다.",
+    "footnote": "* 단어 수는 영어 번역본인 Berean Standard Bible(퍼블릭 도메인)을 기준으로 한 것입니다. 읽는 시간은 영어 비문학 텍스트를 읽는 성인의 평균 묵독 속도인 분당 {wpm}단어에 장마다 묵상을 위한 {chapterMinutes}분을 더해 계산했으며, 읽는 속도와 언어, 번역본에 따라 달라질 수 있습니다. 절 수는 My Bible Log가 진도 기록에 사용하는 절 구분을 따릅니다.",
+    "footnote_dc": "* 단어 수는 영어 번역본인 1611년 킹제임스 성경 외경(퍼블릭 도메인)을 기준으로 한 것입니다. 읽는 시간은 영어 비문학 텍스트를 읽는 성인의 평균 묵독 속도인 분당 {wpm}단어에 장마다 묵상을 위한 {chapterMinutes}분을 더해 계산했으며, 읽는 속도와 언어, 번역본에 따라 달라질 수 있습니다. 절 수는 My Bible Log가 진도 기록에 사용하는 절 구분을 따릅니다.",
     "units": {
       "hour": "시간",
       "minute": "분"
