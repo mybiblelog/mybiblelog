@@ -7,6 +7,7 @@ Playwright tests that exercise the app as a user would, with the API and web app
 ```bash
 docker compose up -d        # MongoDB
 npm run test:e2e            # boots api + web automatically, runs everything
+npm run test:e2e:memory     # same, but the API uses the in-memory store: no MongoDB needed
 npm run test:e2e:ui         # interactive UI mode
 npx playwright test --project=app      # authenticated functional tests only
 npx playwright test --project=public   # SEO/content/marketing tests only
@@ -15,6 +16,10 @@ npx playwright show-report  # open the HTML report
 ```
 
 The Playwright `webServer` config starts both dev servers with `REQUIRE_EMAIL_VERIFICATION=false` (required for the UI registration flow) and reuses servers that are already running. If you run `npm run dev:api` and `npm run dev:web` yourself, make sure `REQUIRE_EMAIL_VERIFICATION=false` is set or the registration test will fail.
+
+### Without MongoDB
+
+`npm run test:e2e:memory` starts the API with `DATA_STORE=memory` (see "In-Memory Data Store" in `docs/web-api.md`), so the suite runs anywhere Node and Chromium do, with no database or migration step. The specs only talk HTTP, so they run unchanged against either store. If an API is already running on `TEST_API_URL`, Playwright reuses it with whatever store it was started with; stop it first, or start it yourself with `DATA_STORE=memory npm run dev:api`.
 
 ### Required `.env` vars
 

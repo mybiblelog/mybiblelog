@@ -75,6 +75,10 @@ export default defineConfig<AppOptions>({
    * Start the api + web dev servers automatically (reused if already running).
    * Set E2E_NO_SERVER=1 to skip — e.g. when running the suite against a
    * deployed/migrated app via TEST_SITE_URL/TEST_API_URL.
+   *
+   * The servers inherit this process's env, so `DATA_STORE=memory` (what
+   * `npm run test:e2e:memory` sets) runs the API with no MongoDB. A reused,
+   * already-running API keeps whatever store it was started with.
    */
   webServer: process.env.E2E_NO_SERVER
     ? undefined
