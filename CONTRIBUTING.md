@@ -6,6 +6,7 @@ Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Setup
 
+- Fastest way to run the web app: [Quick start](README.md#quick-start), no database needed
 - Web and API: [Web & API Development](docs/web-api.md)
 - Mobile: [Mobile App guide](docs/mobile.md). `mobile/` is a separate project with its own `package.json`, lint config, and tests; it is not a root npm workspace.
 

@@ -6,31 +6,41 @@ This is the code that runs the live [mybiblelog.com](https://www.mybiblelog.com/
 
 ## Quick start
 
+Run the web app locally with an in-memory data store, no database needed.
+
+### 1. Install
+
 ```bash
-# use the correct NPM version, if applicable
-# this is specified in package.json under "engines"
-$ nvm use 26.15.1
+# use the Node version specified in package.json under "engines"
+nvm install 26.15.1
 
-# install root project dependencies
-$ npm install
+npm install
 
-# install nuxt and api (/api) project dependencies
-$ npm run heroku-prebuild
-
-# make sure MongoDB is running
-# docker-compose.yml is one option
-$ docker compose up
-
-# both /web and /api projects read the .env in this root directory
-$ cp .env.example .env
-
-# serve each with hot reload, in separate terminals
-# (one shared terminal interleaves their output and disrupts hot reload)
-# hono api project served at localhost:8080
-$ npm run dev:api
-# web project served at localhost:3000, proxies /api/* requests to the api
-$ npm run dev:web
+# both /web and /api read the .env in this root directory
+cp .env.example .env
 ```
+
+### 2. Start the dev servers
+
+```bash
+# API at localhost:8080
+DATA_STORE=memory npm run dev:api
+
+# in a second terminal: web app at localhost:3000, proxies /api/* to the API
+npm run dev:web
+```
+
+### 3. Create a user
+
+```bash
+curl -X POST http://localhost:3000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email": "user@example.com", "password": "password", "locale": "en"}'
+```
+
+Log in at [localhost:3000/login](http://localhost:3000/login) with that email and password. You can also sign up in the browser; the `.env.example` defaults don't require email verification.
+
+In-memory data is lost whenever the API restarts, including the automatic restart after editing API or shared code. To keep data, [set up MongoDB](docs/web-api.md#getting-started).
 
 See [Web & API Development](docs/web-api.md) for the full setup, environment variables, debugging, testing, and deployment details.
 

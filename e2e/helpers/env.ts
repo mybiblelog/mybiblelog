@@ -21,7 +21,7 @@ export const env = {
   siteUrl: stripTrailingSlash(required('TEST_SITE_URL')),
   /** Base URL of the API under test (helper/seeding requests). */
   apiUrl: stripTrailingSlash(required('TEST_API_URL')),
-  /** Secret for the x-test-bypass-secret header (skips email verification + rate limits; disabled in production). */
+  /** Secret for the x-test-bypass-secret header (skips rate limits and unlocks /api/test/*; disabled in production). */
   bypassSecret: required('TEST_BYPASS_SECRET'),
   /**
    * Origin expected in canonical/hreflang URLs (the app builds them from its SITE_URL env).
