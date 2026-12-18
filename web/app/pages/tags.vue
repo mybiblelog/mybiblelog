@@ -109,14 +109,13 @@
 </template>
 
 <script setup lang="ts">
+import { encodePassageNotesQueryToRoute, ApiError } from '@mybiblelog/shared';
 import CaretRightIcon from '~/components/svg/CaretRightIcon.vue';
 import SkeletonLoader from '~/components/ui/SkeletonLoader.vue';
 import { usePassageNoteTagsStore } from '~/stores/passage-note-tags';
 import { usePassageNoteTagEditorStore } from '~/stores/passage-note-tag-editor';
 import { useDialogStore } from '~/stores/dialog';
 import { useToastStore } from '~/stores/toast';
-import { encodePassageNotesQueryToRoute } from '~/helpers/passage-notes-route-query';
-import { ApiError } from '~/helpers/api-error';
 
 definePageMeta({ middleware: ['auth'] });
 const { t, te } = useI18n();

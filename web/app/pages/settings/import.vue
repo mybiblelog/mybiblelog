@@ -73,12 +73,11 @@
 <script setup lang="ts">
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
-import { Bible } from '@mybiblelog/shared';
+import { Bible, runWithConcurrencyLimit } from '@mybiblelog/shared';
 import { useToastStore } from '~/stores/toast';
 import { useLogEntriesStore } from '~/stores/log-entries';
 import { useUserSettingsStore } from '~/stores/user-settings';
 import { useAppInitStore } from '~/stores/app-init';
-import { runWithConcurrencyLimit } from '~/helpers/run-with-concurrency-limit';
 
 dayjs.extend(customParseFormat);
 

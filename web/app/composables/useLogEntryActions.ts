@@ -1,5 +1,4 @@
-import { Bible } from '@mybiblelog/shared';
-import { encodePassageNotesQueryToRoute } from '~/helpers/passage-notes-route-query';
+import { Bible, encodePassageNotesQueryToRoute } from '@mybiblelog/shared';
 import { useDialogStore } from '~/stores/dialog';
 import { useLogEntriesStore } from '~/stores/log-entries';
 import { useLogEntryEditorStore } from '~/stores/log-entry-editor';

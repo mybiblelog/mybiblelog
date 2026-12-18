@@ -1,4 +1,4 @@
-import type { ApiErrorDetail } from "@/src/api/apiError";
+import type { ApiErrorDetail } from "@mybiblelog/shared";
 import type { TranslationKey } from "@/src/i18n";
 
 /**

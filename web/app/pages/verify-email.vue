@@ -15,10 +15,13 @@
 </template>
 
 <script setup lang="ts">
-import { verifyEmail } from '@mybiblelog/shared';
-import { ApiError, UnknownApiError } from '~/helpers/api-error';
-import type { ApiErrorDetail } from '~/helpers/api-error';
-import mapFormErrors from '~/helpers/map-form-errors';
+import {
+  verifyEmail,
+  ApiError,
+  UnknownApiError,
+  type ApiErrorDetail,
+  mapFormErrors,
+} from '@mybiblelog/shared';
 import { useAuthStore } from '~/stores/auth';
 import { postAuthEvent } from '~/composables/auth-channel';
 

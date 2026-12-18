@@ -35,8 +35,8 @@ import {
   fetchLogEntries,
   patchLogEntry,
   postLogEntry,
+  ApiError,
 } from "@mybiblelog/shared";
-import { ApiError } from "@/src/api/apiError";
 import { achievementActions } from "@/src/stores/achievements";
 import { getIsOnline } from "@/src/stores/connectivity";
 import { useUserSettingsStore } from "@/src/stores/userSettings";

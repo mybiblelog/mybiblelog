@@ -14,7 +14,7 @@ jest.mock("@/src/api/notesApi", () => ({
     .mockResolvedValue({ notes: [], meta: { offset: 0, limit: 10, size: 0 } }),
 }));
 
-import { computeBibleProgress } from "@mybiblelog/shared";
+import { computeBibleProgress, DEFAULT_BOOK_LIST_PREFS } from "@mybiblelog/shared";
 import { router } from "expo-router";
 import { fetchNoteCountsByBook } from "@/src/api/notesApi";
 import { act, within } from "@testing-library/react-native";
@@ -22,11 +22,7 @@ import { fireEvent, renderWithProviders, waitFor } from "@/src/test-utils/render
 import { useBibleProgressStore } from "@/src/stores/bibleProgress";
 import { useNoteCountsStore } from "@/src/stores/passageNoteCounts";
 import { useNotesStore } from "@/src/stores/passageNotes";
-import {
-  DEFAULT_BOOK_LIST_PREFS,
-  bookListPrefsActions,
-  useBookListPrefsStore,
-} from "@/src/stores/bookListPrefs";
+import { bookListPrefsActions, useBookListPrefsStore } from "@/src/stores/bookListPrefs";
 import BibleIndex from "@/app/(tabs)/bible/index";
 
 // The screen refetches counts on focus, and the awaited render lets that land.

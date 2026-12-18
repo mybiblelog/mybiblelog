@@ -1,7 +1,10 @@
+import Bible from './index.ts';
+
 // Language-neutral data for the public Books of the Bible pages
 // (pages/books-of-the-bible). Index 0 = Genesis (bibleOrder 1); the
 // deuterocanonical books (bibleOrder 67-77) follow Revelation.
-// The per-locale overview prose lives in ./bible-book-overviews/<locale>.ts;
+// The per-locale overview prose stays in the web app (web/app/helpers/bible-book-overviews),
+// so it isn't bundled into the mobile app;
 // passage references are built per locale from Bible.getBookName(book, locale).
 
 export type BibleBookSection =
@@ -103,3 +106,25 @@ const bibleBookGuides: readonly BibleBookGuide[] = [
 ];
 
 export default bibleBookGuides;
+
+export const getBookGuide = (bookIndex: number): BibleBookGuide | undefined => bibleBookGuides[bookIndex - 1];
+
+// Singular "Psalm" is what people say for a single psalm ("Psalm 23"); Bible.getBookName gives the book title ("Psalms").
+const psalmSingular: Record<string, string> = {
+  en: 'Psalm',
+  de: 'Psalm',
+  es: 'Salmo',
+  fr: 'Psaume',
+  pt: 'Salmo',
+  uk: 'Псалом',
+  ko: '시편',
+};
+
+const PSALMS = 19;
+
+/** e.g. "Genesis 1:1–2:3", "Psalm 23", "창세기 1:1–2:3", in the given locale. */
+export const formatKeyPassage = (bookIndex: number, ref: string, locale: string): string => {
+  const isSinglePsalm = bookIndex === PSALMS && /^\d+$/.test(ref);
+  const name = isSinglePsalm ? (psalmSingular[locale] ?? psalmSingular.en!) : Bible.getBookName(bookIndex, locale);
+  return `${name} ${ref}`;
+};

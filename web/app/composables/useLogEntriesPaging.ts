@@ -1,6 +1,5 @@
 import type { Ref } from 'vue';
-import { Bible } from '@mybiblelog/shared';
-import type { LogEntriesQuery } from '~/helpers/log-entries-route-query';
+import { Bible, type LogEntriesQuery } from '@mybiblelog/shared';
 
 type LogEntryLike = {
   id: number | string;

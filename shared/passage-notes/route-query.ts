@@ -1,9 +1,6 @@
-import {
-  Bible,
-  defaultPassageNotesSort,
-  type PassageNotesQuery,
-} from '@mybiblelog/shared';
-import { clamp, parseIntOr, pickEnum, MAX_PAGE_SIZE } from './route-query-codec';
+import Bible from '../bible/index.ts';
+import { defaultPassageNotesSort, type PassageNotesQuery } from './api.ts';
+import { clamp, parseIntOr, pickEnum, MAX_PAGE_SIZE } from '../query/codec.ts';
 
 const SORT_ON_VALUES = ['createdAt', 'passage'] as const;
 const SORT_DIRECTION_VALUES = ['ascending', 'descending'] as const;
