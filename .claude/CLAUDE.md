@@ -17,7 +17,7 @@ Never assign a slot in the main checkout. Remove a worktree's slot (`npm run wor
 
 ## Verifying work
 
-Run the Playwright e2e suite (`e2e/`) to verify changes whenever possible, not just unit tests, and especially for anything touching the web app, API routes, or auth. Without MongoDB (e.g. in a cloud or sandboxed session), use `npm run test:e2e:memory`, which runs the API on the in-memory store. Use `npx playwright test <spec>` to run a subset, and `e2e/README.md` for setup (`cp .env.example .env` first if `.env` is missing). In a linked worktree, follow the worktree steps below first.
+Run the Playwright e2e suite (`e2e/`) to verify changes whenever possible, not just unit tests, and especially for anything touching the web app, API routes, or auth. Without MongoDB (e.g. in a cloud or sandboxed session), use `npm run test:e2e:memory`, which runs the API on the in-memory store. Use `npx playwright test <spec>` to run a subset, and `e2e/README.md` for setup (`cp .env.example .env` first if `.env` is missing). In a linked worktree, follow the worktree steps above first.
 
 ## Tech debt register (`docs/tech-debt.md`)
 
