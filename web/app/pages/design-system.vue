@@ -2,10 +2,11 @@
   <div
     class="ds"
     :class="{ 'ds--proposed': proposed, [`ds--font-${font}`]: true }"
+    :style="{ '--ds-header-height': `${headerHeight}px` }"
     data-testid="design-system"
   >
     <div class="content-column content-column--wide">
-      <header class="ds-header">
+      <header ref="header" class="ds-header">
         <h1 class="mbl-title mbl-title--2">
           Design system
         </h1>
@@ -256,7 +257,7 @@
         <h2 class="mbl-title mbl-title--3">
           Forms
         </h2>
-        <p v-if="proposed" class="ds-note ds-note--proposed">
+        <p class="ds-note ds-note--proposed">
           Proposed: one <code>--mbl-radius-control</code> (12px) and one <code>--mbl-control-height</code> (2.5rem) shared by
           buttons, inputs, selects and file pickers; one <code>:focus-visible</code> ring; AA-contrast primary fill.
         </p>
@@ -570,17 +571,29 @@ const COLOR_GROUPS: Array<{ label: string; match: RegExp }> = [
 ];
 
 const route = useRoute();
-const router = useRouter();
+const query = reactive<Record<string, string | undefined>>({
+  theme: route.query.theme?.toString(),
+  font: route.query.font?.toString(),
+  proposed: route.query.proposed?.toString(),
+});
 
-const theme = computed(() => (route.query.theme === 'dark' ? 'dark' : 'light'));
+const theme = computed(() => (query.theme === 'dark' ? 'dark' : 'light'));
 const font = computed<FontKey>(() => {
-  const value = String(route.query.font ?? 'system');
+  const value = query.font ?? 'system';
   return value in FONT_OPTIONS ? value as FontKey : 'system';
 });
-const proposed = computed(() => route.query.proposed === '1');
+const proposed = computed(() => query.proposed === '1');
 
+// Bypasses the router: a router.replace that drops an in-page #hash makes
+// Nuxt's scrollBehavior jump to the top of the page.
 const setQuery = (patch: Record<string, string | undefined>) => {
-  router.replace({ query: { ...route.query, ...patch } });
+  Object.assign(query, patch);
+  const url = new URL(window.location.href);
+  for (const [key, value] of Object.entries(patch)) {
+    if (value === undefined) { url.searchParams.delete(key); }
+    else { url.searchParams.set(key, value); }
+  }
+  window.history.replaceState(window.history.state, '', url);
 };
 
 // The theme goes on <html>, not the wrapper: composite tokens (shadow ladder,
@@ -605,6 +618,8 @@ useHead({
 type Token = { name: string; raw: string; vsWhite: number; vsSurface: number };
 
 const probe = ref<HTMLElement | null>(null);
+const header = ref<HTMLElement | null>(null);
+const headerHeight = ref(0);
 const allTokens = ref<Array<Token>>([]);
 const activeFontFamily = ref('');
 
@@ -703,7 +718,10 @@ const colorGroups = computed(() => {
 });
 
 const byPrefix = (prefix: string) => computed(() => allTokens.value.filter(t => t.name.startsWith(prefix)));
-const spaceTokens = byPrefix('--mbl-space-');
+// Every spacing token is declared in rem, so the raw numbers compare directly.
+const spaceTokens = computed(() => allTokens.value
+  .filter(t => t.name.startsWith('--mbl-space-'))
+  .sort((a, b) => parseFloat(a.raw) - parseFloat(b.raw)));
 const radiusTokens = byPrefix('--mbl-radius-');
 const shadowTokens = computed(() => allTokens.value.filter(t => /^--mbl-(shadow-(?!color)|ring-|focus-ring)/.test(t.name)));
 
@@ -735,6 +753,16 @@ const refresh = async () => {
 };
 
 onMounted(refresh);
+
+let headerObserver: ResizeObserver | null = null;
+onMounted(() => {
+  if (!header.value) { return; }
+  headerObserver = new ResizeObserver(([entry]) => {
+    headerHeight.value = entry!.borderBoxSize[0]!.blockSize;
+  });
+  headerObserver.observe(header.value);
+});
+onBeforeUnmount(() => headerObserver?.disconnect());
 watch([theme, proposed], refresh);
 watch(font, async () => {
   await refresh();
@@ -745,6 +773,12 @@ watch(font, async () => {
 </script>
 
 <style scoped>
+@media (prefers-reduced-motion: no-preference) {
+  :global(html:has(.ds)) {
+    scroll-behavior: smooth;
+  }
+}
+
 .ds {
   background-color: var(--mbl-app-canvas-bg);
   color: var(--mbl-text-body);
@@ -803,6 +837,13 @@ watch(font, async () => {
 
 /* ── Page chrome ── */
 .ds-header {
+  position: sticky;
+  top: var(--site-nav-height);
+
+  /* Above showcased dropdowns (20) and select arrows (4), below the site nav (35+). */
+  z-index: 30;
+  background-color: var(--mbl-app-canvas-bg);
+  padding-block: var(--mbl-space-sm);
   margin-bottom: var(--mbl-space-2xl);
 }
 
@@ -829,7 +870,7 @@ watch(font, async () => {
   border-top: 1px solid var(--mbl-border);
   padding-top: var(--mbl-space-2xl);
   margin-bottom: var(--mbl-space-3xl);
-  scroll-margin-top: var(--site-nav-height);
+  scroll-margin-top: calc(var(--site-nav-height) + var(--ds-header-height, 0px));
 }
 
 .ds-section > .mbl-title--6,
@@ -1139,6 +1180,7 @@ watch(font, async () => {
  */
 .ds--proposed {
   --mbl-radius-control: var(--mbl-radius-xl);
+  --mbl-radius-button: var(--mbl-radius-control);
   --mbl-control-height: 2.5rem;
   --mbl-control-height-sm: 2rem;
   --mbl-control-height-lg: 3rem;
@@ -1153,13 +1195,13 @@ watch(font, async () => {
 .ds--proposed .mbl-select select,
 .ds--proposed .mbl-file__cta,
 .ds--proposed .ds-floating__field input,
-.ds--proposed .ds-floating__field select,
-.ds--proposed .mbl-field:has(.mbl-button) .mbl-input {
+.ds--proposed .ds-floating__field select {
   border-radius: var(--mbl-radius-control);
 }
 
 .ds--proposed .mbl-button--icon {
   border-radius: var(--mbl-radius-circle);
+  min-width: var(--mbl-control-height);
 }
 
 .ds--proposed .mbl-button,
@@ -1179,6 +1221,14 @@ watch(font, async () => {
 
 .ds--proposed .mbl-button--lg {
   min-height: var(--mbl-control-height-lg);
+}
+
+.ds--proposed .mbl-button--icon.mbl-button--sm {
+  min-width: var(--mbl-control-height-sm);
+}
+
+.ds--proposed .mbl-button--icon.mbl-button--lg {
+  min-width: var(--mbl-control-height-lg);
 }
 
 .ds--proposed .mbl-select select {
