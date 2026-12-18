@@ -22,7 +22,7 @@ The Playwright `webServer` config starts both dev servers with `REQUIRE_EMAIL_VE
 | --- | --- |
 | `TEST_SITE_URL` | Base URL of the web app (e.g. `http://localhost:3000`) |
 | `TEST_API_URL` | Base URL of the API (e.g. `http://localhost:8080`) |
-| `TEST_BYPASS_SECRET` | Matches the API's secret; bypasses email verification + rate limits (disabled in production `NODE_ENV`) |
+| `TEST_BYPASS_SECRET` | Matches the API's secret; bypasses rate limits and unlocks the `/api/test/*` endpoints (disabled in production `NODE_ENV`) |
 | `SITE_URL` | Used by the app to build canonical/hreflang URLs; must be `http://localhost:3000` for local SEO tests |
 | `EXPECTED_SITE_URL` | (Optional) origin expected in canonical URLs when testing a deployment behind a different public URL |
 
@@ -32,7 +32,7 @@ The Playwright `webServer` config starts both dev servers with `REQUIRE_EMAIL_VE
 E2E_NO_SERVER=1 TEST_SITE_URL=https://staging.example.com TEST_API_URL=https://staging.example.com npm run test:e2e
 ```
 
-`E2E_NO_SERVER=1` skips the local webServer startup. The target must run with a `TEST_BYPASS_SECRET` and non-production `NODE_ENV` so test users can be created.
+`E2E_NO_SERVER=1` skips the local webServer startup. The target must run with a `TEST_BYPASS_SECRET`, `REQUIRE_EMAIL_VERIFICATION=false`, and non-production `NODE_ENV` so test users can be created and logged in.
 
 ### Running against a manually-started `web` server
 
@@ -84,7 +84,7 @@ The locale comes from the `appLocale` fixture option in `e2e/fixtures.ts` (defau
 The suite (and its helpers) assume the following app behavior. A migrated app must preserve these for the suite to run unchanged — treat this list as the migration checklist:
 
 - **Auth cookie**: JWT in an `auth_token` cookie (HttpOnly, SameSite=Lax, Secure only in production).
-- **Test bypass**: `x-test-bypass-secret` request header (matching `TEST_BYPASS_SECRET`, non-production only) bypasses email verification and rate limiting on auth endpoints.
+- **Test bypass**: `x-test-bypass-secret` request header (matching `TEST_BYPASS_SECRET`, non-production only) bypasses rate limiting and unlocks the `/api/test/*` endpoints. It does not skip email verification; that takes `REQUIRE_EMAIL_VERIFICATION=false`.
 - **HTTP API** used by helpers:
   - `POST /api/auth/register` `{ email, password, locale }`
   - `POST /api/auth/login` `{ email, password }` → `data.token`

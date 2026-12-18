@@ -12,8 +12,9 @@ against a local Android emulator.
    `EXPO_PUBLIC_API_BASE_URL=http://localhost:8080`; the runner bridges the
    port with `adb reverse`)
 4. **Repo-root `.env`** with `TEST_API_URL` and `TEST_BYPASS_SECRET` — the same
-   values the web Playwright suite uses. The bypass secret skips email
-   verification and rate limiting (non-production only).
+   values the web Playwright suite uses. The bypass secret skips rate
+   limiting and unlocks `/api/test/*` (non-production only). The API also needs
+   `REQUIRE_EMAIL_VERIFICATION=false` so seeded users can log in.
 
 ## Running
 

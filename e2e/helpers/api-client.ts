@@ -2,7 +2,7 @@
  * Standalone API client for e2e tests.
  *
  * This module encodes the HTTP contract the e2e suite depends on:
- *   - POST /api/auth/register  { email, password, locale }        (x-test-bypass-secret skips email verification)
+ *   - POST /api/auth/register  { email, password, locale }        (x-test-bypass-secret skips rate limiting)
  *   - POST /api/auth/login     { email, password } -> data.token  (x-test-bypass-secret skips rate limiting)
  *   - DELETE /api/settings/account                                  (Bearer token)
  *
@@ -30,7 +30,6 @@ export const generateRandomString = (bytes: number): string => {
 
 interface CreateTestUserOptions {
   locale?: string;
-  isAdmin?: boolean;
 }
 
 /**
@@ -56,9 +55,10 @@ export async function login(email: string, password: string): Promise<{ id: stri
 }
 
 /**
- * Registers a fresh user (email verification bypassed) and logs in.
+ * Registers a fresh user and logs in. The API must run with
+ * REQUIRE_EMAIL_VERIFICATION=false, or the login is rejected.
  */
-export async function createTestUser({ locale = 'en', isAdmin = false }: CreateTestUserOptions = {}): Promise<TestUser> {
+export async function createTestUser({ locale = 'en' }: CreateTestUserOptions = {}): Promise<TestUser> {
   const email = generateTestEmail();
   const password = generateRandomString(10);
 
@@ -66,7 +66,7 @@ export async function createTestUser({ locale = 'en', isAdmin = false }: CreateT
   try {
     const registerResponse = await ctx.post('/api/auth/register', {
       headers: { 'x-test-bypass-secret': env.bypassSecret },
-      data: { email, password, locale, ...(isAdmin && { isAdmin }) },
+      data: { email, password, locale },
     });
     if (!registerResponse.ok()) {
       throw new Error(`Failed to register test user: ${registerResponse.status()} ${await registerResponse.text()}`);

@@ -19,8 +19,9 @@ type BypassRequest = {
 const checkTestBypass = (req: BypassRequest): boolean => {
   const config = getConfig();
   // Never honor the test bypass in production, even if a secret is configured.
-  // The bypass can skip rate limiting and grant admin on registration, so it
-  // must be impossible to trigger against a production deployment.
+  // The bypass skips rate limiting and unlocks the /api/test/* endpoints, which
+  // expose recorded emails and can grant admin, so it must be impossible to
+  // trigger against a production deployment.
   if (config.nodeEnv === 'production') {
     return false;
   }
