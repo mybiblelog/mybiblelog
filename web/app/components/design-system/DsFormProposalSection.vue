@@ -238,7 +238,7 @@ const MIGRATIONS = [
   },
   {
     component: 'DailyVerseCountGoalForm, CanonSelectionForm',
-    today: '.option-card: 4px radius. Hover and selected borders use --mbl-secondary, which does not exist',
+    today: '.option-card: 4px radius. Hover and selected borders use --secondary-color directly',
     change: '--mbl-radius-control and --mbl-control-accent',
   },
   {
@@ -250,11 +250,6 @@ const MIGRATIONS = [
     component: 'CalendarMonthPicker, ActionMenu',
     today: 'Their own focus ring and outline colors',
     change: 'The shared 2px --mbl-link outline',
-  },
-  {
-    component: 'AppDialog',
-    today: 'Maps the secondary type to .mbl-button--secondary, which has no styles',
-    change: '.mbl-button--light, or drop the type',
   },
 ];
 

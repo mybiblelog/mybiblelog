@@ -317,12 +317,12 @@ function handlePrevious() {
 }
 
 .option-card:hover {
-  border-color: var(--mbl-secondary);
+  border-color: var(--secondary-color);
   background-color: var(--mbl-bg-muted);
 }
 
 .option-card.is-selected {
-  border-color: var(--mbl-secondary);
+  border-color: var(--secondary-color);
   background-color: var(--mbl-message-info-bg);
 }
 
