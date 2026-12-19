@@ -44,7 +44,11 @@ export function BackgroundPattern() {
         </Defs>
         <Rect x={0} y={0} width={width} height={height} fill="url(#mbl-bg-pattern)" />
       </Svg>
-      <LinearGradient colors={["transparent", colors.background]} style={StyleSheet.absoluteFill} />
+      {/* Not "transparent": that's transparent *black*, which iOS fades through gray. */}
+      <LinearGradient
+        colors={[`${colors.background}00`, colors.background]}
+        style={StyleSheet.absoluteFill}
+      />
     </View>
   );
 }
