@@ -76,3 +76,41 @@ describe("signInWithGoogle", () => {
     expect(await signInWithGoogle()).toEqual({ ok: false });
   });
 });
+
+describe("configureGoogleSignIn", () => {
+  beforeEach(() => jest.clearAllMocks());
+
+  function configureWith(os: "ios" | "android", iosClientId: string | undefined) {
+    jest.isolateModules(() => {
+      jest.doMock("react-native", () => ({ Platform: { OS: os } }));
+      jest.doMock("@/src/config", () => ({
+        GOOGLE_WEB_CLIENT_ID: "web-id",
+        GOOGLE_IOS_CLIENT_ID: iosClientId,
+      }));
+      require("@/src/auth/googleSignIn").configureGoogleSignIn();
+    });
+    return GoogleOneTapSignIn.configure;
+  }
+
+  afterEach(() => {
+    jest.dontMock("react-native");
+    jest.dontMock("@/src/config");
+    jest.restoreAllMocks();
+  });
+
+  it("warns instead of calling the SDK on iOS without an iOS client ID", () => {
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+    expect(configureWith("ios", undefined)).not.toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ["ios", "ios-id"],
+    ["android", undefined],
+  ] as const)("configures the SDK on %s with iOS client ID %s", (os, iosClientId) => {
+    expect(configureWith(os, iosClientId)).toHaveBeenCalledWith({
+      webClientId: "web-id",
+      iosClientId,
+    });
+  });
+});
