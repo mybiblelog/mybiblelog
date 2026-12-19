@@ -1,0 +1,150 @@
+/*
+ * PROPOSED form-control consistency. Not part of the live design system.
+ *
+ * Nothing in the app loads this file. /design-system (dev only) reads it to
+ * preview, measure and print the proposal. It is written as a drop-in: imported
+ * last in mbl/index.css it renders exactly what that page previews.
+ *
+ * TECH-DEBT(proposed-form-controls)
+ */
+
+:root {
+  --mbl-radius-control: var(--mbl-radius-xl);
+  --mbl-control-height: 2.5rem;
+  --mbl-control-height-sm: 2rem;
+  --mbl-control-height-lg: 3rem;
+  --mbl-control-accent: var(--secondary-color);
+  --mbl-control-accent-hover: var(--secondary-color-hover);
+}
+
+/* Shape: one radius for every control */
+.mbl-button,
+.mbl-input,
+.mbl-textarea,
+.mbl-select select,
+.mbl-file__cta {
+  border-radius: var(--mbl-radius-control);
+}
+
+/* Replaces the rule in mbl-form.css that gives inputs beside a button its pill radius. */
+.mbl-field:has(.mbl-button) .mbl-input,
+.mbl-field:has(.mbl-button) .mbl-select select {
+  border-radius: var(--mbl-radius-control);
+}
+
+/* Size: explicit heights, with font-size no longer driving the box */
+.mbl-button,
+.mbl-input {
+  min-height: var(--mbl-control-height);
+  padding-block: 0;
+}
+
+.mbl-select select {
+  height: var(--mbl-control-height);
+  line-height: normal;
+  padding-block: 0;
+}
+
+.mbl-file__cta {
+  height: var(--mbl-control-height);
+}
+
+.mbl-button--sm {
+  min-height: var(--mbl-control-height-sm);
+}
+
+.mbl-select--sm select {
+  height: var(--mbl-control-height-sm);
+}
+
+.mbl-button--lg {
+  min-height: var(--mbl-control-height-lg);
+}
+
+.mbl-button--icon {
+  border-radius: var(--mbl-radius-circle);
+  height: var(--mbl-control-height);
+  width: var(--mbl-control-height);
+}
+
+.mbl-button--icon.mbl-button--sm {
+  height: var(--mbl-control-height-sm);
+  width: var(--mbl-control-height-sm);
+}
+
+.mbl-button--icon.mbl-button--lg {
+  height: var(--mbl-control-height-lg);
+  width: var(--mbl-control-height-lg);
+}
+
+.mbl-field--addons {
+  --mbl-addon-control-height: var(--mbl-control-height);
+}
+
+.mbl-field--addons:has(.mbl-button--sm, .mbl-select--sm) {
+  --mbl-addon-control-height: var(--mbl-control-height-sm);
+}
+
+/* New modifier: selects shrink to content by default, unlike inputs */
+.mbl-select--block,
+.mbl-select--block select {
+  display: block;
+  width: 100%;
+}
+
+/* Surface: inputs drop the inset shadow that selects never had */
+.mbl-input,
+.mbl-textarea {
+  box-shadow: none;
+}
+
+.mbl-button--primary {
+  background-color: var(--mbl-control-accent);
+}
+
+.mbl-button--primary:hover {
+  background-color: var(--mbl-control-accent-hover);
+}
+
+.mbl-checkbox input,
+.mbl-radio input {
+  accent-color: var(--mbl-control-accent);
+}
+
+.mbl-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Focus: one opaque outline for every control, shown for keyboard focus */
+.mbl-button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.mbl-button:focus-visible,
+.mbl-input:focus-visible,
+.mbl-textarea:focus-visible,
+.mbl-select select:focus-visible,
+.mbl-checkbox input:focus-visible,
+.mbl-radio input:focus-visible,
+.mbl-delete:focus-visible,
+.mbl-file__cta:has(:focus-visible) {
+  border-color: var(--mbl-link);
+  box-shadow: none;
+  outline: 2px solid var(--mbl-link);
+  outline-offset: 2px;
+}
+
+/* Keeps a joined control's outline above its neighbour */
+.mbl-field--addons .mbl-control:focus-within {
+  z-index: 1;
+}
+
+/* Disabled fields match .mbl-button:disabled */
+.mbl-input:disabled,
+.mbl-textarea:disabled,
+.mbl-select select:disabled {
+  background-color: var(--mbl-bg-muted);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
