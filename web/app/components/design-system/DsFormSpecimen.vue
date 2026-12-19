@@ -15,6 +15,9 @@
       <button type="button" class="mbl-button">
         Reset
       </button>
+      <button type="button" class="mbl-button mbl-button--danger" data-measure="Button, danger">
+        Delete
+      </button>
       <button type="button" class="mbl-button mbl-button--icon" aria-label="Add" data-measure="Icon button">
         +
       </button>

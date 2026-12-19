@@ -85,5 +85,6 @@ test.describe('Design system showcase', () => {
     await expect(formsButton).toHaveCSS('border-radius', '12px');
     expect(await boxOf(page, 'ds-current', 'Button')).toEqual(current);
     await expect(page.getByTestId('ds-measurements').getByRole('row', { name: /^Select 34px/ })).toContainText('34px → 40px');
+    await expect(page.getByTestId('ds-measurements').getByRole('row', { name: /^Button, danger/ })).toContainText('3.61:1 → 5.04:1');
   });
 });

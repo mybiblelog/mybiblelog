@@ -28,12 +28,13 @@
       Measured difference
     </h3>
     <p class="ds-note">
-      Read from the two columns above. Labels have no box of their own to compare, so only their type changes.
+      Read from the two columns above. Labels have no box of their own to compare, so only their type changes. Text contrast is
+      listed for filled buttons, and AA needs 4.5.
     </p>
     <div class="mbl-box mbl-table-wrap">
       <table class="mbl-table mbl-table--narrow ds-token-table" data-testid="ds-measurements">
         <thead>
-          <tr><th>Control</th><th>Height</th><th>Radius</th><th>Font</th></tr>
+          <tr><th>Control</th><th>Height</th><th>Radius</th><th>Font</th><th>Text contrast</th></tr>
         </thead>
         <tbody>
           <tr v-for="row in measurements" :key="row.name">
@@ -141,7 +142,10 @@
     </h3>
     <div class="mbl-box mbl-content">
       <ul>
-        <li>White text on <code>--mbl-danger</code> also misses AA (see Color). This proposal leaves danger buttons as they are.</li>
+        <li>
+          Error text, invalid-field borders and danger notifications still use <code>--mbl-danger</code>, so they no longer match the
+          danger button. White on it misses AA, and so does error text on a light surface.
+        </li>
         <li>Small inputs and selects stay at 12px text, and iOS Safari zooms the page when a field under 16px gets focus.</li>
         <li>Primary buttons move from the brand cyan to the brand blue, which users will notice most.</li>
       </ul>
@@ -159,6 +163,7 @@
 
 <script setup lang="ts">
 import DsFormSpecimen from '~/components/design-system/DsFormSpecimen.vue';
+import { contrastRatio, parseRgb } from '~/helpers/design-system';
 import proposedCss from '~/assets/css/proposed/form-controls.css?raw';
 
 const props = defineProps<{ refreshKey: number }>();
@@ -187,6 +192,12 @@ const CHANGES = [
     today: '--primary-color, cyan. White text on it fails AA.',
     proposed: '--mbl-control-accent, the brand blue already used by links and marketing buttons.',
     why: 'White text passes AA.',
+  },
+  {
+    rule: 'Danger fill',
+    today: '--mbl-danger, #f14668. White text on it fails AA. Hover is a brightness filter.',
+    proposed: '--mbl-control-danger, #d81b45, with #b3163a on hover.',
+    why: 'White text passes AA in both states, and hover works like the primary button.',
   },
   {
     rule: 'Field surface',
@@ -267,6 +278,9 @@ type Measurement = { name: string; pairs: Array<{ current: string; next: string 
 const comparison = ref<HTMLElement | null>(null);
 const measurements = ref<Measurement[]>([]);
 
+const textContrast = ({ color, backgroundColor }: CSSStyleDeclaration) =>
+  `${contrastRatio(parseRgb(color)!, parseRgb(backgroundColor)!)}:1`;
+
 const measure = (element: HTMLElement) => {
   const style = getComputedStyle(element);
   const isLabel = element.matches('.mbl-label');
@@ -276,6 +290,7 @@ const measure = (element: HTMLElement) => {
     isLabel ? '–' : `${Math.round(element.getBoundingClientRect().height * 10) / 10}px`,
     isLabel ? '–' : radius.replaceAll('999px', 'pill').replaceAll('50%', 'round'),
     `${style.fontSize} / ${style.fontWeight}`,
+    element.matches('.mbl-button--primary, .mbl-button--danger') ? textContrast(style) : '–',
   ];
 };
 

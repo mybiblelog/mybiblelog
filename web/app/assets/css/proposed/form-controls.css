@@ -15,6 +15,8 @@
   --mbl-control-height-lg: 3rem;
   --mbl-control-accent: var(--secondary-color);
   --mbl-control-accent-hover: var(--secondary-color-hover);
+  --mbl-control-danger: #d81b45;
+  --mbl-control-danger-hover: #b3163a;
 }
 
 /* Shape: one radius for every control */
@@ -104,6 +106,15 @@
 
 .mbl-button--primary:hover {
   background-color: var(--mbl-control-accent-hover);
+}
+
+.mbl-button--danger {
+  background-color: var(--mbl-control-danger);
+}
+
+.mbl-button--danger:hover {
+  background-color: var(--mbl-control-danger-hover);
+  filter: none;
 }
 
 .mbl-checkbox input,
