@@ -1,3 +1,4 @@
+import { Platform } from "react-native";
 import {
   GoogleOneTapSignIn,
   isCancelledResponse,
@@ -20,6 +21,12 @@ let configured = false;
 
 export function configureGoogleSignIn(): void {
   if (configured) return;
+  // The iOS SDK throws without its client ID, and this runs at module scope in
+  // the root layout, where a throw takes down the whole app.
+  if (Platform.OS === "ios" && !GOOGLE_IOS_CLIENT_ID) {
+    console.warn("Google Sign-In is unavailable: EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID is not set.");
+    return;
+  }
   GoogleOneTapSignIn.configure({
     webClientId: GOOGLE_WEB_CLIENT_ID,
     iosClientId: GOOGLE_IOS_CLIENT_ID,
