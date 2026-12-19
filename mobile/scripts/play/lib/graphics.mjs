@@ -34,8 +34,11 @@ export function loadLayout(layoutPath = LAYOUT_PATH) {
     if (!slide.id || !/^[\w-]+$/.test(slide.id)) throw new Error(`${layoutPath}: slide id "${slide.id}" must be [A-Za-z0-9_-].`);
     if (ids.has(slide.id)) throw new Error(`${layoutPath}: duplicate slide id "${slide.id}".`);
     ids.add(slide.id);
-    if (slide.kind !== "phone" && slide.kind !== "feature") {
-      throw new Error(`${layoutPath}: slide "${slide.id}" needs "kind": "phone" or "feature".`);
+    if (!["phone", "feature", "web"].includes(slide.kind)) {
+      throw new Error(`${layoutPath}: slide "${slide.id}" needs "kind": "phone", "feature" or "web".`);
+    }
+    if (slide.kind === "web" && !/\.jpe?g$/.test(slide.output ?? "")) {
+      throw new Error(`${layoutPath}: web slide "${slide.id}" needs a repo-relative .jpg "output".`);
     }
     if (!(slide.size?.width > 0 && slide.size?.height > 0)) {
       throw new Error(`${layoutPath}: slide "${slide.id}" needs a "size" with width and height.`);
