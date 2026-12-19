@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 
 export type DialogType = '' | 'alert' | 'confirm';
-export type ButtonType = 'primary' | 'secondary' | 'danger';
+export type ButtonType = 'primary' | 'danger';
 
 export type AlertOptions = {
   title?: string;

@@ -29,16 +29,15 @@
 </template>
 
 <script setup lang="ts">
-import { useDialogStore } from '~/stores/dialog';
+import { useDialogStore, type ButtonType } from '~/stores/dialog';
 
 const { t } = useI18n();
 const dialog = useDialogStore();
 
-const buttonTypeToClass = (type: string) => ({
+const buttonTypeToClass = (type: ButtonType) => ({
   primary: 'mbl-button--primary',
-  secondary: 'mbl-button--secondary',
   danger: 'mbl-button--danger',
-}[type] ?? 'mbl-button--primary');
+}[type]);
 
 const buttonClass = computed(() => buttonTypeToClass(dialog.buttonType));
 const confirmButtonClass = computed(() => buttonTypeToClass(dialog.confirmButtonType));

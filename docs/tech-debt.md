@@ -127,3 +127,12 @@ Permanent design decisions and constraints don't belong here, even when they're 
 - **Check:** `git grep -n "TECH-DEBT(usfm-client-migration)"`.
 - **Tracking:** none.
 - **Added:** 2026-11-02
+
+### proposed-form-controls
+
+- **Where:** `web/app/assets/css/proposed/form-controls.css`, previewed on the dev-only `/design-system` page (`web/app/components/design-system/DsFormProposalSection.vue`)
+- **Why:** Buttons, inputs, selects and file pickers use different radii, heights and focus styles. The fix is written and previewed but not applied, because it changes how every form looks and several components need updating by hand.
+- **Remove when:** the proposal is applied (the page's "Applying it" steps) or rejected. Delete the CSS file and the page section either way.
+- **Check:** `git grep -n "mbl-control-height" web/app/assets/css/tokens.css` finds a match once it has been applied.
+- **Tracking:** none filed yet.
+- **Added:** 2026-12-19
