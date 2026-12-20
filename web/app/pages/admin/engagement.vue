@@ -142,9 +142,6 @@ onMounted(async () => {
   background: var(--mbl-bg-subtle);
 }
 
-.engagement-table-box {
-  margin-bottom: var(--mbl-fab-clearance);
-}
 
 .engagement-table__weekday {
   color: var(--mbl-text-muted);

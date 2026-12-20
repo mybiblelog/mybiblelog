@@ -109,10 +109,13 @@ const promptKind = computed<PwaPromptKind>(() => {
 <style scoped>
 .pwa-prompt {
   position: fixed;
-  bottom: 1rem;
+  bottom: calc(1rem + var(--mbl-bottom-chrome));
   left: 1rem;
   right: 1rem;
-  z-index: var(--z-index-toast);
+
+  /* Under modals: these notices can wait, and above the tab bar they'd
+     otherwise cover a tall modal's footer buttons. */
+  z-index: var(--z-index-floating-notice);
   display: flex;
   flex-direction: column;
   gap: var(--mbl-space-xs);

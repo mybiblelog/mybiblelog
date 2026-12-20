@@ -121,6 +121,13 @@
                   >
                     {{ t("settings") }}
                   </NuxtLink>
+                  <NuxtLink
+                    class="site-nav__account-item"
+                    :to="localePath('feedback')"
+                    role="menuitem"
+                  >
+                    {{ t("give_feedback") }}
+                  </NuxtLink>
                   <a
                     class="site-nav__account-item"
                     href="#"
@@ -204,6 +211,12 @@
                 :to="localePath('settings')"
               >
                 {{ t("settings") }}
+              </NuxtLink>
+              <NuxtLink
+                class="site-nav__drawer-link site-nav__drawer-link--indent"
+                :to="localePath('feedback')"
+              >
+                {{ t("give_feedback") }}
               </NuxtLink>
               <a
                 class="site-nav__drawer-link site-nav__drawer-link--indent"
@@ -763,8 +776,7 @@ const {
 .site-nav__drawer-scroll {
   display: flex;
   flex-direction: column;
-  padding: var(--mbl-space-md) 0
-    calc(var(--mbl-fab-clearance) + var(--mbl-space-lg));
+  padding: var(--mbl-space-md) 0 var(--mbl-space-lg);
   max-height: calc(100vh - var(--site-nav-height));
   overflow-y: auto;
 }
@@ -851,6 +863,7 @@ const {
     "admin": "Admin",
     "users": "Users",
     "feedback": "Feedback",
+    "give_feedback": "Give Feedback",
     "engagement": "Engagement",
     "log_out": "Log Out",
     "sign_up": "Sign Up",
@@ -871,6 +884,7 @@ const {
     "admin": "Administrator",
     "users": "Benutzer",
     "feedback": "Feedback",
+    "give_feedback": "Feedback geben",
     "engagement": "Engagement",
     "log_out": "Abmelden",
     "sign_up": "Registrieren",
@@ -891,6 +905,7 @@ const {
     "admin": "Administrador",
     "users": "Usuarios",
     "feedback": "Comentarios",
+    "give_feedback": "Dar Comentarios",
     "engagement": "Participación",
     "log_out": "Cerrar sesión",
     "sign_up": "Registrarse",
@@ -911,6 +926,7 @@ const {
     "admin": "Administrateur",
     "users": "Utilisateurs",
     "feedback": "Retour d'Information",
+    "give_feedback": "Donner des Commentaires",
     "engagement": "Engagement",
     "log_out": "Déconnexion",
     "sign_up": "S'inscrire",
@@ -931,6 +947,7 @@ const {
     "admin": "관리자",
     "users": "사용자",
     "feedback": "피드백",
+    "give_feedback": "피드백 보내기",
     "engagement": "참여",
     "log_out": "로그아웃",
     "sign_up": "회원가입",
@@ -951,6 +968,7 @@ const {
     "admin": "Administrador",
     "users": "Usuários",
     "feedback": "Feedback",
+    "give_feedback": "Dar Feedback",
     "engagement": "Engajamento",
     "log_out": "Sair",
     "sign_up": "Inscrever-se",
@@ -971,6 +989,7 @@ const {
     "admin": "Адміністратор",
     "users": "Користувачі",
     "feedback": "Зворотній зв'язок",
+    "give_feedback": "Залишити відгук",
     "engagement": "Залученість",
     "log_out": "Вийти",
     "sign_up": "Зареєструватися",

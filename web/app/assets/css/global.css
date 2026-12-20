@@ -229,6 +229,14 @@ body.has-site-nav-fixed {
   padding-top: var(--site-nav-height);
 }
 
+@mixin mbl-nav-mobile {
+  body.has-mobile-tab-bar {
+    --mbl-bottom-chrome: var(--mbl-tab-bar-height);
+
+    padding-bottom: var(--mbl-bottom-chrome);
+  }
+}
+
 .content-column {
   max-width: var(--mbl-content-width);
   min-height: 70vh;

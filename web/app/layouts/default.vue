@@ -13,7 +13,7 @@
       :data-require-email-verification="String(config.public.requireEmailVerification)"
       style="display:none"
     />
-    <floating-feedback-button />
+    <mobile-tab-bar />
     <app-toaster />
     <pwa-prompt />
     <app-dialog />
@@ -29,7 +29,7 @@
 
 <script setup lang="ts">
 import SiteNav from '~/components/layout/SiteNav.vue';
-import FloatingFeedbackButton from '~/components/ui/FloatingFeedbackButton.vue';
+import MobileTabBar from '~/components/layout/MobileTabBar.vue';
 import AppToaster from '~/components/ui/AppToaster.vue';
 import PwaPrompt from '~/components/ui/PwaPrompt.vue';
 import AppDialog from '~/components/popups/AppDialog.vue';
@@ -45,6 +45,7 @@ import { useThemeStore } from '~/stores/theme';
 const config = useRuntimeConfig();
 const themeStore = useThemeStore();
 const { locale } = useI18n();
+const { visible: tabBarVisible } = useMobileTabBar();
 
 const hydrated = ref(false);
 onMounted(() => { hydrated.value = true; });
@@ -56,7 +57,7 @@ useHead({
     style: () => `color-scheme: ${themeStore.resolvedTheme};`,
   },
   bodyAttrs: {
-    class: 'has-site-nav-fixed',
+    class: () => ['has-site-nav-fixed', tabBarVisible.value ? 'has-mobile-tab-bar' : ''].filter(Boolean).join(' '),
   },
 });
 </script>
