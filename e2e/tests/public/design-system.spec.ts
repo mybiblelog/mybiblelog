@@ -8,7 +8,8 @@ import type { Page } from '@playwright/test';
 const openShowcase = async (page: Page, query = '') => {
   const response = await page.goto(`/design-system${query}`);
   test.skip(response?.status() === 404, 'production builds drop this route');
-  await expect(page.getByTestId('ds-measurements').locator('tbody tr')).not.toHaveCount(0);
+  // A cold dev server can take a while to compile and hydrate this route.
+  await expect(page.getByTestId('ds-measurements').locator('tbody tr')).not.toHaveCount(0, { timeout: 15_000 });
 };
 
 const boxOf = (page: Page, column: string, control: string) =>
@@ -84,7 +85,13 @@ test.describe('Design system showcase', () => {
     await page.getByLabel('Proposed forms').check();
     await expect(formsButton).toHaveCSS('border-radius', '12px');
     expect(await boxOf(page, 'ds-current', 'Button')).toEqual(current);
-    await expect(page.getByTestId('ds-measurements').getByRole('row', { name: /^Select 34px/ })).toContainText('34px → 40px');
+    // The current select's height comes from em padding and line-height, so it
+    // varies with the fallback font each machine renders; only the proposed
+    // 2.5rem is fixed. Read the current height the way the table does.
+    const currentSelect = await page.getByTestId('ds-current').locator('[data-measure="Select"]')
+      .evaluate(element => Math.round(element.getBoundingClientRect().height * 10) / 10);
+    await expect(page.getByTestId('ds-measurements').getByRole('row', { name: /^Select / }))
+      .toContainText(`${currentSelect}px → 40px`);
     await expect(page.getByTestId('ds-measurements').getByRole('row', { name: /^Button, danger/ })).toContainText('3.61:1 → 5.04:1');
   });
 });

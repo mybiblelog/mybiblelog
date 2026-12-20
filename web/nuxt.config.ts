@@ -243,21 +243,27 @@ export default defineNuxtConfig({
   },
 
   vite: {
-    // Pre-bundle CJS deps discovered at runtime to avoid dev-server page reloads
+    // Pre-bundle CJS deps discovered at runtime to avoid dev-server page reloads.
+    // A reload mid-interaction drops clicks, so e2e tests on a cold dev server
+    // flake. Vite keys these by exact specifier: list each one the way the code
+    // imports it (shared/ uses `.js` suffixes; app code mostly does not).
     optimizeDeps: {
       include: [
         '@vue/devtools-core',
         '@vue/devtools-kit',
         'dayjs',
-        'dayjs/locale/de',
-        'dayjs/locale/es',
-        'dayjs/locale/fr',
-        'dayjs/locale/ko',
-        'dayjs/locale/pt',
-        'dayjs/locale/uk',
-        'dayjs/plugin/duration',
+        'dayjs/locale/de.js',
+        'dayjs/locale/es.js',
+        'dayjs/locale/fr.js',
+        'dayjs/locale/ko.js',
+        'dayjs/locale/pt.js',
+        'dayjs/locale/uk.js',
+        'dayjs/plugin/customParseFormat',
+        'dayjs/plugin/duration.js',
+        'dayjs/plugin/localizedFormat',
         'dayjs/plugin/relativeTime',
-        'dayjs/plugin/weekday',
+        'dayjs/plugin/relativeTime.js',
+        'dayjs/plugin/weekday.js',
         'workbox-window',
       ],
     },
