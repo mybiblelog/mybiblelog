@@ -51,7 +51,7 @@
           v-if="!loadingLogEntries && !logEntriesForToday.length"
           key="no-entries"
           role="listitem"
-          :message="t('no_entries')"
+          :message="t('no_entries_today')"
         />
         <template #fallback>
           <skeleton-loader />
@@ -294,7 +294,7 @@ onMounted(async () => {
     "delete": "Delete",
     "take_note": "Take Note",
     "view_notes": "View Notes",
-    "no_entries": "No Entries",
+    "no_entries_today": "Nothing logged yet today. After you read, tap Add Entry or log one of the suggestions below.",
     "view_all_reading": "View All Reading",
     "reading_suggestions": "Reading Suggestions",
     "open_bible": "Open Bible",
@@ -319,7 +319,7 @@ onMounted(async () => {
     "delete": "Löschen",
     "take_note": "Notiz hinzufügen",
     "view_notes": "Notizen ansehen",
-    "no_entries": "Keine Einträge",
+    "no_entries_today": "Heute noch nichts eingetragen. Tippen Sie nach dem Lesen auf „Eintrag hinzufügen“ oder tragen Sie einen der Vorschläge unten ein.",
     "view_all_reading": "Alle Lesungen ansehen",
     "reading_suggestions": "Lesevorschläge",
     "open_bible": "Bibel öffnen",
@@ -344,7 +344,7 @@ onMounted(async () => {
     "delete": "Borrar",
     "take_note": "Tomar nota",
     "view_notes": "Ver notas",
-    "no_entries": "No hay entradas",
+    "no_entries_today": "Todavía no has registrado nada hoy. Después de leer, toca «Añadir entrada» o registra una de las sugerencias de abajo.",
     "view_all_reading": "Ver toda la lectura",
     "reading_suggestions": "Sugerencias de Lectura",
     "open_bible": "Abrir en la Biblia",
@@ -369,7 +369,7 @@ onMounted(async () => {
     "delete": "Supprimer",
     "take_note": "Prendre note",
     "view_notes": "Voir les notes",
-    "no_entries": "Pas d'entrées",
+    "no_entries_today": "Rien d'enregistré aujourd'hui. Après votre lecture, touchez « Ajouter une entrée » ou enregistrez l'une des suggestions ci-dessous.",
     "view_all_reading": "Voir toute la lecture",
     "reading_suggestions": "Suggestions de Lecture",
     "open_bible": "Ouvrir dans la Bible",
@@ -394,7 +394,7 @@ onMounted(async () => {
     "delete": "삭제",
     "take_note": "노트 작성",
     "view_notes": "노트 보기",
-    "no_entries": "항목 없음",
+    "no_entries_today": "오늘은 아직 기록이 없습니다. 읽은 후 '기록 추가'를 누르거나 아래 읽기 제안 중 하나를 기록하세요.",
     "view_all_reading": "모든 기록 보기",
     "reading_suggestions": "읽기 제안",
     "open_bible": "성경 열기",
@@ -419,7 +419,7 @@ onMounted(async () => {
     "delete": "Excluir",
     "take_note": "Tomar nota",
     "view_notes": "Ver notas",
-    "no_entries": "Sem Entradas",
+    "no_entries_today": "Nada registrado hoje ainda. Depois de ler, toque em “Adicionar Entrada” ou registre uma das sugestões abaixo.",
     "view_all_reading": "Ver toda a leitura",
     "reading_suggestions": "Sugestões de Leitura",
     "open_bible": "Ler na Biblia",
@@ -444,7 +444,7 @@ onMounted(async () => {
     "delete": "Видалити",
     "take_note": "Записати",
     "view_notes": "Переглянути записи",
-    "no_entries": "Немає записів",
+    "no_entries_today": "Сьогодні ще нічого не записано. Після читання натисніть «Додати запис» або запишіть одну з пропозицій нижче.",
     "view_all_reading": "Переглянути все читання",
     "reading_suggestions": "Рекомендації для Читання",
     "open_bible": "Читати в Біблії",
