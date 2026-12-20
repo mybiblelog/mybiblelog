@@ -71,6 +71,13 @@ useEscapeKey(close, isOpen);
   height: 35px;
 }
 
+@media (pointer: coarse) {
+  .action-menu-button {
+    width: var(--mbl-touch-target);
+    height: var(--mbl-touch-target);
+  }
+}
+
 .action-menu-button:hover {
   background-color: var(--mbl-overlay-05);
 }

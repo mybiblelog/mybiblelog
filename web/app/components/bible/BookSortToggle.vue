@@ -51,6 +51,12 @@ const next = computed<BookSortOrder>(() => (modelValue.value === 'alphabetical' 
   transition: color 0.2s;
 }
 
+@media (pointer: coarse) {
+  .book-sort-toggle {
+    height: var(--mbl-touch-target);
+  }
+}
+
 .book-sort-toggle:hover {
   color: var(--mbl-text);
 }
