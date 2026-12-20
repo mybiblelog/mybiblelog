@@ -104,6 +104,31 @@ const promptKind = computed<PwaPromptKind>(() => {
   if (pwa?.showInstallPrompt) { return 'install'; }
   return null;
 });
+
+// The offline-ready notice is informational, so it clears itself rather than
+// sitting over the page until its small close button is found. The refresh and
+// install prompts ask for a decision and stay until answered.
+const OFFLINE_READY_DISMISS_MS = 5000;
+let offlineReadyTimer: ReturnType<typeof setTimeout> | null = null;
+
+const clearOfflineReadyTimer = () => {
+  if (offlineReadyTimer) {
+    clearTimeout(offlineReadyTimer);
+    offlineReadyTimer = null;
+  }
+};
+
+watch(promptKind, (kind) => {
+  clearOfflineReadyTimer();
+  if (kind === 'offline-ready') {
+    offlineReadyTimer = setTimeout(() => {
+      offlineReadyTimer = null;
+      pwa?.cancelPrompt();
+    }, OFFLINE_READY_DISMISS_MS);
+  }
+}, { immediate: true });
+
+onBeforeUnmount(clearOfflineReadyTimer);
 </script>
 
 <style scoped>
