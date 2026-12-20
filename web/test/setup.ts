@@ -9,6 +9,7 @@ import { beforeEach, vi } from 'vitest';
 import * as Vue from 'vue';
 import { useClickOutside } from '~/composables/useClickOutside';
 import { useEscapeKey } from '~/composables/useEscapeKey';
+import { useBodyScrollLock } from '~/composables/useBodyScrollLock';
 import { useSlideDrawerTransition } from '~/composables/useSlideDrawerTransition';
 import { useHttp } from '~/composables/useHttp';
 import { stubLocalePath } from './locale-path-stub';
@@ -76,10 +77,11 @@ function installNuxtDefaults() {
 
   // Real implementations (not mocks): these are plain composables with no
   // Nuxt-specific dependencies, so components under test get the genuine
-  // outside-click/escape-key/drawer-transition behavior, same as at runtime
+  // outside-click/escape-key/scroll-lock/drawer-transition behavior, same as at runtime
   // where Nuxt auto-imports them.
   vi.stubGlobal('useClickOutside', useClickOutside);
   vi.stubGlobal('useEscapeKey', useEscapeKey);
+  vi.stubGlobal('useBodyScrollLock', useBodyScrollLock);
   vi.stubGlobal('useSlideDrawerTransition', useSlideDrawerTransition);
   vi.stubGlobal('useHttp', useHttp);
 }
