@@ -10,7 +10,7 @@
       <div class="mbl-field">
         <label class="mbl-label">{{ t('current_password') }}</label>
         <div class="mbl-control">
-          <input v-model="model.currentPassword" class="mbl-input" type="password" data-testid="password-current" :disabled="!mounted">
+          <input v-model="model.currentPassword" class="mbl-input" type="password" autocomplete="current-password" data-testid="password-current" :disabled="!mounted">
         </div>
         <div v-if="errors.currentPassword" class="mbl-help mbl-help--danger">
           {{ $terr(errors.currentPassword) }}
@@ -19,7 +19,7 @@
       <div class="mbl-field">
         <label class="mbl-label">{{ t('new_password') }}</label>
         <div class="mbl-control">
-          <input v-model="model.newPassword" class="mbl-input" type="password" data-testid="password-new" :disabled="!mounted">
+          <input v-model="model.newPassword" class="mbl-input" type="password" autocomplete="new-password" data-testid="password-new" :disabled="!mounted">
         </div>
         <div v-if="errors.newPassword" class="mbl-help mbl-help--danger">
           {{ $terr(errors.newPassword) }}
@@ -28,7 +28,7 @@
       <div class="mbl-field">
         <label class="mbl-label">{{ t('confirm_new_password') }}</label>
         <div class="mbl-control">
-          <input v-model="model.confirmNewPassword" class="mbl-input" type="password" data-testid="password-confirm" :disabled="!mounted">
+          <input v-model="model.confirmNewPassword" class="mbl-input" type="password" autocomplete="new-password" data-testid="password-confirm" :disabled="!mounted">
         </div>
         <div v-if="errors.confirmNewPassword" class="mbl-help mbl-help--danger">
           {{ errors.confirmNewPassword }}

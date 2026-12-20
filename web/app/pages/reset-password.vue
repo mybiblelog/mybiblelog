@@ -15,7 +15,7 @@
           <div class="mbl-field">
             <label class="mbl-label" for="newPassword">{{ t('new_password') }}</label>
             <div class="mbl-control">
-              <input id="newPassword" v-model="newPassword" class="mbl-input" type="password" name="newPassword">
+              <input id="newPassword" v-model="newPassword" class="mbl-input" type="password" name="newPassword" autocomplete="new-password">
             </div>
             <div v-if="errors.newPassword" class="mbl-help mbl-help--danger">
               {{ $terr(errors.newPassword) }}
@@ -24,7 +24,7 @@
           <div class="mbl-field">
             <label class="mbl-label" for="confirmNewPassword">{{ t('confirm_new_password') }}</label>
             <div class="mbl-control">
-              <input id="confirmNewPassword" v-model="confirmNewPassword" class="mbl-input" type="password" name="confirmNewPassword">
+              <input id="confirmNewPassword" v-model="confirmNewPassword" class="mbl-input" type="password" name="confirmNewPassword" autocomplete="new-password">
             </div>
             <div v-if="errors.confirmNewPassword" class="mbl-help mbl-help--danger">
               {{ $terr(errors.confirmNewPassword) }}
