@@ -45,6 +45,7 @@
               class="mbl-input"
               type="password"
               name="setPasswordPassword"
+              autocomplete="new-password"
               :disabled="!mounted"
             >
           </div>
@@ -61,6 +62,7 @@
               class="mbl-input"
               type="password"
               name="setPasswordConfirmPassword"
+              autocomplete="new-password"
               :disabled="!mounted"
             >
           </div>
@@ -95,6 +97,9 @@
               class="mbl-input"
               type="email"
               name="newEmail"
+              autocomplete="email"
+              autocapitalize="off"
+              spellcheck="false"
               :disabled="!mounted"
             >
           </div>
@@ -111,6 +116,7 @@
               class="mbl-input"
               type="password"
               name="password"
+              autocomplete="current-password"
               :disabled="!mounted"
             >
           </div>
