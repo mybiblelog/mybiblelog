@@ -105,8 +105,7 @@ test.describe('Today page', () => {
     const firstSuggestionText = await suggestions.first().textContent();
 
     // Track the first suggestion: the editor opens pre-filled and valid
-    await suggestions.first().getByTestId('action-menu-toggle').click();
-    await page.getByTestId('action-menu-item').filter({ hasText: 'Log Reading' }).click();
+    await suggestions.first().getByRole('button', { name: 'Log Reading' }).click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await expect(page.getByTestId('log-entry-editor-submit')).toBeEnabled();
