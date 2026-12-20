@@ -56,8 +56,6 @@ type Screen = {
 
 // CSS injected into every page to hide chrome that shouldn't appear in screenshots
 const HIDE_UI_CSS = `
-  /* Hide the feedback button */
-  .floating-action-button { display: none !important; }
   /* Hide dev-only overlays (the script runs against the dev server) */
   #nuxt-devtools-container,
   #vue-tracer-overlay,
