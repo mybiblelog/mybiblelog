@@ -72,6 +72,7 @@
             :message="passage.suggestionContext"
             :passage="passage"
             :actions="actionsForReadingSuggestionPassage(passage)"
+            :primary-action="{ label: t('log_short'), ariaLabel: t('log_reading'), callback: () => trackPassage(passage) }"
           />
           <skeleton-loader
             v-if="loadingReadingSuggestions && !readingSuggestions.length"
@@ -211,7 +212,6 @@ const { actionsForLogEntry: actionsForTodayLogEntry } = useLogEntryActions(t, {
 
 const actionsForReadingSuggestionPassage = (passage: ReadingSuggestionPassage) => [
   { label: t('open_bible'), callback: () => openPassageInBible(passage) },
-  { label: t('log_reading'), callback: () => trackPassage(passage) },
 ];
 
 const openAddEntryForm = () => {
@@ -300,6 +300,7 @@ onMounted(async () => {
     "open_bible": "Open Bible",
     "continue_reading": "Continue Reading",
     "log_reading": "Log Reading",
+    "log_short": "Log",
     "no_suggestions": "No Suggestions",
     "are_you_sure_you_want_to_delete_this_entry": "Are you sure you want to delete this entry?",
     "the_log_entry_could_not_be_deleted": "The log entry could not be deleted.",
@@ -325,6 +326,7 @@ onMounted(async () => {
     "open_bible": "Bibel öffnen",
     "continue_reading": "Weiterlesen",
     "log_reading": "Lesung hinzufügen",
+    "log_short": "Eintragen",
     "no_suggestions": "Keine Vorschläge",
     "are_you_sure_you_want_to_delete_this_entry": "Sind Sie sicher, dass Sie diesen Eintrag löschen möchten?",
     "the_log_entry_could_not_be_deleted": "Der Eintrag konnte nicht gelöscht werden.",
@@ -350,6 +352,7 @@ onMounted(async () => {
     "open_bible": "Abrir en la Biblia",
     "continue_reading": "Seguir leyendo",
     "log_reading": "Agregar lectura",
+    "log_short": "Registrar",
     "no_suggestions": "No hay sugerencias",
     "are_you_sure_you_want_to_delete_this_entry": "¿Estás seguro de que quieres borrar esta entrada?",
     "the_log_entry_could_not_be_deleted": "No se pudo borrar la entrada del registro.",
@@ -375,6 +378,7 @@ onMounted(async () => {
     "open_bible": "Ouvrir dans la Bible",
     "continue_reading": "Continuer la lecture",
     "log_reading": "Ajouter une lecture",
+    "log_short": "Noter",
     "no_suggestions": "Aucune suggestion",
     "are_you_sure_you_want_to_delete_this_entry": "Êtes-vous sûr de vouloir supprimer cette entrée?",
     "the_log_entry_could_not_be_deleted": "L'entrée du journal n'a pas pu être supprimée.",
@@ -400,6 +404,7 @@ onMounted(async () => {
     "open_bible": "성경 열기",
     "continue_reading": "이어서 읽기",
     "log_reading": "기록 추가",
+    "log_short": "기록",
     "no_suggestions": "제안 없음",
     "are_you_sure_you_want_to_delete_this_entry": "해당 항목을 삭제할까요?",
     "the_log_entry_could_not_be_deleted": "읽기 기록을 삭제할 수 없습니다.",
@@ -425,6 +430,7 @@ onMounted(async () => {
     "open_bible": "Ler na Biblia",
     "continue_reading": "Continuar lendo",
     "log_reading": "Adicionar uma leitura",
+    "log_short": "Registrar",
     "no_suggestions": "Sem sugestões",
     "are_you_sure_you_want_to_delete_this_entry": "Tem certeza de que deseja excluir esta entrada?",
     "the_log_entry_could_not_be_deleted": "A entrada do registro não pôde ser excluída.",
@@ -450,6 +456,7 @@ onMounted(async () => {
     "open_bible": "Читати в Біблії",
     "continue_reading": "Продовжити читання",
     "log_reading": "Додати читання",
+    "log_short": "Записати",
     "no_suggestions": "Немає рекомендацій",
     "are_you_sure_you_want_to_delete_this_entry": "Ви впевнені, що хочете видалити цей запис?",
     "the_log_entry_could_not_be_deleted": "Не вдалося видалити запис.",

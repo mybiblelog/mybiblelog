@@ -22,6 +22,16 @@
         </template>
       </div>
       <div class="button-controls">
+        <button
+          v-if="primaryAction"
+          type="button"
+          class="mbl-button mbl-button--sm log-entry__primary-action"
+          data-testid="log-entry-primary-action"
+          :aria-label="primaryAction.ariaLabel"
+          @click="primaryAction.callback()"
+        >
+          {{ primaryAction.label }}
+        </button>
         <action-menu :actions="actions" />
       </div>
     </div>
@@ -33,16 +43,20 @@ import { Bible } from '@mybiblelog/shared';
 import ActionMenu from '~/components/ui/ActionMenu.vue';
 
 type Action = { label: string; callback?: () => void };
+type PrimaryAction = { label: string; ariaLabel?: string; callback: () => void };
 type Passage = { startVerseId: number; endVerseId: number; newVerseCount?: number };
 
 withDefaults(defineProps<{
   message?: string;
   passage?: Passage | null;
   actions?: Action[];
+  /** A one-tap action shown as a button beside the overflow menu. */
+  primaryAction?: PrimaryAction | null;
 }>(), {
   message: '',
   passage: null,
   actions: () => [],
+  primaryAction: null,
 });
 
 const { locale, t } = useI18n();
@@ -95,6 +109,8 @@ const displayVerseCountMessage = (passage: Passage) => {
 
 .log-entry .button-controls {
   display: flex;
+  align-items: center;
+  gap: var(--mbl-space-2xs);
   justify-content: flex-end;
 }
 </style>
