@@ -1,3 +1,4 @@
+import type { Browser } from '@playwright/test';
 import { test, expect } from '../../fixtures';
 import { env } from '../../helpers/env';
 import { waitForHydration } from '../../helpers/hydration';
@@ -8,7 +9,7 @@ test.describe('SiteNav — ThemeSwitcher', () => {
     await page.goto('/today');
     await waitForHydration(page);
 
-    const btn = page.getByTestId('theme-switcher-toolbar-btn');
+    const btn = page.locator('.site-nav__desktop').getByTestId('theme-switcher-toolbar-btn');
     await expect(btn).toBeVisible();
 
     await btn.click();
@@ -27,7 +28,7 @@ test.describe('SiteNav — ThemeSwitcher', () => {
     await page.goto('/today');
     await waitForHydration(page);
 
-    await page.getByTestId('theme-switcher-toolbar-btn').click();
+    await page.locator('.site-nav__desktop').getByTestId('theme-switcher-toolbar-btn').click();
     await expect(page.getByTestId('modal')).toBeVisible();
 
     await page.getByTestId('modal').getByRole('button', { name: 'Dark' }).click();
@@ -42,7 +43,7 @@ test.describe('SiteNav — ThemeSwitcher', () => {
     // Mobile no longer hides chrome behind a hamburger drawer: the theme
     // switcher's toolbar variant is visible directly in the slim mobile head,
     // same as on desktop.
-    const btn = page.getByTestId('theme-switcher-toolbar-btn');
+    const btn = page.locator('.site-nav__mobile-head').getByTestId('theme-switcher-toolbar-btn');
     await expect(btn).toBeVisible();
 
     await btn.click();
@@ -57,7 +58,7 @@ test.describe('SiteNav — LanguageSwitcher', () => {
     await page.goto('/today');
     await waitForHydration(page);
 
-    const btn = page.getByTestId('language-switcher-toolbar-btn');
+    const btn = page.locator('.site-nav__desktop').getByTestId('language-switcher-toolbar-btn');
     await expect(btn).toBeVisible();
 
     await btn.click();
@@ -72,7 +73,7 @@ test.describe('SiteNav — LanguageSwitcher', () => {
     await page.goto('/today');
     await waitForHydration(page);
 
-    await page.getByTestId('language-switcher-toolbar-btn').click();
+    await page.locator('.site-nav__desktop').getByTestId('language-switcher-toolbar-btn').click();
     await expect(page.getByTestId('modal')).toBeVisible();
 
     await page.getByTestId('modal').getByRole('button', { name: 'English' }).click();
@@ -84,7 +85,7 @@ test.describe('SiteNav — LanguageSwitcher', () => {
     await page.goto('/today');
     await waitForHydration(page);
 
-    const btn = page.getByTestId('language-switcher-toolbar-btn');
+    const btn = page.locator('.site-nav__mobile-head').getByTestId('language-switcher-toolbar-btn');
     await expect(btn).toBeVisible();
 
     await btn.click();
@@ -101,7 +102,7 @@ test.describe('SiteNav — LanguageSwitcher', () => {
     await anonPage.goto(env.siteUrl + '/');
     await waitForHydration(anonPage);
 
-    const btn = anonPage.getByTestId('language-switcher-toolbar-btn');
+    const btn = anonPage.locator('.site-nav__desktop').getByTestId('language-switcher-toolbar-btn');
     await expect(btn).toBeVisible();
     await btn.click();
     await expect(anonPage.getByTestId('modal')).toBeVisible();
@@ -116,14 +117,14 @@ test.describe('SiteNav — mobile bottom nav', () => {
     await page.goto('/today');
     await waitForHydration(page);
 
-    await expect(page.getByRole('link', { name: 'Today' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Bible Books' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Calendar' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Notes' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Insights' })).toBeVisible();
+    const bottomNav = page.locator('.site-bottom-nav');
+    for (const name of ['Today', 'Bible', 'Checklist', 'Notes']) {
+      await expect(bottomNav.getByRole('link', { name, exact: true })).toBeVisible();
+    }
 
-    await page.getByRole('link', { name: 'Calendar' }).click();
-    await expect(page).toHaveURL(/\/calendar$/);
+    // The middle tab sits under the dev-mode Nuxt devtools pill, which intercepts clicks.
+    await bottomNav.getByRole('link', { name: 'Notes', exact: true }).click();
+    await expect(page).toHaveURL(/\/notes$/);
   });
 
   test('the More tab opens a sheet reaching every remaining link', async ({ page }) => {
@@ -138,9 +139,8 @@ test.describe('SiteNav — mobile bottom nav', () => {
     const sheet = page.locator('#site-nav-more-sheet');
     await expect(sheet).toBeVisible();
 
-    // Chapter Checklist isn't one of the 5 primary bottom-bar tabs, so it must
-    // still be reachable from the More sheet — same for account/settings/log out.
-    await expect(sheet.getByRole('link', { name: 'Chapter Checklist' })).toBeVisible();
+    await expect(sheet.getByRole('link', { name: 'Calendar' })).toBeVisible();
+    await expect(sheet.getByRole('link', { name: 'Insights' })).toBeVisible();
     await expect(sheet.getByRole('link', { name: 'Settings' })).toBeVisible();
     await expect(sheet.getByRole('button', { name: 'Log Out' })).toBeVisible();
   });
@@ -164,5 +164,49 @@ test.describe('SiteNav — mobile bottom nav', () => {
     await waitForHydration(page);
 
     await expect(page.getByTestId('bottom-nav-more')).toBeHidden();
+  });
+});
+
+test.describe('SiteNav — mobile guest bar', () => {
+  const openAnonPage = async (browser: Browser, width: number, height: number) => {
+    const context = await browser.newContext({ viewport: { width, height } });
+    await context.addCookies([{ name: 'i18n_redirected', value: 'en', url: env.siteUrl }]);
+    return { context, page: await context.newPage() };
+  };
+
+  test('keeps the title untruncated and offers Sign Up / Sign In at the bottom', async ({ browser }) => {
+    const { context, page } = await openAnonPage(browser, 375, 812);
+    await page.goto(env.siteUrl + '/');
+    await waitForHydration(page);
+
+    const title = page.locator('.site-nav__mobile-head .site-nav__brand-text');
+    await expect(title).toBeVisible();
+    expect(await title.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+
+    const guestBar = page.getByTestId('bottom-nav-guest');
+    await expect(guestBar.getByRole('link', { name: 'Sign Up' })).toBeVisible();
+    await guestBar.getByRole('link', { name: 'Sign In' }).click();
+    await expect(page).toHaveURL(/\/login$/);
+
+    await context.close();
+  });
+
+  test('is hidden on the sign-in and sign-up pages', async ({ browser }) => {
+    const { context, page } = await openAnonPage(browser, 375, 812);
+    for (const path of ['/login', '/register']) {
+      await page.goto(env.siteUrl + path);
+      await waitForHydration(page);
+      await expect(page.getByTestId('bottom-nav-guest')).toHaveCount(0);
+    }
+    await context.close();
+  });
+
+  test('is hidden on desktop', async ({ browser }) => {
+    const { context, page } = await openAnonPage(browser, 1280, 800);
+    await page.goto(env.siteUrl + '/');
+    await waitForHydration(page);
+
+    await expect(page.getByTestId('bottom-nav-guest')).toBeHidden();
+    await context.close();
   });
 });

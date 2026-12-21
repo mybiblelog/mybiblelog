@@ -1,6 +1,7 @@
 <template>
   <svg xmlns="http://www.w3.org/2000/svg" :width.attr="width" :height.attr="height" viewBox="0 0 24 24" fill="none">
-    <path d="M4 20V10M11 20V4M18 20v-7" :stroke="fill" stroke-width="2.25" stroke-linecap="round" />
+    <rect x="4" y="4" width="16" height="16" rx="3" :stroke="fill" stroke-width="1.75" />
+    <path d="M8.5 12.25l2.5 2.5 4.5-5" :stroke="fill" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
   </svg>
 </template>
 

@@ -19,14 +19,6 @@
             </NuxtLink>
           </div>
           <div class="site-nav__mobile-actions">
-            <template v-if="!authStore.loggedIn">
-              <NuxtLink class="site-nav__link" :to="localePath('register')">
-                {{ t("sign_up") }}
-              </NuxtLink>
-              <NuxtLink class="site-nav__link" :to="localePath('login')">
-                {{ t("sign_in") }}
-              </NuxtLink>
-            </template>
             <LayoutThemeSwitcher variant="toolbar" class="site-nav__theme-mobile" />
             <LayoutLanguageSwitcher variant="toolbar" class="site-nav__locale-mobile" />
           </div>
@@ -157,11 +149,9 @@
     </div>
 
     <!--
-      Mobile bottom tab bar: replaces the old hamburger drawer for wayfinding
-      below the `mbl-nav-mobile` breakpoint. Only rendered for signed-in users,
-      since every primary tab is an authenticated route (a signed-out visitor
-      has nothing to show here — see the sign-up/sign-in links in
-      `.site-nav__mobile-head` above instead).
+      Mobile bottom bar, below the `mbl-nav-mobile` breakpoint. Signed-in users
+      get the tab bar; signed-out visitors get Sign Up / Sign In buttons, which
+      keeps them out of the top bar so the site title isn't truncated.
     -->
     <div v-if="authStore.loggedIn" class="site-bottom-nav">
       <NuxtLink
@@ -171,7 +161,7 @@
         :to="localePath(item.to)"
       >
         <component :is="item.icon" class="site-bottom-nav__icon" width="22px" height="22px" />
-        <span class="site-bottom-nav__label">{{ t(item.labelKey) }}</span>
+        <span class="site-bottom-nav__label">{{ t(item.tabLabelKey) }}</span>
       </NuxtLink>
       <button
         type="button"
@@ -186,6 +176,18 @@
         <more-icon class="site-bottom-nav__icon" width="22px" height="22px" />
         <span class="site-bottom-nav__label" aria-hidden="true">{{ t('more') }}</span>
       </button>
+    </div>
+    <div
+      v-else-if="!onAuthPage"
+      class="site-bottom-nav site-bottom-nav--guest"
+      data-testid="bottom-nav-guest"
+    >
+      <NuxtLink class="mbl-button mbl-button--primary" :to="localePath('register')">
+        {{ t("sign_up") }}
+      </NuxtLink>
+      <NuxtLink class="mbl-button" :to="localePath('login')">
+        {{ t("sign_in") }}
+      </NuxtLink>
     </div>
 
     <Transition name="more-sheet-fade">
@@ -259,9 +261,8 @@ import {
 } from '~/helpers/site-nav-visibility';
 import TodayIcon from '~/components/svg/TodayIcon.vue';
 import BookIcon from '~/components/svg/BookIcon.vue';
-import CalendarIcon from '~/components/svg/CalendarIcon.vue';
+import ChecklistIcon from '~/components/svg/ChecklistIcon.vue';
 import NotesIcon from '~/components/svg/NotesIcon.vue';
-import InsightsIcon from '~/components/svg/InsightsIcon.vue';
 import MoreIcon from '~/components/svg/MoreIcon.vue';
 
 const { t } = useI18n();
@@ -294,18 +295,15 @@ const ADMIN_CHILD_LINKS = [
 ] as const;
 
 /*
- * The 5 links a mobile user most immediately needs, shown directly as
- * icon+label tabs in the bottom bar. Everything else in ORDERED_ROUTE_NAV
- * (plus admin/account/log-out) is still reachable via the "More" tab's sheet
- * — see `remainingMobileNavItems` below — so no destination is lost, only
- * moved one tap deeper.
+ * Mirrors the mobile app's tab bar. `labelKey` matches ORDERED_ROUTE_NAV so
+ * `remainingMobileNavItems` can exclude these from the More sheet;
+ * `tabLabelKey` is the shorter label that fits a bottom-bar tab.
  */
 const PRIMARY_MOBILE_NAV = [
-  { labelKey: 'today', to: 'today', icon: TodayIcon },
-  { labelKey: 'bible_books', to: 'books', icon: BookIcon },
-  { labelKey: 'calendar', to: 'calendar', icon: CalendarIcon },
-  { labelKey: 'notes', to: 'notes', icon: NotesIcon },
-  { labelKey: 'insights', to: 'insights', icon: InsightsIcon },
+  { labelKey: 'today', tabLabelKey: 'today', to: 'today', icon: TodayIcon },
+  { labelKey: 'bible_books', tabLabelKey: 'tab_bible', to: 'books', icon: BookIcon },
+  { labelKey: 'chapter_checklist', tabLabelKey: 'tab_checklist', to: 'checklist', icon: ChecklistIcon },
+  { labelKey: 'notes', tabLabelKey: 'notes', to: 'notes', icon: NotesIcon },
 ] as const;
 
 const authStore = useAuthStore();
@@ -329,6 +327,12 @@ const remainingMobileNavItems = computed(() => {
   const primaryKeys = new Set<string>(PRIMARY_MOBILE_NAV.map(item => item.labelKey));
   return visibleRouteNavItems.value.filter(item => !primaryKeys.has(item.labelKey));
 });
+
+const AUTH_PAGE_ROUTES = ['login', 'register', 'reset-password', 'google-login'] as const;
+
+const onAuthPage = computed(() =>
+  AUTH_PAGE_ROUTES.some(name => route.path === localePath(name)),
+);
 
 const showAdminNav = computed(() =>
   isAdminNavVisible(authStore.loggedIn, authStore.user?.isAdmin),
@@ -701,6 +705,16 @@ const logoutFromMoreSheet = async () => {
   box-shadow: var(--mbl-shadow-panel);
 }
 
+.site-bottom-nav--guest {
+  align-items: center;
+  gap: var(--mbl-space-xs);
+  padding-inline: var(--mbl-page-gutter);
+}
+
+.site-bottom-nav--guest .mbl-button {
+  flex: 1 1 0%;
+}
+
 .site-bottom-nav__tab {
   display: flex;
   flex: 1 1 0%;
@@ -897,7 +911,9 @@ const logoutFromMoreSheet = async () => {
     "log_out": "Log Out",
     "sign_up": "Sign Up",
     "sign_in": "Sign In",
-    "more": "More"
+    "more": "More",
+    "tab_bible": "Bible",
+    "tab_checklist": "Checklist"
   },
   "de": {
     "today": "Heute",
@@ -918,7 +934,9 @@ const logoutFromMoreSheet = async () => {
     "log_out": "Abmelden",
     "sign_up": "Registrieren",
     "sign_in": "Anmelden",
-    "more": "Mehr"
+    "more": "Mehr",
+    "tab_bible": "Bibel",
+    "tab_checklist": "Checkliste"
   },
   "es": {
     "today": "Hoy",
@@ -939,7 +957,9 @@ const logoutFromMoreSheet = async () => {
     "log_out": "Cerrar sesión",
     "sign_up": "Registrarse",
     "sign_in": "Iniciar sesión",
-    "more": "Más"
+    "more": "Más",
+    "tab_bible": "Biblia",
+    "tab_checklist": "Lista"
   },
   "fr": {
     "today": "Aujourd'hui",
@@ -960,7 +980,9 @@ const logoutFromMoreSheet = async () => {
     "log_out": "Déconnexion",
     "sign_up": "S'inscrire",
     "sign_in": "Se connecter",
-    "more": "Plus"
+    "more": "Plus",
+    "tab_bible": "Bible",
+    "tab_checklist": "Liste"
   },
   "ko": {
     "today": "오늘의 성경",
@@ -981,7 +1003,9 @@ const logoutFromMoreSheet = async () => {
     "log_out": "로그아웃",
     "sign_up": "회원가입",
     "sign_in": "로그인",
-    "more": "더보기"
+    "more": "더보기",
+    "tab_bible": "성경",
+    "tab_checklist": "체크리스트"
   },
   "pt": {
     "today": "Hoje",
@@ -1002,7 +1026,9 @@ const logoutFromMoreSheet = async () => {
     "log_out": "Sair",
     "sign_up": "Inscrever-se",
     "sign_in": "Entrar",
-    "more": "Mais"
+    "more": "Mais",
+    "tab_bible": "Bíblia",
+    "tab_checklist": "Lista"
   },
   "uk": {
     "today": "Сьогодні",
@@ -1023,7 +1049,9 @@ const logoutFromMoreSheet = async () => {
     "log_out": "Вийти",
     "sign_up": "Зареєструватися",
     "sign_in": "Увійти",
-    "more": "Ще"
+    "more": "Ще",
+    "tab_bible": "Біблія",
+    "tab_checklist": "Список"
   }
 }
 </i18n>

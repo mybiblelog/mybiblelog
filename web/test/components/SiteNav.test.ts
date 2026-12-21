@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { nextTick } from 'vue';
 import { setActivePinia, createPinia } from 'pinia';
@@ -104,19 +104,32 @@ describe('SiteNav', () => {
   });
 
   describe('mobile bottom nav', () => {
-    it('does not render the bottom nav when logged out', () => {
+    it('renders Sign Up and Sign In buttons instead of tabs when logged out', () => {
       const wrapper = mountNav();
-      expect(wrapper.find('.site-bottom-nav').exists()).toBe(false);
+      const guestBar = wrapper.get('[data-testid="bottom-nav-guest"]');
+      expect(guestBar.findAll('.mbl-button').map(link => link.attributes('to'))).toEqual(['/register', '/login']);
+      expect(wrapper.find('.site-bottom-nav__tab').exists()).toBe(false);
     });
 
-    it('renders the 5 primary tabs plus a More tab when logged in', () => {
+    it.each(['/login', '/register', '/reset-password', '/google-login'])(
+      'hides the guest bar on %s',
+      (path) => {
+        vi.stubGlobal('useRoute', () => ({ query: {}, params: {}, path, fullPath: path }));
+        const wrapper = mountNav();
+        expect(wrapper.find('[data-testid="bottom-nav-guest"]').exists()).toBe(false);
+      },
+    );
+
+    it('renders the 4 primary tabs plus a More tab when logged in', () => {
       const authStore = useAuthStore();
       authStore.setUser({ email: 'user@example.com' });
       const wrapper = mountNav();
 
       const tabs = wrapper.findAll('.site-bottom-nav__tab');
-      // 5 primary route tabs + the trailing "More" tab.
-      expect(tabs).toHaveLength(6);
+      expect(tabs).toHaveLength(5);
+      expect(tabs.slice(0, 4).map(tab => tab.attributes('to'))).toEqual([
+        '/today', '/books', '/checklist', '/notes',
+      ]);
       expect(wrapper.find('[data-testid="bottom-nav-more"]').exists()).toBe(true);
     });
 
@@ -129,10 +142,9 @@ describe('SiteNav', () => {
       await wrapper.get('[data-testid="bottom-nav-more"]').trigger('click');
       expect(wrapper.find('#site-nav-more-sheet').exists()).toBe(true);
 
-      // Chapter Checklist is in ORDERED_ROUTE_NAV but not one of the 5 primary
-      // bottom-bar tabs, so it must still be reachable from the More sheet.
-      const moreLinks = wrapper.findAll('.more-sheet__link');
-      expect(moreLinks.length).toBeGreaterThan(0);
+      const moreTargets = wrapper.findAll('.more-sheet__link').map(link => link.attributes('to'));
+      expect(moreTargets).toEqual(expect.arrayContaining(['/calendar', '/insights', '/settings']));
+      expect(moreTargets).not.toContain('/checklist');
     });
 
     it('the More sheet includes admin links for admin users', async () => {
