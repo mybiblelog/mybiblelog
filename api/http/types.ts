@@ -86,9 +86,12 @@ export interface HttpResult<T = any> {
  * returning `null` — while the `optional: true` call returns `UserRecord | null`.
  * This mirrors the real `authCurrentUser` and lets handlers use the result
  * without a non-null assertion.
+ *
+ * An account past its email verification deadline is rejected unless the route
+ * passes `allowUnverified` (the ones needed to verify, sign out or leave).
  */
 export interface Authenticate {
-  (req: HttpRequest, opts?: { optional?: false; adminOnly?: boolean }): Promise<UserRecord>;
+  (req: HttpRequest, opts?: { optional?: false; adminOnly?: boolean; allowUnverified?: boolean }): Promise<UserRecord>;
   (req: HttpRequest, opts: { optional: true; adminOnly?: boolean }): Promise<UserRecord | null>;
 }
 
