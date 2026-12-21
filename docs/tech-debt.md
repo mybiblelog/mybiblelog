@@ -136,3 +136,21 @@ Permanent design decisions and constraints don't belong here, even when they're 
 - **Check:** `git grep -n "mbl-control-height" web/app/assets/css/tokens.css` finds a match once it has been applied.
 - **Tracking:** none filed yet.
 - **Added:** 2026-12-19
+
+### legacy-unsupported-reading-pairs
+
+- **Where:** `web/app/stores/user-settings.ts` (`uploadDeviceBibleApp`), `web/app/composables/useOpenInBible.ts`, `mobile/src/stores/userSettings.ts` (`uploadDeviceBibleApp`), `mobile/src/bible/useOpenPassageInBible.ts`
+- **Why:** the reading app used to be saved only on each device, with no check that it offers the reader's translation. Clients now upload a device's app the first time the account has none. The server refuses a pair the app can't open, so those choices stay on the device. Their reading links open the translation on another site, with a notice. The server never holds such a pair, so this cleanup needs no database migration.
+- **Remove when:** around 2027-03. By then, devices that still hold a refused pair are likely inactive. Delete the upload helpers and the device-only fallback in `loadServerSettings` / `applyServerTruth`. Keep the substitution notices, which also cover apps that can't open on a platform.
+- **Check:** `git grep -n "TECH-DEBT(legacy-unsupported-reading-pairs)"`, and in Mongo count accounts still without an app (`settings.preferredBibleApp` missing or `null`) that were active recently.
+- **Tracking:** none.
+- **Added:** 2026-12-13
+
+### bible-com-version-ids
+
+- **Where:** `shared/bible/translations.ts` (`bibleComVersionId`), `shared/bible/apps.test.ts`
+- **Why:** several translations reused another translation's Bible.com id, so YouVersion and Bible.com links opened a different translation. Those ids were removed, which makes the pairs unsupported: LBLA, TURK, S21, NEG1979, NVIPT, ARA, ELB, HFA and NKRV. TURK (Turkonyak) has no confirmed code on any reading site, so no link opens it.
+- **Remove when:** each translation's real id is confirmed on bible.com/versions and added (or the translation is confirmed missing there).
+- **Check:** `git grep -n "TECH-DEBT(bible-com-version-ids)"`; the `lets every translation open in some website` test lists the translations with no site.
+- **Tracking:** none.
+- **Added:** 2026-12-13

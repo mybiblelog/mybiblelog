@@ -69,13 +69,16 @@ describe("setLocalSettingsWithPendingSync", () => {
     const setSpy = jest.spyOn(appStorage, "set").mockResolvedValue(true);
 
     await userSettingsActions.setLocalSettingsWithPendingSync({
-      preferredBibleApp: "youversion",
+      preferredBibleApp: "YOUVERSIONAPP",
       dailyVerseCountGoal: 50,
     });
 
     const state = useUserSettingsStore.getState().state;
-    expect(state.status === "ready" && state.settings.preferredBibleApp).toBe("youversion");
-    expect(setSpy).toHaveBeenCalledWith("settingsPendingServerPush", ["dailyVerseCountGoal"]);
+    expect(state.status === "ready" && state.settings.preferredBibleApp).toBe("YOUVERSIONAPP");
+    expect(setSpy).toHaveBeenCalledWith("settingsPendingServerPush", [
+      "preferredBibleApp",
+      "dailyVerseCountGoal",
+    ]);
 
     setSpy.mockRestore();
   });
@@ -116,6 +119,34 @@ describe("refreshFromServer", () => {
     (getIsOnline as jest.Mock).mockReturnValue(false);
     await actions().refreshFromServer();
     expect(getSettings).not.toHaveBeenCalled();
+  });
+
+  it("applies the account's reading app", async () => {
+    setReady({ ...DEFAULTS, preferredBibleApp: "BIBLEGATEWAY" });
+    (getSettings as jest.Mock).mockResolvedValue({ preferredBibleApp: "LOGOS" });
+    await actions().refreshFromServer();
+    const state = useUserSettingsStore.getState().state;
+    expect(state.status === "ready" && state.settings.preferredBibleApp).toBe("LOGOS");
+    expect(updateSettings).not.toHaveBeenCalled();
+  });
+
+  it("uploads this device's reading app when the account has none", async () => {
+    setReady({ ...DEFAULTS, preferredBibleApp: "BLUELETTERBIBLE" });
+    (getSettings as jest.Mock).mockResolvedValue({ preferredBibleApp: null });
+    (updateSettings as jest.Mock).mockResolvedValue({ preferredBibleApp: "BLUELETTERBIBLE" });
+    await actions().refreshFromServer();
+    expect(updateSettings).toHaveBeenCalledWith({ preferredBibleApp: "BLUELETTERBIBLE" });
+    const state = useUserSettingsStore.getState().state;
+    expect(state.status === "ready" && state.settings.preferredBibleApp).toBe("BLUELETTERBIBLE");
+  });
+
+  it("keeps this device's reading app when the server refuses it", async () => {
+    setReady({ ...DEFAULTS, preferredBibleApp: "BLUELETTERBIBLE" });
+    (getSettings as jest.Mock).mockResolvedValue({ preferredBibleApp: null });
+    (updateSettings as jest.Mock).mockRejectedValue(new Error("400"));
+    await actions().refreshFromServer();
+    const state = useUserSettingsStore.getState().state;
+    expect(state.status === "ready" && state.settings.preferredBibleApp).toBe("BLUELETTERBIBLE");
   });
 });
 

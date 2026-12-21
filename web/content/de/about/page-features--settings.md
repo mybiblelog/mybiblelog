@@ -1,5 +1,5 @@
 ---
-dateModified: "2026-10-12"
+dateModified: "2026-12-13"
 seo:
   title: "Einstellungen: Tagesziel, Erinnerungen & Export"
   description: "Tagesziel festlegen, Übersetzung und Bibel-App wählen, Erinnerungs-E-Mails aktivieren und Ihr Leseprotokoll exportieren oder importieren."
@@ -47,19 +47,15 @@ Haben Sie die ganze Bibel durch und möchten von vorn beginnen, setzen Sie das S
 
 Gelöscht wird dabei nichts. Alle Ihre Einträge bleiben erhalten und lassen sich jederzeit über die Kalenderseite ansehen.
 
-### Bevorzugte Bibelübersetzung
+### Leselinks
 
-Sie können festlegen, mit welcher Übersetzung Sie am liebsten lesen. Lese-Links öffnen dann genau diese Übersetzung in Ihrer bevorzugten App.
+Wählen Sie die App oder Website, die sich beim Tippen auf einen Leselink öffnet, und dann eine Übersetzung. Die Liste zeigt nur Übersetzungen, die diese App anbietet, sodass ein Link immer die gewählte Übersetzung öffnet.
 
-Fehlt eine Übersetzung, die Sie gern nutzen würden? Wünschen Sie sie sich über [dieses Formular](/de/feedback).
+Manche Apps öffnen nur eine Ausgabe (USCCB die New American Bible Revised Edition, JW.org die Neue-Welt-Übersetzung), und Olive Tree öffnet die Übersetzung, die Sie in der App wählen. Bei diesen gibt es keine Übersetzung zu wählen. Deuterokanonische Bücher öffnen sich in einer Ausgabe, die sie enthält.
 
-### Bevorzugte Bibel-App
+Ihre Auswahl wird in Ihrem Konto gespeichert und gilt daher auf allen Ihren Geräten. Kann eine App auf einem Gerät nicht geöffnet werden (zum Beispiel die YouVersion-App im Browser am Computer), öffnen Links dort ihre Website oder eine andere Seite mit Ihrer Übersetzung, und ein kurzer Hinweis sagt es Ihnen.
 
-Sie können auswählen, welche App oder Website sich öffnet, wenn Sie auf einen Lese-Link klicken.
-
-Diese Einstellung wird auf dem jeweiligen Gerät gespeichert und nicht in Ihrem Konto – so können Sie am Handy eine andere App nutzen als am Computer.
-
-Fehlt eine App oder Website, die Sie gern nutzen würden? Wünschen Sie sie sich über [dieses Formular](/de/feedback).
+Fehlt eine Übersetzung, App oder Website, die Sie gern nutzen würden? Wünschen Sie sie sich über [dieses Formular](/de/feedback).
 
 ## Tägliche Erinnerungs-E-Mails
 

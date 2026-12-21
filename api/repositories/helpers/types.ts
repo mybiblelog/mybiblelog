@@ -12,6 +12,8 @@ export interface UserSettingsRecord {
   dailyVerseCountGoal: number;
   lookBackDate: string;
   preferredBibleVersion: string;
+  /** `null` until the reader chooses an app: each client then uses its platform's default. */
+  preferredBibleApp: string | null;
   startPage: string;
   passageNoteTagSortOrder: string;
   locale: string;

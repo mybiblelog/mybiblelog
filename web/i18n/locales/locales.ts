@@ -28,12 +28,18 @@ const locales: Locales = {
       verification_code_expired: 'Verification code has expired',
       tag_in_use: 'This tag is still used by one or more notes',
       passage_conflict: 'The passage reference does not match the verse range',
+      version_not_offered_by_app: 'That app doesn\'t offer this Bible translation',
     },
     reading_suggestion: {
       new_testament: 'Read something new in the New Testament',
       old_testament: 'Read something new in the Old Testament',
       wisdom: 'Read something new in the Wisdom books',
       date_you_read_passage: '{display_date} you read {passage}',
+    },
+    reading_link: {
+      version_unsupported: '{app} doesn\'t offer {version}, so it opened in {substitute}. You can change this in Settings > Reading.',
+      app_unavailable: '{app} can\'t open on this device, so {version} opened in {substitute}.',
+      version_unavailable: 'No reading app offers {version} yet, so {substitute_version} opened in {substitute}.',
     },
   },
   de: {
@@ -63,12 +69,18 @@ const locales: Locales = {
       verification_code_expired: 'Verifizierungscode abgelaufen',
       tag_in_use: 'Dieser Tag wird noch von einer oder mehreren Notizen verwendet',
       passage_conflict: 'Die Stellenangabe stimmt nicht mit dem Versbereich überein',
+      version_not_offered_by_app: 'Diese App bietet diese Bibelübersetzung nicht an',
     },
     reading_suggestion: {
       new_testament: 'Lese etwas Neues im Neuen Testament',
       old_testament: 'Lese etwas Neues im Alten Testament',
       wisdom: 'Lese etwas Neues in den Weisheitsbüchern',
       date_you_read_passage: '{display_date} haben Sie {passage} gelesen',
+    },
+    reading_link: {
+      version_unsupported: '{app} bietet {version} nicht an, daher wurde sie in {substitute} geöffnet. Sie können das unter Einstellungen > Lesen ändern.',
+      app_unavailable: '{app} kann auf diesem Gerät nicht geöffnet werden, daher wurde {version} in {substitute} geöffnet.',
+      version_unavailable: 'Noch keine Lese-App bietet {version} an, daher wurde {substitute_version} in {substitute} geöffnet.',
     },
   },
   es: {
@@ -98,12 +110,18 @@ const locales: Locales = {
       verification_code_expired: 'El código de verificación ha caducado',
       tag_in_use: 'Esta etiqueta todavía se usa en una o más notas',
       passage_conflict: 'La referencia del pasaje no coincide con el rango de versículos',
+      version_not_offered_by_app: 'Esa aplicación no ofrece esta traducción de la Biblia',
     },
     reading_suggestion: {
       new_testament: 'Lee algo nuevo en el Nuevo Testamento',
       old_testament: 'Lee algo nuevo en el Antiguo Testamento',
       wisdom: 'Lee algo nuevo en los libros de Sabiduría',
       date_you_read_passage: '{display_date} leíste {passage}',
+    },
+    reading_link: {
+      version_unsupported: '{app} no ofrece {version}, así que se abrió en {substitute}. Puedes cambiarlo en Configuración > Lectura.',
+      app_unavailable: '{app} no se puede abrir en este dispositivo, así que {version} se abrió en {substitute}.',
+      version_unavailable: 'Ninguna aplicación de lectura ofrece {version} todavía, así que se abrió {substitute_version} en {substitute}.',
     },
   },
   fr: {
@@ -133,12 +151,18 @@ const locales: Locales = {
       verification_code_expired: 'Code de vérification expiré',
       tag_in_use: 'Ce tag est encore utilisé par une ou plusieurs notes',
       passage_conflict: 'La référence du passage ne correspond pas à la plage de versets',
+      version_not_offered_by_app: 'Cette application ne propose pas cette traduction de la Bible',
     },
     reading_suggestion: {
       new_testament: 'Lisez quelque chose de nouveau dans le Nouveau Testament',
       old_testament: 'Lisez quelque chose de nouveau dans l\'Ancien Testament',
       wisdom: 'Lisez quelque chose de nouveau dans les livres de Sagesse',
       date_you_read_passage: '{display_date} vous avez lu {passage}',
+    },
+    reading_link: {
+      version_unsupported: '{app} ne propose pas {version}, le passage s\'est donc ouvert dans {substitute}. Vous pouvez modifier cela dans Paramètres > Lecture.',
+      app_unavailable: '{app} ne peut pas s\'ouvrir sur cet appareil, {version} s\'est donc ouvert dans {substitute}.',
+      version_unavailable: 'Aucune application de lecture ne propose encore {version}, {substitute_version} s\'est donc ouvert dans {substitute}.',
     },
   },
   ko: {
@@ -168,12 +192,18 @@ const locales: Locales = {
       verification_code_expired: '인증 코드가 만료되었습니다',
       tag_in_use: '이 태그는 아직 하나 이상의 노트에서 사용 중입니다',
       passage_conflict: '구절 참조가 절 범위와 일치하지 않습니다',
+      version_not_offered_by_app: '해당 앱은 이 성경 번역본을 제공하지 않습니다',
     },
     reading_suggestion: {
       new_testament: '신약성경에서 새로운 내용을 읽어보세요',
       old_testament: '구약성경에서 새로운 내용을 읽어보세요',
       wisdom: '지혜서에서 새로운 내용을 읽어보세요',
       date_you_read_passage: '{display_date}에 {passage}을 읽었습니다',
+    },
+    reading_link: {
+      version_unsupported: '{app}에서 {version}을(를) 제공하지 않아 {substitute}에서 열었습니다. 설정 > 읽기에서 변경할 수 있습니다.',
+      app_unavailable: '이 기기에서는 {app}을(를) 열 수 없어 {version}을(를) {substitute}에서 열었습니다.',
+      version_unavailable: '아직 {version}을(를) 제공하는 읽기 앱이 없어 {substitute}에서 {substitute_version}을(를) 열었습니다.',
     },
   },
   pt: {
@@ -203,12 +233,18 @@ const locales: Locales = {
       verification_code_expired: 'Código de verificação expirado',
       tag_in_use: 'Esta tag ainda é usada por uma ou mais notas',
       passage_conflict: 'A referência da passagem não corresponde ao intervalo de versículos',
+      version_not_offered_by_app: 'Esse aplicativo não oferece esta tradução da Bíblia',
     },
     reading_suggestion: {
       new_testament: 'Leia algo novo no Novo Testamento',
       old_testament: 'Leia algo novo no Antigo Testamento',
       wisdom: 'Leia algo novo nos livros de Sabedoria',
       date_you_read_passage: '{display_date} você leu {passage}',
+    },
+    reading_link: {
+      version_unsupported: '{app} não oferece {version}, então a passagem foi aberta em {substitute}. Você pode alterar isso em Configurações > Leitura.',
+      app_unavailable: '{app} não pode ser aberto neste dispositivo, então {version} foi aberta em {substitute}.',
+      version_unavailable: 'Nenhum aplicativo de leitura oferece {version} ainda, então {substitute_version} foi aberta em {substitute}.',
     },
   },
   uk: {
@@ -238,12 +274,18 @@ const locales: Locales = {
       verification_code_expired: 'Код підтвердження застарів',
       tag_in_use: 'Цей тег усе ще використовується в одній або кількох нотатках',
       passage_conflict: 'Посилання на уривок не відповідає діапазону віршів',
+      version_not_offered_by_app: 'Цей застосунок не пропонує цей переклад Біблії',
     },
     reading_suggestion: {
       new_testament: 'Прочитайте щось нове в Новому Заповіті',
       old_testament: 'Прочитайте щось нове в Старому Заповіті',
       wisdom: 'Прочитайте щось нове в книгах Премудрость',
       date_you_read_passage: '{display_date} ви читали {passage}',
+    },
+    reading_link: {
+      version_unsupported: '{app} не пропонує {version}, тому уривок відкрито в {substitute}. Змінити це можна в Налаштування > Читання.',
+      app_unavailable: '{app} не відкривається на цьому пристрої, тому {version} відкрито в {substitute}.',
+      version_unavailable: 'Жоден застосунок для читання ще не пропонує {version}, тому {substitute_version} відкрито в {substitute}.',
     },
   },
 };

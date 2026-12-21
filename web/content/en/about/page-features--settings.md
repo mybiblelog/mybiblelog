@@ -1,5 +1,5 @@
 ---
-dateModified: "2026-10-12"
+dateModified: "2026-12-13"
 seo:
   title: "Settings: Daily Bible Reading Goal, Reminders & Export"
   description: "Set your daily Bible reading goal, choose your preferred Bible translation and app, get daily reminder emails, and export or import your reading log."
@@ -47,19 +47,15 @@ If you read the entire Bible and want to start over and read every part of the B
 
 Changing your start date will not delete any data from My Bible Log. All of your log entries still exist and can be viewed at any time from the Calendar page.
 
-### Preferred Bible Version
+### Reading Links
 
-You can choose a translation that you prefer to use for reading. External reading links will open this Bible translation in your preferred reading app.
+Choose the app or website that opens when you tap a reading link, then a translation. The translation list shows only the translations that app offers, so a link always opens the translation you picked.
 
-If a translation you want to use isn't listed, please request it with [this form](/feedback).
+Some apps open a single edition (USCCB opens the New American Bible Revised Edition, JW.org the New World Translation), and Olive Tree opens the translation you choose inside it. With those, there is no translation to pick. Deuterocanonical books open in an edition that includes them.
 
-### Preferred Bible App
+Your choice is saved to your account, so it applies on all your devices. If an app can't open on a device (for example, the YouVersion app in a desktop browser), links there open its website or another site with your translation, and a short notice says so.
 
-You can choose the app or website that will be opened when you click a reading link.
-
-This setting is stored on the device rather than on your account, allowing you to use different apps or websites on different devices.
-
-If a website or app you want to use isn't listed, please request it with [this form](/feedback).
+If a translation, app or website you want to use isn't listed, please request it with [this form](/feedback).
 
 ## Daily Reminder Emails
 

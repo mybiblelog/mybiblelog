@@ -1,5 +1,5 @@
 ---
-dateModified: "2026-10-12"
+dateModified: "2026-12-13"
 seo:
   title: "Paramètres : objectif quotidien, rappels et export"
   description: "Fixez votre objectif quotidien, choisissez votre traduction et votre application biblique, activez les e-mails de rappel et exportez ou importez votre journal de lecture."
@@ -47,19 +47,15 @@ Si vous avez terminé toute la Bible et souhaitez repartir de zéro, réglez sim
 
 Rien n'est supprimé au passage. Toutes vos entrées restent en place et sont consultables à tout moment depuis la page Calendrier.
 
-### Traduction préférée
+### Liens de lecture
 
-Vous pouvez choisir la traduction avec laquelle vous préférez lire. Les liens de lecture ouvriront exactement cette traduction dans votre application.
+Choisissez l'application ou le site qui s'ouvre lorsque vous touchez un lien de lecture, puis une traduction. La liste n'affiche que les traductions proposées par cette application : un lien ouvre donc toujours la traduction choisie.
 
-La traduction que vous utilisez ne figure pas dans la liste ? Demandez-la avec [ce formulaire](/fr/feedback).
+Certaines applications n'ouvrent qu'une seule édition (USCCB ouvre la New American Bible Revised Edition, JW.org la Traduction du monde nouveau), et Olive Tree ouvre la traduction choisie dans l'application. Avec celles-ci, il n'y a pas de traduction à choisir. Les livres deutérocanoniques s'ouvrent dans une édition qui les contient.
 
-### Application biblique préférée
+Votre choix est enregistré sur votre compte et s'applique donc à tous vos appareils. Si une application ne peut pas s'ouvrir sur un appareil (par exemple l'application YouVersion dans le navigateur d'un ordinateur), les liens y ouvrent son site ou un autre site avec votre traduction, et un bref message vous le signale.
 
-Vous pouvez choisir l'application ou le site qui s'ouvre lorsque vous cliquez sur un lien de lecture.
-
-Ce réglage est enregistré sur l'appareil et non dans votre compte : vous pouvez donc utiliser une application sur téléphone et une autre sur ordinateur.
-
-L'application ou le site que vous utilisez ne figure pas dans la liste ? Demandez-le avec [ce formulaire](/fr/feedback).
+S'il manque une traduction, une application ou un site que vous souhaitez utiliser, demandez-le avec [ce formulaire](/fr/feedback).
 
 ## E-mails de rappel quotidien
 

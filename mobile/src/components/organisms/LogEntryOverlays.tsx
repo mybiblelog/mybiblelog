@@ -2,13 +2,13 @@ import { type ReactNode, useCallback, useState } from "react";
 import { openNotesForRange } from "@/src/notes/openNotesForRange";
 import { Bible, type NotePassage } from "@mybiblelog/shared";
 import type { StoredLogEntry } from "@/src/storage/logEntries";
-import { openPassageInBible } from "@/src/bible/openInBible";
+import { useOpenPassageInBible } from "@/src/bible/useOpenPassageInBible";
 import { formatLongDate } from "@/src/i18n/date";
 import { useLocale, useT } from "@/src/i18n/LocaleProvider";
 import { logEntryActions } from "@/src/stores/logEntries";
 import { notesActions } from "@/src/stores/passageNotes";
 import { tagActions } from "@/src/stores/passageNoteTags";
-import { useIncludeDeuterocanonical, useSettingsValue } from "@/src/stores/userSettings";
+import { useIncludeDeuterocanonical } from "@/src/stores/userSettings";
 import { useToast } from "@/src/toast/ToastProvider";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { LogEntryEditorModal } from "./LogEntryEditorModal";
@@ -45,7 +45,7 @@ export function useLogEntryOverlays({ entries, presetDate }: Options): LogEntryO
   const t = useT();
   const { locale } = useLocale();
   const { showToast } = useToast();
-  const settings = useSettingsValue();
+  const openWithNotice = useOpenPassageInBible();
   const includeDeuterocanonical = useIncludeDeuterocanonical();
 
   const [isAddOpen, setIsAddOpen] = useState(false);
@@ -73,15 +73,7 @@ export function useLogEntryOverlays({ entries, presetDate }: Options): LogEntryO
   const openMenu = useCallback((entry: StoredLogEntry) => setMenuClientId(entry.clientId), []);
 
   const openInBible = (startVerseId: number, endVerseId: number) => {
-    void (async () => {
-      const ok = await openPassageInBible(startVerseId, endVerseId, {
-        preferredBibleApp: settings?.preferredBibleApp,
-        preferredBibleVersion: settings?.preferredBibleVersion,
-      });
-      if (!ok) {
-        showToast({ type: "error", message: t("calendar_open_bible_failed") });
-      }
-    })();
+    openWithNotice(startVerseId, endVerseId);
   };
 
   const handleOpenInBible = () => {

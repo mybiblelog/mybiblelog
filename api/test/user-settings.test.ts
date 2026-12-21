@@ -8,6 +8,8 @@ describe('buildDefaultUserSettings', () => {
 
     expect(settings.locale).toBe('en');
     expect(settings.preferredBibleVersion).toBe(defaultLocaleBibleVersions.en);
+    // No app until the reader picks one, so each device uses its own default.
+    expect(settings.preferredBibleApp).toBeNull();
   });
 
   it('uses the given locale and its default Bible version when supported', () => {

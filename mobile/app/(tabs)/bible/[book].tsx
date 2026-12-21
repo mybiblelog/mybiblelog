@@ -27,7 +27,7 @@ import { useBookProgress } from "@/src/stores/bibleProgress";
 import { useLocale, useT } from "@/src/i18n/LocaleProvider";
 import { useSettingsValue } from "@/src/stores/userSettings";
 import { openNotesForRange } from "@/src/notes/openNotesForRange";
-import { openPassageInBible } from "@/src/bible/openInBible";
+import { useOpenPassageInBible } from "@/src/bible/useOpenPassageInBible";
 import { useToast } from "@/src/toast/ToastProvider";
 
 /** Memoized chapter tile. Its `chapter` snapshot is reference-stable from the
@@ -86,6 +86,7 @@ export default function BibleBookScreen() {
   const { locale } = useLocale();
   const { width: windowWidth } = useWindowDimensions();
   const settings = useSettingsValue();
+  const openWithNotice = useOpenPassageInBible();
   const params = useLocalSearchParams<{ book?: string }>();
 
   const bookIndex = useMemo(() => Number(params.book), [params.book]);
@@ -210,15 +211,7 @@ export default function BibleBookScreen() {
         onOpenInBible={() => {
           if (!selectedChapter) return;
           const { startVerseId, endVerseId } = selectedChapter;
-          void (async () => {
-            const ok = await openPassageInBible(startVerseId, endVerseId, {
-              preferredBibleApp: settings.preferredBibleApp,
-              preferredBibleVersion: settings.preferredBibleVersion,
-            });
-            if (!ok) {
-              showToast({ type: "error", message: t("calendar_open_bible_failed") });
-            }
-          })();
+          openWithNotice(startVerseId, endVerseId);
         }}
         onLogReading={() => {
           if (!selectedChapter) return;

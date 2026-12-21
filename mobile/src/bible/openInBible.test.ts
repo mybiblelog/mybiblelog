@@ -17,14 +17,14 @@ beforeEach(() => {
 });
 
 describe("openPassageInBible", () => {
-  it("returns false without opening anything for an unparseable start verse", async () => {
+  it("returns null without opening anything for an unparseable start verse", async () => {
     const result = await openPassageInBible(invalidVerseId, invalidVerseId, {});
 
-    expect(result).toBe(false);
+    expect(result).toBeNull();
     expect(openURL).not.toHaveBeenCalled();
   });
 
-  it("opens the primary link and returns true on success", async () => {
+  it("opens the primary link and returns it on success", async () => {
     openURL.mockResolvedValueOnce(undefined);
 
     const result = await openPassageInBible(startVerseId, endVerseId, {
@@ -32,7 +32,8 @@ describe("openPassageInBible", () => {
       preferredBibleVersion: BibleVersions.NASB2020,
     });
 
-    expect(result).toBe(true);
+    expect(result?.app).toBe(BibleApps.BIBLEGATEWAY);
+    expect(result?.substitution).toBeUndefined();
     expect(openURL).toHaveBeenCalledTimes(1);
     expect(openURL.mock.calls[0][0]).toContain("biblegateway.com");
   });
@@ -45,13 +46,21 @@ describe("openPassageInBible", () => {
       preferredBibleVersion: BibleVersions.NASB2020,
     });
 
-    expect(result).toBe(true);
     expect(openURL).toHaveBeenCalledTimes(2);
-    // YOUVERSIONAPP's fallback is BIBLECOM.
+    // YOUVERSIONAPP's fallback is BIBLECOM, in the same translation, and the
+    // result says the app couldn't open.
     expect(openURL.mock.calls[1][0]).toContain("bible.com");
+    expect(result).toMatchObject({
+      app: BibleApps.BIBLECOM,
+      version: BibleVersions.NASB2020,
+      substitution: {
+        reason: "app-unavailable-on-platform",
+        requestedApp: BibleApps.YOUVERSIONAPP,
+      },
+    });
   });
 
-  it("returns false when both the primary and fallback links fail", async () => {
+  it("returns null when both the primary and fallback links fail", async () => {
     openURL
       .mockRejectedValueOnce(new Error("no handler"))
       .mockRejectedValueOnce(new Error("no handler"));
@@ -61,8 +70,24 @@ describe("openPassageInBible", () => {
       preferredBibleVersion: BibleVersions.NASB2020,
     });
 
-    expect(result).toBe(false);
+    expect(result).toBeNull();
     expect(openURL).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps the translation and reports the substitution when the app lacks it", async () => {
+    openURL.mockResolvedValueOnce(undefined);
+
+    const result = await openPassageInBible(startVerseId, endVerseId, {
+      preferredBibleApp: BibleApps.BLUELETTERBIBLE,
+      preferredBibleVersion: BibleVersions.NABRE,
+    });
+
+    expect(openURL.mock.calls[0][0]).toContain("version=NABRE");
+    expect(result?.substitution).toEqual({
+      reason: "version-unsupported",
+      requestedApp: BibleApps.BLUELETTERBIBLE,
+      requestedVersion: BibleVersions.NABRE,
+    });
   });
 
   describe("app/version normalization", () => {

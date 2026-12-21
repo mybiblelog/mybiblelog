@@ -28,12 +28,18 @@ export type Translation = {
     verification_code_expired: string;
     tag_in_use: string;
     passage_conflict: string;
+    version_not_offered_by_app: string;
   };
   reading_suggestion: {
     new_testament: string;
     old_testament: string;
     wisdom: string;
     date_you_read_passage: string;
+  };
+  reading_link: {
+    version_unsupported: string;
+    app_unavailable: string;
+    version_unavailable: string;
   };
 };
 

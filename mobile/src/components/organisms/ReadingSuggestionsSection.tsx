@@ -1,12 +1,10 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { openPassageInBible } from "@/src/bible/openInBible";
+import { useOpenPassageInBible } from "@/src/bible/useOpenPassageInBible";
 import { spacing } from "@/src/design";
 import { useT } from "@/src/i18n/LocaleProvider";
 import type { DisplayReadingSuggestion } from "@/src/reading-suggestions/useReadingSuggestions";
 import { logEntryActions } from "@/src/stores/logEntries";
-import { useSettingsValue } from "@/src/stores/userSettings";
-import { useToast } from "@/src/toast/ToastProvider";
 import { IconButton } from "../atoms/IconButton";
 import { Text } from "../atoms/Text";
 import { Card } from "../molecules/Card";
@@ -29,22 +27,13 @@ type Props = {
  */
 export function ReadingSuggestionsSection({ suggestions, today, loading = false }: Props) {
   const t = useT();
-  const settings = useSettingsValue();
-  const { showToast } = useToast();
+  const openWithNotice = useOpenPassageInBible();
 
   const [menuSuggestion, setMenuSuggestion] = useState<DisplayReadingSuggestion | null>(null);
   const [loggingSuggestion, setLoggingSuggestion] = useState<DisplayReadingSuggestion | null>(null);
 
   const handleOpenInBible = (suggestion: DisplayReadingSuggestion) => {
-    void (async () => {
-      const ok = await openPassageInBible(suggestion.startVerseId, suggestion.endVerseId, {
-        preferredBibleApp: settings?.preferredBibleApp,
-        preferredBibleVersion: settings?.preferredBibleVersion,
-      });
-      if (!ok) {
-        showToast({ type: "error", message: t("calendar_open_bible_failed") });
-      }
-    })();
+    openWithNotice(suggestion.startVerseId, suggestion.endVerseId);
   };
 
   return (

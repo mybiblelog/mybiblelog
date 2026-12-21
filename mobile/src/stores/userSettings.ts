@@ -22,8 +22,8 @@ import { getIsOnline, useConnectivityStore } from "@/src/stores/connectivity";
  *
  * Mirrors the Nuxt user-settings store: local device settings overlaid by
  * server truth while authenticated. Server-backed fields
- * (`dailyVerseCountGoal`, `lookBackDate`, `preferredBibleVersion`) refresh
- * from the API; `preferredBibleApp` stays device-only. Components subscribe
+ * (`dailyVerseCountGoal`, `lookBackDate`, `preferredBibleVersion`,
+ * `preferredBibleApp`, ...) refresh from the API. Components subscribe
  * via `useSettingsValue()` and mutate via `userSettingsActions`.
  */
 
@@ -68,7 +68,8 @@ function applyServerTruth(local: LocalUserSettings, server: ServerUserSettings):
         : local.preferredBibleVersion,
     passageNoteTagSortOrder: server.passageNoteTagSortOrder ?? local.passageNoteTagSortOrder,
     includeDeuterocanonical: server.includeDeuterocanonical ?? local.includeDeuterocanonical,
-    // preferredBibleApp stays device-only
+    // `null` means the account has no app yet: keep this device's (see `uploadDeviceBibleApp`).
+    preferredBibleApp: server.preferredBibleApp || local.preferredBibleApp,
   };
 }
 
@@ -201,6 +202,28 @@ async function settleTrackerStart(
   return { server, offer: earliest };
 }
 
+/**
+ * The reading app used to live only on each device. When the account has none
+ * yet, send this device's choice so the reader's other devices pick it up.
+ * Best effort: the server refuses an app that lacks the stored translation,
+ * and then the choice stays on this device, where reading links say when they
+ * open elsewhere.
+ */
+// TECH-DEBT(legacy-unsupported-reading-pairs): remove once device-only choices have been uploaded.
+async function uploadDeviceBibleApp(
+  server: ServerUserSettings,
+  state: UserSettingsState
+): Promise<ServerUserSettings> {
+  if (server.preferredBibleApp !== null || state.status !== "ready") return server;
+  const app = state.settings.preferredBibleApp;
+  if (!app) return server;
+  try {
+    return await updateSettings({ preferredBibleApp: app });
+  } catch {
+    return server; // Retried on the next refresh.
+  }
+}
+
 let refreshInFlight: Promise<boolean> | null = null;
 
 /**
@@ -220,6 +243,8 @@ async function applyFromServer(load: () => Promise<ServerUserSettings>): Promise
     set({ state: { ...ready, isRefreshingFromServer: true } });
     try {
       let server = await load();
+      if (epoch !== sessionEpoch) return false;
+      server = await uploadDeviceBibleApp(server, get().state);
       if (epoch !== sessionEpoch) return false;
       if (!trackerStartSettled) {
         const settled = await settleTrackerStart(ready.settings.lookBackDate, server);
@@ -319,11 +344,12 @@ export const useUserSettingsStore = create<UserSettingsStore>((set, get) => ({
  * whose date wins instead.
  */
 export type PendingServerPushField =
-  "dailyVerseCountGoal" | "preferredBibleVersion" | "includeDeuterocanonical";
+  "dailyVerseCountGoal" | "preferredBibleVersion" | "preferredBibleApp" | "includeDeuterocanonical";
 
 const PENDING_SERVER_PUSH_FIELDS: readonly PendingServerPushField[] = [
   "dailyVerseCountGoal",
   "preferredBibleVersion",
+  "preferredBibleApp",
   "includeDeuterocanonical",
 ];
 
@@ -394,10 +420,12 @@ async function pushPendingSettingsOrRefresh(): Promise<boolean> {
   const current = useUserSettingsStore.getState().state;
   if (pending.length > 0 && current.status === "ready") {
     // Only what was staged. Never `lookBackDate` (see
-    // `PendingServerPushField`), and never `preferredBibleApp`, which the
-    // server schema doesn't accept.
+    // `PendingServerPushField`). The app and translation go in one
+    // request, so the server checks them as the pair they are.
     const partial: Partial<ServerUserSettings> = Object.fromEntries(
-      pending.map((field) => [field, current.settings[field]])
+      pending
+        .map((field) => [field, current.settings[field]] as const)
+        .filter(([, value]) => value !== "")
     );
     try {
       if (!(await applyFromServer(() => updateSettings(partial)))) return false;
@@ -538,6 +566,12 @@ async function rehydrateFromDisk(): Promise<void> {
  */
 export function useSettingsValue(): LocalUserSettings | null {
   return useUserSettingsStore((s) => (s.state.status === "ready" ? s.state.settings : null));
+}
+
+/** The current settings, or `null` while hydrating (non-reactive, for event handlers). */
+export function getSettingsSnapshot(): LocalUserSettings | null {
+  const { state } = useUserSettingsStore.getState();
+  return state.status === "ready" ? state.settings : null;
 }
 
 /** Whether the reader's canon includes the deuterocanonical books (non-reactive). */

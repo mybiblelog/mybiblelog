@@ -4,6 +4,8 @@ export type ServerUserSettings = {
   dailyVerseCountGoal?: number;
   lookBackDate?: string;
   preferredBibleVersion?: string;
+  /** `null` when the reader hasn't chosen an app yet: each device then uses its own default. */
+  preferredBibleApp?: string | null;
   startPage?: string;
   locale?: string;
   passageNoteTagSortOrder?: string;
@@ -25,6 +27,7 @@ export function parseServerUserSettings(value: unknown): ServerUserSettings | nu
     dailyVerseCountGoal: toNumber(v.dailyVerseCountGoal),
     lookBackDate: toString(v.lookBackDate),
     preferredBibleVersion: toString(v.preferredBibleVersion),
+    preferredBibleApp: v.preferredBibleApp === null ? null : toString(v.preferredBibleApp),
     startPage: toString(v.startPage),
     locale: toString(v.locale),
     passageNoteTagSortOrder: toString(v.passageNoteTagSortOrder),

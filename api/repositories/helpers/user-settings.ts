@@ -13,6 +13,7 @@ export const buildDefaultUserSettings = (locale?: string): UserSettingsDocument 
     dailyVerseCountGoal: 86,
     lookBackDate: dayjs().format('YYYY-MM-DD'),
     preferredBibleVersion: isValidLocaleCode(resolvedLocale) ? defaultLocaleBibleVersions[resolvedLocale] : defaultLocaleBibleVersions.en,
+    preferredBibleApp: null,
     startPage: 'start',
     passageNoteTagSortOrder: 'label:ascending',
     locale: resolvedLocale,

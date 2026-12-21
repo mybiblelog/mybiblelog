@@ -1,6 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { BibleApps, BibleVersions, getAppReadingUrl } from './apps.ts';
-import { defaultLocaleBibleVersions } from './translations.ts';
+import {
+  BibleApps,
+  BibleVersions,
+  bibleApps,
+  getAppReadingUrl,
+  getDefaultBibleApp,
+  getReadingLink,
+  getSupportedVersions,
+  isVersionSupportedByApp,
+  resolveReadingTarget,
+  type BibleApp,
+  type BibleVersion,
+  type ReadingPlatform,
+} from './apps.ts';
+import { bibleVersions, defaultLocaleBibleVersions } from './translations.ts';
 
 describe('getAppReadingUrl - Logos (ref.ly)', () => {
   // Book indices: Romans = 45, 1 Corinthians = 46, Song of Songs = 22.
@@ -23,24 +36,12 @@ describe('getAppReadingUrl - Logos (ref.ly)', () => {
     const url = getAppReadingUrl(BibleApps.LOGOS, BibleVersions.NASB1995, 45, 8);
     expect(url).toBe('https://ref.ly/Romans%208;NASB95');
   });
-
-  it('falls back to the default version code for an unknown version key', () => {
-    const url = getAppReadingUrl(BibleApps.LOGOS, 'BOGUS' as keyof typeof BibleVersions, 45, 8);
-    // default version is NASB2020 -> Logos code 'NASB'
-    expect(url).toBe('https://ref.ly/Romans%208;NASB');
-  });
 });
 
 describe('getAppReadingUrl - YouVersion App', () => {
   it('builds a youversion:// deep link', () => {
     const url = getAppReadingUrl(BibleApps.YOUVERSIONAPP, BibleVersions.NIV, 45, 8);
     expect(url).toBe('youversion://bible?reference=ROM.8.NIV');
-  });
-
-  it('falls back to the default version for an unknown version key', () => {
-    const url = getAppReadingUrl(BibleApps.YOUVERSIONAPP, 'BOGUS' as keyof typeof BibleVersions, 1, 1);
-    // default version is NASB2020
-    expect(url).toBe('youversion://bible?reference=GEN.1.NASB2020');
   });
 });
 
@@ -49,11 +50,6 @@ describe('getAppReadingUrl - Bible.com', () => {
     const url = getAppReadingUrl(BibleApps.BIBLECOM, BibleVersions.NIV, 45, 8);
     expect(url).toBe('https://www.bible.com/bible/111/ROM.8.NIV');
   });
-
-  it('falls back to the default version for an unknown version key', () => {
-    const url = getAppReadingUrl(BibleApps.BIBLECOM, 'BOGUS' as keyof typeof BibleVersions, 1, 1);
-    expect(url).toBe('https://www.bible.com/bible/2692/GEN.1.NASB2020');
-  });
 });
 
 describe('getAppReadingUrl - Blue Letter Bible', () => {
@@ -61,27 +57,11 @@ describe('getAppReadingUrl - Blue Letter Bible', () => {
     const url = getAppReadingUrl(BibleApps.BLUELETTERBIBLE, BibleVersions.NIV, 45, 8);
     expect(url).toBe('https://www.blueletterbible.org/niv/Rom/8/1');
   });
-
-  it('falls back to the default version code for an unknown version key', () => {
-    const url = getAppReadingUrl(BibleApps.BLUELETTERBIBLE, 'BOGUS' as keyof typeof BibleVersions, 1, 1);
-    expect(url).toBe('https://www.blueletterbible.org/nasb20/Gen/1/1');
-  });
 });
 
 describe('getAppReadingUrl - Bible Gateway (default)', () => {
   it('builds a biblegateway.com URL', () => {
     const url = getAppReadingUrl(BibleApps.BIBLEGATEWAY, BibleVersions.NIV, 45, 8);
-    expect(url).toBe('https://www.biblegateway.com/passage/?version=NIV&search=Romans%208');
-  });
-
-  it('falls back to the default version code for an unknown version key', () => {
-    const url = getAppReadingUrl(BibleApps.BIBLEGATEWAY, 'BOGUS' as keyof typeof BibleVersions, 1, 1);
-    // default version is NASB2020 -> Bible Gateway code 'NASB'
-    expect(url).toBe('https://www.biblegateway.com/passage/?version=NASB&search=Genesis%201');
-  });
-
-  it('falls back to Bible Gateway for an unrecognized app key', () => {
-    const url = getAppReadingUrl('BOGUS' as keyof typeof BibleApps, BibleVersions.NIV, 45, 8);
     expect(url).toBe('https://www.biblegateway.com/passage/?version=NIV&search=Romans%208');
   });
 });
@@ -110,11 +90,6 @@ describe('getAppReadingUrl - JW.org', () => {
   ] as const)('uses wtlocale for the %s default version', (locale, wtlocale) => {
     const url = getAppReadingUrl(BibleApps.JWORG, defaultLocaleBibleVersions[locale], 1, 1);
     expect(url).toContain(`wtlocale=${wtlocale}&`);
-  });
-
-  it('falls back to English for an unknown version key', () => {
-    const url = getAppReadingUrl(BibleApps.JWORG, 'BOGUS' as keyof typeof BibleVersions, 19, 119);
-    expect(url).toBe('https://www.jw.org/finder?wtlocale=E&pub=nwtsty&bible=19119000');
   });
 });
 
@@ -188,5 +163,132 @@ describe('getAppReadingUrl - deuterocanonical books', () => {
     expect(getAppReadingUrl(BibleApps.LOGOS, BibleVersions.NIV, tobit, 14)).toBe('https://ref.ly/Tobit%2014;NRSV');
     expect(getAppReadingUrl(BibleApps.LOGOS, BibleVersions.NIV, baruch, 6)).toBe('https://ref.ly/Letter%20of%20Jeremiah;NRSV');
     expect(getAppReadingUrl(BibleApps.LOGOS, BibleVersions.NIV, additionsToEsther, 4)).toBe('https://ref.ly/Greek%20Esther%205;NRSV');
+  });
+});
+
+const allApps = Object.keys(BibleApps) as BibleApp[];
+const allVersions = Object.keys(BibleVersions) as BibleVersion[];
+const allPlatforms: ReadingPlatform[] = ['web-desktop', 'web-mobile', 'android', 'ios'];
+
+describe('app and translation support', () => {
+  it('builds a URL for every supported pair and refuses every unsupported one', () => {
+    for (const app of allApps) {
+      for (const version of allVersions) {
+        if (isVersionSupportedByApp(app, version)) {
+          expect(() => getAppReadingUrl(app, version, 43, 3), `${app} ${version}`).not.toThrow();
+        }
+        else {
+          expect(() => getAppReadingUrl(app, version, 43, 3), `${app} ${version}`).toThrow();
+        }
+      }
+    }
+  });
+
+  it('gives every translation its own Bible.com id', () => {
+    const ids = allVersions.map(v => bibleVersions[v].apps.bibleComVersionId).filter(id => id !== undefined);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('accepts any translation for apps that open a single edition or choose it in-app', () => {
+    for (const app of [BibleApps.JWORG, BibleApps.USCCB, BibleApps.OLIVETREE]) {
+      expect(getSupportedVersions(app)).toEqual(allVersions);
+    }
+  });
+
+  it('doesn\'t offer translations an app lacks', () => {
+    expect(isVersionSupportedByApp(BibleApps.BLUELETTERBIBLE, BibleVersions.NABRE)).toBe(false);
+    expect(isVersionSupportedByApp(BibleApps.BIBLEGATEWAY, BibleVersions.TPT)).toBe(false);
+    expect(isVersionSupportedByApp(BibleApps.BIBLEGATEWAY, BibleVersions.NABRE)).toBe(true);
+    expect(isVersionSupportedByApp('BOGUS', BibleVersions.NIV)).toBe(false);
+    expect(isVersionSupportedByApp(BibleApps.BIBLEGATEWAY, 'BOGUS')).toBe(false);
+  });
+
+  it('lets every translation open in some website, except the ones listed here', () => {
+    const webApps = allApps.filter(app => bibleApps[app].versionMode === 'selectable' && bibleApps[app].platforms.includes('web-desktop'));
+    const unlinked = allVersions.filter(version => !webApps.some(app => isVersionSupportedByApp(app, version)));
+    // TECH-DEBT(bible-com-version-ids): Turkonyak has no confirmed code on any site yet.
+    expect(unlinked).toEqual([BibleVersions.TURK]);
+  });
+});
+
+describe('getDefaultBibleApp', () => {
+  it('prefers the YouVersion app on Android and Bible Gateway elsewhere', () => {
+    expect(getDefaultBibleApp('android')).toBe(BibleApps.YOUVERSIONAPP);
+    expect(getDefaultBibleApp('web-desktop')).toBe(BibleApps.BIBLEGATEWAY);
+    expect(getDefaultBibleApp('ios')).toBe(BibleApps.BIBLEGATEWAY);
+  });
+
+  it('picks an app that offers the translation', () => {
+    // Bible Gateway has no KRV, Bible.com does.
+    expect(getDefaultBibleApp('web-desktop', BibleVersions.KRV)).toBe(BibleApps.BIBLECOM);
+    expect(getDefaultBibleApp('web-desktop', BibleVersions.NIV)).toBe(BibleApps.BIBLEGATEWAY);
+  });
+});
+
+describe('resolveReadingTarget', () => {
+  it('keeps a supported pair as it is', () => {
+    expect(resolveReadingTarget(BibleApps.BLUELETTERBIBLE, BibleVersions.NIV, 'web-desktop'))
+      .toEqual({ app: BibleApps.BLUELETTERBIBLE, version: BibleVersions.NIV });
+  });
+
+  it('keeps the translation and switches site, saying why, when the app lacks it', () => {
+    expect(resolveReadingTarget(BibleApps.BLUELETTERBIBLE, BibleVersions.NABRE, 'web-desktop')).toEqual({
+      app: BibleApps.BIBLEGATEWAY,
+      version: BibleVersions.NABRE,
+      substitution: { reason: 'version-unsupported', requestedApp: BibleApps.BLUELETTERBIBLE, requestedVersion: BibleVersions.NABRE },
+    });
+  });
+
+  it('opens a native app\'s website on desktop', () => {
+    expect(resolveReadingTarget(BibleApps.YOUVERSIONAPP, BibleVersions.NIV, 'web-desktop')).toEqual({
+      app: BibleApps.BIBLECOM,
+      version: BibleVersions.NIV,
+      substitution: { reason: 'app-unavailable-on-platform', requestedApp: BibleApps.YOUVERSIONAPP, requestedVersion: BibleVersions.NIV },
+    });
+    expect(resolveReadingTarget(BibleApps.OLIVETREE, BibleVersions.NIV, 'web-desktop').app).toBe(BibleApps.BIBLEGATEWAY);
+    expect(resolveReadingTarget(BibleApps.OLIVETREE, BibleVersions.NIV, 'android')).toEqual({ app: BibleApps.OLIVETREE, version: BibleVersions.NIV });
+  });
+
+  it('uses the defaults, without a substitution, for unset or unknown settings', () => {
+    expect(resolveReadingTarget(undefined, undefined, 'web-desktop')).toEqual({ app: BibleApps.BIBLEGATEWAY, version: BibleVersions.NASB2020 });
+    expect(resolveReadingTarget('BOGUS', BibleVersions.KRV, 'web-desktop')).toEqual({ app: BibleApps.BIBLECOM, version: BibleVersions.KRV });
+  });
+
+  it('never changes the translation while some site here offers it', () => {
+    for (const platform of allPlatforms) {
+      for (const app of allApps) {
+        for (const version of allVersions) {
+          const target = resolveReadingTarget(app, version, platform);
+          expect(isVersionSupportedByApp(target.app, target.version)).toBe(true);
+          expect(bibleApps[target.app].platforms).toContain(platform);
+          if (target.substitution?.reason !== 'version-unavailable') {
+            expect(target.version).toBe(version);
+          }
+          if (target.app !== app || target.version !== version) {
+            expect(target.substitution).toBeDefined();
+          }
+        }
+      }
+    }
+  });
+
+  it('says so when no site offers the translation', () => {
+    const target = resolveReadingTarget(BibleApps.BIBLEGATEWAY, BibleVersions.TURK, 'web-desktop');
+    expect(target.version).toBe(BibleVersions.UKR);
+    expect(target.substitution?.reason).toBe('version-unavailable');
+  });
+});
+
+describe('getReadingLink', () => {
+  it('returns the resolved URL with its substitution', () => {
+    const link = getReadingLink(BibleApps.BLUELETTERBIBLE, BibleVersions.NABRE, 43, 3, 'web-desktop');
+    expect(link.url).toBe('https://www.biblegateway.com/passage/?version=NABRE&search=John%203');
+    expect(link.substitution?.reason).toBe('version-unsupported');
+  });
+
+  it('doesn\'t report a substitution for deuterocanonical chapters, which open in a fixed edition', () => {
+    const link = getReadingLink(BibleApps.BLUELETTERBIBLE, BibleVersions.NABRE, 67, 1, 'web-desktop');
+    expect(link.substitution).toBeUndefined();
+    expect(link.url).toBe('https://www.biblegateway.com/passage/?version=NRSVA&search=Tobit%201');
   });
 });
