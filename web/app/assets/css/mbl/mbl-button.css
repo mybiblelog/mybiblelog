@@ -216,3 +216,23 @@
   --mbl-delete-stroke: 2px;
   --mbl-delete-arm: 50%;
 }
+
+/*
+ * Touch screens: small buttons grow to the minimum touch target, and the round
+ * close button keeps its look but gains an invisible ring of hit area (a
+ * transparent border, cancelled out by a negative margin so layout is unchanged).
+ */
+@media (pointer: coarse) {
+  .mbl-button--sm {
+    min-height: var(--mbl-touch-target);
+  }
+
+  .mbl-delete:not(.mbl-delete--sm) {
+    --mbl-delete-hit-ring: calc((var(--mbl-touch-target) - var(--mbl-delete-size)) / 2);
+
+    background-clip: padding-box;
+    border: var(--mbl-delete-hit-ring) solid transparent;
+    box-sizing: content-box;
+    margin: calc(-1 * var(--mbl-delete-hit-ring));
+  }
+}

@@ -288,3 +288,25 @@
 .mbl-file__text {
   font-size: 1em;
 }
+
+/*
+ * Touch screens: iOS zooms the page when a focused field's text is under 16px,
+ * so small selects use the body size; native checkboxes and radios
+ * grow from the 13px browser default.
+ */
+@media (pointer: coarse) {
+  .mbl-field--addons {
+    --mbl-addon-control-height: var(--mbl-touch-target);
+  }
+
+  .mbl-select--sm select {
+    font-size: 1rem;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    height: 1.25rem;
+    vertical-align: text-bottom;
+    width: 1.25rem;
+  }
+}
