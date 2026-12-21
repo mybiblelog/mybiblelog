@@ -74,6 +74,7 @@ const verifiedUser = {
   hasLocalAccount: true,
   tokenVersion: 0,
   emailVerificationCode: '', // '' => verified (see isEmailVerified)
+  createdAt: new Date(),
 } as unknown as UserRecord;
 
 // Non-empty emailVerificationCode => unverified (see isEmailVerified). The
@@ -126,7 +127,13 @@ describe('auth handlers (unit)', () => {
       const deps = makeDeps();
       const result = await getUser(makeRequest({ method: 'GET' }), deps);
       expect(result.body?.data).toEqual({
-        user: { hasLocalAccount: true, email: 'user@example.com', isAdmin: false },
+        user: {
+          hasLocalAccount: true,
+          email: 'user@example.com',
+          isAdmin: false,
+          emailVerified: true,
+          emailVerificationDeadline: null,
+        },
       });
     });
   });
@@ -180,9 +187,24 @@ describe('auth handlers (unit)', () => {
       expect(result.cookies?.find((c) => c.name === AUTH_COOKIE_NAME)?.value).toEqual(expect.any(String));
     });
 
-    it('rejects an unverified user when REQUIRE_EMAIL_VERIFICATION is on', async () => {
-      withEnvConfig({ REQUIRE_EMAIL_VERIFICATION: 'true' });
-      const deps = makeDeps({ users: { verifyLogin: async () => unverifiedUser } });
+    it('signs in an unverified user within the grace period and reports the deadline', async () => {
+      withEnvConfig({ REQUIRE_EMAIL_VERIFICATION: 'true', EMAIL_VERIFICATION_GRACE_DAYS: '7' });
+      const createdAt = new Date();
+      const deps = makeDeps({ users: { verifyLogin: async () => ({ ...unverifiedUser, createdAt }) } });
+
+      const result = await login(makeRequest({ body: { email: 'a@b.com', password: 'pw' } }), deps);
+
+      expect(result.status).toBe(200);
+      expect((result.body?.data as { user: unknown }).user).toMatchObject({
+        emailVerified: false,
+        emailVerificationDeadline: new Date(createdAt.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+      });
+    });
+
+    it('rejects an unverified user after the grace period when REQUIRE_EMAIL_VERIFICATION is on', async () => {
+      withEnvConfig({ REQUIRE_EMAIL_VERIFICATION: 'true', EMAIL_VERIFICATION_GRACE_DAYS: '7' });
+      const createdAt = new Date(Date.now() - 8 * 24 * 60 * 60 * 1000);
+      const deps = makeDeps({ users: { verifyLogin: async () => ({ ...unverifiedUser, createdAt }) } });
 
       const error = await login(makeRequest({ body: { email: 'a@b.com', password: 'pw' } }), deps)
         .catch((e: unknown) => e);
@@ -379,7 +401,12 @@ describe('auth handlers (unit)', () => {
         deps,
       );
 
-      expect(result.body).toEqual({ data: { success: true } });
+      expect(result.body?.data).toMatchObject({
+        success: true,
+        token: expect.any(String),
+        user: { email: 'user@example.com', emailVerified: false },
+      });
+      expect(result.cookies?.find((c) => c.name === AUTH_COOKIE_NAME)?.value).toEqual(expect.any(String));
       expect(create).toHaveBeenCalledWith({ email: 'new@example.com', password: 'password123', locale: 'en' });
       expect(queueUserEmailVerification).toHaveBeenCalledWith('new@example.com', 'CODE123', 'en');
     });
@@ -421,7 +448,7 @@ describe('auth handlers (unit)', () => {
         deps,
       );
 
-      expect(result.body).toEqual({ data: { success: true } });
+      expect(result.body?.data).toMatchObject({ success: true });
       expect(recordClientActivity).not.toHaveBeenCalled();
     });
 
@@ -439,14 +466,14 @@ describe('auth handlers (unit)', () => {
         deps,
       );
 
-      expect(result.body).toEqual({ data: { success: true } });
+      expect(result.body?.data).toMatchObject({ success: true });
       expect(recordClientActivity).not.toHaveBeenCalled();
     });
 
     it('returns generic success and notifies the account holder when the email is already registered', async () => {
-      // `create` throws `email_in_use`; the handler must not leak that to the
-      // caller — it returns the same success as a new signup and instead emails
-      // the existing account holder (localized with their stored locale).
+      // `create` throws `email_in_use`; the handler returns success with no
+      // session and emails the existing account holder instead (localized with
+      // their stored locale).
       const create = vi.fn(async () => {
         throw new ValidationError([{ code: ApiErrorDetailCode.EmailInUse, field: 'email' }]);
       });
@@ -471,6 +498,7 @@ describe('auth handlers (unit)', () => {
       );
 
       expect(result.body).toEqual({ data: { success: true } });
+      expect(result.cookies).toBeUndefined();
       expect(queueUserEmailVerification).not.toHaveBeenCalled();
       expect(recordExistingAccountNotice).toHaveBeenCalledWith(verifiedUser.id);
       expect(queueExistingAccountNotice).toHaveBeenCalledWith('taken@example.com', 'de');
@@ -738,6 +766,18 @@ describe('auth handlers (unit)', () => {
       expect(result.cookies?.find((c) => c.name === AUTH_COOKIE_NAME)?.value).toEqual(expect.any(String));
     });
 
+    it('marks an unverified email verified, since the reset code reached the inbox', async () => {
+      const markEmailVerified = vi.fn(async () => verifiedUser);
+      const deps = makeDeps({
+        users: { findByEmail: async () => pendingReset(), completePasswordReset: async () => unverifiedUser, markEmailVerified },
+      });
+      await completePasswordReset(
+        makeRequest({ body: { email: 'user@example.com', code: '123456', newPassword: 'password123' } }),
+        deps,
+      );
+      expect(markEmailVerified).toHaveBeenCalledWith(USER_ID);
+    });
+
     it('omits the token from the body for web callers', async () => {
       const deps = makeDeps({
         users: { findByEmail: async () => pendingReset(), completePasswordReset: async () => verifiedUser },
@@ -950,6 +990,19 @@ describe('auth handlers (unit)', () => {
       const result = await completeEmailChange(makeRequest({ body: { email: 'user@example.com', code: '123456' } }), deps);
       expect(typeof (result.body?.data as { token: string }).token).toBe('string');
       expect(result.cookies?.find((c) => c.name === AUTH_COOKIE_NAME)?.value).toEqual(expect.any(String));
+    });
+
+    it('marks the new address verified when the account was unverified', async () => {
+      const markEmailVerified = vi.fn(async () => verifiedUser);
+      const deps = makeDeps({
+        users: {
+          findByEmail: findByEmailStub(pendingChange()),
+          completeEmailUpdate: async () => unverifiedUser,
+          markEmailVerified,
+        },
+      });
+      await completeEmailChange(makeRequest({ body: { email: 'user@example.com', code: '123456' } }), deps);
+      expect(markEmailVerified).toHaveBeenCalledWith(USER_ID);
     });
 
     it('omits the token from the body for web callers', async () => {
@@ -1171,6 +1224,25 @@ describe('auth handlers (unit)', () => {
       expect(create).not.toHaveBeenCalled();
       expect(typeof (result.body?.data as { token: string }).token).toBe('string');
       expect(result.cookies?.find((c) => c.name === AUTH_COOKIE_NAME)?.value).toEqual(expect.any(String));
+    });
+
+    it('claims an unverified password account instead of sharing it', async () => {
+      mockedVerifyIdToken.mockResolvedValue({
+        googleUserId: 'g-sub-1',
+        email: 'user@example.com',
+        audience: 'aud',
+      });
+      const existing = { ...unverifiedUser, googleId: null } as unknown as UserRecord;
+      const claimed = { ...verifiedUser, googleId: 'g-sub-1', hasLocalAccount: false, tokenVersion: 1 } as unknown as UserRecord;
+      const claimUnverifiedAccount = vi.fn(async () => claimed);
+      const linkGoogleAccount = vi.fn();
+      const deps = makeDeps({ users: { findByEmail: async () => existing, claimUnverifiedAccount, linkGoogleAccount } });
+
+      const result = await googleIdTokenLogin(makeRequest({ body: { idToken: 'good' } }), deps);
+
+      expect(claimUnverifiedAccount).toHaveBeenCalledWith(USER_ID, 'g-sub-1');
+      expect(linkGoogleAccount).not.toHaveBeenCalled();
+      expect((result.body?.data as { user: unknown }).user).toMatchObject({ hasLocalAccount: false, emailVerified: true });
     });
 
     it('does not re-link when the existing user already has a googleId', async () => {

@@ -52,12 +52,13 @@
 
 <script setup lang="ts">
 import GoogleLoginButton from '~/components/forms/GoogleLoginButton.vue';
-import { register } from '@mybiblelog/shared';
+import { getEmailVerificationStatus, register, type AuthUser } from '@mybiblelog/shared';
 import { ApiError, UnknownApiError } from '~/helpers/api-error';
 import type { ApiErrorDetail } from '~/helpers/api-error';
 import mapFormErrors from '~/helpers/map-form-errors';
 import { useAuthStore } from '~/stores/auth';
 import { useAuthCodeStore } from '~/stores/auth-code';
+import { useAppInitStore } from '~/stores/app-init';
 
 definePageMeta({ middleware: ['auth'], auth: 'guest' });
 
@@ -68,7 +69,6 @@ const localePath = useLocalePath();
 const router = useRouter();
 const authStore = useAuthStore();
 const authCodeStore = useAuthCodeStore();
-const config = useRuntimeConfig();
 const { $http, $terr } = useNuxtApp();
 
 // Fetch once on the server and transfer via the Nuxt payload so the client reuses
@@ -107,8 +107,9 @@ const onSubmit = async () => {
   if (submitting.value) { return; }
   submitting.value = true;
   email.value = email.value.trim();
+  let user: AuthUser | null;
   try {
-    await register($http, { email: email.value, password: password.value, locale: locale.value });
+    ({ user } = await register($http, { email: email.value, password: password.value, locale: locale.value }));
   }
   catch (err) {
     errors.value = (err instanceof ApiError ? mapFormErrors(err) : null) ?? mapFormErrors(new UnknownApiError());
@@ -118,22 +119,18 @@ const onSubmit = async () => {
     submitting.value = false;
   }
 
-  formSubmitted.value = true;
-
-  if (!config.public.requireEmailVerification) {
-    try {
-      await authStore.login({ email: email.value, password: password.value });
-    }
-    catch (error) {
-      errors.value = error instanceof ApiError ? mapFormErrors(error) : mapFormErrors(new UnknownApiError());
-      return;
-    }
-    await router.push(localePath('start'));
+  // An address that is already registered gets no session; its holder was emailed.
+  if (!user) {
+    formSubmitted.value = true;
     return;
   }
 
-  // Verification required: open the code modal (the emailed link still works too).
-  authCodeStore.open({ flow: 'verify-email', email: email.value });
+  authStore.setUser(user);
+  useAppInitStore().resetUserData();
+  await router.push(localePath('start'));
+  if (getEmailVerificationStatus(user) !== 'verified') {
+    authCodeStore.open({ flow: 'verify-email', email: email.value });
+  }
 };
 </script>
 

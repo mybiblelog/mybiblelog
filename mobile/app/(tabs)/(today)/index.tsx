@@ -8,6 +8,7 @@ import {
   DailyReminderPromptCard,
   DoubleProgressBar,
   EmptyState,
+  EmailVerificationAlert,
   GuestBackupAlert,
   LogEntryRow,
   ReadingSuggestionsSection,
@@ -122,6 +123,7 @@ export default function Index() {
       </View>
 
       <ReadingTrackerResetCard hasEntriesToday={todayEntries.length > 0} />
+      <EmailVerificationAlert />
       <GuestBackupAlert hasEntries={(entries?.length ?? 0) > 0} />
       <DailyReminderPromptCard hasEntries={(entries?.length ?? 0) > 0} />
 

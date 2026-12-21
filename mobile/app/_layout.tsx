@@ -2,7 +2,12 @@ import { useEffect } from "react";
 import { View, useColorScheme } from "react-native";
 import { Stack } from "expo-router";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { AchievementModal, ConfigErrorScreen, JustOpenedModal } from "@/src/components";
+import {
+  AchievementModal,
+  ConfigErrorScreen,
+  EmailVerificationGate,
+  JustOpenedModal,
+} from "@/src/components";
 import { MISSING_CONFIG } from "@/src/config";
 import { LocaleProvider } from "@/src/i18n/LocaleProvider";
 import {
@@ -77,7 +82,9 @@ function RootLayout() {
         <ThemeProvider>
           <ToastProvider>
             <UpgradeGate>
-              <RootStack onboardingCompleted={onboarding.completed} />
+              <EmailVerificationGate>
+                <RootStack onboardingCompleted={onboarding.completed} />
+              </EmailVerificationGate>
               <AchievementModal />
               <JustOpenedModal />
             </UpgradeGate>
@@ -136,6 +143,7 @@ function RootStack({ onboardingCompleted }: { onboardingCompleted: boolean }) {
       <Stack.Screen name="login" options={authOptions} />
       <Stack.Screen name="register" options={authOptions} />
       <Stack.Screen name="forgot-password" options={authOptions} />
+      <Stack.Screen name="verify-email" options={authOptions} />
     </Stack>
   );
 }

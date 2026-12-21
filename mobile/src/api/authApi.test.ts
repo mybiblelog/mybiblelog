@@ -95,9 +95,17 @@ describe("emailPasswordLogin", () => {
 });
 
 describe("registerAccount", () => {
-  it("returns ok on success", async () => {
-    mockFetchOnce({});
-    await expect(registerAccount("a@b.com", "pw")).resolves.toEqual({ ok: true });
+  it("returns the new account's session", async () => {
+    mockFetchOnce({ data: { success: true, token: "tok", user: { email: "a@b.com" } } });
+    await expect(registerAccount("a@b.com", "pw")).resolves.toEqual({
+      ok: true,
+      session: { token: "tok", email: "a@b.com" },
+    });
+  });
+
+  it("returns no session for an already-registered address", async () => {
+    mockFetchOnce({ data: { success: true } });
+    await expect(registerAccount("a@b.com", "pw")).resolves.toEqual({ ok: true, session: null });
   });
 
   it("surfaces the structured error payload on a non-OK response", async () => {

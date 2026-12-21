@@ -2,6 +2,7 @@
   <div>
     <site-nav />
     <div class="site-container">
+      <email-verification-prompt />
       <slot />
     </div>
     <!-- Expose runtime config for e2e tests. v-if="hydrated" ensures this only
@@ -40,6 +41,7 @@ import PassageNoteTagEditorModal from '~/components/popups/PassageNoteTagEditorM
 import JustOpenedModal from '~/components/popups/JustOpenedModal.vue';
 import ActionSheetModal from '~/components/popups/ActionSheetModal.vue';
 import AuthCodeModal from '~/components/popups/AuthCodeModal.vue';
+import EmailVerificationPrompt from '~/components/ui/EmailVerificationPrompt.vue';
 import { useThemeStore } from '~/stores/theme';
 
 const config = useRuntimeConfig();

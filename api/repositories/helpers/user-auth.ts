@@ -54,16 +54,37 @@ export const generateUserJWT = (user: Pick<UserRecord, 'id' | 'isAdmin' | 'hasLo
   });
 };
 
-export const toAuthJSON = (user: Pick<UserRecord, 'hasLocalAccount' | 'email' | 'isAdmin'>): UserJSON => {
+export const isEmailVerified = (user: Pick<UserRecord, 'emailVerificationCode'>): boolean => {
+  return user.emailVerificationCode === '';
+};
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * When an unverified account must verify to keep using the app; `null` when the
+ * email is verified or verification is not required.
+ */
+export const getEmailVerificationDeadline = (user: Pick<UserRecord, 'emailVerificationCode' | 'createdAt'>): Date | null => {
+  const { requireEmailVerification, emailVerificationGraceDays } = getConfig();
+  if (!requireEmailVerification || isEmailVerified(user)) {
+    return null;
+  }
+  return new Date(user.createdAt.getTime() + emailVerificationGraceDays * DAY_MS);
+};
+
+export const isEmailVerificationOverdue = (user: Pick<UserRecord, 'emailVerificationCode' | 'createdAt'>, now = new Date()): boolean => {
+  const deadline = getEmailVerificationDeadline(user);
+  return deadline !== null && now.getTime() >= deadline.getTime();
+};
+
+export const toAuthJSON = (user: Pick<UserRecord, 'hasLocalAccount' | 'email' | 'isAdmin' | 'emailVerificationCode' | 'createdAt'>): UserJSON => {
   return {
     hasLocalAccount: user.hasLocalAccount,
     email: user.email,
     isAdmin: user.isAdmin,
+    emailVerified: isEmailVerified(user),
+    emailVerificationDeadline: getEmailVerificationDeadline(user)?.toISOString() ?? null,
   };
-};
-
-export const isEmailVerified = (user: Pick<UserRecord, 'emailVerificationCode'>): boolean => {
-  return user.emailVerificationCode === '';
 };
 
 /**

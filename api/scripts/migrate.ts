@@ -200,6 +200,14 @@ const main = async (): Promise<void> => {
     await users.updateOne({ _id: user._id }, { $set: { platforms } });
   }
 
+  // Google sign-in proves the address. Accounts linked before linking also
+  // verified the email would otherwise hit the unverified-account gate.
+  const unverifiedGoogleUsers = await users.updateMany(
+    { googleId: { $nin: [null, ''] }, emailVerificationCode: { $ne: '' } },
+    { $set: { emailVerificationCode: '', emailVerificationExpires: new Date(0), emailVerificationAttempts: 0 } },
+  );
+  console.log(`Marked ${unverifiedGoogleUsers.modifiedCount} Google-linked users verified...`);
+
   // close connection
   await closeConnection();
 };

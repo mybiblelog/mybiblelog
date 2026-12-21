@@ -639,6 +639,13 @@ export const en = {
     "This chapter was logged as part of a longer passage, so it can't be unchecked here. You can edit that entry on the Calendar page.",
   unable_to_mark_complete: "Unable to mark the chapter complete.",
   unable_to_mark_incomplete: "Unable to mark the chapter incomplete.",
+  email_verify_title: "Verify your email",
+  email_verify_pending_text:
+    "Verify %{email} by %{date} to keep using My Bible Log. It's how you can recover your account.",
+  email_verify_overdue_text:
+    "Verify %{email} to keep using My Bible Log. Your reading log is saved and waiting for you.",
+  email_verify_now: "Verify now",
+  email_verify_change_email: "Change email",
   guest_backup_title: "Your reading log is saved only on this device",
   guest_backup_text:
     "Create a free account to back it up, so you keep it if you change or reset your phone.",

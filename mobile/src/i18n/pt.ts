@@ -657,6 +657,13 @@ export const pt = {
     "Este capítulo foi registrado como parte de uma passagem maior, portanto não pode ser desmarcado aqui. Você pode editar esse registro na página do Calendário.",
   unable_to_mark_complete: "Não foi possível marcar o capítulo como concluído.",
   unable_to_mark_incomplete: "Não foi possível marcar o capítulo como incompleto.",
+  email_verify_title: "Verifique seu e-mail",
+  email_verify_pending_text:
+    "Verifique %{email} até %{date} para continuar usando o My Bible Log. É assim que você pode recuperar sua conta.",
+  email_verify_overdue_text:
+    "Verifique %{email} para continuar usando o My Bible Log. Seu registro de leitura está salvo esperando por você.",
+  email_verify_now: "Verificar agora",
+  email_verify_change_email: "Alterar e-mail",
   guest_backup_title: "Seu registro de leitura está salvo apenas neste dispositivo",
   guest_backup_text:
     "Crie uma conta gratuita para fazer backup e não perdê-lo se trocar ou redefinir seu telefone.",
