@@ -37,6 +37,7 @@
   --neutral-950: #101010;
 
   --transition-fade: opacity 0.3s ease-out;
+  --transition-hover: background-color 0.15s ease;
   --transition-modal: transform 0.3s ease-out;
   --modal-scale: scale(0.9);
 
@@ -179,7 +180,7 @@
   --mbl-bg-muted: var(--neutral-100);
   --mbl-bg-subtle: var(--neutral-50);
   --mbl-bg-hover-light: var(--neutral-150);
-  --mbl-bg-hover-strong: #efefef;
+  --mbl-bg-hover-strong: #e4e4e4;
   --mbl-bg-disabled: #999;
   --mbl-progress-track-bg: #000;
   --mbl-progress-fill-inactive: #999;

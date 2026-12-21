@@ -100,6 +100,7 @@ const setMode = (mode: ThemeMode) => {
   color: var(--mbl-text-strong);
   line-height: 0;
   cursor: pointer;
+  transition: var(--transition-hover);
 }
 
 .theme-switcher__toolbar-icon {

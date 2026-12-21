@@ -664,6 +664,7 @@ const logoutFromMoreSheet = async () => {
   background: transparent;
   color: var(--mbl-text-strong);
   cursor: pointer;
+  transition: var(--transition-hover);
 }
 
 .site-nav__icon-btn:hover {

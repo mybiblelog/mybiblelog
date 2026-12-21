@@ -8,7 +8,7 @@
       data-testid="language-switcher-toolbar-btn"
       @click="modalOpen = true"
     >
-      <SvgTranslatorIcon />
+      <SvgTranslatorIcon width="20px" height="20px" />
     </button>
     <button
       v-else
@@ -87,6 +87,7 @@ const selectLocale = async (code: LocaleCode) => {
   background: transparent;
   color: var(--mbl-text-strong);
   cursor: pointer;
+  transition: var(--transition-hover);
 }
 
 .language-switcher__toolbar-btn:hover {
