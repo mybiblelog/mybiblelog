@@ -9,8 +9,7 @@
           type="text"
           :placeholder="placeholder"
           :data-testid="inputTestId || undefined"
-          :class="{ 'mbl-input--danger': showInvalid }"
-          :style="inputStyle"
+          :class="{ 'mbl-input--danger': showInvalid, 'verse-input__input--clearable': hasText }"
           @input="onTextInput"
           @focus="onFocus"
           @blur="onBlurNormalize"
@@ -217,8 +216,6 @@ const invalidHelpText = computed(() =>
     ? t('invalid_multi', { example1: exampleMultiPrimary.value, example2: exampleMultiSecondary.value })
     : t('invalid_single', { example: exampleSingle.value }),
 );
-
-const inputStyle = computed(() => hasText.value ? { paddingRight: '2.25rem' } : {});
 
 const singleModalTitle = computed(() => {
   switch (singleSelectionTarget.value) {
@@ -468,6 +465,10 @@ function onPassageSelectorChange({ startVerseId, endVerseId }: { startVerseId: n
   z-index: 1;
 }
 
+.verse-input__input--clearable {
+  padding-right: 2.25rem;
+}
+
 .verse-input__clear {
   position: absolute;
   top: 50%;
@@ -475,6 +476,19 @@ function onPassageSelectorChange({ startVerseId, endVerseId }: { startVerseId: n
   transform: translateY(-50%);
   z-index: 5;
   pointer-events: auto;
+}
+
+/* The close button's touch hit ring is centred by translateY here, so drop its
+   vertical negative margin, and keep typed text clear of the ring. */
+@media (pointer: coarse) {
+  .verse-input__input--clearable {
+    padding-right: var(--mbl-touch-target);
+  }
+
+  .verse-input__clear {
+    margin-bottom: 0;
+    margin-top: 0;
+  }
 }
 
 .verse-input__help { margin-top: var(--mbl-space-xs); }
