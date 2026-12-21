@@ -1,37 +1,19 @@
 import { create } from "zustand";
-import type { BookSortOrder, TestamentFilter } from "@mybiblelog/shared";
+import {
+  DEFAULT_BOOK_LIST_PREFS,
+  normalizeBookListPrefs,
+  type BookListPrefs,
+  type BookSortOrder,
+  type TestamentFilter,
+} from "@mybiblelog/shared";
 import { appStorage } from "@/src/storage/keys";
 
 /**
  * Book-list view preferences (Zustand), shared by the Bible Books and Chapter
  * Checklist screens: which testament is shown and the order books are listed
- * in. Device-local, like web's `mbl_book_list` cookie. Stored as one object so
- * new options (e.g. deuterocanonical books) can be added without a migration.
+ * in. Device-local, like web's `mbl_book_list` cookie; the shape, defaults and
+ * normalization come from `@mybiblelog/shared`.
  */
-
-export type BookListPrefs = {
-  testament: TestamentFilter;
-  sortOrder: BookSortOrder;
-};
-
-export const DEFAULT_BOOK_LIST_PREFS: BookListPrefs = { testament: "all", sortOrder: "numerical" };
-
-const TESTAMENT_FILTERS: readonly TestamentFilter[] = ["all", "old", "new"];
-const BOOK_SORT_ORDERS: readonly BookSortOrder[] = ["numerical", "alphabetical"];
-
-function pick<T extends string>(allowed: readonly T[], value: unknown, fallback: T): T {
-  return (allowed as readonly unknown[]).includes(value) ? (value as T) : fallback;
-}
-
-export function normalizeBookListPrefs(raw: unknown): BookListPrefs {
-  const prefs = (raw && typeof raw === "object" ? raw : {}) as Partial<
-    Record<keyof BookListPrefs, unknown>
-  >;
-  return {
-    testament: pick(TESTAMENT_FILTERS, prefs.testament, DEFAULT_BOOK_LIST_PREFS.testament),
-    sortOrder: pick(BOOK_SORT_ORDERS, prefs.sortOrder, DEFAULT_BOOK_LIST_PREFS.sortOrder),
-  };
-}
 
 type BookListPrefsStore = {
   prefs: BookListPrefs;

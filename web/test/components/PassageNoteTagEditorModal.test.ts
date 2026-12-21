@@ -5,7 +5,7 @@ import { mount, flushPromises } from '@vue/test-utils';
 import { setActivePinia, createPinia } from 'pinia';
 import PassageNoteTagEditorModal from '~/components/popups/PassageNoteTagEditorModal.vue';
 import { usePassageNoteTagEditorStore } from '~/stores/passage-note-tag-editor';
-import { ApiError } from '~/helpers/api-error';
+import { ApiError } from '@mybiblelog/shared';
 
 async function saveWithError(error: Error) {
   vi.stubGlobal('useNuxtApp', () => ({

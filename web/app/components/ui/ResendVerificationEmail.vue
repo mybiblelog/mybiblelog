@@ -26,8 +26,7 @@
 </template>
 
 <script setup lang="ts">
-import { resendVerificationEmail } from '@mybiblelog/shared';
-import { ApiError, UnknownApiError } from '~/helpers/api-error';
+import { resendVerificationEmail, ApiError, UnknownApiError } from '@mybiblelog/shared';
 
 const props = withDefaults(defineProps<{
   email: string;

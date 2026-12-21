@@ -1,4 +1,4 @@
-import { ApiError } from "@/src/api/apiError";
+import { ApiError } from "@mybiblelog/shared";
 import type { LogEntry } from "@/src/types/log-entry";
 import type { PendingLogEntryMutation, StoredLogEntry } from "@/src/storage/logEntries";
 
