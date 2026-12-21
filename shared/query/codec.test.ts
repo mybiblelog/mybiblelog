@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { clamp, parseIntOr, pickEnum, MAX_PAGE_SIZE } from '~/helpers/route-query-codec';
+import { clamp, parseIntOr, pickEnum, MAX_PAGE_SIZE } from './codec.ts';
 
 describe('clamp', () => {
   it('clamps a value into the given range', () => {

@@ -3,7 +3,7 @@ import {
   decodePassageNotesRouteQuery,
   encodePassageNotesQueryToRoute,
   defaultPassageNotesQuery,
-} from '~/helpers/passage-notes-route-query';
+} from './route-query.ts';
 
 describe('decodePassageNotesRouteQuery', () => {
   it('returns defaults for an empty query', () => {

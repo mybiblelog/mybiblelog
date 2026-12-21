@@ -46,9 +46,7 @@
 </template>
 
 <script setup lang="ts">
-import { ApiError, UnknownApiError } from '~/helpers/api-error';
-import type { ApiErrorDetail } from '~/helpers/api-error';
-import mapFormErrors from '~/helpers/map-form-errors';
+import { ApiError, UnknownApiError, type ApiErrorDetail, mapFormErrors } from '@mybiblelog/shared';
 import { useToastStore } from '~/stores/toast';
 
 definePageMeta({ middleware: ['auth'] });

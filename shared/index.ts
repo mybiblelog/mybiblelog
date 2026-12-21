@@ -196,7 +196,65 @@ export {
   type AuthSession,
   type ResendVerificationResult,
 } from './auth/api.ts';
+export { runWithConcurrencyLimit } from './platform/concurrency.ts';
+export {
+  THEME_MODES,
+  isThemeMode,
+  normalizeThemeMode,
+  resolveTheme,
+  type ThemeMode,
+  type ResolvedTheme,
+} from './platform/theme.ts';
+export { parseCookieHeader } from './platform/cookies.ts';
+export {
+  DEFAULT_BOOK_LIST_PREFS,
+  normalizeBookListPrefs,
+  type BookListPrefs,
+} from './bible/book-list-prefs.ts';
+export { validateFeedbackForm } from './feedback/validation.ts';
+export {
+  default as bibleBookGuides,
+  getBookGuide,
+  formatKeyPassage,
+  type BibleBookGuide,
+  type BibleBookSection,
+} from './bible/book-guides.ts';
+export { MAX_PAGE_SIZE, clamp, parseIntOr, pickEnum } from './query/codec.ts';
+export { buildResultsSummary, type ResultsSummary } from './query/results-summary.ts';
+export {
+  decodeLogEntriesRouteQuery,
+  encodeLogEntriesQueryToRoute,
+  defaultLogEntriesQuery,
+  type LogEntriesQuery,
+  type LogEntriesSortDirection,
+  normalizeDateString,
+} from './log-entry/route-query.ts';
+export {
+  decodePassageNotesRouteQuery,
+  encodePassageNotesQueryToRoute,
+  defaultPassageNotesQuery,
+} from './passage-notes/route-query.ts';
+export {
+  WORDS_PER_MINUTE,
+  getBookWordCount,
+  getBookReadingMinutes,
+  getTotalWordCount,
+  formatReadingTime,
+  getDaysAtChaptersPerDay,
+  getDaysAtMinutesPerDay,
+  type ReadingTimeUnits,
+} from './bible/reading-time.ts';
 export type { HttpClient, ApiResponse } from './platform/http-client.ts';
+export {
+  ApiError,
+  UnknownApiError,
+  toApiErrorCode,
+  parseApiErrorBody,
+  mapFormErrors,
+  type ApiErrorDetail,
+  type ApiErrorPayload,
+  type ParsedApiErrorPayload,
+} from './platform/api-error.ts';
 export { identityTranslator, type Translator } from './platform/translator.ts';
 
 // The passage and editor state machines share transition names (selectBook,
@@ -231,6 +289,7 @@ export type {
 // Static data exports
 export { default as bibleBooks } from './bible/static/bible-books.ts';
 export { default as chapterVerses } from './bible/static/chapter-verses/nasb.ts';
+export { default as bibleBookWordCounts } from './bible/static/book-word-counts.ts';
 
 // Type exports
 export type { BibleBook } from './bible/static/bible-books.ts';

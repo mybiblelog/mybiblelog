@@ -3,10 +3,10 @@ import {
   type PassageNote,
   type PassageNoteInput,
   type PassageNotesQuery,
+  toApiErrorCode,
 } from "@mybiblelog/shared";
 import { create } from "zustand";
 import { createNote, deleteNote, fetchNotesPage, updateNote } from "@/src/api/notesApi";
-import { toApiErrorCode } from "@/src/api/apiError";
 import { reportHandledError } from "@/src/observability/sentry";
 import { useNoteCountsStore } from "@/src/stores/passageNoteCounts";
 

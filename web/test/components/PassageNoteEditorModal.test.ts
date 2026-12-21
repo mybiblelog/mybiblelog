@@ -8,8 +8,7 @@ import PassageSelector from '~/components/forms/PassageSelector.vue';
 import PassageNoteManageTagsModal from '~/components/popups/PassageNoteManageTagsModal.vue';
 import { usePassageNoteEditorStore } from '~/stores/passage-note-editor';
 import { useDialogStore } from '~/stores/dialog';
-import { ApiError } from '~/helpers/api-error';
-import { Bible } from '@mybiblelog/shared';
+import { Bible, ApiError } from '@mybiblelog/shared';
 
 // A failed save leaves an `ApiErrorDetail` ({ field, code }) on the store, which
 // has to be translated before it is rendered — printing the detail directly

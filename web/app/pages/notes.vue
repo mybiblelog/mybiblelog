@@ -138,9 +138,13 @@ import { usePassageNoteEditorStore } from '~/stores/passage-note-editor';
 import { useUserSettingsStore } from '~/stores/user-settings';
 import { useDialogStore } from '~/stores/dialog';
 import { useToastStore } from '~/stores/toast';
-import { defaultPassageNotesSort, type PassageNotesQuery } from '@mybiblelog/shared';
-import { decodePassageNotesRouteQuery, encodePassageNotesQueryToRoute } from '~/helpers/passage-notes-route-query';
-import { buildResultsSummary } from '~/helpers/results-summary';
+import {
+  defaultPassageNotesSort,
+  type PassageNotesQuery,
+  decodePassageNotesRouteQuery,
+  encodePassageNotesQueryToRoute,
+  buildResultsSummary,
+} from '@mybiblelog/shared';
 import type { PassageNote as PassageNoteRecord } from '~/stores/passage-notes';
 
 definePageMeta({ middleware: ['auth'] });

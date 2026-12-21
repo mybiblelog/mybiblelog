@@ -1,9 +1,9 @@
+import { ApiError } from '@mybiblelog/shared';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { setActivePinia, createPinia, defineStore } from 'pinia';
 import { createEditorStore } from '~/helpers/create-editor-store';
 import type { EditorStoreConfig } from '~/helpers/create-editor-store';
 import { useDialogStore } from '~/stores/dialog';
-import { ApiError } from '~/helpers/api-error';
 
 beforeEach(() => setActivePinia(createPinia()));
 
