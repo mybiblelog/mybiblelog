@@ -62,8 +62,9 @@ tags:
       - assertTrue: ${output.code != null}
       - tapOn:
           id: "verify-email.code.code"
+      # The full code auto-submits and navigates back. Don't hideKeyboard here: its
+      # Android back-press would pop the screen underneath (see 09-change-email.yaml).
       - inputText: ${output.code}
-      - hideKeyboard
       - extendedWaitUntil:
           visible:
             id: "today.add-entry"
