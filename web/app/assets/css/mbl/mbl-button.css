@@ -180,6 +180,7 @@
   min-height: var(--mbl-delete-size);
   min-width: var(--mbl-delete-size);
   outline: none;
+  padding: 0;
   position: relative;
   vertical-align: top;
   width: var(--mbl-delete-size);
@@ -218,16 +219,21 @@
 }
 
 /*
- * Touch screens: small buttons grow to the minimum touch target, and the round
- * close button keeps its look but gains an invisible ring of hit area (a
- * transparent border, cancelled out by a negative margin so layout is unchanged).
+ * Touch screens: small and icon buttons grow to the minimum touch target, and
+ * the round close button keeps its look but gains an invisible ring of hit area
+ * (a transparent border, cancelled out by a negative margin so layout is unchanged).
  */
 @media (pointer: coarse) {
   .mbl-button--sm {
     min-height: var(--mbl-touch-target);
   }
 
-  .mbl-delete:not(.mbl-delete--sm) {
+  .mbl-button--icon {
+    min-height: var(--mbl-touch-target);
+    min-width: var(--mbl-touch-target);
+  }
+
+  .mbl-delete {
     --mbl-delete-hit-ring: calc((var(--mbl-touch-target) - var(--mbl-delete-size)) / 2);
 
     background-clip: padding-box;
