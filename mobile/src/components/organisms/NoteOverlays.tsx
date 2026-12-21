@@ -57,24 +57,16 @@ export function useNoteOverlays(): NoteOverlaysApi {
             : undefined
         }
         onClose={() => setIsAddOpen(false)}
-        onSubmit={(input) => {
-          void notesActions.create(input).then((created) => {
-            if (!created) showToast({ type: "error", message: t("note_could_not_save") });
-          });
-        }}
+        onSubmit={async (input) => (await notesActions.create(input)) !== null}
       />
 
       <NoteEditorModal
         visible={editingNote !== null}
         initialNote={editingNote}
         onClose={() => setEditingNote(null)}
-        onSubmit={(input) => {
-          if (!editingNote) return;
-          void notesActions.update({ ...input, id: editingNote.id }).then((saved) => {
-            if (!saved) showToast({ type: "error", message: t("note_could_not_save") });
-          });
-          setEditingNote(null);
-        }}
+        onSubmit={async (input) =>
+          !!editingNote && (await notesActions.update({ ...input, id: editingNote.id })) !== null
+        }
       />
 
       <MenuSheet

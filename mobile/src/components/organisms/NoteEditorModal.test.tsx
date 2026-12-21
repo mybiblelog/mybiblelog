@@ -1,5 +1,7 @@
 import { Bible } from "@mybiblelog/shared";
-import { fireEvent, renderWithProviders } from "@/src/test-utils/renderWithProviders";
+import { act, fireEvent, renderWithProviders } from "@/src/test-utils/renderWithProviders";
+import { useAuthStore } from "@/src/stores/auth";
+import { useEmailVerificationStore } from "@/src/stores/emailVerification";
 import { useTagsStore } from "@/src/stores/passageNoteTags";
 import { NoteEditorModal } from "./NoteEditorModal";
 
@@ -14,7 +16,7 @@ beforeEach(() => {
 
 describe("NoteEditorModal initialPassages", () => {
   it("prefills a new note with the given passage", async () => {
-    const onSubmit = jest.fn();
+    const onSubmit = jest.fn().mockResolvedValue(true);
     const { getByText } = await renderWithProviders(
       <NoteEditorModal
         visible
@@ -44,5 +46,48 @@ describe("NoteEditorModal initialPassages", () => {
     await fireEvent.press(getByText("Close"));
     expect(queryByText("Discard changes?")).toBeNull();
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("NoteEditorModal saving", () => {
+  const type = "Typed before the save failed";
+
+  afterEach(() => {
+    useEmailVerificationStore.setState({ deadline: undefined, refusedByApi: false });
+  });
+
+  it("closes only once the note is saved, keeping the text when it isn't", async () => {
+    const onClose = jest.fn();
+    const onSubmit = jest.fn().mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+    const { getByTestId, queryByTestId } = await renderWithProviders(
+      <NoteEditorModal visible onClose={onClose} onSubmit={onSubmit} />
+    );
+    await fireEvent.changeText(getByTestId("note-editor.content"), type);
+
+    await fireEvent.press(getByTestId("note-editor.save"));
+    expect(onClose).not.toHaveBeenCalled();
+    expect(getByTestId("note-editor.error")).toBeTruthy();
+    expect(getByTestId("note-editor.content").props.value).toBe(type);
+
+    await fireEvent.press(getByTestId("note-editor.save"));
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(queryByTestId("note-editor.error")).toBeNull();
+  });
+
+  it("steps aside for the verify screen and comes back with the text", async () => {
+    useAuthStore.setState({
+      state: { status: "authenticated", session: { token: "tok", user: { email: "a@b.com" } } },
+    } as never);
+    const { getByTestId, queryByTestId } = await renderWithProviders(
+      <NoteEditorModal visible onClose={jest.fn()} onSubmit={jest.fn()} />
+    );
+    await fireEvent.changeText(getByTestId("note-editor.content"), type);
+
+    await act(async () => useEmailVerificationStore.setState({ refusedByApi: true }));
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 500)));
+    expect(queryByTestId("note-editor.content")).toBeNull();
+
+    await act(async () => useEmailVerificationStore.setState({ refusedByApi: false }));
+    expect(getByTestId("note-editor.content").props.value).toBe(type);
   });
 });

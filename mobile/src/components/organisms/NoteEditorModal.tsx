@@ -30,7 +30,8 @@ type Props = {
   /** Pre-fill a new note with these passages (ignored when editing). */
   initialPassages?: NotePassage[];
   onClose: () => void;
-  onSubmit: (input: PassageNoteInput & { id?: string }) => void;
+  /** Resolves to whether the note was saved; the editor stays open when it wasn't. */
+  onSubmit: (input: PassageNoteInput & { id?: string }) => Promise<boolean>;
 };
 
 type Draft = {
@@ -70,6 +71,8 @@ export function NoteEditorModal({
   const [editingPassage, setEditingPassage] = useState<number | "new" | null>(null);
   const [choosingTags, setChoosingTags] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   // Index of the passage pending removal confirmation, or null.
   const [confirmRemoveIndex, setConfirmRemoveIndex] = useState<number | null>(null);
 
@@ -83,6 +86,7 @@ export function NoteEditorModal({
       setEditingPassage(null);
       setChoosingTags(false);
       setDiscardOpen(false);
+      setSaveFailed(false);
       setConfirmRemoveIndex(null);
     }
     wasVisible.current = visible;
@@ -93,6 +97,7 @@ export function NoteEditorModal({
   const canSubmit = draft.content.trim().length > 0 || draft.passages.length > 0;
 
   function requestClose() {
+    if (saving) return;
     if (isDirty) {
       setDiscardOpen(true);
       return;
@@ -100,15 +105,19 @@ export function NoteEditorModal({
     onClose();
   }
 
-  function handleSubmit() {
-    if (!canSubmit) return;
-    onSubmit({
+  async function handleSubmit() {
+    if (!canSubmit || saving) return;
+    setSaving(true);
+    setSaveFailed(false);
+    const saved = await onSubmit({
       ...(initialNote ? { id: initialNote.id } : {}),
       content: draft.content,
       passages: draft.passages,
       tags: draft.tags,
     });
-    onClose();
+    setSaving(false);
+    if (saved) onClose();
+    else setSaveFailed(true);
   }
 
   function handlePassageSubmit(range: NotePassage) {
@@ -149,8 +158,15 @@ export function NoteEditorModal({
             size="sm"
             onPress={handleSubmit}
             disabled={!canSubmit}
+            loading={saving}
           />
         </View>
+
+        {saveFailed ? (
+          <Text variant="bodyStrong" color="destructive" testID="note-editor.error">
+            {t("note_could_not_save")}
+          </Text>
+        ) : null}
 
         <ScrollView
           style={styles.scroll}
