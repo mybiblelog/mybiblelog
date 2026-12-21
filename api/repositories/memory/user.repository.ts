@@ -4,19 +4,12 @@ import { ApiErrorDetailCode } from '../../http/errors/error-codes';
 import { NotFoundError } from '../../http/errors/http-errors';
 import { ValidationError } from '../../http/errors/validation-errors';
 import { ALLOWED_PLATFORMS, type Platform } from '../../http/helpers/platform';
-import { hashPassword } from '../helpers/user-auth';
-import { buildDefaultUserSettings } from '../helpers/user-settings';
+import { DUMMY_PASSWORD_HASH, comparePassword, hashPassword } from '../helpers/user-auth';
+import { USER_SETTINGS_KEYS, buildDefaultUserSettings, toUserSettingsRecord } from '../helpers/user-settings';
+import { emailInUseError } from '../helpers/validators';
 import { CODE_TTL_MS, generateVerificationCode } from '../helpers/verification-codes';
 import { SIGNUP_PLATFORM_WINDOW_MS } from '../helpers/platform-expressions';
-import {
-  DUMMY_PASSWORD_HASH,
-  USER_SETTINGS_KEYS,
-  comparePassword,
-  emailInUseError,
-  toUserRecord,
-  toUserSettingsRecord,
-  type UserRepository,
-} from '../user.repository';
+import { toUserRecord, type UserRepository } from '../user.repository';
 import type {
   AdminUserListItem,
   AdminUserListQuery,

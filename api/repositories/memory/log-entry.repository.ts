@@ -1,6 +1,7 @@
 import { ObjectId } from 'mongodb';
 import type { LogEntryDocument } from '../../mongo/documents';
-import { assertValidDate, assertValidRange, toLogEntryRecord, type LogEntryRepository } from '../log-entry.repository';
+import { toLogEntryRecord, type LogEntryRepository } from '../log-entry.repository';
+import { assertValidLogEntryDate, assertValidLogEntryRange } from '../helpers/validators';
 import type { LogEntryInput, LogEntryRecord } from '../helpers/types';
 import { compareValues, oid, removeWhere, sameId, type MemoryStore } from './store';
 
@@ -35,8 +36,8 @@ export const createMemoryLogEntryRepository = ({ logEntries }: MemoryStore): Log
     },
 
     async create(ownerId: string, input: LogEntryInput): Promise<LogEntryRecord> {
-      assertValidDate(input.date);
-      assertValidRange(input.startVerseId, input.endVerseId);
+      assertValidLogEntryDate(input.date);
+      assertValidLogEntryRange(input.startVerseId, input.endVerseId);
       const now = new Date();
       const doc: LogEntryDocument = {
         _id: new ObjectId(),
@@ -58,10 +59,10 @@ export const createMemoryLogEntryRepository = ({ logEntries }: MemoryStore): Log
       }
       // Validate against a draft so a rejected patch leaves the stored document untouched.
       const draft = { ...doc };
-      if (patch.date) { assertValidDate(patch.date); draft.date = patch.date; }
+      if (patch.date) { assertValidLogEntryDate(patch.date); draft.date = patch.date; }
       if (patch.startVerseId) { draft.startVerseId = patch.startVerseId; }
       if (patch.endVerseId) { draft.endVerseId = patch.endVerseId; }
-      assertValidRange(draft.startVerseId, draft.endVerseId);
+      assertValidLogEntryRange(draft.startVerseId, draft.endVerseId);
       Object.assign(doc, draft, { updatedAt: new Date() });
       return toLogEntryRecord(doc);
     },
