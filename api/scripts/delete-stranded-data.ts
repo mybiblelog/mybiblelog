@@ -10,6 +10,7 @@ const main = async (): Promise<void> => {
     passageNotes,
     passageNoteTags,
     readingGoals,
+    readingPlanEnrollments,
     users,
   } = await useCollections();
 
@@ -20,6 +21,7 @@ const main = async (): Promise<void> => {
     { name: 'passagenotes', collection: passageNotes as unknown as Collection<Document> },
     { name: 'passagenotetags', collection: passageNoteTags as unknown as Collection<Document> },
     { name: 'readinggoals', collection: readingGoals as unknown as Collection<Document> },
+    { name: 'readingplanenrollments', collection: readingPlanEnrollments as unknown as Collection<Document> },
   ];
 
   const activeUserIds = await users.distinct('_id');

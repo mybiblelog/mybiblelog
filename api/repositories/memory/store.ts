@@ -7,6 +7,7 @@ import type {
   PassageNoteDocument,
   PassageNoteTagDocument,
   ReadingGoalDocument,
+  ReadingPlanEnrollmentDocument,
   UserDocument,
 } from '../../mongo/documents';
 
@@ -22,6 +23,7 @@ export interface MemoryStore {
   passageNotes: PassageNoteDocument[];
   passageNoteTags: PassageNoteTagDocument[];
   readingGoals: ReadingGoalDocument[];
+  readingPlanEnrollments: ReadingPlanEnrollmentDocument[];
   dailyReminders: DailyReminderDocument[];
   feedback: FeedbackDocument[];
 }
@@ -35,6 +37,7 @@ const createMemoryStore = (): MemoryStore => ({
   passageNotes: [],
   passageNoteTags: [],
   readingGoals: [],
+  readingPlanEnrollments: [],
   dailyReminders: [],
   feedback: [],
 });

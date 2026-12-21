@@ -4,6 +4,7 @@ import { logEntryRoutes } from './log-entries';
 import { passageNoteRoutes } from './passage-notes';
 import { passageNoteTagRoutes } from './passage-note-tags';
 import { readingGoalRoutes } from './reading-goals';
+import { readingPlanEnrollmentRoutes } from './reading-plan-enrollments';
 import { settingsRoutes } from './settings';
 import { reminderRoutes } from './reminders';
 import { feedbackRoutes } from './feedback';
@@ -28,6 +29,7 @@ export const documentedRoutes: Array<RouteDefinition | DocumentedRoute> = [
   ...passageNoteRoutes,
   ...passageNoteTagRoutes,
   ...readingGoalRoutes,
+  ...readingPlanEnrollmentRoutes,
   ...settingsRoutes,
   ...reminderRoutes,
   ...feedbackRoutes,

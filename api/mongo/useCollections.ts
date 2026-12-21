@@ -8,6 +8,7 @@ import {
   PassageNoteDocument,
   PassageNoteTagDocument,
   ReadingGoalDocument,
+  ReadingPlanEnrollmentDocument,
   UserDocument,
 } from './documents';
 
@@ -34,6 +35,7 @@ export interface Collections {
   passageNotes: Collection<PassageNoteDocument>;
   passageNoteTags: Collection<PassageNoteTagDocument>;
   readingGoals: Collection<ReadingGoalDocument>;
+  readingPlanEnrollments: Collection<ReadingPlanEnrollmentDocument>;
   dailyReminders: Collection<DailyReminderDocument>;
   feedback: Collection<FeedbackDocument>;
 }
@@ -76,6 +78,7 @@ const useCollections = async (): Promise<Collections> => {
     passageNotes: database.collection<PassageNoteDocument>('passagenotes'),
     passageNoteTags: database.collection<PassageNoteTagDocument>('passagenotetags'),
     readingGoals: database.collection<ReadingGoalDocument>('readinggoals'),
+    readingPlanEnrollments: database.collection<ReadingPlanEnrollmentDocument>('readingplanenrollments'),
     dailyReminders: database.collection<DailyReminderDocument>('dailyreminders'),
     feedback: database.collection<FeedbackDocument>('feedbacks'),
   };
@@ -93,6 +96,7 @@ export const ensureIndexes = async (): Promise<void> => {
     collections.passageNoteTags.createIndex({ owner: 1, label: 1 }, { unique: true }),
     collections.passageNotes.createIndex({ content: 'text' }),
     collections.readingGoals.createIndex({ owner: 1 }),
+    collections.readingPlanEnrollments.createIndex({ owner: 1 }),
   ]);
 };
 

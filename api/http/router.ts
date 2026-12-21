@@ -6,6 +6,7 @@ import { logEntryRoutes } from './routes/log-entries';
 import { passageNoteRoutes } from './routes/passage-notes';
 import { passageNoteTagRoutes } from './routes/passage-note-tags';
 import { readingGoalRoutes } from './routes/reading-goals';
+import { readingPlanEnrollmentRoutes } from './routes/reading-plan-enrollments';
 import { settingsRoutes } from './routes/settings';
 import { reminderRoutes } from './routes/reminders';
 import { feedbackRoutes } from './routes/feedback';
@@ -32,6 +33,7 @@ registerRoutes(apiRouter, [
   ...passageNoteRoutes,
   ...passageNoteTagRoutes,
   ...readingGoalRoutes,
+  ...readingPlanEnrollmentRoutes,
   ...settingsRoutes,
   ...reminderRoutes,
   ...feedbackRoutes,
