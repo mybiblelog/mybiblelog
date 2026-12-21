@@ -1,5 +1,5 @@
 ---
-dateModified: "2026-09-29"
+dateModified: "2026-12-18"
 seo:
   title: "Lire la Bible en un an : chapitres par jour et conseils"
   description: "Comment lire la Bible en un an : combien de chapitres et de versets lire chaque jour, par où commencer, dans quel ordre lire et comment suivre votre progression."
@@ -26,7 +26,7 @@ Au total, la Bible compte 31 102 versets. Le nombre de mots varie selon la tradu
 
 Cela paraît beaucoup. Pourtant, la série Harry Potter dépasse le million de mots - plus de 30 % de plus - et d'innombrables lecteurs ont lu les sept tomes, souvent en une seule année.
 
-Remise dans ce contexte, la Bible est longue, certes, mais la lire en un an n'a rien de déraisonnable. Au total, lire toute la Bible prend à la plupart des gens de 51 à 75 heures ; voyez [Combien de temps faut-il pour lire la Bible ?](/fr/about/guide--how-long-does-it-take-to-read-the-bible) pour le détail des 66 livres.
+Remise dans ce contexte, la Bible est longue, certes, mais la lire en un an n'a rien de déraisonnable. Au total, lire toute la Bible prend environ 71 heures à un rythme posé ; voyez [Combien de temps faut-il pour lire la Bible ?](/fr/about/guide--how-long-does-it-take-to-read-the-bible) pour le détail des 66 livres.
 
 ## Combien dois-je lire chaque jour ?
 

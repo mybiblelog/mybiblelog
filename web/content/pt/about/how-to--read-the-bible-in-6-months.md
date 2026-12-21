@@ -1,16 +1,16 @@
 ---
-dateModified: "2026-09-29"
+dateModified: "2026-12-18"
 seo:
   title: "Como ler a Bíblia em 6 meses: capítulos e minutos por dia"
-  description: "Leia a Bíblia inteira em 6 meses com cerca de 6 a 7 capítulos, ou 17 a 25 minutos, por dia. Metas diárias, um plano de exemplo por mês e dicas para manter o ritmo."
+  description: "Leia a Bíblia inteira em 6 meses com cerca de 6 a 7 capítulos, ou cerca de 23 minutos, por dia. Metas diárias, um plano de exemplo por mês e dicas para manter o ritmo."
 og:
   title: "Como ler a Bíblia em 6 meses: capítulos e minutos por dia"
-  description: "Leia a Bíblia inteira em 6 meses com cerca de 6 a 7 capítulos, ou 17 a 25 minutos, por dia. Metas diárias, um plano de exemplo por mês e dicas para manter o ritmo."
+  description: "Leia a Bíblia inteira em 6 meses com cerca de 6 a 7 capítulos, ou cerca de 23 minutos, por dia. Metas diárias, um plano de exemplo por mês e dicas para manter o ritmo."
 ---
 
 # Como ler a Bíblia em 6 meses
 
-**Para ler a Bíblia inteira em 6 meses, leia cerca de 6½ capítulos — aproximadamente 171 versículos, ou 17 a 25 minutos — por dia.** É o dobro do ritmo de um plano de um ano e mais ou menos a duração de um episódio de série por dia.
+**Para ler a Bíblia inteira em 6 meses, leia cerca de 6½ capítulos — aproximadamente 171 versículos, ou cerca de 23 minutos — por dia.** É o dobro do ritmo de um plano de um ano e mais ou menos a duração de um episódio de série por dia.
 
 Ler a Bíblia em seis meses é um ótimo desafio se você já leu a Bíblia antes, quer enxergar melhor a grande história dela ou está numa fase com mais tempo para ler, como um período sabático, um verão ou da Quaresma até o outono.
 
@@ -20,9 +20,9 @@ Ler a Bíblia em seis meses é um ótimo desafio se você já leu a Bíblia ante
 |---|---:|
 | Capítulos | cerca de 6½ por dia (46 por semana) |
 | Versículos | cerca de 171 por dia |
-| Tempo | cerca de 17 a 25 minutos por dia |
+| Tempo | cerca de 23 minutos por dia |
 
-A Bíblia tem 1.189 capítulos e 31.102 versículos. Na velocidade média de leitura de um adulto, de 238 palavras por minuto, a Bíblia inteira leva cerca de 51 horas. Um ritmo mais típico e reflexivo leva cerca de 74 horas. Veja [Quanto tempo leva para ler a Bíblia?](/pt/about/guide--how-long-does-it-take-to-read-the-bible) para o detalhamento livro por livro. Essas estimativas se baseiam em texto em inglês e podem variar nas traduções em português.
+A Bíblia tem 1.189 capítulos e 31.102 versículos. Na velocidade média de leitura de um adulto, de 238 palavras por minuto, com uma pausa de 1 minuto após cada capítulo, a Bíblia inteira leva cerca de 71 horas. Veja [Quanto tempo leva para ler a Bíblia?](/pt/about/guide--how-long-does-it-take-to-read-the-bible) para o detalhamento livro por livro. Essas estimativas se baseiam em texto em inglês e podem variar nas traduções em português.
 
 Como os capítulos variam muito de tamanho, uma meta diária de **versículos** de cerca de 171 dá um tempo de leitura mais estável do que contar capítulos.
 
@@ -58,7 +58,7 @@ note: Totalmente grátis. Sem anúncios. Cadastre-se com e-mail ou Google.
 
 ## Dicas para ler a Bíblia em 6 meses
 
-* **Divida a leitura.** Duas sessões de 10 minutos (manhã e noite) costumam ser mais fáceis do que um bloco de 20 minutos.
+* **Divida a leitura.** Duas sessões de 12 minutos (manhã e noite) costumam ser mais fáceis do que um bloco de 25 minutos.
 * **Ouça nos dias corridos.** Uma Bíblia em áudio no trajeto ou no exercício mantém você no ritmo. Anote o que você ouviu para que conte.
 * **Use uma meta semanal.** Busque cerca de 46 capítulos (ou 1.200 versículos) por semana, para poder recuperar no fim de semana um dia corrido.
 * **Continue avançando nas partes difíceis.** As longas genealogias e as seções legais passam mais rápido do que você imagina. Anote as dúvidas e volte a elas depois.

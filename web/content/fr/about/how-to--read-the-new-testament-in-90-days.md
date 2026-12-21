@@ -1,5 +1,5 @@
 ---
-dateModified: "2026-09-29"
+dateModified: "2026-12-18"
 seo:
   title: "Lire le Nouveau Testament en 90 jours : programme et conseils"
   description: "Lisez tout le Nouveau Testament en 90 jours, à raison d'environ 3 chapitres par jour. Programme sur 13 semaines, conseils pour tenir et suivi gratuit de votre progression."
@@ -10,7 +10,7 @@ og:
 
 # Comment lire le Nouveau Testament en 90 jours
 
-**Vous pouvez lire tout le Nouveau Testament en 90 jours en lisant environ 3 chapitres — de 8 à 12 minutes — par jour.** Le Nouveau Testament compte 27 livres, 260 chapitres et 7 957 versets, ce qui en fait l'un des objectifs de lecture biblique les plus accessibles.
+**Vous pouvez lire tout le Nouveau Testament en 90 jours en lisant environ 3 chapitres — environ 11 minutes — par jour.** Le Nouveau Testament compte 27 livres, 260 chapitres et 7 957 versets, ce qui en fait l'un des objectifs de lecture biblique les plus accessibles.
 
 Si lire toute la Bible en un an vous paraît trop pour l'instant, le Nouveau Testament en 90 jours est un excellent point de départ. Il raconte la vie de Jésus, la naissance de l'Église et les lettres qui ont façonné la foi chrétienne — et vous en viendrez à bout en trois mois environ.
 
@@ -22,11 +22,11 @@ Si lire toute la Bible en un an vous paraît trop pour l'instant, le Nouveau Tes
 | Chapitres | 260 |
 | Versets | 7 957 |
 | Mots (Berean Standard Bible) | environ 172 000 |
-| Durée totale de lecture | environ 12 à 18 heures |
+| Durée totale de lecture | environ 16 heures |
 
-À la vitesse de lecture moyenne d'un adulte, soit 238 mots par minute, le Nouveau Testament se lit en environ 12 heures. Beaucoup de gens lisent l'Écriture plus lentement et avec plus de réflexion — l'estimation de Crossway pour le lecteur moyen représente environ 45 % de temps en plus — comptez donc de 12 à 18 heures au total. Ces estimations reposent sur un texte anglais (Berean Standard Bible) et sur 238 mots par minute ; elles peuvent varier selon la langue et la traduction.
+À la vitesse de lecture moyenne d'un adulte, soit 238 mots par minute, avec une pause de 1 minute pour méditer après chaque chapitre, le Nouveau Testament se lit en environ 16 heures. Ces estimations reposent sur un texte anglais (Berean Standard Bible) et sur 238 mots par minute ; elles peuvent varier selon la langue et la traduction.
 
-Répartis sur 90 jours, cela représente **environ 8 à 12 minutes par jour**.
+Répartis sur 90 jours, cela représente **environ 11 minutes par jour**.
 
 ## Combien de chapitres par jour pour lire le Nouveau Testament en 90 jours ?
 
@@ -77,7 +77,7 @@ La plupart des gens commencent par **Matthieu** et lisent d'une traite jusqu'à 
 
 Si vous préférez un démarrage plus doux, commencez par l'Évangile de **Marc** — court et rythmé — ou par **Luc** suivi aussitôt des **Actes**, écrits comme sa suite.
 
-Nos pages [Livres de la Bible](/fr/books-of-the-bible) proposent un bref aperçu de chaque livre, avec sa durée de lecture. Par exemple, [Marc](/fr/books-of-the-bible/mark) demande environ une heure, et [Philippiens](/fr/books-of-the-bible/philippians) environ 10 minutes.
+Nos pages [Livres de la Bible](/fr/books-of-the-bible) proposent un bref aperçu de chaque livre, avec sa durée de lecture. Par exemple, [Marc](/fr/books-of-the-bible/mark) demande environ une heure et quart, et [Philippiens](/fr/books-of-the-bible/philippians) moins de 15 minutes.
 
 ## Conseils pour terminer en 90 jours
 

@@ -1,16 +1,16 @@
 ---
-dateModified: "2026-09-29"
+dateModified: "2026-12-18"
 seo:
   title: "Das Neue Testament in 90 Tagen lesen (Plan & Tipps)"
-  description: "Das ganze Neue Testament in 90 Tagen lesen: mit etwa 3 Kapiteln und 10 Minuten pro Tag. Mit 13-Wochen-Plan, Tipps zum Dranbleiben und kostenloser Fortschrittsverfolgung."
+  description: "Das ganze Neue Testament in 90 Tagen lesen: mit etwa 3 Kapiteln und 11 Minuten pro Tag. Mit 13-Wochen-Plan, Tipps zum Dranbleiben und kostenloser Fortschrittsverfolgung."
 og:
   title: "Das Neue Testament in 90 Tagen lesen (Plan & Tipps)"
-  description: "Das ganze Neue Testament in 90 Tagen lesen: mit etwa 3 Kapiteln und 10 Minuten pro Tag. Mit 13-Wochen-Plan, Tipps zum Dranbleiben und kostenloser Fortschrittsverfolgung."
+  description: "Das ganze Neue Testament in 90 Tagen lesen: mit etwa 3 Kapiteln und 11 Minuten pro Tag. Mit 13-Wochen-Plan, Tipps zum Dranbleiben und kostenloser Fortschrittsverfolgung."
 ---
 
 # So lesen Sie das Neue Testament in 90 Tagen
 
-**Sie können das gesamte Neue Testament in 90 Tagen lesen, wenn Sie täglich etwa 3 Kapitel lesen – das sind rund 8 bis 12 Minuten.** Das Neue Testament hat 27 Bücher, 260 Kapitel und 7.957 Verse und ist damit eines der am leichtesten erreichbaren Ziele beim Bibellesen.
+**Sie können das gesamte Neue Testament in 90 Tagen lesen, wenn Sie täglich etwa 3 Kapitel lesen – das sind rund 11 Minuten.** Das Neue Testament hat 27 Bücher, 260 Kapitel und 7.957 Verse und ist damit eines der am leichtesten erreichbaren Ziele beim Bibellesen.
 
 Wenn Ihnen die ganze Bibel in einem Jahr im Moment zu viel erscheint, ist das Neue Testament in 90 Tagen ein guter Einstieg. Es erzählt vom Leben Jesu, von den Anfängen der Kirche und von den Briefen, die den christlichen Glauben geprägt haben – und in etwa drei Monaten sind Sie durch.
 
@@ -22,11 +22,11 @@ Wenn Ihnen die ganze Bibel in einem Jahr im Moment zu viel erscheint, ist das Ne
 | Kapitel | 260 |
 | Verse | 7.957 |
 | Wörter (Berean Standard Bible) | etwa 172.000 |
-| Lesezeit insgesamt | etwa 12–18 Stunden |
+| Lesezeit insgesamt | etwa 16 Stunden |
 
-Bei einer durchschnittlichen Lesegeschwindigkeit Erwachsener von 238 Wörtern pro Minute dauert das Neue Testament etwa 12 Stunden. Viele lesen die Bibel langsamer und nachdenklicher als das – Crossways Schätzung für den durchschnittlichen Leser bedeutet rund 45 % mehr Zeit –, planen Sie also insgesamt 12 bis 18 Stunden ein. Diese Schätzungen beruhen auf englischem Text (Berean Standard Bible) und 238 Wörtern pro Minute; in anderen Sprachen und Übersetzungen können sie abweichen.
+Bei einer durchschnittlichen Lesegeschwindigkeit Erwachsener von 238 Wörtern pro Minute und einer Pause von 1 Minute zum Nachdenken nach jedem Kapitel dauert das Neue Testament etwa 16 Stunden. Diese Schätzungen beruhen auf englischem Text (Berean Standard Bible) und 238 Wörtern pro Minute; in anderen Sprachen und Übersetzungen können sie abweichen.
 
-Auf 90 Tage verteilt sind das **etwa 8 bis 12 Minuten pro Tag**.
+Auf 90 Tage verteilt sind das **etwa 11 Minuten pro Tag**.
 
 ## Wie viele Kapitel am Tag, um das Neue Testament in 90 Tagen zu lesen?
 
@@ -77,7 +77,7 @@ Die meisten beginnen mit **Matthäus** und lesen durch bis zur Offenbarung. Dies
 
 Wenn Sie es lieber sanfter angehen möchten, beginnen Sie mit dem **Markusevangelium** – kurz und temporeich – oder mit **Lukas** und direkt danach der **Apostelgeschichte**, die als dessen Fortsetzung geschrieben wurde.
 
-Auf unseren Seiten [Bücher der Bibel](/de/books-of-the-bible) finden Sie zu jedem Buch einen kurzen Überblick und die Lesezeit. [Markus](/de/books-of-the-bible/mark) braucht zum Beispiel etwa eine Stunde, [Philipper](/de/books-of-the-bible/philippians) etwa 10 Minuten.
+Auf unseren Seiten [Bücher der Bibel](/de/books-of-the-bible) finden Sie zu jedem Buch einen kurzen Überblick und die Lesezeit. [Markus](/de/books-of-the-bible/mark) braucht zum Beispiel etwa eine Stunde und eine Viertelstunde, [Philipper](/de/books-of-the-bible/philippians) knapp 15 Minuten.
 
 ## Tipps, um in 90 Tagen fertig zu werden
 

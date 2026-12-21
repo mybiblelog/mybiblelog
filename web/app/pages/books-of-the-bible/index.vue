@@ -102,7 +102,7 @@
       </i18n-t>
 
       <p class="books-footnote">
-        {{ t('footnote', { wpm: WORDS_PER_MINUTE }) }}
+        {{ t('footnote', { wpm: WORDS_PER_MINUTE, chapterMinutes: MINUTES_PER_CHAPTER }) }}
       </p>
     </article>
     <content-page-footer />
@@ -115,10 +115,11 @@ import ContentPageFooter from '~/components/content/PageFooter.vue';
 import ContentAppCallout from '~/components/content/ContentAppCallout.vue';
 import { getBookGuide } from '~/helpers/bible-book-content';
 import {
+  MINUTES_PER_CHAPTER,
   WORDS_PER_MINUTE,
   formatReadingTime,
   getBookReadingMinutes,
-  getTotalWordCount,
+  getTotalReadingMinutes,
 } from '~/helpers/bible-reading-time';
 
 definePageMeta({ contentPage: true });
@@ -178,7 +179,7 @@ const dcBooks = Bible.getBooksForCanon(true)
 
 const totalChapters = books.reduce((sum, b) => sum + b.chapters, 0);
 const totalVerses = Bible.getTotalVerseCount();
-const totalHours = Math.round(getTotalWordCount() / WORDS_PER_MINUTE / 60);
+const totalHours = Math.round(getTotalReadingMinutes() / 60);
 
 const siteUrl = config.public.siteUrl as string;
 const localeSegment = locale.value === 'en' ? '' : `/${locale.value}`;
@@ -229,7 +230,7 @@ useContentSeo({
 {
   "en": {
     "h1": "Books of the Bible: All 66 Books Plus the Deuterocanon, with Chapters, Verses & Reading Time",
-    "intro_1": "Christian Bibles share a common core of {books}: {ot} in the Old Testament and {nt} in the New Testament. Together they have {chapters} and {verses}. At an average adult reading speed, reading all 66 takes about {hours}.",
+    "intro_1": "Christian Bibles share a common core of {books}: {ot} in the Old Testament and {nt} in the New Testament. Together they have {chapters} and {verses}. At an average reading speed, with a short pause after each chapter, reading all 66 takes about {hours}.",
     "intro_2": "Choose a book below to see its chapters, verse counts, reading time, and a short overview. Or learn {link} at different paces.",
     "intro_2_link": "how long it takes to read the Bible",
     "books_count": "{n} book | {n} books",
@@ -260,7 +261,7 @@ useContentSeo({
     "paper_heading": "Prefer paper?",
     "paper_text": "Download the free {link} with a checkbox for every chapter of the Bible.",
     "paper_link": "printable Bible reading tracker",
-    "footnote": "* Reading times are estimates based on word counts from the Berean Standard Bible (public domain), an English translation, at {wpm} words per minute, the average adult silent reading speed for English non-fiction. Deuterocanonical books use word counts from the King James Version 1611 Apocrypha (public domain). Your pace, language, and translation will vary.",
+    "footnote": "* Reading times are estimates based on word counts from the Berean Standard Bible (public domain), an English translation, at {wpm} words per minute, the average adult silent reading speed for English non-fiction, plus {chapterMinutes} min per chapter to pause and reflect. Deuterocanonical books use word counts from the King James Version 1611 Apocrypha (public domain). Your pace, language, and translation will vary.",
     "units": {
       "hour": "hr",
       "minute": "min"
@@ -285,7 +286,7 @@ useContentSeo({
   },
   "de": {
     "h1": "Bücher der Bibel: Alle 66 Bücher plus die deuterokanonischen Bücher, mit Kapiteln, Versen & Lesezeit",
-    "intro_1": "Christliche Bibeln haben einen gemeinsamen Kern von {books}: {ot} im Alten Testament und {nt} im Neuen Testament. Zusammen haben sie {chapters} und {verses}. Bei durchschnittlicher Lesegeschwindigkeit dauert es etwa {hours}, alle 66 zu lesen.",
+    "intro_1": "Christliche Bibeln haben einen gemeinsamen Kern von {books}: {ot} im Alten Testament und {nt} im Neuen Testament. Zusammen haben sie {chapters} und {verses}. Bei durchschnittlicher Lesegeschwindigkeit und einer kurzen Pause nach jedem Kapitel dauert es etwa {hours}, alle 66 zu lesen.",
     "intro_2": "Wählen Sie unten ein Buch aus, um Kapitel, Verszahlen, Lesezeit und einen kurzen Überblick zu sehen. Oder erfahren Sie, {link} – bei verschiedenen Lesetempi.",
     "intro_2_link": "wie lange es dauert, die Bibel zu lesen",
     "books_count": "{n} Buch | {n} Bücher",
@@ -316,7 +317,7 @@ useContentSeo({
     "paper_heading": "Lieber auf Papier?",
     "paper_text": "Laden Sie den kostenlosen {link} mit einem Kästchen für jedes Kapitel der Bibel herunter.",
     "paper_link": "druckbaren Bibellese-Tracker",
-    "footnote": "* Die Lesezeiten sind Schätzungen auf Grundlage der Wortzahlen der Berean Standard Bible (gemeinfrei), einer englischen Übersetzung, bei {wpm} Wörtern pro Minute – der durchschnittlichen stillen Lesegeschwindigkeit Erwachsener bei englischen Sachtexten. Für die deuterokanonischen Bücher stammen die Wortzahlen aus den Apokryphen der King-James-Bibel von 1611 (gemeinfrei). Ihr Tempo, Ihre Sprache und Ihre Übersetzung können abweichen.",
+    "footnote": "* Die Lesezeiten sind Schätzungen auf Grundlage der Wortzahlen der Berean Standard Bible (gemeinfrei), einer englischen Übersetzung, bei {wpm} Wörtern pro Minute – der durchschnittlichen stillen Lesegeschwindigkeit Erwachsener bei englischen Sachtexten, zuzüglich {chapterMinutes} Min. Pause zum Nachdenken pro Kapitel. Für die deuterokanonischen Bücher stammen die Wortzahlen aus den Apokryphen der King-James-Bibel von 1611 (gemeinfrei). Ihr Tempo, Ihre Sprache und Ihre Übersetzung können abweichen.",
     "units": {
       "hour": "Std.",
       "minute": "Min."
@@ -341,7 +342,7 @@ useContentSeo({
   },
   "es": {
     "h1": "Libros de la Biblia: los 66 libros y los deuterocanónicos, con capítulos, versículos y tiempo de lectura",
-    "intro_1": "Las Biblias cristianas comparten un núcleo común de {books}: {ot} en el Antiguo Testamento y {nt} en el Nuevo Testamento. Entre todos suman {chapters} y {verses}. A una velocidad de lectura media, leer los 66 lleva unas {hours}.",
+    "intro_1": "Las Biblias cristianas comparten un núcleo común de {books}: {ot} en el Antiguo Testamento y {nt} en el Nuevo Testamento. Entre todos suman {chapters} y {verses}. A una velocidad de lectura media, con una breve pausa tras cada capítulo, leer los 66 lleva unas {hours}.",
     "intro_2": "Elige un libro para ver sus capítulos, el número de versículos, el tiempo de lectura y un breve resumen. O descubre {link} a distintos ritmos.",
     "intro_2_link": "cuánto se tarda en leer la Biblia",
     "books_count": "{n} libro | {n} libros",
@@ -372,7 +373,7 @@ useContentSeo({
     "paper_heading": "¿Prefieres el papel?",
     "paper_text": "Descarga gratis el {link} con una casilla para cada capítulo de la Biblia.",
     "paper_link": "registro de lectura bíblica imprimible",
-    "footnote": "* Los tiempos de lectura son estimaciones basadas en el número de palabras de la Berean Standard Bible (dominio público), una traducción al inglés, a {wpm} palabras por minuto, la velocidad media de lectura silenciosa de un adulto con textos no literarios en inglés. Para los libros deuterocanónicos se usan los apócrifos de la King James Version de 1611 (dominio público). Tu ritmo, tu idioma y tu traducción pueden variar.",
+    "footnote": "* Los tiempos de lectura son estimaciones basadas en el número de palabras de la Berean Standard Bible (dominio público), una traducción al inglés, a {wpm} palabras por minuto, la velocidad media de lectura silenciosa de un adulto con textos no literarios en inglés, más {chapterMinutes} min de pausa para reflexionar por capítulo. Para los libros deuterocanónicos se usan los apócrifos de la King James Version de 1611 (dominio público). Tu ritmo, tu idioma y tu traducción pueden variar.",
     "units": {
       "hour": "h",
       "minute": "min"
@@ -397,7 +398,7 @@ useContentSeo({
   },
   "fr": {
     "h1": "Livres de la Bible : les 66 livres et les deutérocanoniques, avec chapitres, versets et durée de lecture",
-    "intro_1": "Les Bibles chrétiennes ont en commun {books} : {ot} dans l'Ancien Testament et {nt} dans le Nouveau Testament. Ensemble, ils totalisent {chapters} et {verses}. À une vitesse de lecture moyenne, lire les 66 prend environ {hours}.",
+    "intro_1": "Les Bibles chrétiennes ont en commun {books} : {ot} dans l'Ancien Testament et {nt} dans le Nouveau Testament. Ensemble, ils totalisent {chapters} et {verses}. À une vitesse de lecture moyenne, avec une courte pause après chaque chapitre, lire les 66 prend environ {hours}.",
     "intro_2": "Choisissez un livre ci-dessous pour voir ses chapitres, son nombre de versets, sa durée de lecture et un bref aperçu. Ou découvrez {link} selon différents rythmes.",
     "intro_2_link": "combien de temps il faut pour lire la Bible",
     "books_count": "{n} livre | {n} livres",
@@ -428,7 +429,7 @@ useContentSeo({
     "paper_heading": "Vous préférez le papier ?",
     "paper_text": "Téléchargez gratuitement le {link} avec une case à cocher pour chaque chapitre de la Bible.",
     "paper_link": "suivi de lecture biblique imprimable",
-    "footnote": "* Les durées de lecture sont des estimations fondées sur le nombre de mots de la Berean Standard Bible (domaine public), une traduction anglaise, à {wpm} mots par minute, la vitesse moyenne de lecture silencieuse d'un adulte pour un texte non littéraire en anglais. Pour les livres deutérocanoniques, le nombre de mots provient des apocryphes de la King James Version de 1611 (domaine public). Votre rythme, votre langue et votre traduction peuvent différer.",
+    "footnote": "* Les durées de lecture sont des estimations fondées sur le nombre de mots de la Berean Standard Bible (domaine public), une traduction anglaise, à {wpm} mots par minute, la vitesse moyenne de lecture silencieuse d'un adulte pour un texte non littéraire en anglais, plus {chapterMinutes} min de pause pour méditer par chapitre. Pour les livres deutérocanoniques, le nombre de mots provient des apocryphes de la King James Version de 1611 (domaine public). Votre rythme, votre langue et votre traduction peuvent différer.",
     "units": {
       "hour": "h",
       "minute": "min"
@@ -453,7 +454,7 @@ useContentSeo({
   },
   "pt": {
     "h1": "Livros da Bíblia: os 66 livros e os deuterocanônicos, com capítulos, versículos e tempo de leitura",
-    "intro_1": "As Bíblias cristãs compartilham um núcleo comum de {books}: {ot} no Antigo Testamento e {nt} no Novo Testamento. Juntos, somam {chapters} e {verses}. Em uma velocidade média de leitura, ler os 66 leva cerca de {hours}.",
+    "intro_1": "As Bíblias cristãs compartilham um núcleo comum de {books}: {ot} no Antigo Testamento e {nt} no Novo Testamento. Juntos, somam {chapters} e {verses}. Em uma velocidade média de leitura, com uma breve pausa após cada capítulo, ler os 66 leva cerca de {hours}.",
     "intro_2": "Escolha um livro abaixo para ver seus capítulos, o número de versículos, o tempo de leitura e um breve resumo. Ou descubra {link} em diferentes ritmos.",
     "intro_2_link": "quanto tempo leva para ler a Bíblia",
     "books_count": "{n} livro | {n} livros",
@@ -484,7 +485,7 @@ useContentSeo({
     "paper_heading": "Prefere papel?",
     "paper_text": "Baixe grátis o {link} com uma caixinha para cada capítulo da Bíblia.",
     "paper_link": "registro de leitura da Bíblia para imprimir",
-    "footnote": "* Os tempos de leitura são estimativas baseadas na contagem de palavras da Berean Standard Bible (domínio público), uma tradução em inglês, a {wpm} palavras por minuto, a velocidade média de leitura silenciosa de um adulto em textos não literários em inglês. Para os livros deuterocanônicos, a contagem vem dos apócrifos da King James Version de 1611 (domínio público). Seu ritmo, seu idioma e sua tradução podem variar.",
+    "footnote": "* Os tempos de leitura são estimativas baseadas na contagem de palavras da Berean Standard Bible (domínio público), uma tradução em inglês, a {wpm} palavras por minuto, a velocidade média de leitura silenciosa de um adulto em textos não literários em inglês, mais {chapterMinutes} min de pausa para refletir por capítulo. Para os livros deuterocanônicos, a contagem vem dos apócrifos da King James Version de 1611 (domínio público). Seu ritmo, seu idioma e sua tradução podem variar.",
     "units": {
       "hour": "h",
       "minute": "min"
@@ -509,7 +510,7 @@ useContentSeo({
   },
   "uk": {
     "h1": "Книги Біблії: усі 66 книг і второканонічні, з розділами, віршами та часом читання",
-    "intro_1": "Християнські Біблії мають спільне ядро з {books}: {ot} у Старому Заповіті та {nt} у Новому Заповіті. Разом це {chapters} і {verses}. За середньої швидкості читання, щоб прочитати всі 66, потрібно приблизно {hours}.",
+    "intro_1": "Християнські Біблії мають спільне ядро з {books}: {ot} у Старому Заповіті та {nt} у Новому Заповіті. Разом це {chapters} і {verses}. За середньої швидкості читання з короткою паузою після кожного розділу, щоб прочитати всі 66, потрібно приблизно {hours}.",
     "intro_2": "Оберіть книгу нижче, щоб побачити її розділи, кількість віршів, час читання та короткий огляд. Або дізнайтеся, {link} за різного темпу.",
     "intro_2_link": "скільки часу потрібно, щоб прочитати Біблію",
     "books_count": "{n} книга | {n} книги | {n} книг",
@@ -540,7 +541,7 @@ useContentSeo({
     "paper_heading": "Віддаєте перевагу паперу?",
     "paper_text": "Завантажте безкоштовний {link} із віконцем для кожного розділу Біблії.",
     "paper_link": "трекер читання Біблії для друку",
-    "footnote": "* Час читання — це оцінка на основі кількості слів у Berean Standard Bible (суспільне надбання), англійському перекладі, за {wpm} слів на хвилину — середньої швидкості мовчазного читання дорослого під час читання англомовних нехудожніх текстів. Для девтероканонічних книг кількість слів взято з апокрифів Біблії короля Якова 1611 року (суспільне надбання). Ваш темп, мова та переклад можуть відрізнятися.",
+    "footnote": "* Час читання — це оцінка на основі кількості слів у Berean Standard Bible (суспільне надбання), англійському перекладі, за {wpm} слів на хвилину — середньої швидкості мовчазного читання дорослого під час читання англомовних нехудожніх текстів, плюс {chapterMinutes} хв паузи для роздумів на кожен розділ. Для девтероканонічних книг кількість слів взято з апокрифів Біблії короля Якова 1611 року (суспільне надбання). Ваш темп, мова та переклад можуть відрізнятися.",
     "units": {
       "hour": "год",
       "minute": "хв"
@@ -565,7 +566,7 @@ useContentSeo({
   },
   "ko": {
     "h1": "성경 66권과 제2경전: 장 수, 절 수, 읽는 시간 한눈에 보기",
-    "intro_1": "기독교 성경은 공통으로 구약 {ot}과 신약 {nt}, 모두 {books}을 담고 있습니다. 전체 분량은 {chapters}, {verses}이며, 성인 평균 읽기 속도로 66권 전체를 읽는 데 약 {hours}이 걸립니다.",
+    "intro_1": "기독교 성경은 공통으로 구약 {ot}과 신약 {nt}, 모두 {books}을 담고 있습니다. 전체 분량은 {chapters}, {verses}이며, 성인 평균 읽기 속도에 장마다 잠깐의 묵상 시간을 더하면 66권 전체를 읽는 데 약 {hours}이 걸립니다.",
     "intro_2": "아래에서 책을 선택하면 장 수와 절 수, 읽는 시간, 간단한 소개를 볼 수 있습니다. 또는 읽는 속도별로 {link}도 확인해 보세요.",
     "intro_2_link": "성경을 다 읽는 데 얼마나 걸리는지",
     "books_count": "{n}권",
@@ -596,7 +597,7 @@ useContentSeo({
     "paper_heading": "종이가 더 편하신가요?",
     "paper_text": "성경 모든 장마다 체크 칸이 있는 무료 {link}를 내려받으세요.",
     "paper_link": "인쇄용 성경 읽기 추적표",
-    "footnote": "* 읽는 시간은 영어 번역본인 Berean Standard Bible(퍼블릭 도메인)의 단어 수를 바탕으로, 영어 비문학 텍스트를 읽는 성인의 평균 묵독 속도인 분당 {wpm}단어로 계산한 추정치입니다. 제2경전의 단어 수는 1611년 킹제임스 성경 외경(퍼블릭 도메인)을 기준으로 했습니다. 읽는 속도와 언어, 번역본에 따라 달라질 수 있습니다.",
+    "footnote": "* 읽는 시간은 영어 번역본인 Berean Standard Bible(퍼블릭 도메인)의 단어 수를 바탕으로, 영어 비문학 텍스트를 읽는 성인의 평균 묵독 속도인 분당 {wpm}단어에 장마다 묵상을 위한 {chapterMinutes}분을 더해 계산한 추정치입니다. 제2경전의 단어 수는 1611년 킹제임스 성경 외경(퍼블릭 도메인)을 기준으로 했습니다. 읽는 속도와 언어, 번역본에 따라 달라질 수 있습니다.",
     "units": {
       "hour": "시간",
       "minute": "분"

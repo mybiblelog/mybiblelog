@@ -6,7 +6,7 @@ import {
   getBookWordCount,
   getDaysAtChaptersPerDay,
   getDaysAtMinutesPerDay,
-  getTotalWordCount,
+  getTotalReadingMinutes,
 } from '~/helpers/bible-reading-time';
 
 describe('bible reading time', () => {
@@ -18,12 +18,16 @@ describe('bible reading time', () => {
     expect(getBookWordCount(78)).toBe(0);
   });
 
-  it('estimates reading minutes at 238 words per minute', () => {
-    expect(getBookReadingMinutes(1)).toBe(Math.round(getBookWordCount(1) / 238));
-    // very short books still round up to at least a minute
+  it('estimates reading minutes at 238 words per minute plus 1 minute per chapter', () => {
+    // Genesis: 50 chapters
+    expect(getBookReadingMinutes(1)).toBe(Math.round(getBookWordCount(1) / 238 + 50));
+    // Psalms: 150 short chapters add 2.5 hours to the word-based time
+    expect(getBookReadingMinutes(19)).toBe(Math.round(getBookWordCount(19) / 238 + 150));
+    expect(formatReadingTime(getBookReadingMinutes(19))).toBe('5 hr 15 min');
+    // very short books still take at least a minute
     expect(getBookReadingMinutes(64)).toBeGreaterThanOrEqual(1);
     // the total covers only the 66 common books
-    expect(Math.round(getTotalWordCount() / 238 / 60)).toBe(51);
+    expect(Math.round(getTotalReadingMinutes() / 60)).toBe(71);
   });
 
   it('formats reading time', () => {
@@ -39,6 +43,6 @@ describe('bible reading time', () => {
   it('computes days at a reading pace', () => {
     expect(getDaysAtChaptersPerDay(1, 1)).toBe(50);
     expect(getDaysAtChaptersPerDay(1, 3)).toBe(17);
-    expect(getDaysAtMinutesPerDay(1, 10)).toBe(Math.ceil(getBookWordCount(1) / 238 / 10));
+    expect(getDaysAtMinutesPerDay(1, 10)).toBe(Math.ceil((getBookWordCount(1) / 238 + 50) / 10));
   });
 });
