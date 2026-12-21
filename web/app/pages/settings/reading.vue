@@ -56,6 +56,7 @@
     </div>
     <p>{{ t('daily_verse_count_goal.info.1') }}</p>
     <p>{{ t('daily_verse_count_goal.info.2', { dailyVerseCountGoal: form.dailyVerseCountGoal || 0, bibleReadingDays }) }}</p>
+    <p>{{ t('daily_verse_count_goal.info.3') }}</p>
     <hr>
     <h3 class="mbl-title mbl-title--5">
       {{ t('look_back_date.title') }}
@@ -90,6 +91,7 @@
       {{ t('look_back_date.info.3') }}
     </p>
     <p>{{ t('look_back_date.info.4') }}</p>
+    <p>{{ t('look_back_date.info.5') }}</p>
     <hr>
     <h3 class="mbl-title mbl-title--5">
       {{ t('preferred_bible_version.title') }}
@@ -293,7 +295,8 @@ select {
       "title": "Daily Verse Count Goal",
       "info": {
         "1": "This is the number of verses you want to read each day.",
-        "2": "If you read {dailyVerseCountGoal} verses a day, you will read the whole Bible in {bibleReadingDays} days."
+        "2": "If you read {dailyVerseCountGoal} verses a day, you will read the whole Bible in {bibleReadingDays} days.",
+        "3": "It counts all your reading, including reading for goals and plans."
       }
     },
     "look_back_date": {
@@ -303,7 +306,8 @@ select {
         "1": "My Bible Log will ignore your log entries before this date when counting your progress.",
         "2": "Log entries before this date still exist, and can be viewed and updated at any time.",
         "3": "This allows you to restart your Bible reading progress at any time.",
-        "4": "For example, if you just read the entire Bible once, you can set your Tracker Start Date to today to start reading it again."
+        "4": "For example, if you just read the entire Bible once, you can set your Tracker Start Date to today to start reading it again.",
+        "5": "Reading goals and plans count from their own start dates and aren't affected by this setting."
       }
     },
     "preferred_bible_version": {
@@ -353,7 +357,8 @@ select {
       "title": "Tägliche Verszahl Ziel",
       "info": {
         "1": "Dies ist die Anzahl der Versetze, die Sie jeden Tag lesen möchten.",
-        "2": "Wenn Sie {dailyVerseCountGoal} Versetze jeden Tag lesen, lesen Sie die ganze Bibel in {bibleReadingDays} Tagen."
+        "2": "Wenn Sie {dailyVerseCountGoal} Versetze jeden Tag lesen, lesen Sie die ganze Bibel in {bibleReadingDays} Tagen.",
+        "3": "Er zählt Ihre gesamte Lektüre, auch die für Leseziele und Lesepläne."
       }
     },
     "look_back_date": {
@@ -363,7 +368,8 @@ select {
         "1": "My Bible Log wird Ihre Einträge im Journal vor diesem Datum nicht beim Berechnen Ihres Fortschritts berücksichtigen.",
         "2": "Einträge im Journal vor diesem Datum existieren weiterhin und können jederzeit angesehen und aktualisiert werden.",
         "3": "Dies ermöglicht es Ihnen, Ihren Bibel-Lesefortschritt jederzeit neu zu starten.",
-        "4": "Wenn Sie beispielsweise gerade die ganze Bibel einmal gelesen haben, können Sie Ihr Tracker-Startdatum auf heute setzen, um sie erneut zu lesen."
+        "4": "Wenn Sie beispielsweise gerade die ganze Bibel einmal gelesen haben, können Sie Ihr Tracker-Startdatum auf heute setzen, um sie erneut zu lesen.",
+        "5": "Leseziele und Lesepläne zählen ab ihrem eigenen Startdatum und sind von dieser Einstellung nicht betroffen."
       }
     },
     "preferred_bible_version": {
@@ -413,7 +419,8 @@ select {
       "title": "Meta de Versículos Diarios",
       "info": {
         "1": "Este es el número de versículos que desea leer cada día.",
-        "2": "Si lee {dailyVerseCountGoal} versículos al día, leerá toda la Biblia en {bibleReadingDays} días."
+        "2": "Si lee {dailyVerseCountGoal} versículos al día, leerá toda la Biblia en {bibleReadingDays} días.",
+        "3": "Cuenta toda tu lectura, incluida la de tus metas y planes."
       }
     },
     "look_back_date": {
@@ -423,7 +430,8 @@ select {
         "1": "My Bible Log ignorará sus entradas de registro antes de esta fecha al contar su progreso.",
         "2": "Las entradas de registro antes de esta fecha aún existen y se pueden ver y actualizar en cualquier momento.",
         "3": "Esto le permite reiniciar su progreso de lectura de la Biblia en cualquier momento.",
-        "4": "Por ejemplo, si acaba de leer toda la Biblia una vez, puede establecer su Fecha de Inicio del Rastreador para hoy para comenzar a leerla nuevamente."
+        "4": "Por ejemplo, si acaba de leer toda la Biblia una vez, puede establecer su Fecha de Inicio del Rastreador para hoy para comenzar a leerla nuevamente.",
+        "5": "Las metas y los planes de lectura cuentan desde sus propias fechas de inicio y no se ven afectados por este ajuste."
       }
     },
     "preferred_bible_version": {
@@ -473,7 +481,8 @@ select {
       "title": "Objectif de nombre de versets quotidiens",
       "info": {
         "1": "Il s'agit du nombre de versets que vous souhaitez lire chaque jour.",
-        "2": "Si vous lisez {dailyVerseCountGoal} versets par jour, vous lirez toute la Bible en {bibleReadingDays} jours."
+        "2": "Si vous lisez {dailyVerseCountGoal} versets par jour, vous lirez toute la Bible en {bibleReadingDays} jours.",
+        "3": "Il compte toute votre lecture, y compris celle de vos objectifs et plans."
       }
     },
     "look_back_date": {
@@ -483,7 +492,8 @@ select {
         "1": "My Bible Log ignorera vos entrées de journal avant cette date lors du calcul de votre progression.",
         "2": "Les entrées de journal antérieures à cette date existent toujours et peuvent être consultées et mises à jour à tout moment.",
         "3": "Cela vous permet de recommencer votre progression de lecture de la Bible à tout moment.",
-        "4": "Par exemple, si vous avez lu toute la Bible une fois, vous pouvez définir votre Date de Début du Suivi à aujourd'hui pour la relire."
+        "4": "Par exemple, si vous avez lu toute la Bible une fois, vous pouvez définir votre Date de Début du Suivi à aujourd'hui pour la relire.",
+        "5": "Les objectifs et plans de lecture comptent à partir de leur propre date de début et ne sont pas concernés par ce réglage."
       }
     },
     "preferred_bible_version": {
@@ -533,7 +543,8 @@ select {
       "title": "일일 구절 목표",
       "info": {
         "1": "매일 읽고자 하는 구절 수입니다.",
-        "2": "하루에 {dailyVerseCountGoal}절을 읽으면 {bibleReadingDays}일 만에 성경 전체를 완독할 수 있습니다."
+        "2": "하루에 {dailyVerseCountGoal}절을 읽으면 {bibleReadingDays}일 만에 성경 전체를 완독할 수 있습니다.",
+        "3": "목표와 계획을 위한 읽기를 포함해 모든 읽기가 포함됩니다."
       }
     },
     "look_back_date": {
@@ -543,7 +554,8 @@ select {
         "1": "My Bible Log가 진도를 계산할 때 위 날짜 이전 기록을 무시합니다.",
         "2": "해당 날짜 이전 기록도 삭제되지 않으며, 언제든 조회하거나 수정할 수 있습니다.",
         "3": "이를 통해 언제든지 성경읽기 진도를 새로 시작할 수 있습니다.",
-        "4": "예를 들어 성경 전체를 완독한 이후, 추적기 시작일을 오늘로 설정해 읽기를 다시 시작할 수 있습니다."
+        "4": "예를 들어 성경 전체를 완독한 이후, 추적기 시작일을 오늘로 설정해 읽기를 다시 시작할 수 있습니다.",
+        "5": "읽기 목표와 계획은 각자의 시작일부터 계산되며 이 설정의 영향을 받지 않습니다."
       }
     },
     "preferred_bible_version": {
@@ -593,7 +605,8 @@ select {
       "title": "Meta Diária de Versículos",
       "info": {
         "1": "Este é o número de versículos que deseja ler a cada dia.",
-        "2": "Se você ler {dailyVerseCountGoal} versículos por dia, você lerá toda a Bíblia em {bibleReadingDays} dias."
+        "2": "Se você ler {dailyVerseCountGoal} versículos por dia, você lerá toda a Bíblia em {bibleReadingDays} dias.",
+        "3": "Conta toda a sua leitura, incluindo a de metas e planos."
       }
     },
     "look_back_date": {
@@ -603,7 +616,8 @@ select {
         "1": "Meu registro da Bíblia ignorará suas entradas de log antes desta data ao contar seu progresso.",
         "2": "As entradas de log antes desta data ainda existem e podem ser visualizadas e atualizadas a qualquer momento.",
         "3": "Isso permite que você reinicie seu progresso na leitura da Bíblia a qualquer momento.",
-        "4": "Por exemplo, se você acabou de ler a Bíblia inteira uma vez, pode definir sua Data de Início do Rastreador como hoje para começar a lê-la novamente."
+        "4": "Por exemplo, se você acabou de ler a Bíblia inteira uma vez, pode definir sua Data de Início do Rastreador como hoje para começar a lê-la novamente.",
+        "5": "Metas e planos de leitura contam a partir das próprias datas de início e não são afetados por esta configuração."
       }
     },
     "preferred_bible_version": {
@@ -653,7 +667,8 @@ select {
       "title": "Мета щоденної кількості віршів",
       "info": {
         "1": "Це кількість віршів, яку ви хочете читати кожен день.",
-        "2": "Якщо ви читаєте {dailyVerseCountGoal} віршів на день, ви прочитаєте всю Біблію за {bibleReadingDays} днів."
+        "2": "Якщо ви читаєте {dailyVerseCountGoal} віршів на день, ви прочитаєте всю Біблію за {bibleReadingDays} днів.",
+        "3": "Враховується все ваше читання, зокрема для цілей і планів."
       }
     },
     "look_back_date": {
@@ -663,7 +678,8 @@ select {
         "1": "My Bible Log ігноруватиме ваші записи до цієї дати під час обчислення вашого прогресу.",
         "2": "Записи до цієї дати все ще існують і можуть бути переглянуті та оновлені у будь-який час.",
         "3": "Це дозволяє вам перезапустити свій прогрес у читанні Біблії у будь-який момент.",
-        "4": "Наприклад, якщо ви вже прочитали всю Біблію один раз, ви можете встановити свою дату початку відстеження на сьогодні, щоб почати читати її знову."
+        "4": "Наприклад, якщо ви вже прочитали всю Біблію один раз, ви можете встановити свою дату початку відстеження на сьогодні, щоб почати читати її знову.",
+        "5": "Цілі та плани читання рахуються від власних дат початку, і це налаштування на них не впливає."
       }
     },
     "preferred_bible_version": {

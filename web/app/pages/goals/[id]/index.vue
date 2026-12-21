@@ -36,6 +36,9 @@
               · <span data-testid="reading-goal-detail-plan-days">{{ t('day_of_plan', { day: currentDay, total: planDays }) }}</span>
             </template>
           </p>
+          <p class="goal-detail__dates" data-testid="reading-goal-detail-counting-since">
+            {{ t('counting_since', { date: formatDate(goal.startDate) }) }}
+          </p>
         </div>
       </section>
 
@@ -469,7 +472,8 @@ onMounted(() => useAppInitStore().loadUserData());
     "finish_early": "{count} day early | {count} days early",
     "finish_late": "{count} day late | {count} days late",
     "progress": "Progress",
-    "books": "Books"
+    "books": "Books",
+    "counting_since": "Counts reading logged since {date}, separate from your Bible tracker."
   },
   "de": {
     "goals": "Ziele",
@@ -505,7 +509,8 @@ onMounted(() => useAppInitStore().loadUserData());
     "finish_early": "{count} Tag früher | {count} Tage früher",
     "finish_late": "{count} Tag später | {count} Tage später",
     "progress": "Fortschritt",
-    "books": "Bücher"
+    "books": "Bücher",
+    "counting_since": "Zählt Lesungen seit {date}, unabhängig von Ihrem Bibel-Tracker."
   },
   "es": {
     "goals": "Metas",
@@ -541,7 +546,8 @@ onMounted(() => useAppInitStore().loadUserData());
     "finish_early": "{count} día antes | {count} días antes",
     "finish_late": "{count} día después | {count} días después",
     "progress": "Progreso",
-    "books": "Libros"
+    "books": "Libros",
+    "counting_since": "Cuenta la lectura registrada desde el {date}, aparte de tu registro bíblico."
   },
   "fr": {
     "goals": "Objectifs",
@@ -577,7 +583,8 @@ onMounted(() => useAppInitStore().loadUserData());
     "finish_early": "{count} jour d'avance | {count} jours d'avance",
     "finish_late": "{count} jour de retard | {count} jours de retard",
     "progress": "Progression",
-    "books": "Livres"
+    "books": "Livres",
+    "counting_since": "Compte la lecture notée depuis le {date}, indépendamment de votre suivi biblique."
   },
   "ko": {
     "goals": "목표",
@@ -613,7 +620,8 @@ onMounted(() => useAppInitStore().loadUserData());
     "finish_early": "{count}일 일찍",
     "finish_late": "{count}일 늦게",
     "progress": "진행 상황",
-    "books": "책"
+    "books": "책",
+    "counting_since": "{date}부터 기록한 읽기를 계산하며, 성경 트래커와는 별개입니다."
   },
   "pt": {
     "goals": "Metas",
@@ -649,7 +657,8 @@ onMounted(() => useAppInitStore().loadUserData());
     "finish_early": "{count} dia antes | {count} dias antes",
     "finish_late": "{count} dia depois | {count} dias depois",
     "progress": "Progresso",
-    "books": "Livros"
+    "books": "Livros",
+    "counting_since": "Conta a leitura registrada desde {date}, separada do seu rastreador da Bíblia."
   },
   "uk": {
     "goals": "Цілі",
@@ -685,7 +694,8 @@ onMounted(() => useAppInitStore().loadUserData());
     "finish_early": "На {count} день раніше | На {count} дні раніше | На {count} днів раніше",
     "finish_late": "На {count} день пізніше | На {count} дні пізніше | На {count} днів пізніше",
     "progress": "Прогрес",
-    "books": "Книги"
+    "books": "Книги",
+    "counting_since": "Враховує читання, записане з {date}, окремо від вашого трекера Біблії."
   }
 }
 </i18n>

@@ -110,6 +110,15 @@ Permanent design decisions and constraints don't belong here, even when they're 
 
 ## Internal follow-ups
 
+### mobile-today-reading-cards
+
+- **Where:** `mobile/src/reading-suggestions/useReadingSuggestions.ts`
+- **Why:** web's Today page shows one card per reading goal, reading plan and the Bible tracker, built by `buildTodayCards` in `shared/today` (see [Reading plans](reading-plans.md)). Mobile has no goals or plans UI yet, so its Today screen still shows only the tracker suggestions.
+- **Remove when:** mobile renders `buildTodayCards` output and has screens for goals and plan enrollments.
+- **Check:** `git grep -n "TECH-DEBT(mobile-today-reading-cards)"`.
+- **Tracking:** none.
+- **Added:** 2026-12-13
+
 ### cloudflare-workers-blockers
 
 - **Where:** `api/mongo/useCollections.ts`, `api/repositories/helpers/user-auth.ts`, `api/repositories/user.repository.ts`, `api/http/handlers/sitemap.ts`, `api/services/email/email-service.ts`, `api/services/reminder.service.ts`

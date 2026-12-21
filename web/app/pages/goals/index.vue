@@ -22,7 +22,7 @@
         </h2>
         <NuxtLink
           v-if="readingGoalsStore.goals.length"
-          class="mbl-button mbl-button--primary mbl-button--small"
+          class="mbl-button mbl-button--primary mbl-button--sm"
           :to="localePath('goals-new')"
           data-testid="reading-goal-new"
         >
@@ -107,7 +107,7 @@
         <h2 class="mbl-title mbl-title--5">
           {{ t('plans') }}
         </h2>
-        <NuxtLink class="mbl-button mbl-button--small" :to="localePath('plans')" data-testid="browse-plans">
+        <NuxtLink class="mbl-button mbl-button--sm" :to="localePath('plans')" data-testid="browse-plans">
           {{ t('browse_plans') }}
         </NuxtLink>
       </div>
