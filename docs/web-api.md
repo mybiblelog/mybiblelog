@@ -44,7 +44,7 @@ $ npm run start
 
 Run `DATA_STORE=memory npm run dev:api` to start the API with no MongoDB: every collection lives in a plain JS array inside the API process, and everything is lost on restart, including the dev server's automatic restart when you edit API or shared code. Use it to try out a change or run tests where Mongo isn't available. Maintenance scripts (`script:migrate`, backup/restore, seed) still need Mongo.
 
-It works because all data access goes through `useRepositories()`. `api/repositories/memory/` re-implements that interface, reusing the Mongo repositories' exported validators and record mappers, so the two backends can't disagree on validation or response shapes. `npm run -w api test:repositories:memory` runs the same repository suite as `test:repositories` against it, and `npm run test:e2e:memory` runs the Playwright suite against a memory-backed API. CI runs both to keep the two backends in step.
+It works because all data access goes through `useRepositories()`. `api/repositories/memory/` re-implements that interface, reusing the shared validators in `api/repositories/helpers/` and the Mongo repositories' record mappers, so the two backends can't disagree on validation or response shapes. `npm run -w api test:repositories:memory` runs the same repository suite as `test:repositories` against it, and `npm run test:e2e:memory` runs the Playwright suite against a memory-backed API. CI runs both to keep the two backends in step.
 
 Known differences:
 

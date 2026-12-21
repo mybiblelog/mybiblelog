@@ -1,14 +1,13 @@
 import { ObjectId } from 'mongodb';
 import type { PassageNoteTagDocument } from '../../mongo/documents';
 import { isValidObjectId } from '../helpers/ids';
+import { toPassageNoteTagRecord, type PassageNoteTagRepository } from '../passage-note-tag.repository';
 import {
-  labelInUseError,
-  normalizeDescription,
-  normalizeLabel,
-  toPassageNoteTagRecord,
-  validateColor,
-  type PassageNoteTagRepository,
-} from '../passage-note-tag.repository';
+  normalizeTagDescription,
+  normalizeTagLabel,
+  tagLabelInUseError,
+  validateTagColor,
+} from '../helpers/validators';
 import type { PassageNoteTagInput, PassageNoteTagRecord } from '../helpers/types';
 import { oid, removeWhere, sameId, type MemoryStore } from './store';
 
@@ -36,11 +35,11 @@ export const createMemoryPassageNoteTagRepository = ({ passageNoteTags }: Memory
 
     async create(ownerId: string, input: PassageNoteTagInput): Promise<PassageNoteTagRecord> {
       const owner = oid(ownerId);
-      const label = normalizeLabel(input.label ?? '');
-      validateColor(input.color ?? '');
-      const description = normalizeDescription(input.description ?? '');
+      const label = normalizeTagLabel(input.label ?? '');
+      validateTagColor(input.color ?? '');
+      const description = normalizeTagDescription(input.description ?? '');
       if (labelTaken(owner, label)) {
-        throw labelInUseError();
+        throw tagLabelInUseError();
       }
       const now = new Date();
       const doc: PassageNoteTagDocument = {
@@ -63,13 +62,13 @@ export const createMemoryPassageNoteTagRepository = ({ passageNoteTags }: Memory
       }
       const draft = { ...doc };
       if (patch.label) {
-        draft.label = normalizeLabel(patch.label);
+        draft.label = normalizeTagLabel(patch.label);
         if (draft.label !== doc.label && labelTaken(doc.owner, draft.label, doc._id)) {
-          throw labelInUseError();
+          throw tagLabelInUseError();
         }
       }
-      if (patch.color) { validateColor(patch.color); draft.color = patch.color; }
-      if (patch.description) { draft.description = normalizeDescription(patch.description); }
+      if (patch.color) { validateTagColor(patch.color); draft.color = patch.color; }
+      if (patch.description) { draft.description = normalizeTagDescription(patch.description); }
       Object.assign(doc, draft, { updatedAt: new Date() });
       return toPassageNoteTagRecord(doc);
     },
