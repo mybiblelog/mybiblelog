@@ -6,7 +6,7 @@ import {
 } from '@mybiblelog/shared';
 import { ApiErrorDetailCode } from '../../http/errors/error-codes';
 import { ValidationError } from '../../http/errors/validation-errors';
-import { getHelloaoTranslationId } from './helloao-translations';
+import { getHelloaoTranslationId, isHelloaoSubstitute } from './helloao-translations';
 import { fetchHelloaoChapter } from './helloao-client';
 import { extractPassageBlocksFromChapter, extractTranslationMeta } from './helloao-parser';
 
@@ -58,11 +58,16 @@ export const getPassageChunk = async ({ startVerseId, endVerseId, bibleVersion }
   bibleVersion: keyof typeof BibleVersions;
 }): Promise<ScripturePassageChunk> => {
   const bounds = computePassageChunkBounds(startVerseId, endVerseId);
-  const translationId = getHelloaoTranslationId(bibleVersion, Bible.parseVerseId(startVerseId).book);
+  const bookIndex = Bible.parseVerseId(startVerseId).book;
+  const translationId = getHelloaoTranslationId(bibleVersion, bookIndex);
   const payload = await fetchHelloaoChapter(translationId, bounds.usfm, bounds.chapter);
   return {
     blocks: extractPassageBlocksFromChapter(payload, bounds.chapter, bounds.fromVerse, bounds.toVerse),
-    translation: extractTranslationMeta(payload, translationId),
+    translation: {
+      ...extractTranslationMeta(payload, translationId),
+      requestedVersion: bibleVersion,
+      isSubstitute: isHelloaoSubstitute(bibleVersion, bookIndex),
+    },
     next: bounds.next,
   };
 };

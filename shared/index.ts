@@ -151,6 +151,7 @@ export {
   parsePassageNote,
   parsePassageNotes,
   fetchPassageNotesPage,
+  fetchAllPassageNotesInRange,
   fetchBookNoteCounts,
   createPassageNote,
   updatePassageNote,
@@ -227,6 +228,19 @@ export type {
   PassageVerseSegment,
   ScripturePassageChunk,
 } from './bible/scripture.ts';
+export { fetchScripturePassage, fetchWholePassage } from './bible/api.ts';
+export {
+  cropRangeToChapterSpan,
+  extendVerseSelection,
+  getChapterNotes,
+  getChapterRange,
+  getNotedVerses,
+  groupPassageBlocks,
+  verseSegmentsToRuns,
+  verseSegmentsToText,
+  verseSpanToRange,
+} from './bible/reader.ts';
+export type { ChapterNote, ReaderSection, ReaderTextRun, ReaderVerse, VerseSpan } from './bible/reader.ts';
 
 // Static data exports
 export { default as bibleBooks } from './bible/static/bible-books.ts';

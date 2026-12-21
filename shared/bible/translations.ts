@@ -118,6 +118,13 @@ export interface BibleVersionDefinition {
   locale: LocaleCode;
   /** HelloAO translation id used by api/ to fetch live chapter text. */
   helloaoId: string;
+  /**
+   * Set when `helloaoId` is a stand-in for this version (a different text),
+   * so the in-app reader tells the user it isn't showing their version.
+   * A `helloaoId` of {@link HELLOAO_DEFAULT_TRANSLATION_ID} is always a
+   * stand-in and doesn't need it.
+   */
+  helloaoSubstitute?: true;
   apps: {
     /** Blue Letter Bible URL code. */
     blueLetterBible: string;
@@ -249,6 +256,7 @@ export const bibleVersions: Record<keyof typeof BibleVersions, BibleVersionDefin
     name: 'Reina-Valera 2020 (RVR2020)',
     locale: 'es',
     helloaoId: 'spa_r09', // 2020 text not available on HelloAO -- fall back to 1960.
+    helloaoSubstitute: true,
     apps: {
       blueLetterBible: 'rvr60', // 2020 not available -- fall back to 1960.
       bibleGateway: 'RVR1960', // 2020 not available -- fall back to 1960.
@@ -260,6 +268,7 @@ export const bibleVersions: Record<keyof typeof BibleVersions, BibleVersionDefin
     name: 'Nueva Versión Internacional (NVI)',
     locale: 'es',
     helloaoId: 'spa_r09', // No NVI text on HelloAO -- fall back to Reina-Valera.
+    helloaoSubstitute: true,
     // NVI isn't on Blue Letter Bible -- fall back to Reina-Valera 1960.
     apps: { blueLetterBible: 'rvr60', bibleGateway: 'NVI', logos: 'NVI', bibleComVersionId: 128 },
   },
@@ -267,6 +276,7 @@ export const bibleVersions: Record<keyof typeof BibleVersions, BibleVersionDefin
     name: 'Nueva Traducción Viviente (NTV)',
     locale: 'es',
     helloaoId: 'spa_r09', // No NTV text on HelloAO -- fall back to Reina-Valera.
+    helloaoSubstitute: true,
     // NTV isn't on Blue Letter Bible -- fall back to Reina-Valera 1960.
     apps: { blueLetterBible: 'rvr60', bibleGateway: 'NTV', logos: 'NTV', bibleComVersionId: 129 },
   },
@@ -274,6 +284,7 @@ export const bibleVersions: Record<keyof typeof BibleVersions, BibleVersionDefin
     name: 'La Biblia de las Américas (LBLA)',
     locale: 'es',
     helloaoId: 'spa_r09', // No LBLA text on HelloAO -- fall back to Reina-Valera.
+    helloaoSubstitute: true,
     // LBLA isn't on Blue Letter Bible -- fall back to Reina-Valera 1960.
     apps: { blueLetterBible: 'rvr60', bibleGateway: 'LBLA', logos: 'LBLA', bibleComVersionId: 149 },
   },
@@ -288,6 +299,7 @@ export const bibleVersions: Record<keyof typeof BibleVersions, BibleVersionDefin
     name: 'Turkonyak Ukrainian Bible',
     locale: 'uk',
     helloaoId: 'ukr_1996', // Distinct Turkonyak text not confirmed on HelloAO -- fall back to Ohienko.
+    helloaoSubstitute: true,
     // No Ukrainian version on Blue Letter Bible, and the Turkonyak
     // translation isn't confirmed as a distinct Bible Gateway/Logos code --
     // fall back to the same codes as UKR pending verification.
@@ -297,6 +309,7 @@ export const bibleVersions: Record<keyof typeof BibleVersions, BibleVersionDefin
     name: 'Bible du Semeur (BDS)',
     locale: 'fr',
     helloaoId: 'fra_lsg', // No BDS text on HelloAO -- fall back to Louis Segond.
+    helloaoSubstitute: true,
     // There's no Bible du Semeur version on Blue Letter Bible.
     apps: { blueLetterBible: 'ls', bibleGateway: 'BDS', logos: 'BDS', bibleComVersionId: 21 },
   },
@@ -310,6 +323,7 @@ export const bibleVersions: Record<keyof typeof BibleVersions, BibleVersionDefin
     name: 'Segond 21 (S21)',
     locale: 'fr',
     helloaoId: 'fra_lsg', // No Segond 21 text on HelloAO -- fall back to Louis Segond.
+    helloaoSubstitute: true,
     // No Segond 21 version on Blue Letter Bible.
     apps: { blueLetterBible: 'ls', bibleGateway: 'SG21', logos: 'SG21', bibleComVersionId: 93 },
   },
@@ -317,6 +331,7 @@ export const bibleVersions: Record<keyof typeof BibleVersions, BibleVersionDefin
     name: 'Nouvelle Édition de Genève (NEG1979)',
     locale: 'fr',
     helloaoId: 'fra_lsg', // No NEG1979 text on HelloAO -- fall back to Louis Segond.
+    helloaoSubstitute: true,
     // No NEG1979 version on Blue Letter Bible.
     apps: { blueLetterBible: 'ls', bibleGateway: 'NEG1979', logos: 'NEG1979', bibleComVersionId: 93 },
   },
@@ -331,6 +346,7 @@ export const bibleVersions: Record<keyof typeof BibleVersions, BibleVersionDefin
     name: 'Nova Versão Internacional (NVI-PT)',
     locale: 'pt',
     helloaoId: 'por_bsl', // No NVI-PT text on HelloAO -- fall back to Almeida.
+    helloaoSubstitute: true,
     // No Portuguese NVI version on Blue Letter Bible.
     apps: { blueLetterBible: 'nasb20', bibleGateway: 'NVI-PT', logos: 'NVIPT', bibleComVersionId: 212 },
   },
@@ -338,6 +354,7 @@ export const bibleVersions: Record<keyof typeof BibleVersions, BibleVersionDefin
     name: 'Almeida Revista e Atualizada (ARA)',
     locale: 'pt',
     helloaoId: 'por_bsl', // No ARA text on HelloAO -- fall back to Almeida Revista e Corrigida.
+    helloaoSubstitute: true,
     // No ARA version on Blue Letter Bible.
     apps: { blueLetterBible: 'nasb20', bibleGateway: 'ARA', logos: 'ARA', bibleComVersionId: 212 },
   },
@@ -351,6 +368,7 @@ export const bibleVersions: Record<keyof typeof BibleVersions, BibleVersionDefin
     name: 'Elberfelder Bibel (ELB)',
     locale: 'de',
     helloaoId: 'deu_l12', // No Elberfelder text on HelloAO -- fall back to Luther.
+    helloaoSubstitute: true,
     // No Elberfelder version on Blue Letter Bible.
     apps: { blueLetterBible: 'lut', bibleGateway: 'ELB', logos: 'ELB', bibleComVersionId: 51 },
   },
@@ -358,6 +376,7 @@ export const bibleVersions: Record<keyof typeof BibleVersions, BibleVersionDefin
     name: 'Hoffnung für alle (HFA)',
     locale: 'de',
     helloaoId: 'deu_l12', // No Hoffnung für alle text on HelloAO -- fall back to Luther.
+    helloaoSubstitute: true,
     // No Hoffnung für alle version on Blue Letter Bible.
     apps: { blueLetterBible: 'lut', bibleGateway: 'HOF', logos: 'HFA', bibleComVersionId: 51 },
   },
@@ -379,6 +398,7 @@ export const bibleVersions: Record<keyof typeof BibleVersions, BibleVersionDefin
     name: '개역개정 (NKRV)',
     locale: 'ko',
     helloaoId: 'kor_old', // The 1998/2005 revision isn't confirmed as distinct on HelloAO -- fall back to the older public-domain text.
+    helloaoSubstitute: true,
     // No Korean on Blue Letter Bible. Bible Gateway's Korean options are
     // limited to KLB -- fall back to it pending confirmation of a real code.
     apps: { blueLetterBible: 'niv', bibleGateway: 'KLB', logos: 'NKRV', bibleComVersionId: 86 },

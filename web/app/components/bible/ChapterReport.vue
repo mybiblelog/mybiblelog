@@ -54,6 +54,7 @@ const emit = defineEmits<{
 }>();
 
 const { t, locale } = useI18n();
+const localePath = useLocalePath();
 const { openChapterInBible } = useOpenInBible();
 
 const sheetTitle = computed(() => {
@@ -66,6 +67,10 @@ function openActionSheet() {
   actionSheetStore.openSheet({
     title: sheetTitle.value,
     actions: [
+      {
+        label: t('read_here'),
+        callback: () => navigateTo(localePath({ name: 'read-book-chapter', params: { book: props.report.bookIndex, chapter: props.report.chapterIndex } })),
+      },
       {
         label: t('open_bible'),
         callback: () => openChapterInBible(props.report.bookIndex, props.report.chapterIndex),
@@ -152,6 +157,7 @@ function openActionSheet() {
 <i18n lang="json">
 {
   "en": {
+    "read_here": "Read",
     "open_bible": "Open Bible",
     "log_reading": "Log Reading",
     "take_note": "Take Note",
@@ -159,6 +165,7 @@ function openActionSheet() {
     "view_reading_log": "View Reading Log"
   },
   "de": {
+    "read_here": "Lesen",
     "open_bible": "Bibel öffnen",
     "log_reading": "Lesen protokollieren",
     "take_note": "Notiz hinzufügen",
@@ -166,6 +173,7 @@ function openActionSheet() {
     "view_reading_log": "Lesejournal ansehen"
   },
   "es": {
+    "read_here": "Leer",
     "open_bible": "Abrir en la Biblia",
     "log_reading": "Agregar lectura a registro",
     "take_note": "Tomar nota",
@@ -173,6 +181,7 @@ function openActionSheet() {
     "view_reading_log": "Ver registro de lectura"
   },
   "fr": {
+    "read_here": "Lire",
     "open_bible": "Ouvrir dans la Bible",
     "log_reading": "Ajouter lecture à registre",
     "take_note": "Prendre note",
@@ -180,6 +189,7 @@ function openActionSheet() {
     "view_reading_log": "Voir le journal de lecture"
   },
   "ko": {
+    "read_here": "읽기",
     "open_bible": "성경 열기",
     "log_reading": "기록 추가",
     "take_note": "노트 작성",
@@ -187,6 +197,7 @@ function openActionSheet() {
     "view_reading_log": "기록 보기"
   },
   "pt": {
+    "read_here": "Ler",
     "open_bible": "Ler na Biblia",
     "log_reading": "Adicionar leitura a registro",
     "take_note": "Tomar nota",
@@ -194,6 +205,7 @@ function openActionSheet() {
     "view_reading_log": "Ver registro de leitura"
   },
   "uk": {
+    "read_here": "Читати",
     "open_bible": "Читати в Біблії",
     "log_reading": "Додати читання до журналу",
     "take_note": "Записати",

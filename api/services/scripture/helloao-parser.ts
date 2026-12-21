@@ -140,7 +140,7 @@ export const extractPassageBlocksFromChapter = (
 export const extractTranslationMeta = (
   chapterPayload: unknown,
   fallbackName: string,
-): PassageTranslation => {
+): Pick<PassageTranslation, 'name' | 'licenseUrl'> => {
   let name = '';
   let licenseUrl = '';
   if (isRecord(chapterPayload) && isRecord(chapterPayload.translation)) {
