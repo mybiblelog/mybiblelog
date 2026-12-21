@@ -13,6 +13,7 @@ const integrationSuites = [
   'passage-notes',
   'passage-note-tags',
   'reading-goals',
+  'reading-plan-enrollments',
   'reminders',
   'scripture',
   'settings',

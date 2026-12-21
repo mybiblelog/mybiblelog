@@ -6,6 +6,7 @@ import {
   PassageNoteSearchResultItem,
   PassageNoteTagRecord,
   ReadingGoalRecord,
+  ReadingPlanEnrollmentRecord,
 } from './types';
 import { type LogEntryJSON } from '../../validation/schemas/log-entry';
 
@@ -43,6 +44,11 @@ export const toPassageNoteTagJSON = (tag: PassageNoteTagRecord) => {
 export const toReadingGoalJSON = (goal: ReadingGoalRecord) => {
   const { id, title, passages, startDate, endDate, active } = goal;
   return { id, title, passages, startDate, endDate, active };
+};
+
+export const toReadingPlanEnrollmentJSON = (enrollment: ReadingPlanEnrollmentRecord) => {
+  const { id, planId, startDate, active } = enrollment;
+  return { id, planId, startDate, active };
 };
 
 export const toDailyReminderJSON = (reminder: DailyReminderRecord) => {
