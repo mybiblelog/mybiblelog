@@ -2,23 +2,18 @@ import { ObjectId } from 'mongodb';
 import type { EmailDocument } from '../../mongo/documents';
 import {
   DEFAULT_RECENT_LIMIT,
-  EMAIL_STATUSES,
   escapeRegExp,
   toEmailRecord,
   type EmailRepository,
 } from '../email.repository';
 import type { EmailCreateInput, EmailRecord } from '../helpers/types';
+import { validateEmail } from '../helpers/validators';
 import { compareValues, type MemoryStore } from './store';
 
 export const createMemoryEmailRepository = ({ emails }: MemoryStore): EmailRepository => {
   return {
     async create(input: EmailCreateInput): Promise<EmailRecord> {
-      if (!input.text && !input.html) {
-        throw new Error('Text or HTML required');
-      }
-      if (!EMAIL_STATUSES.includes(input.status)) {
-        throw new Error(`${input.status} is not a valid email status`);
-      }
+      validateEmail(input);
       const now = new Date();
       const doc: EmailDocument = {
         _id: new ObjectId(),
