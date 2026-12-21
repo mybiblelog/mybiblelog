@@ -61,7 +61,7 @@ test.describe('Registration', () => {
     // With email verification disabled the app logs the user in and
     // sends them to the onboarding wizard.
     await page.getByRole('button', { name: 'Skip Personalization' }).click();
-    await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Today', exact: true })).toBeVisible();
 
     // Cleanup: delete the account via API
     const { token } = await login(email, password);
@@ -98,7 +98,7 @@ test.describe('Login', () => {
 
     // New users land on the onboarding wizard
     await page.getByRole('button', { name: 'Skip Personalization' }).click();
-    await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Today', exact: true })).toBeVisible();
     // The entry list is client-only, so its presence proves hydration finished
     // (clicking the account menu before hydration does nothing)
     await expect(page.getByTestId('log-entries')).toBeVisible();
