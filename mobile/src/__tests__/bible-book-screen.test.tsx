@@ -60,6 +60,15 @@ async function openChapterMenu(utils: Awaited<ReturnType<typeof renderWithProvid
 }
 
 describe("Bible book screen", () => {
+  it("read on a chapter opens it in the reader", async () => {
+    const utils = await renderWithProviders(<BibleBookScreen />);
+    await openChapterMenu(utils);
+
+    await fireEvent.press(utils.getByText("Read"));
+
+    expect(router.push).toHaveBeenCalledWith(`/bible/read/${BOOK_INDEX}/1`);
+  });
+
   it("offers take-note and view-notes on a chapter", async () => {
     const utils = await renderWithProviders(<BibleBookScreen />);
     await openChapterMenu(utils);

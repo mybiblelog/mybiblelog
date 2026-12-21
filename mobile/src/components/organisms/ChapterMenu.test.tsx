@@ -4,6 +4,7 @@ import { ChapterMenu } from "./ChapterMenu";
 async function setup() {
   const handlers = {
     onClose: jest.fn(),
+    onRead: jest.fn(),
     onOpenInBible: jest.fn(),
     onLogReading: jest.fn(),
     onTakeNote: jest.fn(),
@@ -14,8 +15,9 @@ async function setup() {
 }
 
 describe("ChapterMenu", () => {
-  it("offers the four chapter actions in web order", async () => {
+  it("offers the chapter actions in web order", async () => {
     const { getByText } = await setup();
+    expect(getByText("Read")).toBeTruthy();
     expect(getByText("Open in Bible")).toBeTruthy();
     expect(getByText("Log Reading")).toBeTruthy();
     expect(getByText("Take Note")).toBeTruthy();
@@ -28,5 +30,11 @@ describe("ChapterMenu", () => {
     expect(handlers.onTakeNote).toHaveBeenCalledTimes(1);
     await fireEvent.press(getByText("View Notes"));
     expect(handlers.onViewNotes).toHaveBeenCalledTimes(1);
+  });
+
+  it("fires the read callback", async () => {
+    const { handlers, getByText } = await setup();
+    await fireEvent.press(getByText("Read"));
+    expect(handlers.onRead).toHaveBeenCalledTimes(1);
   });
 });
