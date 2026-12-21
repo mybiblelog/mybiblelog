@@ -1,5 +1,11 @@
 {
   "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // Emits CommonJS (api has no "type": "module") while allowing the JSON
+    // import attributes in shared's source, which "commonjs" rejects.
+    "module": "node20",
+    "moduleResolution": "node16"
+  },
   "exclude": [
     "node_modules",
     "dist",

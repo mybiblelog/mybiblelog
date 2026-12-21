@@ -1,0 +1,59 @@
+{
+  "insightsLayoutPage": {
+    "insights": "Аналітика"
+  },
+  "insightsPage": {
+    "description": "Кожен квадрат — це день за минулий рік. Зеленіші квадрати означають більше прочитаних віршів."
+  },
+  "insightsBooksPage": {
+    "description": "Як давно ви востаннє читали кожну книгу Біблії."
+  },
+  "insightsFrequencyPage": {
+    "description": "Скільки ви прочитали з кожної книги за певний період."
+  },
+  "insightsTrendPage": {
+    "description": "Віршів прочитано щодня за вибраний період."
+  },
+  "bookFrequencyChart": {
+    "metric": "Показник",
+    "raw_counts": "Кількість віршів",
+    "proportional": "Пропорційно",
+    "most_read": "Найбільше читали",
+    "least_read": "Найменше читали"
+  },
+  "bookRecencyList": {
+    "whole_bible": "Уся Біблія",
+    "most_recent": "Найновіші",
+    "least_recent": "Найдавніші",
+    "less_recent": "Давніше",
+    "more_recent": "Нещодавно",
+    "not_read": "Не читали",
+    "not_read_in_timeframe": "Не читали за період"
+  },
+  "contributionHeatmap": {
+    "less": "Менше",
+    "more": "Більше"
+  },
+  "dailyVersesChart": {
+    "window": "Часовий проміжок",
+    "metric": "Показати",
+    "metric_daily": "Щоденне читання",
+    "metric_avg3": "Середнє за 3 дні",
+    "metric_avg7": "Середнє за 7 днів",
+    "chart_label_avg": "Середня кількість віршів за день",
+    "avg_verses_per_day": "{count} віршів/день (середнє)",
+    "chart_label": "Віршів прочитано за день"
+  },
+  "sections": {
+    "activity": "Активність",
+    "frequency": "Частота",
+    "trend": "Тренд"
+  },
+  "verses_read": "{count, plural, one {{count} вірш прочитано} few {{count} вірші прочитано} many {{count} віршів прочитано} other {{count} вірша прочитано}}",
+  "book_controls": {
+    "all_time": "За весь час",
+    "bible_order": "Біблійний порядок",
+    "sort_by": "Сортувати за",
+    "timeframe": "Період"
+  }
+}

@@ -241,7 +241,7 @@ describe('DailyVerseCountGoalForm', () => {
       await submit(wrapper);
 
       expect(updateSettings).not.toHaveBeenCalled();
-      expect(wrapper.text()).toContain('messaging.unable_to_save_daily_verse_count_goal');
+      expect(wrapper.text()).toContain('messages.invalid_goal');
       expect(wrapper.emitted('next')).toBeUndefined();
     });
 
@@ -250,7 +250,7 @@ describe('DailyVerseCountGoalForm', () => {
 
       await submit(wrapper);
 
-      expect(wrapper.text()).toContain('messaging.unable_to_save_daily_verse_count_goal');
+      expect(wrapper.text()).toContain('messages.invalid_goal');
       expect(wrapper.emitted('saved')).toBeUndefined();
       expect(wrapper.emitted('next')).toBeUndefined();
     });

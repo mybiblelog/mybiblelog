@@ -13,7 +13,7 @@ definePageMeta({ contentPage: true });
 
 const authStore = useAuthStore();
 const localePath = useLocalePath();
-const { locale } = useI18n();
+const { locale } = useTranslation('content');
 const config = useRuntimeConfig();
 
 if (authStore.loggedIn) {

@@ -1,4 +1,10 @@
-import { Bible, displayTimeSince, linkifyText, type PassageNote } from "@mybiblelog/shared";
+import {
+  Bible,
+  displayTimeSince,
+  linkifyText,
+  selectTagsByIds,
+  type PassageNote,
+} from "@mybiblelog/shared";
 import { Linking, Pressable, StyleSheet, View } from "react-native";
 import { openPassageInBible } from "@/src/bible/openInBible";
 import { spacing } from "@/src/design";
@@ -25,9 +31,7 @@ export function NoteCard({ note, onPressMenu, testID }: Props) {
   const settings = useSettingsValue();
   const { showToast } = useToast();
 
-  const noteTags = note.tags
-    .map((id) => tags.find((tag) => tag.id === id))
-    .filter((tag): tag is NonNullable<typeof tag> => tag !== undefined);
+  const noteTags = selectTagsByIds(note.tags, tags);
 
   // The API stamps `updatedAt` on create and bumps it on every edit; `createdAt`
   // covers notes stored before it existed.

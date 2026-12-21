@@ -77,7 +77,7 @@
     <hr class="passage-notes-query-manager__divider">
 
     <div class="mbl-field">
-      <label class="mbl-label">{{ t('passage') }}</label>
+      <label class="mbl-label">{{ tc('view_options.filter_by_passage') }}</label>
       <verse-input v-model="passageRangeModel" :multi-verse="true" input-test-id="notes-query-passage" @enter="onSubmit" />
     </div>
 
@@ -102,7 +102,7 @@
     <hr class="passage-notes-query-manager__divider">
 
     <div class="mbl-field">
-      <label class="mbl-label">{{ t('sort') }}</label>
+      <label class="mbl-label">{{ tc('sort.label') }}</label>
       <div v-if="hasSelectedPassage" class="mbl-control">
         <label class="mbl-radio">
           <input v-model="draftSort" type="radio" value="passage:ascending" data-testid="notes-query-sort-passage">
@@ -112,13 +112,13 @@
       <div class="mbl-control">
         <label class="mbl-radio">
           <input v-model="draftSort" type="radio" value="createdAt:descending" data-testid="notes-query-sort-newest">
-          {{ t('sort_newest_first') }}
+          {{ tc('sort.newest_first') }}
         </label>
       </div>
       <div class="mbl-control">
         <label class="mbl-radio">
           <input v-model="draftSort" type="radio" value="createdAt:ascending" data-testid="notes-query-sort-oldest">
-          {{ t('sort_oldest_first') }}
+          {{ tc('sort.oldest_first') }}
         </label>
       </div>
     </div>
@@ -126,7 +126,7 @@
     <hr class="passage-notes-query-manager__divider">
 
     <div class="mbl-field">
-      <label class="mbl-label">{{ t('page_size') }}</label>
+      <label class="mbl-label">{{ tc('view_options.page_size') }}</label>
       <div class="mbl-control">
         <div class="mbl-select">
           <select :value="draft.limit" data-testid="notes-query-page-size" @change="setDraft({ limit: Number(($event.target as HTMLSelectElement).value) })">
@@ -146,10 +146,10 @@
 
     <div class="passage-notes-query-manager__actions">
       <button class="mbl-button mbl-button--primary" type="button" data-testid="notes-query-apply" :disabled="!isDirty" @click="applyDraft">
-        {{ t('apply') }}
+        {{ tc('actions.apply') }}
       </button>
       <button class="mbl-button mbl-button--light" type="button" data-testid="notes-query-cancel" :disabled="!isDirty" @click="cancelDraft">
-        {{ t('cancel') }}
+        {{ tc('actions.cancel') }}
       </button>
     </div>
 
@@ -163,7 +163,7 @@
       </template>
       <template #footer>
         <button class="mbl-button mbl-button--primary" @click="closeTagFilterModal">
-          {{ t('done') }}
+          {{ tc('actions.done') }}
         </button>
       </template>
     </app-modal>
@@ -199,7 +199,8 @@ const props = defineProps<{
 
 const emit = defineEmits<{ apply: [query: ManagedQuery]; cancel: [] }>();
 
-const { t } = useI18n();
+const { t } = useTranslation('notes', { keyPrefix: 'passageNotesQueryManager' });
+const { t: tc } = useTranslation('common');
 const passageNoteTagsStore = usePassageNoteTagsStore();
 
 const allTags = computed(() => props.passageNoteTags ?? passageNoteTagsStore.passageNoteTags ?? []);
@@ -412,204 +413,3 @@ function onSubmit() {
   color: var(--mbl-text-85);
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "search_text": "Search Text",
-    "search_placeholder": "Enter text…",
-    "tag_filters": "Filter by Tags",
-    "tag_select": {
-      "choose": "Choose tags…",
-      "clear": "Clear tags"
-    },
-    "tag_only_untagged": "Only untagged notes",
-    "tag_match": "Match",
-    "tag_match_any": "Any",
-    "tag_match_all": "All",
-    "tag_match_exact": "Exact",
-    "passage": "Filter by Passage",
-    "passage_match": "Match",
-    "passage_match_inclusive": "Inclusive",
-    "passage_match_exclusive": "Exclusive",
-    "passage_match_inclusive_description": "Matches a note if any of its verses overlap your filter passage.",
-    "passage_match_exclusive_description": "Matches a note if any of its verses are within your filter passage.",
-    "sort": "Sort",
-    "sort_passage_order": "Passage Order",
-    "sort_newest_first": "Newest First",
-    "sort_oldest_first": "Oldest First",
-    "page_size": "Page Size",
-    "done": "Done",
-    "apply": "Apply",
-    "cancel": "Cancel"
-  },
-  "de": {
-    "search_text": "Suchtext",
-    "search_placeholder": "Text eingeben…",
-    "tag_filters": "Nach Tags filtern",
-    "tag_select": {
-      "choose": "Tags auswählen…",
-      "clear": "Tags löschen"
-    },
-    "tag_only_untagged": "Nur ungetaggte Notizen",
-    "tag_match": "Übereinstimmung",
-    "tag_match_any": "Beliebig",
-    "tag_match_all": "Alle",
-    "tag_match_exact": "Exakt",
-    "passage": "Nach Passage filtern",
-    "passage_match": "Übereinstimmung",
-    "passage_match_inclusive": "Inklusiv",
-    "passage_match_exclusive": "Exklusiv",
-    "passage_match_inclusive_description": "Stimmt mit einer Notiz überein, wenn sich einer ihrer Verse mit Ihrer Filterpassage überschneidet.",
-    "passage_match_exclusive_description": "Stimmt mit einer Notiz überein, wenn einer ihrer Verse innerhalb Ihrer Filterpassage liegt.",
-    "sort": "Sortieren",
-    "sort_passage_order": "Nach Bibelstelle",
-    "sort_newest_first": "Neueste zuerst",
-    "sort_oldest_first": "Älteste zuerst",
-    "page_size": "Seitengröße",
-    "done": "Fertig",
-    "apply": "Anwenden",
-    "cancel": "Abbrechen"
-  },
-  "es": {
-    "search_text": "Texto de búsqueda",
-    "search_placeholder": "Ingrese texto…",
-    "tag_filters": "Filtrar por etiquetas",
-    "tag_select": {
-      "choose": "Elegir etiquetas…",
-      "clear": "Limpiar etiquetas"
-    },
-    "tag_only_untagged": "Solo notas sin etiquetas",
-    "tag_match": "Coincidencia",
-    "tag_match_any": "Cualquiera",
-    "tag_match_all": "Todas",
-    "tag_match_exact": "Exacto",
-    "passage": "Filtrar por pasaje",
-    "passage_match": "Coincidencia",
-    "passage_match_inclusive": "Inclusivo",
-    "passage_match_exclusive": "Exclusivo",
-    "passage_match_inclusive_description": "Coincide con una nota si alguno de sus versículos se superpone a su pasaje de filtro.",
-    "passage_match_exclusive_description": "Coincide con una nota si alguno de sus versículos está dentro de su pasaje de filtro.",
-    "sort": "Ordenar",
-    "sort_passage_order": "Orden del pasaje",
-    "sort_newest_first": "Más reciente primero",
-    "sort_oldest_first": "Más antiguo primero",
-    "page_size": "Tamaño de página",
-    "done": "Hecho",
-    "apply": "Aplicar",
-    "cancel": "Cancelar"
-  },
-  "fr": {
-    "search_text": "Rechercher un texte",
-    "search_placeholder": "Entrez le texte…",
-    "tag_filters": "Filtrer par tags",
-    "tag_select": {
-      "choose": "Choisir des étiquettes…",
-      "clear": "Effacer les étiquettes"
-    },
-    "tag_only_untagged": "Uniquement les notes sans tags",
-    "tag_match": "Correspondance",
-    "tag_match_any": "Tous",
-    "tag_match_all": "Tout",
-    "tag_match_exact": "Exact",
-    "passage": "Filtrer par passage",
-    "passage_match": "Correspondance",
-    "passage_match_inclusive": "Inclusif",
-    "passage_match_exclusive": "Exclusif",
-    "passage_match_inclusive_description": "Correspond si l’un de ses versets chevauche votre passage de filtre.",
-    "passage_match_exclusive_description": "Correspond si l’un de ses versets se trouve dans votre passage de filtre.",
-    "sort": "Trier",
-    "sort_passage_order": "Ordre des passages",
-    "sort_newest_first": "Le plus récent d'abord",
-    "sort_oldest_first": "Plus ancien en premier",
-    "page_size": "Taille de page",
-    "done": "Terminé",
-    "apply": "Appliquer",
-    "cancel": "Annuler"
-  },
-  "ko": {
-    "search_text": "검색어",
-    "search_placeholder": "텍스트 입력…",
-    "tag_filters": "태그 필터",
-    "tag_select": {
-      "choose": "태그 선택…",
-      "clear": "태그 지우기"
-    },
-    "tag_only_untagged": "태그 없는 노트만",
-    "tag_match": "일치 옵션",
-    "tag_match_any": "하나라도 일치",
-    "tag_match_all": "모두 일치",
-    "tag_match_exact": "정확히 일치",
-    "passage": "범위 필터",
-    "passage_match": "일치 옵션",
-    "passage_match_inclusive": "포함",
-    "passage_match_exclusive": "제외",
-    "passage_match_inclusive_description": "필터 구절과 한 절이라도 겹치는 노트를 찾습니다.",
-    "passage_match_exclusive_description": "필터 구절 범위 내 노트를 찾습니다.",
-    "sort": "정렬",
-    "sort_passage_order": "본문 순서",
-    "sort_newest_first": "최신순",
-    "sort_oldest_first": "오래된순",
-    "page_size": "페이지 크기",
-    "done": "완료",
-    "apply": "적용",
-    "cancel": "취소"
-  },
-  "pt": {
-    "search_text": "Pesquisar Texto",
-    "search_placeholder": "Digite o texto…",
-    "tag_filters": "Filtrar por tags",
-    "tag_select": {
-      "choose": "Escolher tags…",
-      "clear": "Limpar tags"
-    },
-    "tag_only_untagged": "Apenas notas sem tags",
-    "tag_match": "Corresponder",
-    "tag_match_any": "Qualquer",
-    "tag_match_all": "Tudo",
-    "tag_match_exact": "Exato",
-    "passage": "Filtrar por passagem",
-    "passage_match": "Corresponder",
-    "passage_match_inclusive": "Inclusivo",
-    "passage_match_exclusive": "Exclusivo",
-    "passage_match_inclusive_description": "Corresponde se algum de seus versículos se sobrepõe à sua passagem de filtro.",
-    "passage_match_exclusive_description": "Corresponde se algum de seus versículos está dentro da sua passagem de filtro.",
-    "sort": "Ordenar",
-    "sort_passage_order": "Ordem da passagem",
-    "sort_newest_first": "Mais Recentes Primeiro",
-    "sort_oldest_first": "Mais Antigos Primeiro",
-    "page_size": "Tamanho da página",
-    "done": "Concluído",
-    "apply": "Aplicar",
-    "cancel": "Cancelar"
-  },
-  "uk": {
-    "search_text": "Текст для пошуку",
-    "search_placeholder": "Введіть текст…",
-    "tag_filters": "Фільтрувати за тегами",
-    "tag_select": {
-      "choose": "Вибрати теги…",
-      "clear": "Очистити теги"
-    },
-    "tag_only_untagged": "Лише нотатки без тегів",
-    "tag_match": "Співпадіння",
-    "tag_match_any": "Будь-який",
-    "tag_match_all": "Всі",
-    "tag_match_exact": "Точний",
-    "passage": "Фільтрувати за уривком",
-    "passage_match": "Співпадіння",
-    "passage_match_inclusive": "Включно",
-    "passage_match_exclusive": "Виключно",
-    "passage_match_inclusive_description": "Збігається, якщо будь-який її вірш перетинається з вашим фільтрованим уривком.",
-    "passage_match_exclusive_description": "Збігається, якщо будь-який її вірш знаходиться всередині вашого фільтрованого уривка.",
-    "sort": "Сортувати",
-    "sort_passage_order": "За порядком уривків",
-    "sort_newest_first": "Спочатку нові",
-    "sort_oldest_first": "Спочатку старі",
-    "page_size": "Розмір сторінки",
-    "done": "Готово",
-    "apply": "Застосувати",
-    "cancel": "Скасувати"
-  }
-}
-</i18n>

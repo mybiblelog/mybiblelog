@@ -1,0 +1,32 @@
+{
+  "api_error": {
+    "unknown_error": "Ein unbekannter Fehler ist aufgetreten",
+    "validation_error": "Es gab einen Fehler mit Ihrer Anfrage",
+    "required": "Dieses Feld ist erforderlich",
+    "not_valid": "Bitte geben Sie einen gültigen Wert ein",
+    "unique": "Dieser Wert wird bereits verwendet",
+    "min_length": "Muss {minlength} oder mehr Zeichen haben",
+    "max_length": "Muss {maxlength} oder weniger Zeichen haben",
+    "review": "Bitte überprüfen Sie.",
+    "not_found": "Nicht gefunden",
+    "invalid_login": "Email oder Passwort ist falsch",
+    "verify_email": "Bitte überprüfen Sie {email} zuerst, um Ihre Email zu bestätigen",
+    "new_email_required": "Eine neue Email-Adresse ist erforderlich",
+    "new_email_invalid": "Bitte geben Sie eine gültige Email-Adresse ein",
+    "new_email_unchanged": "Die neue Email kann nicht die gleiche wie die aktuelle Email sein",
+    "email_in_use": "Die Email-Adresse ist bereits in Verwendung",
+    "password_incorrect": "Das Passwort ist falsch",
+    "account_not_found": "Konto nicht gefunden",
+    "password_reset_link_expired": "Das Passwort-Reset-Link ist abgelaufen",
+    "too_many_requests": "Zu viele Anfragen wurden in kurzer Zeit gesendet",
+    "invalid_request": "Ungültige Anfrage",
+    "email_not_verified": "Email nicht verifiziert",
+    "verification_code_expired": "Verifizierungscode abgelaufen",
+    "tag_in_use": "Dieser Tag wird noch von einer oder mehreren Notizen verwendet",
+    "passage_conflict": "Die Stellenangabe stimmt nicht mit dem Versbereich überein",
+    "unauthenticated": "Bitte melden Sie sich an, um fortzufahren",
+    "unauthorized": "Dazu fehlt Ihnen die Berechtigung",
+    "internal_server_error": "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "admin_cannot_delete_own_account": "Sie können Ihr eigenes Konto nicht über den Adminbereich löschen"
+  }
+}

@@ -1,23 +1,22 @@
 /**
  * Framework-neutral translation port.
  *
- * Components currently reach for `this.$i18n` / `$t` directly, which ties logic
- * to Vue I18n. Logic that needs translation should instead accept a `Translator`
- * so the same code can be backed by Vue I18n today and react-i18next (or any
- * other library) after a migration.
+ * Logic outside components (stores, helpers, shared code) accepts a
+ * `Translator` instead of reaching for vue-i18n or i18n-js, so the same code
+ * runs on web (vue-i18n), mobile (i18n-js) and a future React web app.
+ *
+ * Keys are the full dotted shared/i18n paths (`errors.api_error.not_found`);
+ * an adapter maps them to whatever the runtime's catalog uses.
  */
-
 export interface Translator {
   locale: string;
   /** Translate a key with optional named interpolation params. */
   t: (key: string, params?: Record<string, unknown>) => string;
-  /** Pluralized translation; `choice` selects the plural form. */
-  tc?: (key: string, choice: number, params?: Record<string, unknown>) => string;
+  /**
+   * Whether `key` has a message. Optional because not every runtime can tell;
+   * callers that fall back to a generic message (e.g. an unknown API error
+   * code) need it to avoid showing a raw key.
+   */
+  te?: (key: string) => boolean;
 }
 
-/** A no-op translator that echoes keys — handy as a default or in tests. */
-export const identityTranslator: Translator = {
-  locale: 'en',
-  t: key => key,
-  tc: key => key,
-};

@@ -1,11 +1,12 @@
 import {
   Bible,
-  displayDaysSince,
+  describeReadingSuggestion,
   getReadingSuggestions,
-  type ReadingSuggestionContext,
+  withNewVerseCounts,
 } from "@mybiblelog/shared";
 import { useMemo } from "react";
 import { useLocale, useT } from "@/src/i18n/LocaleProvider";
+import { createMobileTranslator } from "@/src/i18n/sharedTranslator";
 import type { StoredLogEntry } from "@/src/storage/logEntries";
 
 export type DisplayReadingSuggestion = {
@@ -19,12 +20,11 @@ export type DisplayReadingSuggestion = {
   newVerseCount: number;
 };
 
-const capitalize = (word: string): string => word.charAt(0).toUpperCase() + word.slice(1);
-
 /**
  * Reading suggestions for the Today screen (web `reading-suggestions` store
  * equivalent). Pure derivation of the log entries — the shared algorithm
- * returns structured context which is mapped to display strings here.
+ * returns structured context, which shared `describeReadingSuggestion`
+ * renders through a mobile `Translator`.
  *
  * @param entries the user's log entries (pass the full list; entries outside
  *   the look-back window are the caller's concern, matching web
@@ -39,38 +39,16 @@ export function useReadingSuggestions(
   const { locale } = useLocale();
 
   return useMemo(() => {
-    const displayContext = (context: ReadingSuggestionContext): string => {
-      if (context.kind === "continue") {
-        const message = t("reading_suggestion_date_you_read_passage", {
-          display_date: displayDaysSince(context.lastRead.date, locale),
-          passage: Bible.displayVerseRange(
-            context.lastRead.startVerseId,
-            context.lastRead.endVerseId,
-            locale
-          ),
-        });
-        return capitalize(message);
-      }
-      switch (context.path) {
-        case "nt":
-          return t("reading_suggestion_new_testament");
-        case "ot":
-          return t("reading_suggestion_old_testament");
-        case "wisdom":
-          return t("reading_suggestion_wisdom");
-      }
-    };
-
+    const translator = createMobileTranslator(t, locale);
     const throughToday = entries.filter((e) => e.date <= today);
-    const uniqueThroughToday = Bible.countUniqueRangeVerses(throughToday);
+    const suggestions = getReadingSuggestions(entries, today);
 
-    return getReadingSuggestions(entries, today).map((suggestion) => ({
+    return withNewVerseCounts(throughToday, suggestions).map((suggestion) => ({
       startVerseId: suggestion.startVerseId,
       endVerseId: suggestion.endVerseId,
       passageLabel: Bible.displayVerseRange(suggestion.startVerseId, suggestion.endVerseId, locale),
-      contextMessage: displayContext(suggestion.context),
-      newVerseCount:
-        Bible.countUniqueRangeVerses([...throughToday, suggestion]) - uniqueThroughToday,
+      contextMessage: describeReadingSuggestion(suggestion.context, translator),
+      newVerseCount: suggestion.newVerseCount,
     }));
   }, [entries, today, locale, t]);
 }

@@ -1,0 +1,93 @@
+{
+  "notesPage": {
+    "tags": "Tags",
+    "new": "Novo",
+    "query_manager": {
+      "open": "Buscar · Filtrar · Ordenar"
+    },
+    "query_summary": {
+      "none": {
+        "notes": "Nenhuma nota",
+        "results": "Nenhum resultado"
+      },
+      "showing_all": {
+        "notes": "{count, plural, one {Mostrando {total} nota} other {Mostrando {total} notas}}",
+        "results": "{count, plural, one {Mostrando {total} resultado} other {Mostrando {total} resultados}}"
+      },
+      "showing_range": {
+        "notes": "{count, plural, one {Mostrando {first}–{last} de {total} nota no total} other {Mostrando {first}–{last} de {total} notas no total}}",
+        "results": "{count, plural, one {Mostrando {first}–{last} de {total} resultado no total} other {Mostrando {first}–{last} de {total} resultados no total}}"
+      }
+    }
+  },
+  "tagsPage": {
+    "note_tags": "Marcadores",
+    "new": "Novo",
+    "no_tags": "Sem marcadores",
+    "search_placeholder": "Pesquisar marcadores",
+    "no_matching_tags": "Sem correspondências",
+    "sort_az": "A-Z",
+    "sort_most_notes": "Mais notas",
+    "sort_fewest_notes": "Menos notas",
+    "sort_color": "Cor",
+    "notes_count": "Notas: {count}",
+    "confirm_delete_tag": "Confirmar?",
+    "cannot_delete_tag_in_use": "Tag em uso.",
+    "tag_not_deleted": "Não excluído."
+  },
+  "passageNotesQueryManager": {
+    "search_text": "Pesquisar Texto",
+    "search_placeholder": "Digite o texto…",
+    "tag_filters": "Filtrar por tags",
+    "tag_select": {
+      "choose": "Escolher tags…",
+      "clear": "Limpar tags"
+    },
+    "tag_only_untagged": "Apenas notas sem tags",
+    "tag_match": "Corresponder",
+    "tag_match_any": "Qualquer",
+    "tag_match_all": "Tudo",
+    "tag_match_exact": "Exato",
+    "passage_match": "Corresponder",
+    "passage_match_inclusive": "Inclusivo",
+    "passage_match_exclusive": "Exclusivo",
+    "passage_match_inclusive_description": "Corresponde se algum de seus versículos se sobrepõe à sua passagem de filtro.",
+    "passage_match_exclusive_description": "Corresponde se algum de seus versículos está dentro da sua passagem de filtro.",
+    "sort_passage_order": "Ordem da passagem"
+  },
+  "passageNoteEditorModal": {
+    "edit_note": "Editar nota",
+    "passages": "Passagens",
+    "add_passage": "Adicionar Passagem",
+    "remove": "Remover",
+    "no_passages": "Nenhuma passagem adicionada ainda",
+    "content": "Conteúdo",
+    "characters": "caracteres",
+    "tags": "Tags",
+    "manage_tags": "Escolher tags",
+    "no_tags_selected": "Nenhuma tag selecionada",
+    "loading": "Carregando",
+    "could_not_save": "A nota não pôde ser salva.",
+    "are_you_sure": "Tem certeza de que deseja remover esta passagem?"
+  },
+  "passageNoteManageTagsModal": {
+    "manage_tags": "Escolher Tags",
+    "new": "Criar tag"
+  },
+  "passageNoteTagEditorModal": {
+    "label": "Nome",
+    "color": "Cor",
+    "description": "Descrição",
+    "edit_tag": "Editar",
+    "add_tag": "Adicionar",
+    "unknown_error": "Erro desconhecido."
+  },
+  "passageNoteTagSelector": {
+    "create_a_tag_to_select_it_here": "Crie uma tag para selecioná-la aqui."
+  },
+  "delete_note": {
+    "confirm": "Tem certeza de que deseja excluir esta nota?",
+    "failed": "A nota não pôde ser excluída."
+  },
+  "new_note": "Nova nota"
+}

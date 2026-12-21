@@ -24,7 +24,7 @@ import CaretDownIcon from '~/components/svg/CaretDownIcon.vue';
 
 const props = withDefaults(defineProps<{ selectedDate: Dayjs; expanded?: boolean }>(), { expanded: false });
 const emit = defineEmits<{ open: [] }>();
-const { t, locale } = useI18n();
+const { t, locale } = useTranslation('calendar', { keyPrefix: 'calendarDateIndicator' });
 
 const year = computed(() => props.selectedDate.year());
 const monthName = computed(() => props.selectedDate.toDate().toLocaleString(locale.value, { month: 'long' }));
@@ -79,15 +79,3 @@ const longLabel = computed(() => props.selectedDate.toDate().toLocaleString(loca
 
 .calendar-date-indicator__caret--open { transform: rotate(180deg); }
 </style>
-
-<i18n lang="json">
-{
-  "en": { "choose_month_of": "{month}. Choose another month" },
-  "de": { "choose_month_of": "{month}. Anderen Monat auswählen" },
-  "es": { "choose_month_of": "{month}. Elegir otro mes" },
-  "fr": { "choose_month_of": "{month}. Choisir un autre mois" },
-  "ko": { "choose_month_of": "{month}. 다른 월 선택" },
-  "pt": { "choose_month_of": "{month}. Escolher outro mês" },
-  "uk": { "choose_month_of": "{month}. Вибрати інший місяць" }
-}
-</i18n>

@@ -4,7 +4,7 @@ jest.mock("@/src/api/tagsApi", () => ({
   updateTag: jest.fn(),
 }));
 
-import { ApiError } from "@/src/api/apiError";
+import { ApiError } from "@mybiblelog/shared";
 import { createTag } from "@/src/api/tagsApi";
 import { fireEvent, renderWithProviders, waitFor } from "@/src/test-utils/renderWithProviders";
 import { TAG_COLOR_PALETTE } from "@/src/notes/tagColors";

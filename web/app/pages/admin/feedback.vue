@@ -47,13 +47,13 @@
             {{ resultsSummary }}
           </div>
           <div v-if="totalPages > 1" class="feedback-page__pager">
-            <div class="mbl-field mbl-field--addons mbl-field--flush" role="group" :aria-label="t('aria_pagination')">
+            <div class="mbl-field mbl-field--addons mbl-field--flush" role="group" :aria-label="tc('pagination.label')">
               <p class="mbl-control">
                 <button
                   class="mbl-button mbl-button--sm mbl-button--light"
                   type="button"
                   :disabled="page <= 1"
-                  :aria-label="t('aria_previous_page')"
+                  :aria-label="tpager('pager.previous_page')"
                   @click="onPageChanged(page - 1)"
                 >
                   <caret-left-icon width="10px" height="18px" fill="currentColor" />
@@ -61,9 +61,9 @@
               </p>
               <div class="mbl-control">
                 <div class="mbl-select mbl-select--sm">
-                  <select :value="page" :aria-label="t('aria_page')" @change="onPageChanged(Number(($event.target as HTMLSelectElement).value))">
+                  <select :value="page" :aria-label="tc('pagination.page')" @change="onPageChanged(Number(($event.target as HTMLSelectElement).value))">
                     <option v-for="p in totalPages" :key="p" :value="p">
-                      {{ t('page_number', { page: p }) }}
+                      {{ tpager('pager.page_number', { page: p }) }}
                     </option>
                   </select>
                 </div>
@@ -73,7 +73,7 @@
                   class="mbl-button mbl-button--sm mbl-button--light"
                   type="button"
                   :disabled="page >= totalPages"
-                  :aria-label="t('aria_next_page')"
+                  :aria-label="tpager('pager.next_page')"
                   @click="onPageChanged(page + 1)"
                 >
                   <caret-right-icon width="10px" height="18px" fill="currentColor" />
@@ -152,7 +152,7 @@
                   type="button"
                   @click="deleteFeedback(feedback)"
                 >
-                  {{ t('delete') }}
+                  {{ tc('actions.delete') }}
                 </button>
               </template>
             </div>
@@ -196,7 +196,9 @@ interface Feedback {
 }
 
 const { $http } = useNuxtApp();
-const { t } = useI18n();
+const { t } = useTranslation('admin', { keyPrefix: 'adminFeedbackPage' });
+const { t: tc } = useTranslation('common');
+const { t: tpager } = useTranslation('admin');
 const dialogStore = useDialogStore();
 
 const view = ref<FeedbackStatus>('open');
@@ -420,225 +422,3 @@ onMounted(() => { loadFeedbacks(); });
   color: var(--neutral-0);
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "title": "Admin Feedback Review",
-    "tab_open": "Open",
-    "tab_resolved": "Resolved",
-    "tab_archived": "Archived",
-    "empty_open": "There is no open feedback.",
-    "empty_resolved": "There is no resolved feedback.",
-    "empty_archived": "There is no archived feedback.",
-    "summary_none": "No feedback",
-    "summary_all": "Showing all {total}",
-    "summary_range": "Showing {first}–{last} of {total}",
-    "aria_pagination": "Pagination",
-    "aria_previous_page": "Previous page",
-    "aria_next_page": "Next page",
-    "aria_page": "Page",
-    "page_number": "Page {page}",
-    "kind_bug": "Bug",
-    "kind_feature": "Feature",
-    "kind_comment": "Comment",
-    "kind_question": "Question",
-    "badge_user": "user",
-    "badge_guest": "guest",
-    "resolve": "Resolve",
-    "reopen": "Reopen",
-    "archive": "Archive",
-    "unarchive": "Unarchive",
-    "delete": "Delete",
-    "confirm_delete": "Are you sure you want to permanently delete this feedback? This action cannot be undone.",
-    "error_update": "Unable to update feedback.",
-    "error_delete": "Unable to delete feedback."
-  },
-  "de": {
-    "title": "Feedback-Übersicht",
-    "tab_open": "Offen",
-    "tab_resolved": "Erledigt",
-    "tab_archived": "Archiviert",
-    "empty_open": "Es gibt kein offenes Feedback.",
-    "empty_resolved": "Es gibt kein erledigtes Feedback.",
-    "empty_archived": "Es gibt kein archiviertes Feedback.",
-    "summary_none": "Kein Feedback",
-    "summary_all": "Alle {total} werden angezeigt",
-    "summary_range": "{first}–{last} von {total} werden angezeigt",
-    "aria_pagination": "Seitennummerierung",
-    "aria_previous_page": "Vorherige Seite",
-    "aria_next_page": "Nächste Seite",
-    "aria_page": "Seite",
-    "page_number": "Seite {page}",
-    "kind_bug": "Fehler",
-    "kind_feature": "Funktion",
-    "kind_comment": "Kommentar",
-    "kind_question": "Frage",
-    "badge_user": "Benutzer",
-    "badge_guest": "Gast",
-    "resolve": "Erledigen",
-    "reopen": "Wieder öffnen",
-    "archive": "Archivieren",
-    "unarchive": "Aus Archiv holen",
-    "delete": "Löschen",
-    "confirm_delete": "Möchten Sie dieses Feedback wirklich endgültig löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
-    "error_update": "Feedback konnte nicht aktualisiert werden.",
-    "error_delete": "Feedback konnte nicht gelöscht werden."
-  },
-  "es": {
-    "title": "Revisión de Comentarios",
-    "tab_open": "Abiertos",
-    "tab_resolved": "Resueltos",
-    "tab_archived": "Archivados",
-    "empty_open": "No hay comentarios abiertos.",
-    "empty_resolved": "No hay comentarios resueltos.",
-    "empty_archived": "No hay comentarios archivados.",
-    "summary_none": "Sin comentarios",
-    "summary_all": "Mostrando todos los {total}",
-    "summary_range": "Mostrando {first}–{last} de {total}",
-    "aria_pagination": "Paginación",
-    "aria_previous_page": "Página anterior",
-    "aria_next_page": "Página siguiente",
-    "aria_page": "Página",
-    "page_number": "Página {page}",
-    "kind_bug": "Error",
-    "kind_feature": "Función",
-    "kind_comment": "Comentario",
-    "kind_question": "Pregunta",
-    "badge_user": "usuario",
-    "badge_guest": "invitado",
-    "resolve": "Resolver",
-    "reopen": "Reabrir",
-    "archive": "Archivar",
-    "unarchive": "Desarchivar",
-    "delete": "Eliminar",
-    "confirm_delete": "¿Seguro que quieres eliminar permanentemente este comentario? Esta acción no se puede deshacer.",
-    "error_update": "No se pudo actualizar el comentario.",
-    "error_delete": "No se pudo eliminar el comentario."
-  },
-  "fr": {
-    "title": "Revue des Retours d'Information",
-    "tab_open": "Ouverts",
-    "tab_resolved": "Résolus",
-    "tab_archived": "Archivés",
-    "empty_open": "Il n'y a aucun retour ouvert.",
-    "empty_resolved": "Il n'y a aucun retour résolu.",
-    "empty_archived": "Il n'y a aucun retour archivé.",
-    "summary_none": "Aucun retour",
-    "summary_all": "Affichage des {total}",
-    "summary_range": "Affichage de {first}–{last} sur {total}",
-    "aria_pagination": "Pagination",
-    "aria_previous_page": "Page précédente",
-    "aria_next_page": "Page suivante",
-    "aria_page": "Page",
-    "page_number": "Page {page}",
-    "kind_bug": "Bogue",
-    "kind_feature": "Fonctionnalité",
-    "kind_comment": "Commentaire",
-    "kind_question": "Question",
-    "badge_user": "utilisateur",
-    "badge_guest": "invité",
-    "resolve": "Résoudre",
-    "reopen": "Rouvrir",
-    "archive": "Archiver",
-    "unarchive": "Désarchiver",
-    "delete": "Supprimer",
-    "confirm_delete": "Voulez-vous vraiment supprimer définitivement ce retour ? Cette action est irréversible.",
-    "error_update": "Impossible de mettre à jour le retour.",
-    "error_delete": "Impossible de supprimer le retour."
-  },
-  "ko": {
-    "title": "피드백 검토",
-    "tab_open": "미처리",
-    "tab_resolved": "처리됨",
-    "tab_archived": "보관됨",
-    "empty_open": "미처리 피드백이 없습니다.",
-    "empty_resolved": "처리된 피드백이 없습니다.",
-    "empty_archived": "보관된 피드백이 없습니다.",
-    "summary_none": "피드백 없음",
-    "summary_all": "전체 {total}건 표시 중",
-    "summary_range": "{total}건 중 {first}–{last}건 표시 중",
-    "aria_pagination": "페이지 매기기",
-    "aria_previous_page": "이전 페이지",
-    "aria_next_page": "다음 페이지",
-    "aria_page": "페이지",
-    "page_number": "{page} 페이지",
-    "kind_bug": "버그",
-    "kind_feature": "기능",
-    "kind_comment": "의견",
-    "kind_question": "질문",
-    "badge_user": "회원",
-    "badge_guest": "비회원",
-    "resolve": "처리",
-    "reopen": "다시 열기",
-    "archive": "보관",
-    "unarchive": "보관 해제",
-    "delete": "삭제",
-    "confirm_delete": "이 피드백을 영구적으로 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
-    "error_update": "피드백을 업데이트할 수 없습니다.",
-    "error_delete": "피드백을 삭제할 수 없습니다."
-  },
-  "pt": {
-    "title": "Revisão de Feedback",
-    "tab_open": "Abertos",
-    "tab_resolved": "Resolvidos",
-    "tab_archived": "Arquivados",
-    "empty_open": "Não há feedback aberto.",
-    "empty_resolved": "Não há feedback resolvido.",
-    "empty_archived": "Não há feedback arquivado.",
-    "summary_none": "Nenhum feedback",
-    "summary_all": "Mostrando todos os {total}",
-    "summary_range": "Mostrando {first}–{last} de {total}",
-    "aria_pagination": "Paginação",
-    "aria_previous_page": "Página anterior",
-    "aria_next_page": "Próxima página",
-    "aria_page": "Página",
-    "page_number": "Página {page}",
-    "kind_bug": "Erro",
-    "kind_feature": "Recurso",
-    "kind_comment": "Comentário",
-    "kind_question": "Pergunta",
-    "badge_user": "usuário",
-    "badge_guest": "visitante",
-    "resolve": "Resolver",
-    "reopen": "Reabrir",
-    "archive": "Arquivar",
-    "unarchive": "Desarquivar",
-    "delete": "Excluir",
-    "confirm_delete": "Tem certeza de que deseja excluir permanentemente este feedback? Esta ação não pode ser desfeita.",
-    "error_update": "Não foi possível atualizar o feedback.",
-    "error_delete": "Não foi possível excluir o feedback."
-  },
-  "uk": {
-    "title": "Огляд зворотного зв'язку",
-    "tab_open": "Відкриті",
-    "tab_resolved": "Вирішені",
-    "tab_archived": "Архівовані",
-    "empty_open": "Немає відкритих відгуків.",
-    "empty_resolved": "Немає вирішених відгуків.",
-    "empty_archived": "Немає архівованих відгуків.",
-    "summary_none": "Немає відгуків",
-    "summary_all": "Показано всі {total}",
-    "summary_range": "Показано {first}–{last} з {total}",
-    "aria_pagination": "Нумерація сторінок",
-    "aria_previous_page": "Попередня сторінка",
-    "aria_next_page": "Наступна сторінка",
-    "aria_page": "Сторінка",
-    "page_number": "Сторінка {page}",
-    "kind_bug": "Помилка",
-    "kind_feature": "Функція",
-    "kind_comment": "Коментар",
-    "kind_question": "Запитання",
-    "badge_user": "користувач",
-    "badge_guest": "гість",
-    "resolve": "Вирішити",
-    "reopen": "Відкрити знову",
-    "archive": "Архівувати",
-    "unarchive": "Розархівувати",
-    "delete": "Видалити",
-    "confirm_delete": "Ви впевнені, що хочете назавжди видалити цей відгук? Цю дію не можна скасувати.",
-    "error_update": "Не вдалося оновити відгук.",
-    "error_delete": "Не вдалося видалити відгук."
-  }
-}
-</i18n>

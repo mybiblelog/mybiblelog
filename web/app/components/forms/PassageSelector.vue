@@ -3,7 +3,7 @@
     <div class="passage-selector">
       <div class="part" data-testid="passage-selector-book" @click="openSelectBook">
         <template v-if="!selected.book">
-          {{ t('select_book') }}
+          {{ tb('select_book') }}
         </template>
         <template v-if="selected.book">
           {{ bookName }}
@@ -73,7 +73,7 @@
                 :class="{ active: selectedTestament === 'old' }"
                 @click="selectedTestament = 'old'"
               >
-                {{ t('old_testament') }}
+                {{ tb('old_testament') }}
               </button>
               <button
                 type="button"
@@ -82,7 +82,7 @@
                 :class="{ active: selectedTestament === 'new' }"
                 @click="selectedTestament = 'new'"
               >
-                {{ t('new_testament') }}
+                {{ tb('new_testament') }}
               </button>
             </div>
             <div class="button-group">
@@ -183,7 +183,8 @@ const props = withDefaults(defineProps<{
 
 const emit = defineEmits<{ change: [value: { startVerseId: number; endVerseId: number }] }>();
 
-const { t, locale } = useI18n();
+const { t, locale } = useTranslation('bible', { keyPrefix: 'passageSelector' });
+const { t: tb } = useTranslation('bible');
 
 const SELECTION = {
   BOOK: 'BOOK',
@@ -214,7 +215,7 @@ const bookName = computed(() => Bible.getBookName(selected.value.book, locale.va
 
 const modalTitle = computed(() => {
   switch (selectionTarget.value) {
-  case SELECTION.BOOK: return t('select_book');
+  case SELECTION.BOOK: return tb('select_book');
   case SELECTION.CHAPTERS: return t('select_chapters');
   case SELECTION.END_CHAPTER: return t('select_end_chapter');
   case SELECTION.VERSES: return t('select_verses');
@@ -318,95 +319,6 @@ onMounted(() => {
   }
 });
 </script>
-
-<i18n lang="json">
-{
-  "en": {
-    "select_book": "Select Book",
-    "select_chapters": "Select Chapter(s)",
-    "select_end_chapter": "Select End Chapter",
-    "select_verses": "Select Verse(s)",
-    "select_start_verse": "Select Start Verse",
-    "select_end_verse": "Select End Verse",
-    "old_testament": "Old Testament",
-    "new_testament": "New Testament",
-    "select_chapters_note": "Select the first and last chapter in the passage, or for a single chapter select it twice.",
-    "select_verses_note": "Select the first and last verse in the chapter, or for a single verse select it twice."
-  },
-  "de": {
-    "select_book": "Wähle Buch",
-    "select_chapters": "Wähle Kapitel",
-    "select_end_chapter": "Wähle Endkapitel",
-    "select_verses": "Wähle Verse",
-    "select_start_verse": "Wähle Startvers",
-    "select_end_verse": "Wähle Endvers",
-    "old_testament": "Altes Testament",
-    "new_testament": "Neues Testament",
-    "select_chapters_note": "Wählen Sie das erste und letzte Kapitel im Abschnitt aus, oder wählen Sie für ein einzelnes Kapitel zweimal aus.",
-    "select_verses_note": "Wählen Sie den ersten und letzten Vers im Kapitel aus, oder wählen Sie für einen einzelnen Vers zweimal aus."
-  },
-  "es": {
-    "select_book": "Seleccionar Libro",
-    "select_chapters": "Seleccionar Capítulo(s)",
-    "select_end_chapter": "Seleccionar Capítulo Final",
-    "select_verses": "Seleccionar Versículo(s)",
-    "select_start_verse": "Seleccionar Versículo Inicial",
-    "select_end_verse": "Seleccionar Versículo Final",
-    "old_testament": "Antiguo Testamento",
-    "new_testament": "Nuevo Testamento",
-    "select_chapters_note": "Seleccione el primer y último capítulo del pasaje, o para un solo capítulo selecciónelo dos veces.",
-    "select_verses_note": "Seleccione el primer y último versículo del capítulo, o para un solo versículo selecciónelo dos veces."
-  },
-  "fr": {
-    "select_book": "Sélectionner le livre",
-    "select_chapters": "Sélectionner le(s) chapitre(s)",
-    "select_end_chapter": "Sélectionner le chapitre de fin",
-    "select_verses": "Sélectionner le(s) verset(s)",
-    "select_start_verse": "Sélectionner le verset de début",
-    "select_end_verse": "Sélectionner le verset de fin",
-    "old_testament": "Ancien Testament",
-    "new_testament": "Nouveau Testament",
-    "select_chapters_note": "Sélectionnez le premier et le dernier chapitre du passage, ou pour un seul chapitre, sélectionnez-le deux fois.",
-    "select_verses_note": "Sélectionnez le premier et le dernier verset du chapitre, ou pour un seul verset, sélectionnez-le deux fois."
-  },
-  "ko": {
-    "select_book": "책 선택",
-    "select_chapters": "장 선택",
-    "select_end_chapter": "끝 장 선택",
-    "select_verses": "절 선택",
-    "select_start_verse": "시작 절 선택",
-    "select_end_verse": "끝 절 선택",
-    "old_testament": "구약",
-    "new_testament": "신약",
-    "select_chapters_note": "구절의 첫 장과 마지막 장을 선택하세요. 한 장만 선택하기 위해서는 같은 장을 두 번 누르세요.",
-    "select_verses_note": "장 안에서 첫 절과 마지막 절을 선택하세요. 한 절만 선택하기 위해서는 같은 절을 두 번 누르세요."
-  },
-  "pt": {
-    "select_book": "Selecionar Livro",
-    "select_chapters": "Selecionar Capítulo(s)",
-    "select_end_chapter": "Selecionar Capítulo Final",
-    "select_verses": "Selecionar Versículo(s)",
-    "select_start_verse": "Selecionar Versículo Inicial",
-    "select_end_verse": "Selecionar Versículo Final",
-    "old_testament": "Antigo Testamento",
-    "new_testament": "Novo Testamento",
-    "select_chapters_note": "Selecione o primeiro e o último capítulo da passagem, ou para um único capítulo, selecione-o duas vezes.",
-    "select_verses_note": "Selecione o primeiro e o último versículo do capítulo, ou para um único versículo, selecione-o duas vezes."
-  },
-  "uk": {
-    "select_book": "Виберіть книгу",
-    "select_chapters": "Виберіть розділ(и)",
-    "select_end_chapter": "Виберіть кінцевий розділ",
-    "select_verses": "Виберіть вірш(і)",
-    "select_start_verse": "Виберіть початковий вірш",
-    "select_end_verse": "Виберіть кінцевий вірш",
-    "old_testament": "Старий Завіт",
-    "new_testament": "Новий Завіт",
-    "select_chapters_note": "Виберіть перший і останній розділ у пасажі, або для одного розділу виберіть його двічі.",
-    "select_verses_note": "Виберіть перший і останній вірш у розділі, або для одного вірша виберіть його двічі."
-  }
-}
-</i18n>
 
 <style scoped>
 .selector-note {

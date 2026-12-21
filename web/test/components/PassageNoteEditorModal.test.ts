@@ -8,8 +8,7 @@ import PassageSelector from '~/components/forms/PassageSelector.vue';
 import PassageNoteManageTagsModal from '~/components/popups/PassageNoteManageTagsModal.vue';
 import { usePassageNoteEditorStore } from '~/stores/passage-note-editor';
 import { useDialogStore } from '~/stores/dialog';
-import { ApiError } from '~/helpers/api-error';
-import { Bible } from '@mybiblelog/shared';
+import { ApiError, Bible } from '@mybiblelog/shared';
 
 // A failed save leaves an `ApiErrorDetail` ({ field, code }) on the store, which
 // has to be translated before it is rendered — printing the detail directly
@@ -80,7 +79,7 @@ describe('PassageNoteEditorModal', () => {
     stubNuxtApp(Promise.reject(new ApiError({ code: 'teapot', errors: [] })));
     vi.stubGlobal('useI18n', () => ({
       t: (key: string) => key,
-      te: (key: string) => key !== 'api_error.teapot',
+      te: (key: string) => key !== 'teapot',
       locale: ref('en'),
       locales: ref([]),
     }));
@@ -129,7 +128,7 @@ describe('PassageNoteEditorModal', () => {
 
       expect(store.passageNote.passages[0]).toEqual({ startVerseId: genesis1v1, endVerseId: genesis1v1 });
 
-      const doneButton = wrapper.findAll('button').find(b => b.text() === 'done');
+      const doneButton = wrapper.findAll('button').find(b => b.text() === 'actions.done');
       expect(doneButton).toBeTruthy();
       await doneButton!.trigger('click');
 
@@ -157,7 +156,7 @@ describe('PassageNoteEditorModal', () => {
       await selector.vm.$emit('change', { startVerseId: genesis1v2, endVerseId: genesis1v2 });
       expect(store.passageNote.passages[0]).toEqual({ startVerseId: genesis1v2, endVerseId: genesis1v2 });
 
-      const cancelButton = wrapper.findAll('button').find(b => b.text() === 'cancel');
+      const cancelButton = wrapper.findAll('button').find(b => b.text() === 'actions.cancel');
       expect(cancelButton).toBeTruthy();
       await cancelButton!.trigger('click');
 

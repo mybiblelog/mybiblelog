@@ -9,7 +9,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getLocaleCodes } from '@mybiblelog/shared';
-import { isPlainObject, mobileCrowdinDir, mobileLocalesDir } from './crowdin-bundle-shared';
+import { isPlainObject, mobileCrowdinDir, mobileLocalesDir } from './mobile-crowdin-shared';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const NUXT_ROOT = path.resolve(SCRIPT_DIR, '../..');

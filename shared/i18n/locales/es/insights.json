@@ -1,0 +1,59 @@
+{
+  "insightsLayoutPage": {
+    "insights": "Estadísticas"
+  },
+  "insightsPage": {
+    "description": "Cada cuadro es un día del último año. Los cuadros más verdes indican más versículos leídos."
+  },
+  "insightsBooksPage": {
+    "description": "Hace cuánto leíste por última vez cada libro de la Biblia."
+  },
+  "insightsFrequencyPage": {
+    "description": "Cuánto has leído de cada libro dentro de un período."
+  },
+  "insightsTrendPage": {
+    "description": "Versículos leídos cada día durante el período elegido."
+  },
+  "bookFrequencyChart": {
+    "metric": "Métrica",
+    "raw_counts": "Recuento de versículos",
+    "proportional": "Proporcional",
+    "most_read": "Más leídos",
+    "least_read": "Menos leídos"
+  },
+  "bookRecencyList": {
+    "whole_bible": "Toda la Biblia",
+    "most_recent": "Más reciente",
+    "least_recent": "Menos reciente",
+    "less_recent": "Menos reciente",
+    "more_recent": "Más reciente",
+    "not_read": "Sin leer",
+    "not_read_in_timeframe": "No leído en el período"
+  },
+  "contributionHeatmap": {
+    "less": "Menos",
+    "more": "Más"
+  },
+  "dailyVersesChart": {
+    "window": "Ventana de tiempo",
+    "metric": "Mostrar",
+    "metric_daily": "Lectura diaria",
+    "metric_avg3": "Promedio de 3 días",
+    "metric_avg7": "Promedio de 7 días",
+    "chart_label_avg": "Promedio de versículos leídos por día",
+    "avg_verses_per_day": "{count} versículos/día (promedio)",
+    "chart_label": "Versículos leídos por día"
+  },
+  "sections": {
+    "activity": "Actividad",
+    "frequency": "Frecuencia",
+    "trend": "Tendencia"
+  },
+  "verses_read": "{count, plural, one {{count} versículo leído} other {{count} versículos leídos}}",
+  "book_controls": {
+    "all_time": "Todo el tiempo",
+    "bible_order": "Orden bíblico",
+    "sort_by": "Ordenar por",
+    "timeframe": "Período"
+  }
+}

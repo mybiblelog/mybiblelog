@@ -1,0 +1,21 @@
+{
+  "calendarPage": {
+    "verse": "{count, plural, one {verse} other {verses}}",
+    "no_entries": "No Entries",
+    "tracker_start_date_message": "This is your Tracker Start Date. Log entries before this date are not counted in your progress."
+  },
+  "calendarDateSelector": {
+    "today": "Today"
+  },
+  "calendarDateIndicator": {
+    "choose_month_of": "{month}. Choose another month"
+  },
+  "calendarMonthPicker": {
+    "choose_month": "Choose month",
+    "choose_year": "Choose year",
+    "previous_year": "Previous year",
+    "next_year": "Next year",
+    "previous_years": "Earlier years",
+    "next_years": "Later years"
+  }
+}

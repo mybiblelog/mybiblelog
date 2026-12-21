@@ -2,7 +2,7 @@
   <div class="content-column content-column--wide notes-page">
     <header class="page-header">
       <h2 class="mbl-title">
-        {{ t('notes') }}
+        {{ tc('nav.notes') }}
       </h2>
       <div class="mbl-button-group mbl-button-group--start">
         <NuxtLink class="mbl-button" :to="localePath('tags')">
@@ -21,7 +21,7 @@
         <span v-if="hasAppliedViewOptions" class="notes-page__query-badge" aria-hidden="true" />
       </button>
       <button v-if="hasAppliedViewOptions" class="mbl-button mbl-button--light mbl-button--sm" type="button" data-testid="notes-query-reset" @click="resetViewOptions">
-        {{ t('query_manager.reset_button') }}
+        {{ tc('actions.reset') }}
       </button>
     </div>
 
@@ -30,7 +30,7 @@
         <div class="mbl-box notes-page__query-manager-box">
           <div v-if="hasAppliedViewOptions" class="notes-page__query-manager-actions">
             <button class="mbl-button mbl-button--light mbl-button--sm" type="button" data-testid="notes-query-reset-sidebar" @click="resetViewOptions">
-              {{ t('query_manager.reset') }}
+              {{ tc('actions.reset') }}
             </button>
           </div>
           <passage-notes-query-manager
@@ -48,7 +48,7 @@
         <template v-else-if="!passageNotesStore.passageNotes.length">
           <div class="mbl-empty-state">
             <div class="mbl-text-center">
-              {{ t('no_results') }}
+              {{ tc('status.no_results') }}
             </div>
           </div>
         </template>
@@ -59,13 +59,13 @@
             </div>
 
             <div v-if="pagerTotalPages > 1" class="notes-page__results-pager">
-              <div class="mbl-field mbl-field--addons mbl-field--flush" role="group" :aria-label="t('pagination.label')">
+              <div class="mbl-field mbl-field--addons mbl-field--flush" role="group" :aria-label="tc('pagination.label')">
                 <p class="mbl-control">
                   <button
                     class="mbl-button mbl-button--sm mbl-button--light"
                     type="button"
                     :disabled="pagerPage <= 1"
-                    :aria-label="t('pagination.prev')"
+                    :aria-label="tc('pagination.prev')"
                     @click="onPageChanged(pagerPage - 1)"
                   >
                     <caret-left-icon width="10px" height="18px" fill="currentColor" />
@@ -76,11 +76,11 @@
                   <div class="mbl-select mbl-select--sm">
                     <select
                       :value="pagerPage"
-                      :aria-label="t('pagination.page')"
+                      :aria-label="tc('pagination.page')"
                       @change="onPageChanged(Number(($event.target as HTMLSelectElement).value))"
                     >
                       <option v-for="p in pagerTotalPages" :key="p" :value="p">
-                        {{ t('pagination.page') }} {{ p }}
+                        {{ tc('pagination.page') }} {{ p }}
                       </option>
                     </select>
                   </div>
@@ -91,7 +91,7 @@
                     class="mbl-button mbl-button--sm mbl-button--light"
                     type="button"
                     :disabled="pagerPage >= pagerTotalPages"
-                    :aria-label="t('pagination.next')"
+                    :aria-label="tc('pagination.next')"
                     @click="onPageChanged(pagerPage + 1)"
                   >
                     <caret-right-icon width="10px" height="18px" fill="currentColor" />
@@ -112,7 +112,7 @@
       </section>
     </div>
 
-    <app-modal :open="showQueryManagerModal" :title="t('query_manager.title')" @close="closeQueryManagerModal">
+    <app-modal :open="showQueryManagerModal" :title="tc('view_options.title')" @close="closeQueryManagerModal">
       <template #content>
         <passage-notes-query-manager
           :applied-query="passageNotesStore.query"
@@ -138,14 +138,15 @@ import { usePassageNoteEditorStore } from '~/stores/passage-note-editor';
 import { useUserSettingsStore } from '~/stores/user-settings';
 import { useDialogStore } from '~/stores/dialog';
 import { useToastStore } from '~/stores/toast';
-import { defaultPassageNotesSort, type PassageNotesQuery } from '@mybiblelog/shared';
-import { decodePassageNotesRouteQuery, encodePassageNotesQueryToRoute } from '~/helpers/passage-notes-route-query';
-import { buildResultsSummary } from '~/helpers/results-summary';
+import { defaultPassageNotesSort, type PassageNotesQuery, decodePassageNotesRouteQuery, encodePassageNotesQueryToRoute, buildResultsSummary } from '@mybiblelog/shared';
 import type { PassageNote as PassageNoteRecord } from '~/stores/passage-notes';
 
 definePageMeta({ middleware: ['auth'] });
-const { t, n } = useI18n();
-useHead({ title: () => t('notes') });
+const { t, i18n } = useTranslation('notes', { keyPrefix: 'notesPage' });
+const { n } = i18n;
+const { t: tc } = useTranslation('common');
+const { t: tn } = useTranslation('notes');
+useHead({ title: () => tc('nav.notes') });
 
 const localePath = useLocalePath();
 const hydrated = useHydrated();
@@ -185,14 +186,15 @@ const querySummary = computed(() => {
   }
 
   if (summary.kind === 'all') {
-    return t(`query_summary.showing_all.${noun}`, { total: n(summary.total, 'grouped') }, summary.total);
+    return t(`query_summary.showing_all.${noun}`, { count: summary.total, total: n(summary.total, 'grouped') });
   }
 
   return t(`query_summary.showing_range.${noun}`, {
+    count: summary.total,
     first: n(summary.first, 'grouped'),
     last: n(summary.last, 'grouped'),
     total: n(summary.total, 'grouped'),
-  }, summary.total);
+  });
 });
 
 const showQueryManagerModal = ref(false);
@@ -228,8 +230,8 @@ function getReadingUrl(bookIndex: number, chapterIndex: number) {
 
 function actionsForNote(note: PassageNoteRecord) {
   return [
-    { label: t('edit'), callback: () => openEditNoteEditor(note) },
-    { label: t('delete'), callback: () => deleteNote(note.id) },
+    { label: tc('actions.edit'), callback: () => openEditNoteEditor(note) },
+    { label: tc('actions.delete'), callback: () => deleteNote(note.id) },
   ];
 }
 
@@ -257,13 +259,13 @@ function openEditNoteEditor(note: PassageNoteRecord) {
 
 async function deleteNote(id: string) {
   const confirmed = await useDialogStore().confirm({
-    message: t('are_you_sure_delete'),
+    message: tn('delete_note.confirm'),
     confirmButtonType: 'danger',
   });
   if (!confirmed) { return; }
   const success = await passageNotesStore.deletePassageNote(id);
   if (!success) {
-    useToastStore().add({ type: 'error', text: t('could_not_delete') });
+    useToastStore().add({ type: 'error', text: tn('delete_note.failed') });
   }
 }
 
@@ -394,267 +396,3 @@ onMounted(() => {
   }
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "notes": "Notes",
-    "tags": "Tags",
-    "new": "New",
-    "loading": "Loading...",
-    "no_results": "No Results",
-    "edit": "Edit",
-    "delete": "Delete",
-    "are_you_sure_delete": "Are you sure you want to delete this note?",
-    "could_not_delete": "The note could not be deleted.",
-    "query_manager": {
-      "title": "View Options",
-      "open": "Search · Filter · Sort",
-      "reset": "Reset",
-      "reset_button": "Reset"
-    },
-    "pagination": {
-      "label": "Pagination",
-      "prev": "Prev",
-      "next": "Next",
-      "page": "Page"
-    },
-    "query_summary": {
-      "none": {
-        "notes": "No notes",
-        "results": "No results"
-      },
-      "showing_all": {
-        "notes": "Showing {total} note | Showing {total} notes",
-        "results": "Showing {total} result | Showing {total} results"
-      },
-      "showing_range": {
-        "notes": "Showing {first}–{last} of {total} total note | Showing {first}–{last} of {total} total notes",
-        "results": "Showing {first}–{last} of {total} total result | Showing {first}–{last} of {total} total results"
-      }
-    }
-  },
-  "de": {
-    "notes": "Notizen",
-    "tags": "Tags",
-    "new": "Neu",
-    "loading": "Laden...",
-    "no_results": "Keine Ergebnisse",
-    "edit": "Bearbeiten",
-    "delete": "Löschen",
-    "are_you_sure_delete": "Möchten Sie diese Notiz wirklich löschen?",
-    "could_not_delete": "Die Notiz konnte nicht gelöscht werden.",
-    "query_manager": {
-      "title": "Ansichtsoptionen",
-      "open": "Suche · Filter · Sortieren",
-      "reset": "Zurücksetzen",
-      "reset_button": "Zurücksetzen"
-    },
-    "pagination": {
-      "label": "Seitennavigation",
-      "prev": "Zurück",
-      "next": "Weiter",
-      "page": "Seite"
-    },
-    "query_summary": {
-      "none": {
-        "notes": "Keine Notizen",
-        "results": "Keine Ergebnisse"
-      },
-      "showing_all": {
-        "notes": "Zeige {total} Notiz | Zeige {total} Notizen",
-        "results": "Zeige {total} Ergebnis | Zeige {total} Ergebnisse"
-      },
-      "showing_range": {
-        "notes": "Zeige {first}–{last} von {total} gesamten Notiz | Zeige {first}–{last} von {total} gesamten Notizen",
-        "results": "Zeige {first}–{last} von {total} gesamten Ergebnis | Zeige {first}–{last} von {total} gesamten Ergebnissen"
-      }
-    }
-  },
-  "es": {
-    "notes": "Notas",
-    "tags": "Etiquetas",
-    "new": "Nuevo",
-    "loading": "Cargando...",
-    "no_results": "Sin resultados",
-    "edit": "Editar",
-    "delete": "Eliminar",
-    "are_you_sure_delete": "¿Estás seguro de que quieres eliminar esta nota?",
-    "could_not_delete": "La nota no se pudo eliminar.",
-    "query_manager": {
-      "title": "Opciones de vista",
-      "open": "Buscar · Filtrar · Ordenar",
-      "reset": "Restablecer",
-      "reset_button": "Restablecer"
-    },
-    "pagination": {
-      "label": "Paginación",
-      "prev": "Anterior",
-      "next": "Siguiente",
-      "page": "Página"
-    },
-    "query_summary": {
-      "none": {
-        "notes": "No hay notas",
-        "results": "Sin resultados"
-      },
-      "showing_all": {
-        "notes": "Mostrando {total} nota | Mostrando {total} notas",
-        "results": "Mostrando {total} resultado | Mostrando {total} resultados"
-      },
-      "showing_range": {
-        "notes": "Mostrando {first}–{last} de {total} nota en total | Mostrando {first}–{last} de {total} notas en total",
-        "results": "Mostrando {first}–{last} de {total} resultado en total | Mostrando {first}–{last} de {total} resultados en total"
-      }
-    }
-  },
-  "fr": {
-    "notes": "Notes",
-    "tags": "Tags",
-    "new": "Nouveau",
-    "loading": "Chargement...",
-    "no_results": "Aucun résultat",
-    "edit": "Éditer",
-    "delete": "Supprimer",
-    "are_you_sure_delete": "Êtes-vous sûr de vouloir supprimer cette note ?",
-    "could_not_delete": "La note n'a pas pu être supprimée.",
-    "query_manager": {
-      "title": "Options d’affichage",
-      "open": "Rechercher · Filtrer · Trier",
-      "reset": "Réinitialiser",
-      "reset_button": "Réinitialiser"
-    },
-    "pagination": {
-      "label": "Pagination",
-      "prev": "Précédent",
-      "next": "Suivant",
-      "page": "Page"
-    },
-    "query_summary": {
-      "none": {
-        "notes": "Aucune note",
-        "results": "Aucun résultat"
-      },
-      "showing_all": {
-        "notes": "{total} note affichée | {total} notes affichées",
-        "results": "{total} résultat affiché | {total} résultats affichés"
-      },
-      "showing_range": {
-        "notes": "{first}–{last} sur {total} note au total affichée | {first}–{last} sur {total} notes au total affichées",
-        "results": "{first}–{last} sur {total} résultat au total affiché | {first}–{last} sur {total} résultats au total affichés"
-      }
-    }
-  },
-  "ko": {
-    "notes": "노트",
-    "tags": "태그",
-    "new": "새 노트",
-    "loading": "불러오는 중…",
-    "no_results": "결과 없음",
-    "edit": "편집",
-    "delete": "삭제",
-    "are_you_sure_delete": "이 노트를 삭제할까요?",
-    "could_not_delete": "노트를 삭제할 수 없습니다.",
-    "query_manager": {
-      "title": "보기 옵션",
-      "open": "검색 · 필터 · 정렬",
-      "reset": "초기화",
-      "reset_button": "초기화"
-    },
-    "pagination": {
-      "label": "페이지",
-      "prev": "이전",
-      "next": "다음",
-      "page": "페이지"
-    },
-    "query_summary": {
-      "none": {
-        "notes": "노트 없음",
-        "results": "결과 없음"
-      },
-      "showing_all": {
-        "notes": "노트 {total}개 표시 | 노트 {total}개 표시",
-        "results": "결과 {total}개 표시 | 결과 {total}개 표시"
-      },
-      "showing_range": {
-        "notes": "전체 {total}개 중 {first}–{last} | 전체 {total}개 중 {first}–{last}",
-        "results": "전체 {total}개 중 {first}–{last} | 전체 {total}개 중 {first}–{last}"
-      }
-    }
-  },
-  "pt": {
-    "notes": "Notas",
-    "tags": "Tags",
-    "new": "Novo",
-    "loading": "Carregando...",
-    "no_results": "Sem resultados",
-    "edit": "Editar",
-    "delete": "Apagar",
-    "are_you_sure_delete": "Tem certeza de que deseja excluir esta nota?",
-    "could_not_delete": "A nota não pôde ser excluída.",
-    "query_manager": {
-      "title": "Opções de visualização",
-      "open": "Buscar · Filtrar · Ordenar",
-      "reset": "Reiniciar",
-      "reset_button": "Reiniciar"
-    },
-    "pagination": {
-      "label": "Paginação",
-      "prev": "Anterior",
-      "next": "Próximo",
-      "page": "Página"
-    },
-    "query_summary": {
-      "none": {
-        "notes": "Nenhuma nota",
-        "results": "Nenhum resultado"
-      },
-      "showing_all": {
-        "notes": "Mostrando {total} nota | Mostrando {total} notas",
-        "results": "Mostrando {total} resultado | Mostrando {total} resultados"
-      },
-      "showing_range": {
-        "notes": "Mostrando {first}–{last} de {total} nota no total | Mostrando {first}–{last} de {total} notas no total",
-        "results": "Mostrando {first}–{last} de {total} resultado no total | Mostrando {first}–{last} de {total} resultados no total"
-      }
-    }
-  },
-  "uk": {
-    "notes": "Нотатки",
-    "tags": "Теги",
-    "new": "Нове",
-    "loading": "Завантаження...",
-    "no_results": "Немає результатів",
-    "edit": "Редагувати",
-    "delete": "Видалити",
-    "are_you_sure_delete": "Ви впевнені, що хочете видалити цю нотатку?",
-    "could_not_delete": "Не вдалося видалити нотатку.",
-    "query_manager": {
-      "title": "Параметри перегляду",
-      "open": "Пошук · Фільтр · Сортування",
-      "reset": "Скинути",
-      "reset_button": "Скинути"
-    },
-    "pagination": {
-      "label": "Навігація сторінками",
-      "prev": "Попередня",
-      "next": "Наступна",
-      "page": "Сторінка"
-    },
-    "query_summary": {
-      "none": {
-        "notes": "Немає нотаток",
-        "results": "Немає результатів"
-      },
-      "showing_all": {
-        "notes": "Показано {total} нотатку | Показано {total} нотатки | Показано {total} нотаток",
-        "results": "Показано {total} результат | Показано {total} результати | Показано {total} результатів"
-      },
-      "showing_range": {
-        "notes": "Показано {first}–{last} із {total} нотатки загалом | Показано {first}–{last} із {total} нотаток загалом | Показано {first}–{last} із {total} нотаток загалом",
-        "results": "Показано {first}–{last} із {total} результату загалом | Показано {first}–{last} із {total} результатів загалом | Показано {first}–{last} із {total} результатів загалом"
-      }
-    }
-  }
-}
-</i18n>

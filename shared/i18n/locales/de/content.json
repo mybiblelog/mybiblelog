@@ -1,0 +1,127 @@
+{
+  "aboutSlugPage": {
+    "back": "Zurück zur Übersicht von My Bible Log",
+    "breadcrumb_about": "Funktionen & Anleitungen"
+  },
+  "booksOfTheBiblePage": {
+    "h1": "Bücher der Bibel: Alle 66 Bücher plus die deuterokanonischen Bücher, mit Kapiteln, Versen & Lesezeit",
+    "intro_1": "Christliche Bibeln haben einen gemeinsamen Kern von {books}: {ot} im Alten Testament und {nt} im Neuen Testament. Zusammen haben sie {chapters} und {verses}. Bei durchschnittlicher Lesegeschwindigkeit dauert es etwa {hours}, alle 66 zu lesen.",
+    "intro_2": "Wählen Sie unten ein Buch aus, um Kapitel, Verszahlen, Lesezeit und einen kurzen Überblick zu sehen. Oder erfahren Sie, {link} – bei verschiedenen Lesetempi.",
+    "intro_2_link": "wie lange es dauert, die Bibel zu lesen",
+    "books_count": "{count, plural, one {{n} Buch} other {{n} Bücher}}",
+    "hours_count": "{count, plural, one {{n} Stunde} other {{n} Stunden}}",
+    "testament_heading": "{testament} ({books})",
+    "table": {
+      "book": "Buch"
+    },
+    "callout": {
+      "title": "Halten Sie fest, welche Bücher Sie gelesen haben",
+      "description": "My Bible Log ist ein kostenloser Bibellese-Tracker. Tragen Sie die Kapitel ein, die Sie lesen – aus jedem Plan, jeder Predigt oder Gruppe – und sehen Sie Ihren Fortschritt durch alle 66 Bücher – und die deuterokanonischen, falls Ihre Bibel sie enthält.",
+      "item_1": "Kapitel in beliebiger Reihenfolge abhaken",
+      "item_2": "Ein Tagesziel setzen und sehen, wann Sie fertig sind",
+      "item_3": "Notizen machen und mit Tags ordnen",
+      "image_alt": "My Bible Log zeigt den Lesefortschritt durch alle Bücher der Bibel"
+    },
+    "dc_heading": "Deuterokanonische Bücher ({books})",
+    "dc_intro": "Katholische und orthodoxe Bibeln enthalten außerdem die deuterokanonischen Bücher, die zwischen den Büchern des Alten Testaments stehen. My Bible Log kann auch diese verfolgen: Aktivieren Sie sie in Ihren Leseeinstellungen.",
+    "paper_heading": "Lieber auf Papier?",
+    "paper_text": "Laden Sie den kostenlosen {link} mit einem Kästchen für jedes Kapitel der Bibel herunter.",
+    "paper_link": "druckbaren Bibellese-Tracker",
+    "footnote": "* Die Lesezeiten sind Schätzungen auf Grundlage der Wortzahlen der Berean Standard Bible (gemeinfrei), einer englischen Übersetzung, bei {wpm} Wörtern pro Minute – der durchschnittlichen stillen Lesegeschwindigkeit Erwachsener bei englischen Sachtexten. Für die deuterokanonischen Bücher stammen die Wortzahlen aus den Apokryphen der King-James-Bibel von 1611 (gemeinfrei). Ihr Tempo, Ihre Sprache und Ihre Übersetzung können abweichen.",
+    "seo": {
+      "title": "Bücher der Bibel: 66 Bücher + Deuterokanon, Kapitel & Lesezeit",
+      "description": "Die vollständige Liste der 66 Bücher der Bibel in der richtigen Reihenfolge, dazu die deuterokanonischen Bücher katholischer und orthodoxer Bibeln – mit Kapitel- und Verszahl, geschätzter Lesezeit und einem kurzen Überblick über jedes Buch."
+    }
+  },
+  "booksOfTheBibleBookPage": {
+    "breadcrumb_label": "Brotkrumennavigation",
+    "h1": "{book}: Kapitel, Verse & Lesezeit",
+    "meta_line": "{testament} · {section} · Buch {n} von 66",
+    "meta_line_dc": "{testament} · {section}",
+    "stat": {
+      "words": "Wörter*"
+    },
+    "about_heading": "Über {book}",
+    "well_known": "Bekannte Stellen:",
+    "how_long_heading": "Wie lange dauert es, {book} zu lesen?",
+    "how_long_text": "{book} hat {chapters} und {verses}. Bei einer durchschnittlichen Lesegeschwindigkeit von {wpm} Wörtern pro Minute dauert es etwa {time}, {book} ganz zu lesen.",
+    "one_sitting": "Das lässt sich bequem in einem Zug lesen.",
+    "chapters_title": "{n} Kapitel",
+    "days_count": "{count, plural, one {{n} Tag} other {{n} Tage}}",
+    "pace": {
+      "header_1": "Wenn Sie lesen …",
+      "header_2": "Sie sind mit {book} fertig in",
+      "chapters_per_day": "{n} Kapitel pro Tag",
+      "minutes_per_day": "{n} Minuten pro Tag"
+    },
+    "callout": {
+      "title": "Halten Sie fest, was Sie in {book} gelesen haben",
+      "description": "My Bible Log ist ein kostenloser Bibellese-Tracker. Haken Sie Kapitel ab, sobald Sie sie gelesen haben – in beliebiger Reihenfolge – und sehen Sie Ihren Fortschritt wachsen.",
+      "dc_settings": "Deuterokanonische Bücher sind optional: Aktivieren Sie sie in Ihren Leseeinstellungen.",
+      "item_1": "Sehen Sie genau, welche Kapitel von {book} Sie schon gelesen haben",
+      "item_2": "Setzen Sie ein Tagesziel und erhalten Sie ein voraussichtliches Enddatum",
+      "item_3": "Machen Sie Notizen und versehen Sie Bibelstellen mit Tags",
+      "item_4": "Funktioniert mit jedem Leseplan – oder ganz ohne",
+      "image_alt": "My Bible Log zeigt den Lesefortschritt durch die einzelnen Kapitel eines Bibelbuchs"
+    },
+    "chapters_heading": "Die Kapitel von {book}",
+    "chapters_intro": "So viele Verse hat jedes Kapitel von {book}:",
+    "chapter_label": "{book} {n}",
+    "keep_reading": {
+      "heading": "Weiterlesen",
+      "previous": "Vorheriges Buch:",
+      "next": "Nächstes Buch:",
+      "all_books": "Alle 66 Bücher der Bibel",
+      "how_long_guide": "Wie lange dauert es, die Bibel zu lesen?",
+      "plans_guide": "Bibelleseplan-Vergleich"
+    },
+    "footnote": "* Die Wortzahlen stammen aus der Berean Standard Bible (gemeinfrei), einer englischen Übersetzung. Die Lesezeit geht von {wpm} Wörtern pro Minute aus, der durchschnittlichen stillen Lesegeschwindigkeit Erwachsener bei englischen Sachtexten; Ihr Tempo, Ihre Sprache und Ihre Übersetzung können abweichen. Die Verszahlen folgen der Verszählung, die My Bible Log für das Tracking verwendet.",
+    "footnote_dc": "* Die Wortzahlen stammen aus den Apokryphen der King-James-Bibel von 1611 (gemeinfrei), einer englischen Übersetzung. Die Lesezeit geht von {wpm} Wörtern pro Minute aus, der durchschnittlichen stillen Lesegeschwindigkeit Erwachsener bei englischen Sachtexten; Ihr Tempo, Ihre Sprache und Ihre Übersetzung können abweichen. Die Verszahlen folgen der Verszählung, die My Bible Log für das Tracking verwendet.",
+    "seo": {
+      "title": "{book}: {chapters}, Zusammenfassung & Lesezeit",
+      "description": "Wie viele Kapitel und Verse hat {book}, wie lange dauert das Lesen und was steht drin? Ein kurzer Überblick – und Ihr Lesen in {book} kostenlos festhalten mit My Bible Log."
+    }
+  },
+  "resourcesPrintableBibleReadingTrackerPage": {
+    "meta": {
+      "title": "Druckbare Bibel-Lesetrack",
+      "description": "Druckbare Bibel-Lesetrack mit Kontrollkästchen für jeden Kapitel der Bibel."
+    },
+    "print": "Drucken",
+    "site_title": "My Bible Log",
+    "site_description": "Druckbare Bibel-Lesetrack",
+    "content": {
+      "this_is": "Dies ist ein druckbares Kontrollkästchen für die Bibel-Lesetrack mit Kontrollkästchen für jeden Kapitel der Bibel.",
+      "printer_friendly": "Diese Seite ist druckfreundlich. Klicken Sie auf den Druckknopf oben, um diese Seite zu drucken.",
+      "download_directly": "Sie können auch die PDF-Version direkt {link} herunterladen.",
+      "download_pdf_href": "/downloads/druckbare-bibel-lesetrack.pdf",
+      "download_pdf_text": "hier",
+      "chapters_in_the_bible": "Kapitel in der Bibel",
+      "there_are_66_books": "Es gibt 66 Bücher in der Bibel und insgesamt 1.189 Kapitel.",
+      "dc_note": "Katholische und orthodoxe Bibeln enthalten außerdem die {books} deuterokanonischen Bücher mit {chapters} weiteren Kapiteln. Aktivieren Sie oben „Deuterokanonische Bücher einschließen“, um sie in die Liste aufzunehmen.",
+      "track_your_progress_online": "Verfolgen Sie Ihren Fortschritt online",
+      "if_you_would_like": "Schauen Sie sich die kostenlosen {appLink} App und Website an!",
+      "app_href": "/de"
+    }
+  },
+  "contentGooglePlayStoreLinkBanner": {
+    "title": "Jetzt bei Google Play erhältlich",
+    "get_the_app": "App herunterladen"
+  },
+  "bookGuides": {
+    "chapters_count": "{n} Kapitel",
+    "verses_count": "{count, plural, one {{n} Vers} other {{n} Verse}}",
+    "callout": {
+      "note": "Völlig kostenlos. Keine Werbung. Mit E-Mail oder Google anmelden.",
+      "button": "Kostenlos loslegen"
+    },
+    "units": {
+      "hour": "Std.",
+      "minute": "Min."
+    },
+    "reading_time": "Lesezeit*",
+    "chapters": "Kapitel",
+    "verses": "Verse",
+    "books_of_the_bible": "Bücher der Bibel"
+  }
+}

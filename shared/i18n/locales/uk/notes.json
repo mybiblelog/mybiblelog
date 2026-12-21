@@ -1,0 +1,93 @@
+{
+  "notesPage": {
+    "tags": "Теги",
+    "new": "Нове",
+    "query_manager": {
+      "open": "Пошук · Фільтр · Сортування"
+    },
+    "query_summary": {
+      "none": {
+        "notes": "Немає нотаток",
+        "results": "Немає результатів"
+      },
+      "showing_all": {
+        "notes": "{count, plural, one {Показано {total} нотатку} few {Показано {total} нотатки} many {Показано {total} нотаток} other {Показано {total} нотаток}}",
+        "results": "{count, plural, one {Показано {total} результат} few {Показано {total} результати} many {Показано {total} результатів} other {Показано {total} результатів}}"
+      },
+      "showing_range": {
+        "notes": "{count, plural, one {Показано {first}–{last} із {total} нотатки загалом} few {Показано {first}–{last} із {total} нотаток загалом} many {Показано {first}–{last} із {total} нотаток загалом} other {Показано {first}–{last} із {total} нотаток загалом}}",
+        "results": "{count, plural, one {Показано {first}–{last} із {total} результату загалом} few {Показано {first}–{last} із {total} результатів загалом} many {Показано {first}–{last} із {total} результатів загалом} other {Показано {first}–{last} із {total} результатів загалом}}"
+      }
+    }
+  },
+  "tagsPage": {
+    "note_tags": "Теги",
+    "new": "Новий",
+    "no_tags": "Немає тегів",
+    "search_placeholder": "Пошук тегів",
+    "no_matching_tags": "Нічого не знайдено",
+    "sort_az": "A-Z",
+    "sort_most_notes": "Найбільше нотаток",
+    "sort_fewest_notes": "Найменше нотаток",
+    "sort_color": "Колір",
+    "notes_count": "Нотатки: {count}",
+    "confirm_delete_tag": "Видалити?",
+    "cannot_delete_tag_in_use": "Тег використовується.",
+    "tag_not_deleted": "Не видалено."
+  },
+  "passageNotesQueryManager": {
+    "search_text": "Текст для пошуку",
+    "search_placeholder": "Введіть текст…",
+    "tag_filters": "Фільтрувати за тегами",
+    "tag_select": {
+      "choose": "Вибрати теги…",
+      "clear": "Очистити теги"
+    },
+    "tag_only_untagged": "Лише нотатки без тегів",
+    "tag_match": "Співпадіння",
+    "tag_match_any": "Будь-який",
+    "tag_match_all": "Всі",
+    "tag_match_exact": "Точний",
+    "passage_match": "Співпадіння",
+    "passage_match_inclusive": "Включно",
+    "passage_match_exclusive": "Виключно",
+    "passage_match_inclusive_description": "Збігається, якщо будь-який її вірш перетинається з вашим фільтрованим уривком.",
+    "passage_match_exclusive_description": "Збігається, якщо будь-який її вірш знаходиться всередині вашого фільтрованого уривка.",
+    "sort_passage_order": "За порядком уривків"
+  },
+  "passageNoteEditorModal": {
+    "edit_note": "Редагувати нотатку",
+    "passages": "Пасажі",
+    "add_passage": "Додати пасаж",
+    "remove": "Видалити",
+    "no_passages": "Немає пасажів",
+    "content": "Зміст",
+    "characters": "символи",
+    "tags": "Теги",
+    "manage_tags": "Вибрати теги",
+    "no_tags_selected": "Теги не вибрані",
+    "loading": "Завантаження",
+    "could_not_save": "Не вдалося зберегти нотатку.",
+    "are_you_sure": "Ви впевнені, що хочете видалити цей пасаж?"
+  },
+  "passageNoteManageTagsModal": {
+    "manage_tags": "Вибрати теги",
+    "new": "Створити тег"
+  },
+  "passageNoteTagEditorModal": {
+    "label": "Мітка",
+    "color": "Колір",
+    "description": "Опис",
+    "edit_tag": "Редагувати",
+    "add_tag": "Додати",
+    "unknown_error": "Помилка."
+  },
+  "passageNoteTagSelector": {
+    "create_a_tag_to_select_it_here": "Створіть тег, щоб вибрати його тут."
+  },
+  "delete_note": {
+    "confirm": "Ви впевнені, що хочете видалити цю нотатку?",
+    "failed": "Не вдалося видалити нотатку."
+  },
+  "new_note": "Нова нотатка"
+}

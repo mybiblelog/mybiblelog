@@ -8,22 +8,22 @@
         <div class="mbl-dropdown narrow-screen mbl-dropdown--right" :class="menuOpen ? 'mbl-dropdown--active' : ''">
           <div class="mbl-dropdown__trigger" @click="toggleMenu">
             <button class="mbl-button" type="button" aria-haspopup="true" :aria-expanded="menuOpen">
-              <span>{{ t('menu') }}</span>
+              <span>{{ tc('nav.menu') }}</span>
             </button>
           </div>
           <div class="mbl-dropdown__menu" role="menu" @click="toggleMenu">
             <div class="mbl-dropdown__content">
               <NuxtLink class="mbl-dropdown__item" :to="localePath('insights')">
-                {{ t('activity') }}
+                {{ ti('sections.activity') }}
               </NuxtLink>
               <NuxtLink class="mbl-dropdown__item" :to="localePath('insights-books')">
-                {{ t('books') }}
+                {{ tc('insights.books') }}
               </NuxtLink>
               <NuxtLink class="mbl-dropdown__item" :to="localePath('insights-frequency')">
-                {{ t('frequency') }}
+                {{ ti('sections.frequency') }}
               </NuxtLink>
               <NuxtLink class="mbl-dropdown__item" :to="localePath('insights-trend')">
-                {{ t('trend') }}
+                {{ ti('sections.trend') }}
               </NuxtLink>
             </div>
           </div>
@@ -33,22 +33,22 @@
         <ul>
           <li>
             <NuxtLink :to="localePath('insights')">
-              {{ t('activity') }}
+              {{ ti('sections.activity') }}
             </NuxtLink>
           </li>
           <li>
             <NuxtLink :to="localePath('insights-books')">
-              {{ t('books') }}
+              {{ tc('insights.books') }}
             </NuxtLink>
           </li>
           <li>
             <NuxtLink :to="localePath('insights-frequency')">
-              {{ t('frequency') }}
+              {{ ti('sections.frequency') }}
             </NuxtLink>
           </li>
           <li>
             <NuxtLink :to="localePath('insights-trend')">
-              {{ t('trend') }}
+              {{ ti('sections.trend') }}
             </NuxtLink>
           </li>
         </ul>
@@ -61,7 +61,9 @@
 <script setup lang="ts">
 definePageMeta({ middleware: ['auth'] });
 
-const { t } = useI18n();
+const { t } = useTranslation('insights', { keyPrefix: 'insightsLayoutPage' });
+const { t: tc } = useTranslation('common');
+const { t: ti } = useTranslation('insights');
 const localePath = useLocalePath();
 
 useHead({
@@ -82,64 +84,3 @@ function toggleMenu() { menuOpen.value = !menuOpen.value; }
   .wide-screen { display: block; }
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "insights": "Insights",
-    "menu": "Menu",
-    "activity": "Activity",
-    "books": "Books",
-    "frequency": "Frequency",
-    "trend": "Trend"
-  },
-  "de": {
-    "insights": "Einblicke",
-    "menu": "Menü",
-    "activity": "Aktivität",
-    "books": "Bücher",
-    "frequency": "Häufigkeit",
-    "trend": "Verlauf"
-  },
-  "es": {
-    "insights": "Estadísticas",
-    "menu": "Menú",
-    "activity": "Actividad",
-    "books": "Libros",
-    "frequency": "Frecuencia",
-    "trend": "Tendencia"
-  },
-  "fr": {
-    "insights": "Analyses",
-    "menu": "Menu",
-    "activity": "Activité",
-    "books": "Livres",
-    "frequency": "Fréquence",
-    "trend": "Tendance"
-  },
-  "ko": {
-    "insights": "통계",
-    "menu": "메뉴",
-    "activity": "활동",
-    "books": "책",
-    "frequency": "빈도",
-    "trend": "추세"
-  },
-  "pt": {
-    "insights": "Estatísticas",
-    "menu": "Menu",
-    "activity": "Atividade",
-    "books": "Livros",
-    "frequency": "Frequência",
-    "trend": "Tendência"
-  },
-  "uk": {
-    "insights": "Аналітика",
-    "menu": "Меню",
-    "activity": "Активність",
-    "books": "Книги",
-    "frequency": "Частота",
-    "trend": "Тренд"
-  }
-}
-</i18n>

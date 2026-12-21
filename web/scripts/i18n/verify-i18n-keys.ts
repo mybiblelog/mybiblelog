@@ -1,205 +1,208 @@
 /**
- * Verifies that every non-English locale has the same dot-notation leaf keys as English for:
- * - Global messages in web/i18n/locales/locales.ts
- * - api/services/email/locales/strings.json (per locale)
- * - Each inline i18n JSON block in app/components, app/pages, and app/layouts (recursive .vue scan)
+ * Verifies shared/i18n/locales/<locale>/*.json against English:
+ * - the same namespace files,
+ * - the same dot-notation leaf keys,
+ * - no empty messages,
+ * - valid ICU MessageFormat (except email.json, which keeps the API's own `{{name}}` syntax),
+ * - the same displayed argument names per message as English (a plural's `count` selector may
+ *   be dropped where the locale needs no plural, e.g. Korean),
+ * - an `other` branch in every plural, plus every category the locale's CLDR rules give a
+ *   whole-number count (Ukrainian one/few/many; `many` for French millions is not required).
  *
- * Locales come from @mybiblelog/shared (same list as the app). Does not use web/i18n/locales/crowdin/
- * so CI works without running export-crowdin first.
+ * Locales come from @mybiblelog/shared. Mobile key parity is enforced by TypeScript instead.
  *
- * Usage: npm run i18n:verify-keys (runs via tsx)
- * Exit 1 on any mismatch.
+ * Usage: npm run i18n:verify-keys   (exit 1 on any problem)
  */
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parse, TYPE, type MessageFormatElement } from '@formatjs/icu-messageformat-parser';
 import { defaultLocale, getLocaleCodes } from '@mybiblelog/shared';
-import globalLocales from '../../i18n/locales/locales';
-import {
-  emailLocaleStringsPath,
-  findInlineI18nBody,
-  isLegacySrcI18n,
-  isPlainObject,
-  parseInlineI18nBlockJson,
-  toRelKey,
-  walkVueFiles,
-} from './crowdin-bundle-shared';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const NUXT_ROOT = path.resolve(SCRIPT_DIR, '../..');
+const SHARED_LOCALES_DIR = path.resolve(NUXT_ROOT, '../shared/i18n/locales');
 
-function flattenKeys(obj: unknown, prefix = ''): string[] {
-  const keys: string[] = [];
-  if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) {
-    return keys;
-  }
-  for (const [k, v] of Object.entries(obj as Record<string, unknown>)) {
-    const p = prefix ? `${prefix}.${k}` : k;
-    if (v !== null && typeof v === 'object' && !Array.isArray(v)) {
-      keys.push(...flattenKeys(v, p));
-    }
-    else {
-      keys.push(p);
+/** locale → namespace file name (without .json) → parsed JSON */
+export type Catalog = Record<string, Record<string, unknown>>;
+
+export function flattenMessages(obj: unknown, prefix = '', out: Record<string, unknown> = {}): Record<string, unknown> {
+  if (obj !== null && typeof obj === 'object' && !Array.isArray(obj)) {
+    for (const [k, v] of Object.entries(obj)) {
+      flattenMessages(v, prefix ? `${prefix}.${k}` : k, out);
     }
   }
-  return keys.sort();
+  else {
+    out[prefix] = obj;
+  }
+  return out;
 }
 
-function compareMessages(
-  baseLabel: string,
-  en: unknown,
-  other: unknown,
-  locale: string,
-): boolean {
-  const ek = flattenKeys(en);
-  const ok = flattenKeys(other);
-  const es = new Set(ek);
-  const os = new Set(ok);
-  const missing = ek.filter(k => !os.has(k));
-  const extra = ok.filter(k => !es.has(k));
-  if (missing.length || extra.length) {
-    console.error(`\n${baseLabel}`);
-    if (missing.length) {
-      console.error(`  Missing in ${locale}:`, missing.join(', '));
-    }
-    if (extra.length) {
-      console.error(`  Extra in ${locale}:`, extra.join(', '));
-    }
-    return false;
-  }
-  return true;
-}
+/** Namespaces that keep their own placeholder syntax instead of ICU. */
+const NON_ICU_NAMESPACES = new Set(['email']);
 
-function asMessageObject(v: unknown): Record<string, unknown> | null {
-  if (v !== null && typeof v === 'object' && !Array.isArray(v)) {
-    return v as Record<string, unknown>;
+/**
+ * Argument names a message displays. In ICU messages a name used only to
+ * select a plural/select branch is left out: a locale with one plural form
+ * (Korean) needs no selector.
+ */
+export function placeholders(message: string, namespace: string): string[] {
+  if (NON_ICU_NAMESPACES.has(namespace)) {
+    return [...new Set([...message.matchAll(/\{\{(\w+)\}\}/g)].map(m => m[1]!))].sort();
   }
-  return null;
-}
-
-async function verifySfcTree(
-  rootDir: string,
-  kind: 'components' | 'pages' | 'layouts',
-  otherLocales: string[],
-): Promise<{ checked: number; ok: boolean }> {
-  let checked = 0;
-  let ok = true;
-  for await (const file of walkVueFiles(rootDir)) {
-    const src = await fs.readFile(file, 'utf8');
-    if (isLegacySrcI18n(src)) {
-      continue;
-    }
-    const body = findInlineI18nBody(src);
-    if (!body) {
-      continue;
-    }
-    let parsed: Record<string, unknown>;
-    try {
-      parsed = parseInlineI18nBlockJson(body, file);
-    }
-    catch (e) {
-      console.error(e);
-      ok = false;
-      continue;
-    }
-    const enObj = asMessageObject(parsed[defaultLocale]);
-    if (!enObj) {
-      console.error(
-        `\n${kind}/${toRelKey(file, rootDir)}.vue: missing or invalid "${defaultLocale}" message object in <i18n>`,
-      );
-      ok = false;
-      continue;
-    }
-    checked += 1;
-    const relLabel = `${kind}/${toRelKey(file, rootDir)}.vue`;
-    for (const loc of otherLocales) {
-      const otherObj = asMessageObject(parsed[loc]) ?? {};
-      if (!compareMessages(`${relLabel} (${loc})`, enObj, otherObj, loc)) {
-        ok = false;
+  const shown = new Set<string>();
+  const walk = (els: MessageFormatElement[]) => {
+    for (const el of els) {
+      if (el.type === TYPE.argument || el.type === TYPE.number || el.type === TYPE.date || el.type === TYPE.time) {
+        shown.add(el.value);
+      }
+      else if (el.type === TYPE.plural || el.type === TYPE.select) {
+        Object.values(el.options).forEach(o => walk(o.value));
+      }
+      else if (el.type === TYPE.tag) {
+        walk(el.children);
       }
     }
-  }
-  return { checked, ok };
+  };
+  walk(parse(message, { ignoreTag: true }));
+  return [...shown].sort();
 }
 
-async function main() {
-  const otherLocales = getLocaleCodes().filter(c => c !== defaultLocale).sort();
-  let ok = true;
-
-  const enMessages = globalLocales[defaultLocale];
-  if (!enMessages) {
-    console.error(`Missing default locale "${defaultLocale}" in web/i18n/locales/locales.ts`);
-    process.exitCode = 1;
-    return;
+/** The plural categories whole-number counts reach in a locale. */
+function requiredCategories(locale: string): string[] {
+  const rules = new Intl.PluralRules(locale);
+  const reached = new Set<string>(['other']);
+  for (let n = 0; n <= 1000; n++) {
+    reached.add(rules.select(n));
   }
+  return rules.resolvedOptions().pluralCategories.filter(c => reached.has(c));
+}
 
-  for (const locale of otherLocales) {
-    const otherMessages = globalLocales[locale as keyof typeof globalLocales];
-    if (otherMessages === undefined) {
-      console.error(`\nMissing locale object for "${locale}" in web/i18n/locales/locales.ts`);
-      ok = false;
-      continue;
-    }
-    if (!compareMessages(`locales.ts en vs ${locale}`, enMessages, otherMessages, locale)) {
-      ok = false;
-    }
-  }
-
-  const emailPath = emailLocaleStringsPath(NUXT_ROOT);
-  let emailRoot: unknown;
+/** Syntax and plural-category problems in one ICU message. */
+export function icuProblems(message: string, locale: string): string[] {
+  let ast: MessageFormatElement[];
   try {
-    emailRoot = JSON.parse(await fs.readFile(emailPath, 'utf8'));
+    ast = parse(message, { ignoreTag: true, requiresOtherClause: true });
   }
-  catch (e) {
-    const msg = e instanceof Error ? e.message : String(e);
-    console.error(`\nFailed to read or parse email strings: ${emailPath}\n  ${msg}`);
-    ok = false;
-    emailRoot = null;
+  catch (err) {
+    return [`invalid ICU (${(err as Error).message})`];
   }
-  if (emailRoot !== null) {
-    if (!isPlainObject(emailRoot)) {
-      console.error(`\n${emailPath}: root must be a JSON object keyed by locale`);
-      ok = false;
-    }
-    else {
-      const enEmail = asMessageObject(emailRoot[defaultLocale]);
-      if (!enEmail) {
-        console.error(
-          `\n${emailPath}: missing or invalid "${defaultLocale}" message object`,
-        );
-        ok = false;
+  const problems: string[] = [];
+  const required = requiredCategories(locale);
+  const walk = (els: MessageFormatElement[]) => {
+    for (const el of els) {
+      if (el.type === TYPE.plural) {
+        const missing = required.filter(c => !(c in el.options));
+        if (missing.length) {
+          problems.push(`plural {${el.value}} lacks ${missing.join(', ')}`);
+        }
       }
-      else {
-        for (const loc of otherLocales) {
-          const otherEmail = asMessageObject(emailRoot[loc]) ?? {};
-          if (!compareMessages(`email/strings.json en vs ${loc}`, enEmail, otherEmail, loc)) {
-            ok = false;
+      if (el.type === TYPE.plural || el.type === TYPE.select) {
+        Object.values(el.options).forEach(o => walk(o.value));
+      }
+      else if (el.type === TYPE.tag) {
+        walk(el.children);
+      }
+    }
+  };
+  walk(ast);
+  return problems;
+}
+
+export function verifyCatalog(catalog: Catalog, baseLocale: string): string[] {
+  const problems: string[] = [];
+  const base = catalog[baseLocale] ?? {};
+  const baseFiles = Object.keys(base).sort();
+
+  for (const [locale, files] of Object.entries(catalog)) {
+    const fileNames = Object.keys(files).sort();
+    for (const f of baseFiles.filter(x => !fileNames.includes(x))) {
+      problems.push(`${locale}: missing ${f}.json`);
+    }
+    for (const f of fileNames.filter(x => !baseFiles.includes(x))) {
+      problems.push(`${locale}: extra ${f}.json`);
+    }
+
+    for (const ns of fileNames.filter(x => baseFiles.includes(x))) {
+      const msgs = flattenMessages(files[ns]);
+      const baseMsgs = flattenMessages(base[ns]);
+      const where = `${locale}/${ns}.json`;
+      for (const key of Object.keys(baseMsgs).filter(k => !(k in msgs))) {
+        problems.push(`${where}: missing key ${key}`);
+      }
+      for (const [key, value] of Object.entries(msgs)) {
+        if (!(key in baseMsgs)) {
+          problems.push(`${where}: extra key ${key}`);
+          continue;
+        }
+        if (typeof value !== 'string') {
+          problems.push(`${where}: ${key} is not a string`);
+          continue;
+        }
+        if (value.trim() === '') {
+          problems.push(`${where}: ${key} is empty`);
+          continue;
+        }
+        if (!NON_ICU_NAMESPACES.has(ns)) {
+          const icu = icuProblems(value, locale);
+          if (icu.length) {
+            problems.push(...icu.map(p => `${where}: ${key} ${p}`));
+            continue;
+          }
+        }
+        const baseValue = baseMsgs[key];
+        if (locale !== baseLocale && typeof baseValue === 'string'
+          && (NON_ICU_NAMESPACES.has(ns) || icuProblems(baseValue, baseLocale).length === 0)) {
+          const want = placeholders(baseValue, ns);
+          const got = placeholders(value, ns);
+          if (want.join() !== got.join()) {
+            problems.push(`${where}: ${key} placeholders {${got.join(', ')}} differ from ${baseLocale} {${want.join(', ')}}`);
           }
         }
       }
     }
   }
-
-  const layoutsDir = path.join(NUXT_ROOT, 'app', 'layouts');
-  const componentsDir = path.join(NUXT_ROOT, 'app', 'components');
-  const pagesDir = path.join(NUXT_ROOT, 'app', 'pages');
-  const r0 = await verifySfcTree(layoutsDir, 'layouts', otherLocales);
-  const r1 = await verifySfcTree(componentsDir, 'components', otherLocales);
-  const r2 = await verifySfcTree(pagesDir, 'pages', otherLocales);
-  ok = ok && r0.ok && r1.ok && r2.ok;
-
-  const sfcChecked = r0.checked + r1.checked + r2.checked;
-  if (!ok) {
-    process.exitCode = 1;
-  }
-  else {
-    console.log(
-      `OK: key parity en ↔ [${otherLocales.join(', ')}] (locales.ts + email/strings.json + ${sfcChecked} SFC file(s) with <i18n>).`,
-    );
-  }
+  return problems;
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exitCode = 1;
-});
+async function readCatalog(locales: string[]): Promise<Catalog> {
+  const catalog: Catalog = {};
+  for (const locale of locales) {
+    catalog[locale] = {};
+    const dir = path.join(SHARED_LOCALES_DIR, locale);
+    let names: string[];
+    try {
+      names = (await fs.readdir(dir)).filter(n => n.endsWith('.json'));
+    }
+    catch {
+      continue; // reported as missing files by verifyCatalog
+    }
+    for (const name of names) {
+      catalog[locale]![name.slice(0, -'.json'.length)] = JSON.parse(await fs.readFile(path.join(dir, name), 'utf8')) as unknown;
+    }
+  }
+  return catalog;
+}
+
+async function main() {
+  const locales = getLocaleCodes();
+  const catalog = await readCatalog(locales);
+  const problems = verifyCatalog(catalog, defaultLocale);
+
+  if (problems.length > 0) {
+    console.error(problems.join('\n'));
+    console.error(`\n${problems.length} problem(s).`);
+    process.exitCode = 1;
+    return;
+  }
+  const others = locales.filter(l => l !== defaultLocale);
+  const files = Object.keys(catalog[defaultLocale] ?? {}).length;
+  console.log(`OK: ${defaultLocale} ↔ [${others.join(', ')}]: same keys and placeholders in ${files} namespace file(s).`);
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  main().catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
+}

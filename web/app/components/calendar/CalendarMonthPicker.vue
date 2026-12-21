@@ -104,7 +104,7 @@ const props = defineProps<{
   bounds: MonthPickerBounds;
 }>();
 const emit = defineEmits<{ select: [year: number, month: number] }>();
-const { t, locale } = useI18n();
+const { t, locale } = useTranslation('calendar', { keyPrefix: 'calendarMonthPicker' });
 
 const mode = ref<'months' | 'years'>('months');
 // Clamp so a calendar paged outside the selectable range (prev/next are
@@ -259,64 +259,3 @@ watch(mode, () => nextTick(focusGrid));
   font-weight: 600;
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "choose_month": "Choose month",
-    "choose_year": "Choose year",
-    "previous_year": "Previous year",
-    "next_year": "Next year",
-    "previous_years": "Earlier years",
-    "next_years": "Later years"
-  },
-  "de": {
-    "choose_month": "Monat auswählen",
-    "choose_year": "Jahr auswählen",
-    "previous_year": "Vorheriges Jahr",
-    "next_year": "Nächstes Jahr",
-    "previous_years": "Frühere Jahre",
-    "next_years": "Spätere Jahre"
-  },
-  "es": {
-    "choose_month": "Elegir mes",
-    "choose_year": "Elegir año",
-    "previous_year": "Año anterior",
-    "next_year": "Año siguiente",
-    "previous_years": "Años anteriores",
-    "next_years": "Años posteriores"
-  },
-  "fr": {
-    "choose_month": "Choisir le mois",
-    "choose_year": "Choisir l'année",
-    "previous_year": "Année précédente",
-    "next_year": "Année suivante",
-    "previous_years": "Années précédentes",
-    "next_years": "Années suivantes"
-  },
-  "ko": {
-    "choose_month": "월 선택",
-    "choose_year": "연도 선택",
-    "previous_year": "이전 연도",
-    "next_year": "다음 연도",
-    "previous_years": "이전 연도들",
-    "next_years": "이후 연도들"
-  },
-  "pt": {
-    "choose_month": "Escolher mês",
-    "choose_year": "Escolher ano",
-    "previous_year": "Ano anterior",
-    "next_year": "Próximo ano",
-    "previous_years": "Anos anteriores",
-    "next_years": "Anos seguintes"
-  },
-  "uk": {
-    "choose_month": "Вибрати місяць",
-    "choose_year": "Вибрати рік",
-    "previous_year": "Попередній рік",
-    "next_year": "Наступний рік",
-    "previous_years": "Попередні роки",
-    "next_years": "Наступні роки"
-  }
-}
-</i18n>

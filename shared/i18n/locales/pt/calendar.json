@@ -1,0 +1,21 @@
+{
+  "calendarPage": {
+    "verse": "{count, plural, one {versículo} other {versículos}}",
+    "no_entries": "Nenhum registro",
+    "tracker_start_date_message": "Esta é sua Data de Início do Rastreador. Entradas anteriores a esta data não são contadas no seu progresso."
+  },
+  "calendarDateSelector": {
+    "today": "Hoje"
+  },
+  "calendarDateIndicator": {
+    "choose_month_of": "{month}. Escolher outro mês"
+  },
+  "calendarMonthPicker": {
+    "choose_month": "Escolher mês",
+    "choose_year": "Escolher ano",
+    "previous_year": "Ano anterior",
+    "next_year": "Próximo ano",
+    "previous_years": "Anos anteriores",
+    "next_years": "Anos seguintes"
+  }
+}

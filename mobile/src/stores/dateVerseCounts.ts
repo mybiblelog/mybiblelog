@@ -3,7 +3,7 @@ import { create } from "zustand";
 import {
   type DateVerseCounts,
   type DateVerseCountsMap,
-  computeDateVerseCounts,
+  recomputeDateVerseCounts,
 } from "@mybiblelog/shared";
 import { getCache, setCache } from "@/src/storage/dateVerseCountsCache";
 import { subscribeDerivedRecompute } from "@/src/stores/derivedRecompute";
@@ -13,12 +13,11 @@ import { useUserSettingsStore } from "@/src/stores/userSettings";
 /**
  * Date-verse-counts store (Zustand).
  *
- * Direct port of `nuxt/stores/date-verse-counts.ts`: computes the per-date
- * verse-count map (via shared `computeDateVerseCounts`) from the earliest log
- * entry through today, using the user's `lookBackDate` as the tracker start.
- * The Nuxt store caches into `BrowserCache`; here we cache into AsyncStorage
- * (see `storage/dateVerseCountsCache`). Recomputed whenever entries or
- * `lookBackDate` change.
+ * Holds the per-date verse-count map from shared `recomputeDateVerseCounts`
+ * (the web store uses the same function), with the user's `lookBackDate` as the
+ * tracker start. Unlike web, the map is cached in AsyncStorage (see
+ * `storage/dateVerseCountsCache`) so the Today screen can paint before the
+ * first recompute. Recomputed whenever entries or `lookBackDate` change.
  */
 
 const DATE_VERSE_COUNTS_CACHE_KEY = "dateVerseCounts";
@@ -47,35 +46,16 @@ export const useDateVerseCountsStore = create<DateVerseCountsStore>((set, get) =
 
       const logState = useLogEntriesStore.getState().state;
       if (logState.status !== "ready") return;
-      const logEntries = logState.entries;
-
-      let startDate: string | undefined;
-      for (const entry of logEntries) {
-        if (startDate === undefined || entry.date < startDate) {
-          startDate = entry.date;
-        }
-      }
-      if (!startDate) {
-        // No entries at all: clear any stale cached counts.
-        set({ dateVerseCounts: {} });
-        await setCache(DATE_VERSE_COUNTS_CACHE_KEY, {}, DATE_VERSE_COUNTS_CACHE_MINUTES);
-        return;
-      }
-
       const settingsState = useUserSettingsStore.getState().state;
       const trackerStartDate =
         settingsState.status === "ready" ? settingsState.settings.lookBackDate : undefined;
 
-      const computed = computeDateVerseCounts(
-        logEntries,
-        startDate,
+      // Replace (don't merge over) the previous map, and the cache with it.
+      const computed = recomputeDateVerseCounts(
+        logState.entries,
         dayjs().format("YYYY-MM-DD"),
         trackerStartDate
       );
-
-      // Replace (don't merge over) the previous map: merging would keep stale
-      // counts for dates whose entries were deleted or excluded by a tracker
-      // reset, and then re-persist them into the cache.
       set({ dateVerseCounts: computed });
       await setCache(DATE_VERSE_COUNTS_CACHE_KEY, computed, DATE_VERSE_COUNTS_CACHE_MINUTES);
     } finally {

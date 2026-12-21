@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { setActivePinia, createPinia } from 'pinia';
 import { usePassageNoteTagEditorStore } from '~/stores/passage-note-tag-editor';
 import { usePassageNoteTagsStore } from '~/stores/passage-note-tags';
-import { ApiError } from '~/helpers/api-error';
+import { ApiError } from '@mybiblelog/shared';
 import { confirmDiscardIfDirty } from '~/helpers/confirm-discard';
 
 vi.mock('~/helpers/confirm-discard', () => ({

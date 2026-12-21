@@ -14,7 +14,8 @@ import { useAuthStore } from '~/stores/auth';
 
 definePageMeta({ middleware: ['auth'], auth: 'guest' });
 
-const { t, defaultLocale } = useI18n();
+const { t, i18n } = useTranslation('auth', { keyPrefix: 'googleLoginPage' });
+const { defaultLocale } = i18n;
 
 useHead({ title: () => t('page_title'), meta: [{ name: 'robots', content: 'noindex' }] });
 
@@ -65,36 +66,3 @@ onMounted(async () => {
   }
 });
 </script>
-
-<i18n lang="json">
-{
-  "en": {
-    "page_title": "Sign In - Google",
-    "signing_in_with_google": "Signing in with Google..."
-  },
-  "de": {
-    "page_title": "Anmelden – Google",
-    "signing_in_with_google": "Mit Google anmelden..."
-  },
-  "es": {
-    "page_title": "Iniciar sesión - Google",
-    "signing_in_with_google": "Iniciando sesión con Google..."
-  },
-  "fr": {
-    "page_title": "Connexion - Google",
-    "signing_in_with_google": "Connexion avec Google en cours..."
-  },
-  "ko": {
-    "page_title": "Google 계정으로 로그인",
-    "signing_in_with_google": "Google로 로그인하는 중…"
-  },
-  "pt": {
-    "page_title": "Entrar - Google",
-    "signing_in_with_google": "Entrando com Google..."
-  },
-  "uk": {
-    "page_title": "Увійти - Google",
-    "signing_in_with_google": "Увійти через Google..."
-  }
-}
-</i18n>

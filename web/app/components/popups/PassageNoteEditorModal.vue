@@ -1,5 +1,5 @@
 <template>
-  <app-modal :open="store.open" :title="store.passageNote.id ? t('edit_note') : t('new_note')" @close="handleClose">
+  <app-modal :open="store.open" :title="store.passageNote.id ? t('edit_note') : tn('new_note')" @close="handleClose">
     <template #content>
       <form data-testid="note-editor" @submit.prevent="handleSave">
         <div v-if="formError" class="mbl-help mbl-help--danger">
@@ -43,7 +43,7 @@
                   :disabled="!editingPassageIsDirty"
                   @click.prevent="saveAndStopEditPassage(index)"
                 >
-                  {{ t('done') }}
+                  {{ tc('actions.done') }}
                 </button>
                 <button
                   class="mbl-button mbl-button--sm"
@@ -51,7 +51,7 @@
                   :disabled="editingPassage > -1 && editingPassage !== index"
                   @click.prevent="cancelAndStopEditPassage(index)"
                 >
-                  {{ t('cancel') }}
+                  {{ tc('actions.cancel') }}
                 </button>
               </template>
               <template v-else>
@@ -120,10 +120,10 @@
         :disabled="!isValid || store.submitting"
         @click="handleSave"
       >
-        {{ store.passageNote.id ? t('save') : t('add') }}
+        {{ store.passageNote.id ? tc('actions.save') : tc('actions.save') }}
       </button>
       <button class="mbl-button mbl-button--light" type="button" @click="handleClose">
-        {{ t('close') }}
+        {{ tc('actions.close') }}
       </button>
     </template>
   </app-modal>
@@ -139,8 +139,7 @@
 </template>
 
 <script setup lang="ts">
-import { Bible } from '@mybiblelog/shared';
-import type { ApiErrorDetail } from '~/helpers/api-error';
+import { Bible, type ApiErrorDetail } from '@mybiblelog/shared';
 import AppModal from '~/components/popups/AppModal.vue';
 import PassageSelector from '~/components/forms/PassageSelector.vue';
 import PassageNoteTagPill from '~/components/notes/PassageNoteTagPill.vue';
@@ -149,7 +148,10 @@ import { usePassageNoteEditorStore } from '~/stores/passage-note-editor';
 import { usePassageNoteTagsStore } from '~/stores/passage-note-tags';
 import { useDialogStore } from '~/stores/dialog';
 
-const { t, te, locale } = useI18n();
+const { t, locale } = useTranslation('notes', { keyPrefix: 'passageNoteEditorModal' });
+const { te: hasApiError } = useTranslation('errors', { keyPrefix: 'api_error' });
+const { t: tc } = useTranslation('common');
+const { t: tn } = useTranslation('notes');
 const { $terr } = useNuxtApp();
 const store = usePassageNoteEditorStore();
 const passageNoteTagsStore = usePassageNoteTagsStore();
@@ -167,8 +169,7 @@ const allTags = computed(() => passageNoteTagsStore.passageNoteTags ?? []);
 // to be translated — rendering the detail itself prints "[object Object]".
 const formErrorMessage = computed(() => {
   if (!formError.value) { return ''; }
-  const key = `api_error.${formError.value.code}`;
-  return te(key) ? $terr(formError.value) : t('could_not_save');
+  return hasApiError(formError.value.code) ? $terr(formError.value) : t('could_not_save');
 });
 
 const selectedTags = useResolvedPassageNoteTags(() => store.passageNote.tags ?? [], {
@@ -365,155 +366,3 @@ watch(() => store.open, () => {
   opacity: 0.8;
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "new_note": "New Note",
-    "edit_note": "Edit Note",
-    "passages": "Passages",
-    "add_passage": "Add Passage",
-    "done": "Done",
-    "cancel": "Cancel",
-    "remove": "Remove",
-    "no_passages": "No passages added yet",
-    "content": "Content",
-    "characters": "characters",
-    "tags": "Tags",
-    "manage_tags": "Choose Tags",
-    "no_tags_selected": "No tags selected",
-    "loading": "Loading",
-    "save": "Save",
-    "add": "Save",
-    "close": "Close",
-    "could_not_save": "The note could not be saved.",
-    "are_you_sure": "Are you sure you want to remove this passage?"
-  },
-  "de": {
-    "new_note": "Neue Notiz",
-    "edit_note": "Notiz bearbeiten",
-    "passages": "Passagen",
-    "add_passage": "Passage hinzufügen",
-    "done": "Fertig",
-    "cancel": "Abbrechen",
-    "remove": "Entfernen",
-    "no_passages": "Noch keine Passagen hinzugefügt",
-    "content": "Inhalt",
-    "characters": "Zeichen",
-    "tags": "Tags",
-    "manage_tags": "Tags auswählen",
-    "no_tags_selected": "Keine Tags ausgewählt",
-    "loading": "Laden",
-    "save": "Speichern",
-    "add": "Speichern",
-    "close": "Schließen",
-    "could_not_save": "Die Notiz konnte nicht gespeichert werden.",
-    "are_you_sure": "Sind Sie sicher, dass Sie diese Passage entfernen möchten?"
-  },
-  "es": {
-    "new_note": "Nueva nota",
-    "edit_note": "Editar nota",
-    "passages": "Pasajes",
-    "add_passage": "Añadir Pasaje",
-    "done": "Hecho",
-    "cancel": "Cancelar",
-    "remove": "Eliminar",
-    "no_passages": "No hay pasajes",
-    "content": "Contenido",
-    "characters": "caracteres",
-    "tags": "Etiquetas",
-    "manage_tags": "Elegir etiquetas",
-    "no_tags_selected": "No hay etiquetas seleccionadas",
-    "loading": "Cargando",
-    "save": "Guardar",
-    "add": "Guardar",
-    "close": "Cerrar",
-    "could_not_save": "La nota no se pudo guardar.",
-    "are_you_sure": "¿Estás seguro de que quieres eliminar este pasaje?"
-  },
-  "fr": {
-    "new_note": "Nouvelle note",
-    "edit_note": "Modifier la note",
-    "passages": "Passages",
-    "add_passage": "Ajouter un passage",
-    "done": "Terminé",
-    "cancel": "Annuler",
-    "remove": "Supprimer",
-    "no_passages": "Aucun passage",
-    "content": "Contenu",
-    "characters": "caractères",
-    "tags": "Tags",
-    "manage_tags": "Choisir des tags",
-    "no_tags_selected": "Aucune étiquette sélectionnée",
-    "loading": "Chargement",
-    "save": "Sauvegarder",
-    "add": "Sauvegarder",
-    "close": "Fermer",
-    "could_not_save": "La note n'a pas pu être sauvegardée.",
-    "are_you_sure": "Êtes-vous sûr de vouloir supprimer ce passage ?"
-  },
-  "ko": {
-    "new_note": "새 노트",
-    "edit_note": "노트 편집",
-    "passages": "구절",
-    "add_passage": "구절 추가",
-    "done": "완료",
-    "cancel": "취소",
-    "remove": "삭제",
-    "no_passages": "아직 추가된 구절이 없습니다",
-    "content": "내용",
-    "characters": "자",
-    "tags": "태그",
-    "manage_tags": "태그 선택",
-    "no_tags_selected": "선택된 태그 없음",
-    "loading": "불러오는 중",
-    "save": "저장",
-    "add": "저장",
-    "close": "닫기",
-    "could_not_save": "노트를 저장할 수 없습니다.",
-    "are_you_sure": "해당 구절을 삭제할까요?"
-  },
-  "pt": {
-    "new_note": "Nova nota",
-    "edit_note": "Editar nota",
-    "passages": "Passagens",
-    "add_passage": "Adicionar Passagem",
-    "done": "Concluído",
-    "cancel": "Cancelar",
-    "remove": "Remover",
-    "no_passages": "Nenhuma passagem adicionada ainda",
-    "content": "Conteúdo",
-    "characters": "caracteres",
-    "tags": "Tags",
-    "manage_tags": "Escolher tags",
-    "no_tags_selected": "Nenhuma tag selecionada",
-    "loading": "Carregando",
-    "save": "Salvar",
-    "add": "Salvar",
-    "close": "Fechar",
-    "could_not_save": "A nota não pôde ser salva.",
-    "are_you_sure": "Tem certeza de que deseja remover esta passagem?"
-  },
-  "uk": {
-    "new_note": "Нова нотатка",
-    "edit_note": "Редагувати нотатку",
-    "passages": "Пасажі",
-    "add_passage": "Додати пасаж",
-    "done": "Готово",
-    "cancel": "Скасувати",
-    "remove": "Видалити",
-    "no_passages": "Немає пасажів",
-    "content": "Зміст",
-    "characters": "символи",
-    "tags": "Теги",
-    "manage_tags": "Вибрати теги",
-    "no_tags_selected": "Теги не вибрані",
-    "loading": "Завантаження",
-    "save": "Зберегти",
-    "add": "Зберегти",
-    "close": "Закрити",
-    "could_not_save": "Не вдалося зберегти нотатку.",
-    "are_you_sure": "Ви впевнені, що хочете видалити цей пасаж?"
-  }
-}
-</i18n>
