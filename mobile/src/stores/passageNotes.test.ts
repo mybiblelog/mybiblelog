@@ -7,7 +7,7 @@ jest.mock("@/src/api/notesApi", () => ({
   fetchNoteCountsByBook: jest.fn(),
 }));
 import type { PassageNote } from "@mybiblelog/shared";
-import { ApiError } from "@/src/api/apiError";
+import { ApiError } from "@mybiblelog/shared";
 import {
   createNote,
   deleteNote,

@@ -56,7 +56,7 @@
 <script setup lang="ts">
 import { MOBILE_TABS } from '~/helpers/mobile-tab-bar';
 
-const { t } = useI18n();
+const { t } = useTranslation('layout', { keyPrefix: 'mobileTabBar' });
 const localePath = useLocalePath();
 const { visible, activeTab } = useMobileTabBar();
 </script>
@@ -128,64 +128,3 @@ const { visible, activeTab } = useMobileTabBar();
   white-space: nowrap;
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "sections": "Sections",
-    "today": "Today",
-    "bible": "Bible",
-    "checklist": "Checklist",
-    "notes": "Notes",
-    "settings": "Settings"
-  },
-  "de": {
-    "sections": "Bereiche",
-    "today": "Heute",
-    "bible": "Bibel",
-    "checklist": "Checkliste",
-    "notes": "Notizen",
-    "settings": "Einstellungen"
-  },
-  "es": {
-    "sections": "Secciones",
-    "today": "Hoy",
-    "bible": "Biblia",
-    "checklist": "Lista",
-    "notes": "Notas",
-    "settings": "Ajustes"
-  },
-  "fr": {
-    "sections": "Sections",
-    "today": "Aujourd'hui",
-    "bible": "Bible",
-    "checklist": "Liste",
-    "notes": "Notes",
-    "settings": "Réglages"
-  },
-  "ko": {
-    "sections": "메뉴",
-    "today": "오늘",
-    "bible": "성경",
-    "checklist": "체크리스트",
-    "notes": "노트",
-    "settings": "설정"
-  },
-  "pt": {
-    "sections": "Seções",
-    "today": "Hoje",
-    "bible": "Bíblia",
-    "checklist": "Lista",
-    "notes": "Notas",
-    "settings": "Ajustes"
-  },
-  "uk": {
-    "sections": "Розділи",
-    "today": "Сьогодні",
-    "bible": "Біблія",
-    "checklist": "Список",
-    "notes": "Нотатки",
-    "settings": "Налаштування"
-  }
-}
-</i18n>

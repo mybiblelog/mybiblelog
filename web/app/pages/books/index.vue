@@ -15,11 +15,11 @@ import { useAppInitStore } from '~/stores/app-init';
 
 definePageMeta({ middleware: ['auth'] });
 
-const { t } = useI18n();
+const { t } = useTranslation('common');
 const localePath = useLocalePath();
 const router = useRouter();
 
-useHead({ title: () => t('page_title') });
+useHead({ title: () => t('nav.bible_books') });
 
 const logEntriesStore = useLogEntriesStore();
 const logEntries = computed(() => logEntriesStore.currentLogEntries);
@@ -32,29 +32,3 @@ onMounted(async () => {
   await useAppInitStore().loadUserData();
 });
 </script>
-
-<i18n lang="json">
-{
-  "en": {
-    "page_title": "Bible Books"
-  },
-  "de": {
-    "page_title": "Bibelbücher"
-  },
-  "es": {
-    "page_title": "Libros de la Biblia"
-  },
-  "fr": {
-    "page_title": "Livres de la Bible"
-  },
-  "ko": {
-    "page_title": "성경 일람"
-  },
-  "pt": {
-    "page_title": "Livros da Bíblia"
-  },
-  "uk": {
-    "page_title": "Книги Біблії"
-  }
-}
-</i18n>

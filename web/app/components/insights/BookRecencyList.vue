@@ -2,45 +2,45 @@
   <div class="recency mbl-box">
     <div class="recency__controls">
       <div class="recency__control">
-        <label class="mbl-label" for="recency-timeframe">{{ t('timeframe') }}</label>
+        <label class="mbl-label" for="recency-timeframe">{{ ti('book_controls.timeframe') }}</label>
         <div class="mbl-select mbl-select--sm">
           <select id="recency-timeframe" v-model="timeframe">
             <option v-for="opt in timeframeOptions" :key="opt" :value="opt">
-              {{ t('last_n_days', { count: opt }) }}
+              {{ tc('insights.last_n_days', { count: opt }) }}
             </option>
             <option value="all">
-              {{ t('all_time') }}
+              {{ ti('book_controls.all_time') }}
             </option>
           </select>
         </div>
       </div>
 
       <div class="recency__control">
-        <label class="mbl-label" for="recency-scope">{{ t('books') }}</label>
+        <label class="mbl-label" for="recency-scope">{{ tc('insights.books') }}</label>
         <div class="mbl-select mbl-select--sm">
           <select id="recency-scope" v-model="bookScope">
             <option value="all">
               {{ t('whole_bible') }}
             </option>
             <option value="old">
-              {{ t('old_testament') }}
+              {{ tb('old_testament') }}
             </option>
             <option value="new">
-              {{ t('new_testament') }}
+              {{ tb('new_testament') }}
             </option>
           </select>
         </div>
       </div>
 
       <div class="recency__control">
-        <label class="mbl-label" for="recency-sort">{{ t('sort_by') }}</label>
+        <label class="mbl-label" for="recency-sort">{{ ti('book_controls.sort_by') }}</label>
         <div class="mbl-select mbl-select--sm">
           <select id="recency-sort" v-model="sortDir">
             <option value="bible">
-              {{ t('bible_order') }}
+              {{ ti('book_controls.bible_order') }}
             </option>
             <option value="alpha">
-              {{ t('alphabetical') }}
+              {{ tc('sort.alphabetical') }}
             </option>
             <option value="recent">
               {{ t('most_recent') }}
@@ -98,7 +98,10 @@ const props = defineProps({
   },
 });
 
-const { locale, t } = useI18n();
+const { locale, t } = useTranslation('insights', { keyPrefix: 'bookRecencyList' });
+const { t: tb } = useTranslation('bible');
+const { t: tc } = useTranslation('common');
+const { t: ti } = useTranslation('insights');
 const userSettingsStore = useUserSettingsStore();
 
 const timeframeOptions = [30, 60, 90, 180, 365];
@@ -232,134 +235,3 @@ const rows = computed(() => {
   font-style: italic;
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "timeframe": "Timeframe",
-    "last_n_days": "Last {count} days",
-    "all_time": "All time",
-    "books": "Books",
-    "whole_bible": "Whole Bible",
-    "old_testament": "Old Testament",
-    "new_testament": "New Testament",
-    "sort_by": "Sort by",
-    "bible_order": "Bible order",
-    "alphabetical": "Alphabetical",
-    "most_recent": "Most recent",
-    "least_recent": "Least recent",
-    "less_recent": "Less recent",
-    "more_recent": "More recent",
-    "not_read": "Not read",
-    "not_read_in_timeframe": "Not read in timeframe"
-  },
-  "de": {
-    "timeframe": "Zeitraum",
-    "last_n_days": "Letzte {count} Tage",
-    "all_time": "Gesamter Zeitraum",
-    "books": "Bücher",
-    "whole_bible": "Ganze Bibel",
-    "old_testament": "Altes Testament",
-    "new_testament": "Neues Testament",
-    "sort_by": "Sortieren nach",
-    "bible_order": "Bibelreihenfolge",
-    "alphabetical": "Alphabetisch",
-    "most_recent": "Zuletzt gelesen",
-    "least_recent": "Am längsten her",
-    "less_recent": "Länger her",
-    "more_recent": "Kürzlich",
-    "not_read": "Nicht gelesen",
-    "not_read_in_timeframe": "Im Zeitraum nicht gelesen"
-  },
-  "es": {
-    "timeframe": "Período",
-    "last_n_days": "Últimos {count} días",
-    "all_time": "Todo el tiempo",
-    "books": "Libros",
-    "whole_bible": "Toda la Biblia",
-    "old_testament": "Antiguo Testamento",
-    "new_testament": "Nuevo Testamento",
-    "sort_by": "Ordenar por",
-    "bible_order": "Orden bíblico",
-    "alphabetical": "Alfabético",
-    "most_recent": "Más reciente",
-    "least_recent": "Menos reciente",
-    "less_recent": "Menos reciente",
-    "more_recent": "Más reciente",
-    "not_read": "Sin leer",
-    "not_read_in_timeframe": "No leído en el período"
-  },
-  "fr": {
-    "timeframe": "Période",
-    "last_n_days": "{count} derniers jours",
-    "all_time": "Depuis le début",
-    "books": "Livres",
-    "whole_bible": "Toute la Bible",
-    "old_testament": "Ancien Testament",
-    "new_testament": "Nouveau Testament",
-    "sort_by": "Trier par",
-    "bible_order": "Ordre biblique",
-    "alphabetical": "Alphabétique",
-    "most_recent": "Plus récent",
-    "least_recent": "Moins récent",
-    "less_recent": "Moins récent",
-    "more_recent": "Plus récent",
-    "not_read": "Non lu",
-    "not_read_in_timeframe": "Non lu sur la période"
-  },
-  "ko": {
-    "timeframe": "기간",
-    "last_n_days": "최근 {count}일",
-    "all_time": "전체 기간",
-    "books": "책",
-    "whole_bible": "성경 전체",
-    "old_testament": "구약",
-    "new_testament": "신약",
-    "sort_by": "정렬 기준",
-    "bible_order": "성경 순서",
-    "alphabetical": "알파벳순",
-    "most_recent": "최근 읽음",
-    "least_recent": "오래전 읽음",
-    "less_recent": "덜 최근",
-    "more_recent": "더 최근",
-    "not_read": "읽지 않음",
-    "not_read_in_timeframe": "기간 내 읽지 않음"
-  },
-  "pt": {
-    "timeframe": "Período",
-    "last_n_days": "Últimos {count} dias",
-    "all_time": "Todo o período",
-    "books": "Livros",
-    "whole_bible": "Bíblia inteira",
-    "old_testament": "Antigo Testamento",
-    "new_testament": "Novo Testamento",
-    "sort_by": "Ordenar por",
-    "bible_order": "Ordem bíblica",
-    "alphabetical": "Alfabético",
-    "most_recent": "Mais recente",
-    "least_recent": "Menos recente",
-    "less_recent": "Menos recente",
-    "more_recent": "Mais recente",
-    "not_read": "Não lido",
-    "not_read_in_timeframe": "Não lido no período"
-  },
-  "uk": {
-    "timeframe": "Період",
-    "last_n_days": "Останні {count} днів",
-    "all_time": "Весь час",
-    "books": "Книги",
-    "whole_bible": "Уся Біблія",
-    "old_testament": "Старий Заповіт",
-    "new_testament": "Новий Заповіт",
-    "sort_by": "Сортувати за",
-    "bible_order": "Біблійний порядок",
-    "alphabetical": "За алфавітом",
-    "most_recent": "Найновіші",
-    "least_recent": "Найдавніші",
-    "less_recent": "Давніше",
-    "more_recent": "Нещодавно",
-    "not_read": "Не читали",
-    "not_read_in_timeframe": "Не читали за період"
-  }
-}
-</i18n>

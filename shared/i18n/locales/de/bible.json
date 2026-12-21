@@ -1,0 +1,40 @@
+{
+  "old_testament": "Altes Testament",
+  "new_testament": "Neues Testament",
+  "include_deuterocanonical": "Deuterokanonische Bücher einschließen",
+  "passageSelector": {
+    "select_chapters": "Wähle Kapitel",
+    "select_end_chapter": "Wähle Endkapitel",
+    "select_verses": "Wähle Verse",
+    "select_start_verse": "Wähle Startvers",
+    "select_end_verse": "Wähle Endvers",
+    "select_chapters_note": "Wählen Sie das erste und letzte Kapitel im Abschnitt aus, oder wählen Sie für ein einzelnes Kapitel zweimal aus.",
+    "select_verses_note": "Wählen Sie den ersten und letzten Vers im Kapitel aus, oder wählen Sie für einen einzelnen Vers zweimal aus."
+  },
+  "verseInput": {
+    "example_prefix": "z.B.",
+    "invalid_single": "Gib einen einzelnen Vers ein, z.B. „{example}“.",
+    "invalid_multi": "Ungültige Referenz. Versuche „{example1}“ oder „{example2}“.",
+    "select_chapter": "Wähle Kapitel",
+    "select_verse": "Wähle Vers",
+    "pick": "Auswählen",
+    "aria_clear": "Leeren",
+    "aria_pick": "Vers auswählen"
+  },
+  "old_testament_short": "AT",
+  "new_testament_short": "NT",
+  "select_book": "Wähle Buch",
+  "common_books": "Die 66 gemeinsamen Bücher",
+  "book_groups": {
+    "deuterocanonical": "Deuterokanonische Bücher",
+    "general_letters": "Allgemeine Briefe",
+    "gospels": "Evangelien",
+    "history": "Geschichtsbücher",
+    "law": "Gesetz",
+    "letters_of_paul": "Briefe des Paulus",
+    "major_prophets": "Große Propheten",
+    "minor_prophets": "Kleine Propheten",
+    "poetry_wisdom": "Poesie & Weisheit",
+    "prophecy": "Prophetie"
+  }
+}

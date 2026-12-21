@@ -32,7 +32,7 @@ jest.mock("@/src/stores/passageNoteTags", () => ({
   tagActions: { loadTags: jest.fn() },
 }));
 
-import { ApiError } from "@/src/api/apiError";
+import { ApiError } from "@mybiblelog/shared";
 import { consumeDroppedChanges } from "@/src/stores/syncNotices";
 import { createNote } from "@/src/api/notesApi";
 import { getIsOnline } from "@/src/stores/connectivity";

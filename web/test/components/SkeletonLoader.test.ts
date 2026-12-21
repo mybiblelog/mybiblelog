@@ -25,7 +25,7 @@ describe('SkeletonLoader', () => {
     const wrapper = mount(SkeletonLoader);
     expect(wrapper.attributes('role')).toBe('status');
     // useI18n is stubbed to echo keys.
-    expect(wrapper.attributes('aria-label')).toBe('loading');
+    expect(wrapper.attributes('aria-label')).toBe('status.loading');
     expect(wrapper.get('.skeleton-loader__card').attributes('aria-hidden')).toBe('true');
   });
 });

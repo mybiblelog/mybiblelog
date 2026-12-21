@@ -130,7 +130,14 @@ export default defineNuxtConfig({
 
   i18n: {
     baseUrl: process.env.SITE_URL,
-    locales: sharedLocales.map(({ code, name }) => ({ code, name })),
+    // One loader per locale (i18n/locales/<code>.ts) returning that locale's
+    // shared/i18n messages at runtime, so the module fetches only the active
+    // locale. Loaders return runtime data rather than JSON files so messages
+    // reach vue-i18n uncompiled. `cache: true` is safe because the loaders are
+    // pure (no per-request state). The messages URL hash covers only these
+    // loader files, not the JSON they import, so the module's short default
+    // HTTP cache (`experimental.httpCacheDuration`) is kept deliberately.
+    locales: sharedLocales.map(({ code, name }) => ({ code, name, file: { path: `${code}.ts`, cache: true } })),
     defaultLocale: 'en',
     strategy: 'prefix_except_default',
     detectBrowserLanguage: {

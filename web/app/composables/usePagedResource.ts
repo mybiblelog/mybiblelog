@@ -1,4 +1,4 @@
-import { buildResultsSummary } from '~/helpers/results-summary';
+import { buildResultsSummary, clampPage, paginationFromMeta, totalPagesFor } from '@mybiblelog/shared';
 
 /**
  * Manages fixed-page-size pagination for a server-backed list: current page,
@@ -19,7 +19,7 @@ export function usePagedResource(opts: {
   const size = ref(0);
   const pageLength = ref(0);
 
-  const totalPages = computed(() => Math.max(1, Math.ceil(size.value / opts.limit) || 1));
+  const totalPages = computed(() => totalPagesFor(size.value, opts.limit));
   const offset = computed(() => (page.value - 1) * opts.limit);
 
   const summary = computed(() => buildResultsSummary({
@@ -31,13 +31,14 @@ export function usePagedResource(opts: {
 
   /** Sync page/size from a server pagination meta block after a load. */
   function applyServerMeta(meta: { offset?: number; size?: number }, currentPageLength: number) {
-    size.value = Math.max(0, Number(meta.size) || 0);
+    const pagination = paginationFromMeta({ offset: meta.offset, size: meta.size, limit: opts.limit });
+    size.value = pagination.size;
     pageLength.value = Math.max(0, Number(currentPageLength) || 0);
-    page.value = Math.floor((Math.max(0, Number(meta.offset) || 0)) / opts.limit) + 1;
+    page.value = pagination.page;
   }
 
   function goToPage(next: number) {
-    const clamped = Math.min(Math.max(Number(next) || 1, 1), totalPages.value);
+    const clamped = clampPage(next, totalPages.value);
     if (clamped === page.value) { return; }
     page.value = clamped;
     const result = opts.load();

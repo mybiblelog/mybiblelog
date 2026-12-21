@@ -1,0 +1,93 @@
+{
+  "notesPage": {
+    "tags": "Etiquetas",
+    "new": "Nuevo",
+    "query_manager": {
+      "open": "Buscar · Filtrar · Ordenar"
+    },
+    "query_summary": {
+      "none": {
+        "notes": "No hay notas",
+        "results": "Sin resultados"
+      },
+      "showing_all": {
+        "notes": "{count, plural, one {Mostrando {total} nota} other {Mostrando {total} notas}}",
+        "results": "{count, plural, one {Mostrando {total} resultado} other {Mostrando {total} resultados}}"
+      },
+      "showing_range": {
+        "notes": "{count, plural, one {Mostrando {first}–{last} de {total} nota en total} other {Mostrando {first}–{last} de {total} notas en total}}",
+        "results": "{count, plural, one {Mostrando {first}–{last} de {total} resultado en total} other {Mostrando {first}–{last} de {total} resultados en total}}"
+      }
+    }
+  },
+  "tagsPage": {
+    "note_tags": "Etiquetas",
+    "new": "Nuevo",
+    "no_tags": "Sin etiquetas",
+    "search_placeholder": "Buscar etiquetas",
+    "no_matching_tags": "Sin coincidencias",
+    "sort_az": "A-Z",
+    "sort_most_notes": "Más notas",
+    "sort_fewest_notes": "Menos notas",
+    "sort_color": "Color",
+    "notes_count": "Notas: {count}",
+    "confirm_delete_tag": "¿Eliminar?",
+    "cannot_delete_tag_in_use": "Etiqueta en uso.",
+    "tag_not_deleted": "No se pudo eliminar."
+  },
+  "passageNotesQueryManager": {
+    "search_text": "Texto de búsqueda",
+    "search_placeholder": "Ingrese texto…",
+    "tag_filters": "Filtrar por etiquetas",
+    "tag_select": {
+      "choose": "Elegir etiquetas…",
+      "clear": "Limpiar etiquetas"
+    },
+    "tag_only_untagged": "Solo notas sin etiquetas",
+    "tag_match": "Coincidencia",
+    "tag_match_any": "Cualquiera",
+    "tag_match_all": "Todas",
+    "tag_match_exact": "Exacto",
+    "passage_match": "Coincidencia",
+    "passage_match_inclusive": "Inclusivo",
+    "passage_match_exclusive": "Exclusivo",
+    "passage_match_inclusive_description": "Coincide con una nota si alguno de sus versículos se superpone a su pasaje de filtro.",
+    "passage_match_exclusive_description": "Coincide con una nota si alguno de sus versículos está dentro de su pasaje de filtro.",
+    "sort_passage_order": "Orden del pasaje"
+  },
+  "passageNoteEditorModal": {
+    "edit_note": "Editar nota",
+    "passages": "Pasajes",
+    "add_passage": "Añadir Pasaje",
+    "remove": "Eliminar",
+    "no_passages": "No hay pasajes",
+    "content": "Contenido",
+    "characters": "caracteres",
+    "tags": "Etiquetas",
+    "manage_tags": "Elegir etiquetas",
+    "no_tags_selected": "No hay etiquetas seleccionadas",
+    "loading": "Cargando",
+    "could_not_save": "La nota no se pudo guardar.",
+    "are_you_sure": "¿Estás seguro de que quieres eliminar este pasaje?"
+  },
+  "passageNoteManageTagsModal": {
+    "manage_tags": "Elegir etiquetas",
+    "new": "Crear etiqueta"
+  },
+  "passageNoteTagEditorModal": {
+    "label": "Etiqueta",
+    "color": "Color",
+    "description": "Descripción",
+    "edit_tag": "Editar etiqueta",
+    "add_tag": "Nueva etiqueta",
+    "unknown_error": "Error desconocido."
+  },
+  "passageNoteTagSelector": {
+    "create_a_tag_to_select_it_here": "Crea una etiqueta para seleccionarla aquí."
+  },
+  "delete_note": {
+    "confirm": "¿Estás seguro de que quieres borrar esta nota?",
+    "failed": "No se pudo borrar la nota."
+  },
+  "new_note": "Nueva nota"
+}

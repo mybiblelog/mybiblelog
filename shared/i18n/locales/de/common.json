@@ -1,0 +1,66 @@
+{
+  "app_name": "My Bible Log",
+  "actions": {
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "done": "Fertig",
+    "dismiss": "Schließen",
+    "reset": "Zurücksetzen",
+    "submit": "Absenden",
+    "apply": "Anwenden",
+    "back": "Zurück"
+  },
+  "status": {
+    "loading": "Lädt...",
+    "unable_to_save": "Nicht gespeichert.",
+    "no_results": "Keine Ergebnisse"
+  },
+  "pagination": {
+    "label": "Seitennavigation",
+    "page": "Seite",
+    "prev": "Zurück",
+    "next": "Weiter"
+  },
+  "sort": {
+    "label": "Sortieren",
+    "newest_first": "Neueste zuerst",
+    "oldest_first": "Älteste zuerst",
+    "alphabetical": "Alphabetisch"
+  },
+  "nav": {
+    "home": "Startseite",
+    "today": "Heute",
+    "calendar": "Kalender",
+    "notes": "Notizen",
+    "account": "Konto",
+    "menu": "Menü",
+    "chapter_checklist": "Kapitel-Checkliste",
+    "bible_books": "Bibelbücher"
+  },
+  "form": {
+    "select_an_option": "Eine Option auswählen",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "date": "Datum"
+  },
+  "insights": {
+    "last_n_days": "Letzte {count} Tage",
+    "loading_history": "Ihr Leseverlauf wird geladen…",
+    "books": "Bücher"
+  },
+  "log_actions": {
+    "take_note": "Notiz hinzufügen",
+    "open_bible": "Bibel öffnen",
+    "view_notes": "Notizen ansehen",
+    "log_reading": "Lesen protokollieren",
+    "add_entry": "Eintrag hinzufügen"
+  },
+  "view_options": {
+    "title": "Ansichtsoptionen",
+    "filter_by_passage": "Nach Passage filtern",
+    "page_size": "Seitengröße"
+  }
+}

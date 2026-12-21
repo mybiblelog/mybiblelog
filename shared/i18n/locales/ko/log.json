@@ -1,0 +1,62 @@
+{
+  "logPage": {
+    "log": "읽기 일지",
+    "add_entry": "추가",
+    "query_manager": {
+      "open": "검색 | 필터 | 정렬",
+      "reset_button": "보기 옵션 초기화"
+    },
+    "query_summary": {
+      "none": {
+        "entries": "일지 항목 없음",
+        "results": "결과 없음"
+      },
+      "showing_all": {
+        "entries": "{total}개 항목 표시",
+        "results": "{total}개 결과 표시"
+      },
+      "showing_range": {
+        "entries": "{total}개 중 {first}–{last} 표시",
+        "results": "{total}개 중 {first}–{last} 표시"
+      }
+    }
+  },
+  "logEntry": {
+    "verse": "절",
+    "all": "전부",
+    "new": "새 분량"
+  },
+  "logEntriesQueryManager": {
+    "reset_confirm": "검색·필터·정렬 설정을 초기화할까요?",
+    "first_date": "시작 일자",
+    "last_date": "종료 일자",
+    "page_size_option": "{n}+"
+  },
+  "logEntryEditorForm": {
+    "preview_passage": "구절 미리보기",
+    "book": "책",
+    "choose_book": "책 선택",
+    "start_chapter": "시작 장",
+    "choose_start_chapter": "시작 장 선택",
+    "start_verse": "시작 절",
+    "choose_start_verse": "시작 절 선택",
+    "end_chapter": "끝 장",
+    "choose_end_chapter": "끝 장 선택",
+    "end_verse": "끝 절",
+    "choose_end_verse": "끝 절 선택",
+    "could_not_save": "항목을 저장할 수 없습니다."
+  },
+  "logEntryEditorModal": {
+    "edit_entry": "기록 수정",
+    "add": "추가",
+    "messaging": {
+      "are_you_sure_close_editor": "편집창을 닫을까요? 저장하지 않은 변경 내용이 사라집니다.",
+      "entry_before_tracker_start_date": "이 기록은 추적기 시작일 이전의 날짜로, 읽기 진도에 포함되지 않습니다."
+    }
+  },
+  "logEntryActions": {
+    "continue_reading": "이어서 읽기",
+    "confirm_delete": "이 항목을 삭제하시겠습니까?",
+    "delete_failed": "일지 항목을 삭제할 수 없습니다."
+  }
+}

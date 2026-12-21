@@ -1,0 +1,21 @@
+{
+  "calendarPage": {
+    "verse": "{count, plural, one {вірш} few {вірші} many {віршів} other {вірша}}",
+    "no_entries": "Немає записів",
+    "tracker_start_date_message": "Це ваша дата початку відстеження. Записи до цієї дати не враховуються у вашому прогресі."
+  },
+  "calendarDateSelector": {
+    "today": "Сьогодні"
+  },
+  "calendarDateIndicator": {
+    "choose_month_of": "{month}. Вибрати інший місяць"
+  },
+  "calendarMonthPicker": {
+    "choose_month": "Вибрати місяць",
+    "choose_year": "Вибрати рік",
+    "previous_year": "Попередній рік",
+    "next_year": "Наступний рік",
+    "previous_years": "Попередні роки",
+    "next_years": "Наступні роки"
+  }
+}

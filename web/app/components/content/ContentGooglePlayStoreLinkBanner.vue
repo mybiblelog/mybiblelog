@@ -20,7 +20,7 @@
 <script setup lang="ts">
 const productionUrl = 'https://play.google.com/store/apps/details?id=com.mybiblelog.app';
 
-const { t } = useI18n();
+const { t } = useTranslation('content', { keyPrefix: 'contentGooglePlayStoreLinkBanner' });
 </script>
 
 <style scoped>
@@ -61,36 +61,3 @@ const { t } = useI18n();
   filter: brightness(0.95);
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "title": "Now Available on Google Play",
-    "get_the_app": "Get the App"
-  },
-  "de": {
-    "title": "Jetzt bei Google Play erhältlich",
-    "get_the_app": "App herunterladen"
-  },
-  "es": {
-    "title": "Ya disponible en Google Play",
-    "get_the_app": "Obtener la app"
-  },
-  "fr": {
-    "title": "Désormais disponible sur Google Play",
-    "get_the_app": "Obtenir l'application"
-  },
-  "ko": {
-    "title": "지금 Google Play에서 이용 가능",
-    "get_the_app": "앱 받기"
-  },
-  "pt": {
-    "title": "Já disponível no Google Play",
-    "get_the_app": "Baixar o app"
-  },
-  "uk": {
-    "title": "Тепер доступно в Google Play",
-    "get_the_app": "Отримати додаток"
-  }
-}
-</i18n>

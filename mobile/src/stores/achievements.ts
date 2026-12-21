@@ -1,9 +1,5 @@
 import { create } from "zustand";
-import {
-  type AchievementEvent,
-  type CompletionLogEntry,
-  evaluateAchievement,
-} from "@mybiblelog/shared";
+import { type CompletionLogEntry, runLogEntryMutationEffects } from "@mybiblelog/shared";
 import { countCompletedBooks, maybeRequestReview } from "@/src/review/reviewPrompt";
 import { getIncludeDeuterocanonical } from "@/src/stores/userSettings";
 
@@ -66,12 +62,17 @@ export const achievementActions = {
     before: readonly CompletionLogEntry[],
     after: readonly CompletionLogEntry[]
   ): void => {
-    const event: AchievementEvent = evaluateAchievement(bookIndex, before, after, {
-      includeDeuterocanonical: getIncludeDeuterocanonical(),
-    });
-    if (event) {
-      pendingReviewEntries = after;
-      useAchievementsStore.getState().show(event);
-    }
+    // Mobile's suggestions and counts are derived from store subscriptions, so
+    // only the achievement step of the shared post-mutation sequence applies.
+    // It is dispatched synchronously, before the returned promise settles.
+    void runLogEntryMutationEffects(
+      { bookIndex, before, after, includeDeuterocanonical: getIncludeDeuterocanonical() },
+      {
+        onAchievement: (event) => {
+          pendingReviewEntries = after;
+          useAchievementsStore.getState().show(event);
+        },
+      }
+    );
   },
 };

@@ -48,9 +48,7 @@
 
 <script setup lang="ts">
 import dayjs from 'dayjs';
-import { Bible, withSegmentPercentages } from '@mybiblelog/shared';
-import { encodePassageNotesQueryToRoute } from '~/helpers/passage-notes-route-query';
-import { encodeLogEntriesQueryToRoute } from '~/helpers/log-entries-route-query';
+import { Bible, withSegmentPercentages, encodePassageNotesQueryToRoute, encodeLogEntriesQueryToRoute } from '@mybiblelog/shared';
 import ChapterReport from '~/components/bible/ChapterReport.vue';
 import SegmentBar from '~/components/bible/SegmentBar.vue';
 import CaretRightIcon from '~/components/svg/CaretRightIcon.vue';
@@ -73,7 +71,8 @@ const emit = defineEmits<{
   'view-book-log': [];
 }>();
 
-const { t, n, locale } = useI18n();
+const { t, locale, i18n } = useTranslation('progress', { keyPrefix: 'bookReport' });
+const { n } = i18n;
 const localePath = useLocalePath();
 const router = useRouter();
 
@@ -197,36 +196,3 @@ function viewReadingLogForChapter(bookIndex: number, chapterIndex: number) {
   justify-content: flex-start;
 }
 </style>
-
-<i18n lang="json">
-{
-  "en": {
-    "book_notes": "Book Notes",
-    "book_reading": "Book Reading"
-  },
-  "de": {
-    "book_notes": "Buch Notizen",
-    "book_reading": "Buch Lesen"
-  },
-  "es": {
-    "book_notes": "Notas del libro",
-    "book_reading": "Lectura del libro"
-  },
-  "fr": {
-    "book_notes": "Notes du livre",
-    "book_reading": "Lecture du livre"
-  },
-  "ko": {
-    "book_notes": "권별 노트",
-    "book_reading": "권별 기록"
-  },
-  "pt": {
-    "book_notes": "Notas do livro",
-    "book_reading": "Leitura do livro"
-  },
-  "uk": {
-    "book_notes": "Нотатки книги",
-    "book_reading": "Читання книги"
-  }
-}
-</i18n>

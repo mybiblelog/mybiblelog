@@ -1,0 +1,40 @@
+{
+  "old_testament": "구약",
+  "new_testament": "신약",
+  "include_deuterocanonical": "제2경전 포함",
+  "passageSelector": {
+    "select_chapters": "장 선택",
+    "select_end_chapter": "끝 장 선택",
+    "select_verses": "절 선택",
+    "select_start_verse": "시작 절 선택",
+    "select_end_verse": "끝 절 선택",
+    "select_chapters_note": "구절의 첫 장과 마지막 장을 선택하세요. 한 장만 선택하기 위해서는 같은 장을 두 번 누르세요.",
+    "select_verses_note": "장 안에서 첫 절과 마지막 절을 선택하세요. 한 절만 선택하기 위해서는 같은 절을 두 번 누르세요."
+  },
+  "verseInput": {
+    "example_prefix": "예:",
+    "invalid_single": "“{example}”처럼 한 절만 입력해 주세요.",
+    "invalid_multi": "잘못된 참조입니다. “{example1}” 또는 “{example2}” 형식을 사용해 보세요.",
+    "select_chapter": "장 선택",
+    "select_verse": "절 선택",
+    "pick": "선택",
+    "aria_clear": "지우기",
+    "aria_pick": "절 선택"
+  },
+  "old_testament_short": "구약",
+  "new_testament_short": "신약",
+  "select_book": "책 선택",
+  "common_books": "공통 66권",
+  "book_groups": {
+    "deuterocanonical": "제2경전",
+    "general_letters": "일반 서신",
+    "gospels": "복음서",
+    "history": "역사서",
+    "law": "율법서",
+    "letters_of_paul": "바울 서신",
+    "major_prophets": "대예언서",
+    "minor_prophets": "소예언서",
+    "poetry_wisdom": "시가서",
+    "prophecy": "예언서"
+  }
+}

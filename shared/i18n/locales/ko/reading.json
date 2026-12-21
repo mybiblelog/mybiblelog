@@ -1,0 +1,8 @@
+{
+  "reading_suggestion": {
+    "new_testament": "신약성경에서 새로운 내용을 읽어보세요",
+    "old_testament": "구약성경에서 새로운 내용을 읽어보세요",
+    "wisdom": "지혜서에서 새로운 내용을 읽어보세요",
+    "date_you_read_passage": "{display_date}에 {passage}을 읽었습니다"
+  }
+}

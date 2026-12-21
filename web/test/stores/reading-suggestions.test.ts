@@ -16,9 +16,11 @@ describe('reading-suggestions store', () => {
     expect(store.passages).toHaveLength(3);
     // New Testament path is offered first → Matthew chapter 1.
     expect(store.passages[0].startVerseId).toBe(Bible.makeVerseId(40, 1, 1));
-    for (const passage of store.passages) {
-      expect(passage.suggestionContext).toBeTruthy();
-    }
+    expect(store.passages.map(p => p.context)).toEqual([
+      { kind: 'path', path: 'nt' },
+      { kind: 'path', path: 'ot' },
+      { kind: 'path', path: 'wisdom' },
+    ]);
   });
 
   it('does not re-suggest a chapter that has already been read', () => {

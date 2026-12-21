@@ -1,0 +1,40 @@
+{
+  "old_testament": "Antigo Testamento",
+  "new_testament": "Novo Testamento",
+  "include_deuterocanonical": "Incluir livros deuterocanônicos",
+  "passageSelector": {
+    "select_chapters": "Selecionar Capítulo(s)",
+    "select_end_chapter": "Selecionar Capítulo Final",
+    "select_verses": "Selecionar Versículo(s)",
+    "select_start_verse": "Selecionar Versículo Inicial",
+    "select_end_verse": "Selecionar Versículo Final",
+    "select_chapters_note": "Selecione o primeiro e o último capítulo da passagem, ou para um único capítulo, selecione-o duas vezes.",
+    "select_verses_note": "Selecione o primeiro e o último versículo do capítulo, ou para um único versículo, selecione-o duas vezes."
+  },
+  "verseInput": {
+    "example_prefix": "ex.",
+    "invalid_single": "Digite um único versículo, por exemplo “{example}”.",
+    "invalid_multi": "Referência inválida. Tente “{example1}” ou “{example2}”.",
+    "select_chapter": "Selecionar Capítulo",
+    "select_verse": "Selecionar Versículo",
+    "pick": "Selecionar",
+    "aria_clear": "Limpar",
+    "aria_pick": "Selecionar versículo"
+  },
+  "old_testament_short": "AT",
+  "new_testament_short": "NT",
+  "select_book": "Selecionar Livro",
+  "common_books": "Os 66 livros comuns",
+  "book_groups": {
+    "deuterocanonical": "Livros deuterocanônicos",
+    "general_letters": "Cartas gerais",
+    "gospels": "Evangelhos",
+    "history": "Livros históricos",
+    "law": "A Lei",
+    "letters_of_paul": "Cartas de Paulo",
+    "major_prophets": "Profetas maiores",
+    "minor_prophets": "Profetas menores",
+    "poetry_wisdom": "Poesia e sabedoria",
+    "prophecy": "Profecia"
+  }
+}

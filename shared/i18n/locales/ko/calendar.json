@@ -1,0 +1,21 @@
+{
+  "calendarPage": {
+    "verse": "절",
+    "no_entries": "항목 없음",
+    "tracker_start_date_message": "이 날짜는 추적기 시작일입니다. 이 날짜 이전의 기록은 진도에 포함되지 않습니다."
+  },
+  "calendarDateSelector": {
+    "today": "오늘"
+  },
+  "calendarDateIndicator": {
+    "choose_month_of": "{month}. 다른 월 선택"
+  },
+  "calendarMonthPicker": {
+    "choose_month": "월 선택",
+    "choose_year": "연도 선택",
+    "previous_year": "이전 연도",
+    "next_year": "다음 연도",
+    "previous_years": "이전 연도들",
+    "next_years": "이후 연도들"
+  }
+}

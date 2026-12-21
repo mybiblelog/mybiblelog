@@ -1,0 +1,62 @@
+{
+  "logPage": {
+    "log": "Diario de Lectura",
+    "add_entry": "Añadir",
+    "query_manager": {
+      "open": "Buscar | Filtrar | Ordenar",
+      "reset_button": "Restablecer opciones de vista"
+    },
+    "query_summary": {
+      "none": {
+        "entries": "Sin entradas",
+        "results": "Sin resultados"
+      },
+      "showing_all": {
+        "entries": "{count, plural, one {Mostrando {total} entrada} other {Mostrando {total} entradas}}",
+        "results": "{count, plural, one {Mostrando {total} resultado} other {Mostrando {total} resultados}}"
+      },
+      "showing_range": {
+        "entries": "{count, plural, one {Mostrando {first}–{last} de {total} entrada} other {Mostrando {first}–{last} de {total} entradas}}",
+        "results": "{count, plural, one {Mostrando {first}–{last} de {total} resultado} other {Mostrando {first}–{last} de {total} resultados}}"
+      }
+    }
+  },
+  "logEntry": {
+    "verse": "{count, plural, one {versículo} other {versículos}}",
+    "all": "{count, plural, one {todo} other {todos}}",
+    "new": "{count, plural, one {nuevo} other {nuevos}}"
+  },
+  "logEntriesQueryManager": {
+    "reset_confirm": "¿Está seguro de que desea restablecer la búsqueda / filtros / orden?",
+    "first_date": "Primera fecha",
+    "last_date": "Última fecha",
+    "page_size_option": "{n}+"
+  },
+  "logEntryEditorForm": {
+    "preview_passage": "vista previa del pasaje",
+    "book": "Libro",
+    "choose_book": "Elegir libro",
+    "start_chapter": "Capítulo de inicio",
+    "choose_start_chapter": "Elegir capítulo de inicio",
+    "start_verse": "Versículo de inicio",
+    "choose_start_verse": "Elegir versículo de inicio",
+    "end_chapter": "Capítulo final",
+    "choose_end_chapter": "Elegir capítulo final",
+    "end_verse": "Versículo final",
+    "choose_end_verse": "Elegir versículo final",
+    "could_not_save": "La entrada no se pudo guardar."
+  },
+  "logEntryEditorModal": {
+    "edit_entry": "Editar entrada",
+    "add": "Añadir",
+    "messaging": {
+      "are_you_sure_close_editor": "¿Estás seguro de que quieres cerrar el editor? Todas las modificaciones no guardadas se perderán.",
+      "entry_before_tracker_start_date": "Esta entrada es anterior a tu Fecha de Inicio del Rastreador y no se contará en tu progreso de lectura."
+    }
+  },
+  "logEntryActions": {
+    "continue_reading": "Seguir leyendo",
+    "confirm_delete": "¿Estás seguro de que quieres borrar esta entrada?",
+    "delete_failed": "No se pudo borrar la entrada del registro."
+  }
+}

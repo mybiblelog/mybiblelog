@@ -44,7 +44,7 @@ import { useThemeStore } from '~/stores/theme';
 
 const config = useRuntimeConfig();
 const themeStore = useThemeStore();
-const { locale } = useI18n();
+const { locale } = useTranslation('layout');
 const { visible: tabBarVisible } = useMobileTabBar();
 
 const hydrated = ref(false);

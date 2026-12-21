@@ -1,0 +1,59 @@
+{
+  "insightsLayoutPage": {
+    "insights": "Einblicke"
+  },
+  "insightsPage": {
+    "description": "Jedes Quadrat ist ein Tag im vergangenen Jahr. Grünere Quadrate bedeuten mehr gelesene Verse."
+  },
+  "insightsBooksPage": {
+    "description": "Wie kürzlich Sie zuletzt aus jedem Buch der Bibel gelesen haben."
+  },
+  "insightsFrequencyPage": {
+    "description": "Wie viel Sie in einem Zeitraum aus jedem Buch gelesen haben."
+  },
+  "insightsTrendPage": {
+    "description": "Pro Tag gelesene Verse über den gewählten Zeitraum."
+  },
+  "bookFrequencyChart": {
+    "metric": "Messwert",
+    "raw_counts": "Verszahlen",
+    "proportional": "Anteilig",
+    "most_read": "Meist gelesen",
+    "least_read": "Am wenigsten gelesen"
+  },
+  "bookRecencyList": {
+    "whole_bible": "Ganze Bibel",
+    "most_recent": "Zuletzt gelesen",
+    "least_recent": "Am längsten her",
+    "less_recent": "Länger her",
+    "more_recent": "Kürzlich",
+    "not_read": "Nicht gelesen",
+    "not_read_in_timeframe": "Im Zeitraum nicht gelesen"
+  },
+  "contributionHeatmap": {
+    "less": "Weniger",
+    "more": "Mehr"
+  },
+  "dailyVersesChart": {
+    "window": "Zeitfenster",
+    "metric": "Anzeige",
+    "metric_daily": "Tägliches Lesen",
+    "metric_avg3": "3-Tage-Durchschnitt",
+    "metric_avg7": "7-Tage-Durchschnitt",
+    "chart_label_avg": "Durchschnittlich gelesene Verse pro Tag",
+    "avg_verses_per_day": "{count} Verse/Tag (Durchschnitt)",
+    "chart_label": "Verse pro Tag gelesen"
+  },
+  "sections": {
+    "activity": "Aktivität",
+    "frequency": "Häufigkeit",
+    "trend": "Verlauf"
+  },
+  "verses_read": "{count, plural, one {{count} Vers gelesen} other {{count} Verse gelesen}}",
+  "book_controls": {
+    "all_time": "Gesamter Zeitraum",
+    "bible_order": "Bibelreihenfolge",
+    "sort_by": "Sortieren nach",
+    "timeframe": "Zeitraum"
+  }
+}
