@@ -45,7 +45,7 @@ import { useToastStore } from '~/stores/toast';
 
 definePageMeta({ middleware: ['auth'] });
 const { t } = useI18n();
-useHead({ title: () => t('reminder'), meta: [{ name: 'robots', content: 'noindex' }] });
+useHead({ title: () => t('reminder') });
 
 const toastStore = useToastStore();
 

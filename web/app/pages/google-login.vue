@@ -16,7 +16,7 @@ definePageMeta({ middleware: ['auth'], auth: 'guest' });
 
 const { t, defaultLocale } = useI18n();
 
-useHead({ title: () => t('page_title'), meta: [{ name: 'robots', content: 'noindex' }] });
+useHead({ title: () => t('page_title') });
 
 const localePath = useLocalePath();
 const router = useRouter();

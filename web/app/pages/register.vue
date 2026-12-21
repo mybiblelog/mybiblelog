@@ -62,7 +62,7 @@ import { useAuthCodeStore } from '~/stores/auth-code';
 definePageMeta({ middleware: ['auth'], auth: 'guest' });
 
 const { t, locale } = useI18n();
-useHead({ title: () => t('sign_up'), meta: [{ name: 'robots', content: 'noindex' }] });
+useHead({ title: () => t('sign_up') });
 
 const localePath = useLocalePath();
 const router = useRouter();

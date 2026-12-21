@@ -9,6 +9,8 @@
 
 import http from 'node:http';
 
+// TECH-DEBT(nitro-v3-migration): becomes `middleware` under Nitro v3's
+// node-middleware preset.
 const { listener } = await import(
   new URL('../web/.output/server/index.mjs', import.meta.url).href,
 );

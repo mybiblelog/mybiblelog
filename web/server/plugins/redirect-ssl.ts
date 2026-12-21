@@ -1,8 +1,13 @@
+import { getRequestHeader, sendRedirect } from 'h3';
+import { defineNitroPlugin, useRuntimeConfig } from 'nitropack/runtime';
 import { isDev } from '../utils/is-dev';
 
-// Force http -> https in production, matching the nuxt2 app's redirect-ssl
-// serverMiddleware. Behind Heroku's TLS-terminating router the dyno receives
-// plain http with the original scheme in the `x-forwarded-proto` header.
+// TECH-DEBT(nitro-v3-migration): Nitro plugins have no portable `nuxt/server`
+// form yet; port these imports when moving to Nitro v3.
+
+// Force http -> https in production. Behind Heroku's TLS-terminating router
+// the dyno receives plain http with the original scheme in the
+// `x-forwarded-proto` header.
 export default defineNitroPlugin((nitroApp) => {
   if (isDev()) {
     return;

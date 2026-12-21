@@ -52,7 +52,6 @@ import mapFormErrors from '~/helpers/map-form-errors';
 import { useToastStore } from '~/stores/toast';
 
 definePageMeta({ middleware: ['auth'] });
-useHead({ meta: [{ name: 'robots', content: 'noindex' }] });
 
 const mounted = ref(false);
 onMounted(() => { mounted.value = true; });

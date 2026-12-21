@@ -64,10 +64,7 @@ definePageMeta({ middleware: ['auth'] });
 const { t } = useI18n();
 const localePath = useLocalePath();
 
-useHead({
-  title: () => t('insights'),
-  meta: [{ name: 'robots', content: 'noindex' }],
-});
+useHead({ title: () => t('insights') });
 
 const menuOpen = ref(false);
 function toggleMenu() { menuOpen.value = !menuOpen.value; }

@@ -178,7 +178,6 @@ import CaretRightIcon from '~/components/svg/CaretRightIcon.vue';
 import { useDialogStore } from '~/stores/dialog';
 
 definePageMeta({ middleware: ['auth'], auth: 'admin' });
-useHead({ meta: [{ name: 'robots', content: 'noindex' }] });
 
 const PAGE_LIMIT = 10;
 

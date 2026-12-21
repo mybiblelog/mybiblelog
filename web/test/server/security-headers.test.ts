@@ -60,6 +60,37 @@ describe('injectScriptNonce', () => {
     );
   });
 
+  it('adds the nonce to an inline script with other attributes', () => {
+    const html = '<script data-hid="vite-pwa-install-prompt">;(function(){})()</script>';
+    expect(injectScriptNonce(html, 'the-nonce')).toBe(
+      '<script nonce="the-nonce" data-hid="vite-pwa-install-prompt">;(function(){})()</script>',
+    );
+  });
+
+  it('adds the nonce to an inline module script', () => {
+    const html = '<script type="module">import "/a.js"</script>';
+    expect(injectScriptNonce(html, 'the-nonce')).toBe(
+      '<script nonce="the-nonce" type="module">import "/a.js"</script>',
+    );
+  });
+
+  it('does not touch JSON-LD data blocks', () => {
+    const html = '<script type="application/ld+json">{}</script>';
+    expect(injectScriptNonce(html, 'the-nonce')).toBe(html);
+  });
+
+  it('does not add a second nonce', () => {
+    const html = '<script nonce="other">1</script>';
+    expect(injectScriptNonce(html, 'the-nonce')).toBe(html);
+  });
+
+  it('nonces every inline script in a document', () => {
+    const html = '<script type="importmap">{}</script><script>a</script><script type="application/json">[]</script>';
+    expect(injectScriptNonce(html, 'n')).toBe(
+      '<script nonce="n" type="importmap">{}</script><script nonce="n">a</script><script type="application/json">[]</script>',
+    );
+  });
+
   it('leaves html with no inline scripts unchanged', () => {
     const html = '<div>no scripts here</div>';
     expect(injectScriptNonce(html, 'the-nonce')).toBe(html);

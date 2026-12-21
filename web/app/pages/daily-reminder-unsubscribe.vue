@@ -45,7 +45,6 @@
 <script setup lang="ts">
 import { ApiError } from '~/helpers/api-error';
 
-useHead({ meta: [{ name: 'robots', content: 'noindex' }] });
 
 const localePath = useLocalePath();
 const { t } = useI18n();

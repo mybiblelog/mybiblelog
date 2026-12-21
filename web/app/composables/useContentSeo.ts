@@ -1,6 +1,6 @@
 /**
- * Generates canonical + hreflang + og head tags for content pages.
- * Mirrors the nuxt2 head() logic from pages/_slug.vue and about/_slug.vue.
+ * Generates canonical + hreflang + og head tags for content pages
+ * (pages/[slug].vue and pages/about/[slug].vue).
  */
 export function useContentSeo(options: {
   path: string; // canonical path segment e.g. '' or '/about/overview' or '/faq'
@@ -19,7 +19,7 @@ export function useContentSeo(options: {
   const config = useRuntimeConfig();
   const { locale } = options;
 
-  const siteUrl = config.public.siteUrl as string;
+  const siteUrl = useSiteUrl();
   const siteLocales = options.locales ?? (config.public.locales as string[]);
 
   const localePathSegment = computed(() =>
@@ -59,8 +59,15 @@ export function useContentSeo(options: {
   if (options.ogDescription) {
     headMeta.push({ property: 'og:description', content: options.ogDescription });
   }
+  // public/share.jpg. Declaring its size lets social platforms lay out the
+  // preview before fetching the image.
   headMeta.push({ property: 'og:image', content: `${siteUrl}/share.jpg` });
+  headMeta.push({ property: 'og:image:width', content: '1200' });
+  headMeta.push({ property: 'og:image:height', content: '630' });
   headMeta.push({ property: 'og:type', content: options.ogType ?? 'website' });
+  // unhead's dev checks call twitter:* tags deprecated in favour of Open Graph,
+  // but X still reads `twitter:card` to choose the large-image layout; without
+  // it, shared links fall back to the small "summary" card.
   headMeta.push({ name: 'twitter:card', content: 'summary_large_image' });
 
   const structuredData = options.structuredData

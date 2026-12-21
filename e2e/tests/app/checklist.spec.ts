@@ -70,6 +70,20 @@ test.describe('Chapter Checklist', () => {
     await expect(judeCard.getByTestId('book-card-fraction')).toHaveText(/1 \/ 1/);
   });
 
+  test('completing a book shows the achievement and stamps its star', async ({ page }) => {
+    await page.goto('/checklist');
+    // Jude has a single chapter, so checking it completes the book.
+    const judeCard = page.getByTestId('book-card').nth(BOOK.JUDE - 1);
+    await judeCard.getByTestId('book-card-toggle').click();
+    await judeCard.getByTestId('chapter-card').first().click();
+
+    // The layout mounts this modal the first time it opens, so its open-time
+    // setup (the star stamp) must still run on that first mount.
+    const modal = page.getByTestId('achievements-modal');
+    await expect(modal).toBeVisible();
+    await expect(modal.locator('.star-stamped')).toHaveCount(1);
+  });
+
   test('a chapter covered by a longer entry logged today explains it cannot be unchecked', async ({ page, api }) => {
     // Genesis 1:1 - 3:24 as a single entry: chapter 2 reads complete, but has no
     // entry of its own to delete.
