@@ -189,7 +189,7 @@ const testament = ref<'old' | 'new'>(
 }
 
 .book-name-grid__tab.is-selected {
-  background: var(--mbl-bg);
+  background: var(--mbl-segment-selected-bg);
   color: var(--mbl-text-strong);
   box-shadow: var(--mbl-shadow-1);
 }
