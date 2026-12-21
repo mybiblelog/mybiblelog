@@ -322,6 +322,10 @@ describe('passage-notes.test.js', () => {
           .set('Authorization', `Bearer ${testUser.token}`)
           .send(passageNote1);
 
+        // Without a database round trip (DATA_STORE=memory) both notes can land
+        // in the same millisecond, and tied timestamps have no defined order.
+        await new Promise(resolve => setTimeout(resolve, 5));
+
         await requestApi
           .post('/api/passage-notes')
           .set('Authorization', `Bearer ${testUser.token}`)
