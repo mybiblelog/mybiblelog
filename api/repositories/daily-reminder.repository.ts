@@ -168,6 +168,16 @@ export const createDailyReminderRepository = ({ dailyReminders }: Collections) =
       }
     },
 
+    /** Moves a reminder to its next occurrence without counting a sent email. */
+    async skipOccurrence(id: string): Promise<void> {
+      const reminder = await dailyReminders.findOne({ _id: new ObjectId(id) });
+      if (!reminder) {
+        return;
+      }
+      recomputeNextOccurrence(reminder);
+      await persist(reminder);
+    },
+
     /**
      * Advances a reminder's schedule ahead of sending an email: increments
      * emailsSentSinceLastEngagement and recomputes nextOccurrence, then saves.

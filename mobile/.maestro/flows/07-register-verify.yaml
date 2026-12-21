@@ -1,6 +1,6 @@
 # Register a new account and (when verification is required) confirm it by typing
 # the emailed code into the app. Tolerant of REQUIRE_EMAIL_VERIFICATION being off:
-# in that case registration auto-logs-in and no code step appears.
+# in that case no verify alert appears.
 appId: com.mybiblelog.app
 tags:
   - email-code
@@ -33,18 +33,27 @@ tags:
 - hideKeyboard
 - tapOn:
     id: "register.submit"
-# Give the register -> login round-trip time to either reveal the code step
-# (verification on) or auto-login (verification off).
+# Registration signs the new account in and lands on Today. With verification
+# on, Today shows the verify alert; confirm the address from there.
 - extendedWaitUntil:
-    optional: true
     visible:
-      id: "register.code.code"
-    timeout: 10000
+      id: "today.add-entry"
+    timeout: 30000
 - runFlow:
     when:
       visible:
-        id: "register.code.code"
+        id: "today.email-verification"
     commands:
+      - tapOn:
+          id: "today.email-verification.cta"
+      - extendedWaitUntil:
+          visible:
+            id: "screen.verify-email"
+          timeout: 15000
+      - extendedWaitUntil:
+          visible:
+            id: "verify-email.code.code"
+          timeout: 15000
       - runScript:
           file: ../scripts/fetch-email-code.js
           env:
@@ -52,11 +61,12 @@ tags:
             EMAIL_SUBJECT: "verification code"
       - assertTrue: ${output.code != null}
       - tapOn:
-          id: "register.code.code"
+          id: "verify-email.code.code"
       - inputText: ${output.code}
       - hideKeyboard
-# Either path lands on Today, signed in.
-- extendedWaitUntil:
-    visible:
-      id: "today.add-entry"
-    timeout: 30000
+      - extendedWaitUntil:
+          visible:
+            id: "today.add-entry"
+          timeout: 30000
+      - assertNotVisible:
+          id: "today.email-verification"

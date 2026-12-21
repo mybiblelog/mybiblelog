@@ -1,3 +1,4 @@
+import { getEmailVerificationStatus } from '@mybiblelog/shared';
 import { useAuthStore } from '~/stores/auth';
 
 export default defineNuxtRouteMiddleware((to) => {
@@ -23,5 +24,9 @@ export default defineNuxtRouteMiddleware((to) => {
   }
   else if (!authRule && !isLoggedIn) {
     return navigateTo(localePath('login'));
+  }
+
+  if (isLoggedIn && !to.meta?.allowUnverified && getEmailVerificationStatus(authStore.user) === 'overdue') {
+    return navigateTo(localePath('verify-account'));
   }
 });

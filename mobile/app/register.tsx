@@ -24,7 +24,7 @@ export default function Register() {
   const t = useT();
   const { locale } = useLocale();
   const { colors } = useTheme();
-  const { loginWithEmailPassword, finishGoogleLogin } = useAuth();
+  const { loginWithEmailPassword, finishGoogleLogin, establishSession } = useAuth();
   const canReachServer = useCanReachServer();
 
   const [step, setStep] = useState<"form" | "verify">("form");
@@ -104,8 +104,15 @@ export default function Register() {
         return;
       }
 
-      // Verification may be off server-side: try logging straight in. When it's
-      // required, login fails with `verify_email` and we show the code step.
+      if (reg.session) {
+        await establishSession(reg.session.token, reg.session.email);
+        goHome();
+        return;
+      }
+
+      // No session means the address is already registered, or an older server
+      // that doesn't sign new accounts in: try the password, and show the code
+      // step if the account still needs verifying.
       const login = await loginWithEmailPassword(trimmedEmail, password);
       if (login.ok) {
         goHome();

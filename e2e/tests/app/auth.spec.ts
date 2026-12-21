@@ -12,8 +12,9 @@ import { env } from '../../helpers/env';
  *    local runs don't trip the limiter. The endpoints behave identically
  *    otherwise (the UI flow under test is unchanged).
  *
- * The full register -> auto-login -> /start flow requires the app to run
- * with REQUIRE_EMAIL_VERIFICATION=false (the Playwright webServer sets this).
+ * The register -> /start flow below expects the app to run with
+ * REQUIRE_EMAIL_VERIFICATION=false (the Playwright webServer sets this);
+ * otherwise the verify-email modal opens over the onboarding wizard.
  */
 const test = base.extend({
   context: async ({ context }, use) => {
@@ -37,8 +38,8 @@ test.describe('Registration', () => {
 
     // Fail fast with a clear message if the app is running with email
     // verification enabled (e.g. a reused dev server started without
-    // REQUIRE_EMAIL_VERIFICATION=false) — otherwise registration cannot
-    // auto-login and the test would time out waiting for onboarding.
+    // REQUIRE_EMAIL_VERIFICATION=false) — otherwise the verify-email modal
+    // covers onboarding and the test would time out.
     // The `app-config` element exposes the runtime config once hydrated.
     await page.waitForFunction(() => {
       return document.querySelector('[data-testid="app-config"]') !== null;
@@ -49,7 +50,7 @@ test.describe('Registration', () => {
     });
     if (requireEmailVerification) {
       throw new Error(
-        'The app is requiring email verification, so registration cannot auto-login. '
+        'The app is requiring email verification, so registration opens the verify-email modal. '
         + 'Restart the dev servers with REQUIRE_EMAIL_VERIFICATION=false (or let Playwright start them).',
       );
     }
@@ -58,8 +59,7 @@ test.describe('Registration', () => {
     await page.getByRole('textbox', { name: 'Password' }).fill(password);
     await page.getByRole('button', { name: 'Sign Up' }).click();
 
-    // With email verification disabled the app logs the user in and
-    // sends them to the onboarding wizard.
+    // Registration signs the user in and sends them to the onboarding wizard.
     await page.getByRole('button', { name: 'Skip Personalization' }).click();
     await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible();
 

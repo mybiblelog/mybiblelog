@@ -317,6 +317,32 @@ describe('user.repository', () => {
       expect((await users.findById(created.id))?.googleId).toBe('google-xyz');
     });
 
+    it('claimUnverifiedAccount links Google, verifies, drops the password and revokes sessions', async () => {
+      const { users } = await getRepos();
+      const created = await createUser();
+
+      const claimed = await users.claimUnverifiedAccount(created.id, 'google-xyz');
+
+      expect(claimed.googleId).toBe('google-xyz');
+      expect(claimed.emailVerificationCode).toBe('');
+      expect(claimed.hasLocalAccount).toBe(false);
+      expect(claimed.tokenVersion).toBe(created.tokenVersion + 1);
+      expect(await users.verifyPassword(created.id, 'password123')).toBe(false);
+    });
+
+    it('findUnverifiedCreatedBefore returns only unverified, non-Google accounts older than the cutoff', async () => {
+      const { users } = await getRepos();
+      const unverified = await createUser();
+      await createUser({ emailVerificationCode: '' });
+      const linked = await createUser();
+      await users.linkGoogleAccount(linked.id, 'google-xyz');
+
+      const found = await users.findUnverifiedCreatedBefore(new Date(Date.now() + 1000));
+      expect(found.map((user) => user.id)).toEqual([unverified.id]);
+
+      expect(await users.findUnverifiedCreatedBefore(new Date(unverified.createdAt.getTime()))).toEqual([]);
+    });
+
     it('setAdmin grants and revokes admin', async () => {
       const { users } = await getRepos();
       const created = await createUser();

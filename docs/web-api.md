@@ -40,6 +40,17 @@ $ npm run start
 
 [`.env.example`](../.env.example) lists every variable with comments. Its values run the app and both test suites locally against `docker-compose.yml`'s MongoDB, and CI uses it as-is. For the Google OAuth2 variables, see the [OAuth guide](oauth.md).
 
+## Email Verification
+
+Email signups are signed in right away and get `EMAIL_VERIFICATION_GRACE_DAYS` (default 7) to verify. After that, login and the apps send them to a verify-or-sign-out screen; their data is kept. Accounts still unverified after `UNVERIFIED_ACCOUNT_TTL_DAYS` (default 30, `0` disables) are deleted with their data by an hourly job.
+
+Why this shape, rather than verify-before-login or a username option:
+
+- A verified email is the only way to recover an account, so it stays required; the grace period only removes it from the first session.
+- Anyone can sign up with an address they don't own, so an unverified account is treated as untrusted: only verification mail goes to it (no reminders), resends are capped per recipient, and proving the address some other way claims it. A password reset or a Google sign-in for that address marks it verified and ends every other session; the Google path also drops the password the original signup set.
+- The deletion job bounds how much bot and abandoned signups can accumulate. It skips Google-linked accounts, and `script:migrate` marks accounts linked before this change as verified.
+- Signing a new account in reveals that its address was free, where the old generic register response didn't. Probing that way creates an account and emails the address, on top of the per-IP rate limit.
+
 ## In-Memory Data Store
 
 Run `DATA_STORE=memory npm run dev:api` to start the API with no MongoDB: every collection lives in a plain JS array inside the API process, and everything is lost on restart, including the dev server's automatic restart when you edit API or shared code. Use it to try out a change or run tests where Mongo isn't available. Maintenance scripts (`script:migrate`, backup/restore, seed) still need Mongo.

@@ -1,6 +1,6 @@
 import { ApiErrorDetailCode } from '../../errors/error-codes';
 import { ValidationError } from '../../errors/validation-errors';
-import { generateUserJWT, isCodeValid } from '../../../repositories/helpers/user-auth';
+import { generateUserJWT, isCodeValid, isEmailVerified } from '../../../repositories/helpers/user-auth';
 import { emailString } from '../../../validation/primitives';
 import { LocaleCode } from '@mybiblelog/shared';
 import { authCookie } from '../../helpers/auth-cookie';
@@ -133,7 +133,12 @@ export const completeEmailChange: RouteHandler = async (req, deps) => {
     throw new ValidationError([{ code: ApiErrorDetailCode.EmailInUse, field: null }]);
   }
 
-  const updatedUser = await users.completeEmailUpdate(user.id);
+  let updatedUser = await users.completeEmailUpdate(user.id);
+  // The code reached the new address, which verifies it. This is also how an
+  // unverified account fixes a mistyped signup address.
+  if (!isEmailVerified(updatedUser)) {
+    updatedUser = await users.markEmailVerified(user.id);
+  }
   const token = generateUserJWT(updatedUser);
   return {
     status: 200,

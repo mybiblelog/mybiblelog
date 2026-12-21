@@ -192,8 +192,10 @@ export {
   completePasswordReset,
   beginEmailChange,
   completeEmailChange,
+  getEmailVerificationStatus,
   type AuthUser,
   type AuthSession,
+  type EmailVerificationStatus,
   type ResendVerificationResult,
 } from './auth/api.ts';
 export type { HttpClient, ApiResponse } from './platform/http-client.ts';

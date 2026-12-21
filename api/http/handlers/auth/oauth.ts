@@ -1,13 +1,28 @@
 import { ApiErrorDetailCode } from '../../errors/error-codes';
 import { ValidationError } from '../../errors/validation-errors';
 import { InvalidRequestError } from '../../errors/http-errors';
-import { generateUserJWT, toAuthJSON } from '../../../repositories/helpers/user-auth';
+import { generateUserJWT, isEmailVerified, toAuthJSON } from '../../../repositories/helpers/user-auth';
 import googleOauth2 from '../../helpers/google-oauth2';
 import googleIdToken from '../../helpers/google-id-token';
 import { authCookie } from '../../helpers/auth-cookie';
 import { isWebClient, trackClientActivity } from '../../helpers/platform';
 import { type RouteHandler } from '../../types';
+import { type UserRepository } from '../../../repositories/user.repository';
+import { type UserRecord } from '../../../repositories/helpers/types';
 import { asRecord } from './shared';
+
+// Google has verified the email, so an unverified password account under it is
+// claimed rather than shared: whoever registered it may not own the address.
+const linkGoogleToExistingUser = async (users: UserRepository, user: UserRecord, googleId: string): Promise<UserRecord> => {
+  if (user.googleId) {
+    return isEmailVerified(user) ? user : users.markEmailVerified(user.id);
+  }
+  if (!isEmailVerified(user)) {
+    return users.claimUnverifiedAccount(user.id, googleId);
+  }
+  await users.linkGoogleAccount(user.id, googleId);
+  return user;
+};
 
 // GET /auth/oauth2/google/url - Get the Google OAuth2 redirect URL + CSRF state
 export const getGoogleOauthUrl: RouteHandler = async () => {
@@ -43,12 +58,9 @@ export const verifyGoogleOauth: RouteHandler = async (req, deps) => {
     throw new ValidationError([{ code: ApiErrorDetailCode.EmailNotVerified, field: null }]);
   }
 
-  const existingUser = await users.findByEmail(email);
-  if (existingUser) {
-    // Link Google account to existing account if not already linked
-    if (!existingUser.googleId) {
-      await users.linkGoogleAccount(existingUser.id, id);
-    }
+  const found = await users.findByEmail(email);
+  if (found) {
+    const existingUser = await linkGoogleToExistingUser(users, found, id);
 
     await trackClientActivity(users, req, existingUser, { force: true });
 
@@ -105,12 +117,9 @@ export const googleIdTokenLogin: RouteHandler = async (req, deps) => {
   }
 
   const { users } = deps.repositories;
-  const existingUser = await users.findByEmail(email);
-  if (existingUser) {
-    // Link the Google account to the existing account if not already linked.
-    if (!existingUser.googleId) {
-      await users.linkGoogleAccount(existingUser.id, googleUserId);
-    }
+  const found = await users.findByEmail(email);
+  if (found) {
+    const existingUser = await linkGoogleToExistingUser(users, found, googleUserId);
 
     await trackClientActivity(users, req, existingUser, { force: true });
 

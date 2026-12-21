@@ -20,12 +20,13 @@ vi.mock('../config', () => ({
 const findDue = vi.fn();
 const deactivate = vi.fn(async () => {});
 const advanceSchedule = vi.fn(async () => {});
+const skipOccurrence = vi.fn(async () => {});
 const findById = vi.fn();
 const listRecentByOwner = vi.fn(async () => []);
 
 vi.mock('../repositories/useRepositories', () => ({
   default: async () => ({
-    dailyReminders: { findDue, deactivate, advanceSchedule },
+    dailyReminders: { findDue, deactivate, advanceSchedule, skipOccurrence },
     users: { findById },
     logEntries: { listRecentByOwner },
   }),
@@ -49,6 +50,7 @@ const makeReminder = (overrides: Partial<DailyReminderRecord> = {}): DailyRemind
 const makeUser = (overrides: Partial<UserRecord> = {}): UserRecord => ({
   id: 'user-1',
   email: 'user@example.com',
+  emailVerificationCode: '',
   settings: { locale: 'en' },
   ...overrides,
 } as UserRecord);
@@ -135,6 +137,36 @@ describe('reminder.service triggerReminders (unit)', () => {
     await new Promise((resolve) => setImmediate(resolve));
 
     expect(deactivate).toHaveBeenCalledWith(reminder.id);
+    expect(send).not.toHaveBeenCalled();
+    expect(advanceSchedule).not.toHaveBeenCalled();
+  });
+
+  it('skips the occurrence without emailing an unverified owner', async () => {
+    const reminder = makeReminder();
+    findDue.mockResolvedValue([reminder]);
+    findById.mockImplementation(async (id: string) => makeUser({ id, emailVerificationCode: '123456' }));
+
+    const send = vi.fn(async () => {});
+    let scheduledCallback: (() => void) | undefined;
+    const originalSetInterval = global.setInterval;
+    // @ts-expect-error - simplified stub matching the subset used by the service
+    global.setInterval = (cb: () => void) => {
+      scheduledCallback = cb;
+      return { unref: () => {} };
+    };
+
+    try {
+      await init({ emailService: { send } as never });
+    }
+    finally {
+      global.setInterval = originalSetInterval;
+    }
+
+    scheduledCallback!();
+    await new Promise((resolve) => setImmediate(resolve));
+    await new Promise((resolve) => setImmediate(resolve));
+
+    expect(skipOccurrence).toHaveBeenCalledWith(reminder.id);
     expect(send).not.toHaveBeenCalled();
     expect(advanceSchedule).not.toHaveBeenCalled();
   });

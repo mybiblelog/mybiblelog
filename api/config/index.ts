@@ -20,6 +20,9 @@ const envSchema = z.object({
   TEST_BYPASS_SECRET: z.string().optional(),
   JWT_SECRET: z.string().min(10, 'JWT_SECRET must be at least 10 characters long'),
   REQUIRE_EMAIL_VERIFICATION: z.enum(['true', 'false']).default('true').transform((val) => val === 'true'),
+  EMAIL_VERIFICATION_GRACE_DAYS: z.coerce.number().int().min(0).default(7),
+  // 0 disables deletion of unverified accounts.
+  UNVERIFIED_ACCOUNT_TTL_DAYS: z.coerce.number().int().min(0).default(30),
   EMAIL_SENDING_DOMAIN: z.string(),
   EMAIL_UNSUBSCRIBE_ADDRESS: z.email(),
   RESEND_API_KEY: z.string(),
@@ -61,6 +64,8 @@ const initConfig = () => {
     testBypassSecret: result.data.TEST_BYPASS_SECRET,
     jwtSecret: result.data.NODE_ENV === 'production' ? result.data.JWT_SECRET : 'secret',
     requireEmailVerification: result.data.REQUIRE_EMAIL_VERIFICATION,
+    emailVerificationGraceDays: result.data.EMAIL_VERIFICATION_GRACE_DAYS,
+    unverifiedAccountTtlDays: result.data.UNVERIFIED_ACCOUNT_TTL_DAYS,
     emailSendingDomain: result.data.EMAIL_SENDING_DOMAIN,
     emailUnsubscribeAddress: result.data.EMAIL_UNSUBSCRIBE_ADDRESS,
     resendApiKey: result.data.RESEND_API_KEY,

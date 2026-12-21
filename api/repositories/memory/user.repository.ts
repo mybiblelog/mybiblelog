@@ -262,6 +262,25 @@ export const createMemoryUserRepository = ({ users }: MemoryStore): UserReposito
       return toRecord(user);
     },
 
+    async claimUnverifiedAccount(userId: string, googleId: string): Promise<UserRecord> {
+      const user = requireDocById(userId);
+      persist(user, {
+        googleId,
+        password: null,
+        emailVerificationCode: '',
+        emailVerificationExpires: new Date(0),
+        emailVerificationAttempts: 0,
+        tokenVersion: (user.tokenVersion ?? 0) + 1,
+      });
+      return toRecord(user);
+    },
+
+    async findUnverifiedCreatedBefore(cutoff: Date): Promise<UserRecord[]> {
+      return users
+        .filter((user) => user.emailVerificationCode !== '' && !user.googleId && user.createdAt < cutoff)
+        .map(toRecord);
+    },
+
     async recordEmailVerificationAttempt(userId: string): Promise<number> {
       return recordAttempt(userId, 'emailVerificationAttempts');
     },

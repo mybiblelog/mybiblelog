@@ -54,6 +54,9 @@ export const userSchema = z.object({
   hasLocalAccount: z.boolean(),
   email: z.string(),
   isAdmin: z.boolean(),
+  emailVerified: z.boolean(),
+  emailVerificationDeadline: z.string().nullable()
+    .describe('ISO time after which an unverified account must verify before using the app; null when verified or not required'),
 });
 
 export type UserJSON = z.infer<typeof userSchema>;

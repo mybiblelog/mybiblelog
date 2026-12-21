@@ -55,7 +55,7 @@ import { deleteUserAccount } from '@mybiblelog/shared';
 import { useToastStore } from '~/stores/toast';
 import { useAuthStore } from '~/stores/auth';
 
-definePageMeta({ middleware: ['auth'] });
+definePageMeta({ middleware: ['auth'], allowUnverified: true });
 
 const { t } = useI18n();
 useHead({ title: () => t('title'), meta: [{ name: 'robots', content: 'noindex' }] });

@@ -5,6 +5,7 @@ import { getConfig } from './config';
 import { ensureIndexes } from './mongo/useCollections';
 import useRepositories from './repositories/useRepositories';
 import initReminderService from './services/reminder.service';
+import initUnverifiedAccountCleanup from './services/unverified-account-cleanup.service';
 import buildApp from './app';
 import useEmailService from './services/email/email-service';
 
@@ -14,8 +15,8 @@ export { closeConnection } from './mongo/useCollections';
 // that own their own `http.Server` (scripts/start-single-process.mjs).
 export const toNodeListener = (app: Hono) => getRequestListener(app.fetch);
 
-// Runs the full API boot sequence (database connection, indexes, email and
-// reminder services) and returns the Hono app without binding a port, so
+// Runs the full API boot sequence (database connection, indexes, email,
+// reminder and unverified-account cleanup services) and returns the Hono app without binding a port, so
 // the app can be served either standalone (server.ts) or embedded in the
 // single-process launcher alongside the Nuxt server.
 export const bootApi = async (): Promise<Hono> => {
@@ -30,6 +31,7 @@ export const bootApi = async (): Promise<Hono> => {
   }
   const emailService = await useEmailService();
   await initReminderService({ emailService });
+  initUnverifiedAccountCleanup();
   return buildApp();
 };
 

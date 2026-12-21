@@ -109,6 +109,14 @@ export const createMemoryDailyReminderRepository = ({ dailyReminders }: MemorySt
       }
     },
 
+    async skipOccurrence(id: string): Promise<void> {
+      const reminder = findById(id);
+      if (reminder) {
+        recomputeNextOccurrence(reminder);
+        touch(reminder);
+      }
+    },
+
     async advanceSchedule(id: string): Promise<void> {
       const reminder = findById(id);
       if (reminder) {

@@ -140,6 +140,17 @@ describe('daily-reminder.repository', () => {
       expect(after.emailsSentSinceLastEngagement).toBe(1);
       expect(after.nextOccurrence).toBeGreaterThan(Date.now());
     });
+
+    it('skipOccurrence recomputes nextOccurrence without counting a sent email', async () => {
+      const { dailyReminders } = await getRepos();
+      const created = await dailyReminders.getOrCreateForOwner(ownerId);
+
+      await dailyReminders.skipOccurrence(created.id);
+
+      const after = await dailyReminders.getOrCreateForOwner(ownerId);
+      expect(after.emailsSentSinceLastEngagement).toBe(0);
+      expect(after.nextOccurrence).toBeGreaterThan(Date.now());
+    });
   });
 
   describe('findDue', () => {

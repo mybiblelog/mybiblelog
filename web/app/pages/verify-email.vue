@@ -22,8 +22,6 @@ import mapFormErrors from '~/helpers/map-form-errors';
 import { useAuthStore } from '~/stores/auth';
 import { postAuthEvent } from '~/composables/auth-channel';
 
-definePageMeta({ middleware: ['auth'], auth: 'guest' });
-
 const { t } = useI18n();
 useHead({ title: () => t('verify_email'), meta: [{ name: 'robots', content: 'noindex' }] });
 

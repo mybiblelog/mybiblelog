@@ -127,6 +127,7 @@ export function InlineAlert({
             fullWidth={!secondaryCtaLabel}
             disabled={ctaDisabled}
             onPress={onPressCta}
+            testID={testID ? `${testID}.cta` : undefined}
             style={secondaryCtaLabel ? styles.action : undefined}
           />
           {secondaryCtaLabel && onPressSecondaryCta ? (
@@ -134,6 +135,7 @@ export function InlineAlert({
               label={secondaryCtaLabel}
               variant="secondary"
               onPress={onPressSecondaryCta}
+              testID={testID ? `${testID}.secondary-cta` : undefined}
               style={styles.action}
             />
           ) : null}
