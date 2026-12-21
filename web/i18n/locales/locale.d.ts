@@ -35,6 +35,12 @@ export type Translation = {
     wisdom: string;
     date_you_read_passage: string;
   };
+  bible_tracker: string;
+  /** Catalogue plan copy, keyed by plan id with `-` → `_` (see `planMessageKey`). */
+  reading_plan: Record<
+    'sermon_on_the_mount_3' | 'psalms_of_comfort_7' | 'mark_16' | 'gospels_30' | 'new_testament_90' | 'bible_in_a_year_365',
+    { title: string; description: string }
+  >;
 };
 
 export type Locales = Record<LocaleCode, Translation>;

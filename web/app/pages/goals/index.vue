@@ -2,17 +2,33 @@
   <main class="content-column">
     <header class="page-header">
       <h1 class="mbl-title">
-        {{ t('goals') }}
+        {{ t('my_reading') }}
       </h1>
-      <NuxtLink
-        v-if="readingGoalsStore.goals.length"
-        class="mbl-button mbl-button--primary"
-        :to="localePath('goals-new')"
-        data-testid="reading-goal-new"
-      >
-        {{ t('new_goal') }}
-      </NuxtLink>
     </header>
+
+    <section class="goals-page__group" data-testid="my-reading-tracker">
+      <div class="goals-page__group-header">
+        <h2 class="mbl-title mbl-title--5">
+          {{ trackerTitle() }}
+        </h2>
+      </div>
+      <bible-tracker-summary />
+    </section>
+
+    <section class="goals-page__group" data-testid="my-reading-goals">
+      <div class="goals-page__group-header">
+        <h2 class="mbl-title mbl-title--5">
+          {{ t('goals') }}
+        </h2>
+        <NuxtLink
+          v-if="readingGoalsStore.goals.length"
+          class="mbl-button mbl-button--primary mbl-button--small"
+          :to="localePath('goals-new')"
+          data-testid="reading-goal-new"
+        >
+          {{ t('new_goal') }}
+        </NuxtLink>
+      </div>
 
     <skeleton-loader v-if="!readingGoalsStore.isLoaded" :count="2" />
 
@@ -84,12 +100,28 @@
         </component>
       </template>
     </template>
+    </section>
+
+    <section class="goals-page__group" data-testid="my-reading-plans">
+      <div class="goals-page__group-header">
+        <h2 class="mbl-title mbl-title--5">
+          {{ t('plans') }}
+        </h2>
+        <NuxtLink class="mbl-button mbl-button--small" :to="localePath('plans')" data-testid="browse-plans">
+          {{ t('browse_plans') }}
+        </NuxtLink>
+      </div>
+      <my-plans-list />
+    </section>
   </main>
 </template>
 
 <script setup lang="ts">
+import { useReadingPlanText } from '~/composables/useReadingPlanText';
 import type { ReadingGoal, ReadingGoalProgress } from '@mybiblelog/shared';
 import ReadingGoalCard from '~/components/goals/ReadingGoalCard.vue';
+import BibleTrackerSummary from '~/components/today/BibleTrackerSummary.vue';
+import MyPlansList from '~/components/plans/MyPlansList.vue';
 import ReadingGoalMenu from '~/components/goals/ReadingGoalMenu.vue';
 import ReadingGoalOutsideCanonNote from '~/components/goals/ReadingGoalOutsideCanonNote.vue';
 import ReadingGoalRing from '~/components/goals/ReadingGoalRing.vue';
@@ -104,8 +136,9 @@ const { t, n } = useI18n();
 const localePath = useLocalePath();
 const formatDate = useLocalizedDate();
 const readingGoalsStore = useReadingGoalsStore();
+const { trackerTitle } = useReadingPlanText();
 
-useHead({ title: () => t('goals'), meta: [{ name: 'robots', content: 'noindex' }] });
+useHead({ title: () => t('my_reading'), meta: [{ name: 'robots', content: 'noindex' }] });
 
 const sections = computed(() => readingGoalsStore.sections);
 const rowSections: Exclude<ReadingGoalSection, 'current'>[] = ['upcoming', 'completed', 'archived'];
@@ -126,6 +159,22 @@ onMounted(() => useAppInitStore().loadUserData());
 </script>
 
 <style scoped>
+.goals-page__group {
+  margin-bottom: var(--mbl-space-2xl);
+}
+
+.goals-page__group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mbl-space-md);
+  margin-bottom: var(--mbl-space-sm);
+}
+
+.goals-page__group-header .mbl-title {
+  margin: 0;
+}
+
 .goals-page__empty {
   display: flex;
   flex-direction: column;
@@ -234,6 +283,9 @@ details[data-testid="reading-goals-archived"] .goals-page__row {
 <i18n lang="json">
 {
   "en": {
+    "my_reading": "My Reading",
+    "plans": "Plans",
+    "browse_plans": "Browse plans",
     "goals": "Goals",
     "new_goal": "New goal",
     "empty": {
@@ -253,6 +305,9 @@ details[data-testid="reading-goals-archived"] .goals-page__row {
     "finished": "Finished {date}"
   },
   "de": {
+    "my_reading": "Meine Lesepläne",
+    "plans": "Pläne",
+    "browse_plans": "Pläne ansehen",
     "goals": "Ziele",
     "new_goal": "Neues Ziel",
     "empty": {
@@ -272,6 +327,9 @@ details[data-testid="reading-goals-archived"] .goals-page__row {
     "finished": "Abgeschlossen am {date}"
   },
   "es": {
+    "my_reading": "Mi lectura",
+    "plans": "Planes",
+    "browse_plans": "Ver planes",
     "goals": "Metas",
     "new_goal": "Nueva meta",
     "empty": {
@@ -291,6 +349,9 @@ details[data-testid="reading-goals-archived"] .goals-page__row {
     "finished": "Terminada el {date}"
   },
   "fr": {
+    "my_reading": "Ma lecture",
+    "plans": "Plans",
+    "browse_plans": "Parcourir les plans",
     "goals": "Objectifs",
     "new_goal": "Nouvel objectif",
     "empty": {
@@ -310,6 +371,9 @@ details[data-testid="reading-goals-archived"] .goals-page__row {
     "finished": "Terminé le {date}"
   },
   "ko": {
+    "my_reading": "내 읽기",
+    "plans": "계획",
+    "browse_plans": "계획 둘러보기",
     "goals": "목표",
     "new_goal": "새 목표",
     "empty": {
@@ -329,6 +393,9 @@ details[data-testid="reading-goals-archived"] .goals-page__row {
     "finished": "{date} 완료"
   },
   "pt": {
+    "my_reading": "Minha leitura",
+    "plans": "Planos",
+    "browse_plans": "Ver planos",
     "goals": "Metas",
     "new_goal": "Nova meta",
     "empty": {
@@ -348,6 +415,9 @@ details[data-testid="reading-goals-archived"] .goals-page__row {
     "finished": "Concluída em {date}"
   },
   "uk": {
+    "my_reading": "Моє читання",
+    "plans": "Плани",
+    "browse_plans": "Переглянути плани",
     "goals": "Цілі",
     "new_goal": "Нова мета",
     "empty": {
