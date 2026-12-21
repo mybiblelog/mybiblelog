@@ -2,6 +2,7 @@ import { test, expect } from '../../fixtures';
 import { seedLogEntries, setSettings } from '../../helpers/seed';
 import { verseId, BOOK } from '../../helpers/passages';
 import { today, isoDate } from '../../helpers/dates';
+import { pickPassage } from '../../helpers/passage-picker';
 
 /** First day of the current month (local time). */
 const firstOfMonth = (): string => {
@@ -57,14 +58,10 @@ test.describe('Calendar page', () => {
 
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
-    // The date is pre-filled with the selected day
+    // A new entry opens on the passage picker; the form behind it keeps the
+    // date pre-filled with the selected day.
+    await pickPassage(page, { book: BOOK.GENESIS, chapter: 1, verses: [1, 10] });
     await expect(page.getByTestId('log-entry-editor-date')).toHaveValue(firstOfMonth());
-
-    await dialog.getByLabel('Book').selectOption('Genesis');
-    await dialog.getByLabel('Start Chapter').selectOption('1');
-    await dialog.getByLabel('Start Verse').selectOption('1');
-    await dialog.getByLabel('End Chapter').selectOption('1');
-    await dialog.getByLabel('End Verse').selectOption('10');
     await page.getByTestId('log-entry-editor-submit').click();
 
     const dayEntries = page.getByTestId('calendar-day-entries');

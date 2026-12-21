@@ -2,6 +2,7 @@ import { test, expect } from '../../fixtures';
 import { seedLogEntries, seedNote, setSettings } from '../../helpers/seed';
 import { verseId, BOOK } from '../../helpers/passages';
 import { today } from '../../helpers/dates';
+import { pickPassage, changeVerses } from '../../helpers/passage-picker';
 
 test.describe('Today page', () => {
   test('shows empty state and reading suggestions for a new user', async ({ page }) => {
@@ -18,19 +19,12 @@ test.describe('Today page', () => {
 
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
-    await expect(page.getByTestId('log-entry-editor-submit')).toBeDisabled();
+    await expect(page.getByTestId('passage-picker')).toBeVisible();
 
-    // Selecting a book auto-fills the whole book as a valid starting passage
-    await expect(dialog.getByLabel('Start Chapter')).toBeDisabled();
-    await dialog.getByLabel('Book').selectOption('Genesis');
-    await expect(dialog.getByLabel('Start Chapter')).toBeEnabled();
-    await expect(dialog.getByLabel('Start Chapter')).toHaveValue('1');
-    await expect(dialog.getByLabel('Start Verse')).toHaveValue('1');
+    // A new entry opens straight on the passage picker; choosing a chapter
+    // selects all of it, and two verse taps narrow it to a range.
+    await pickPassage(page, { book: BOOK.GENESIS, chapter: 1, verses: [1, 10] });
     await expect(page.getByTestId('log-entry-editor-submit')).toBeEnabled();
-
-    // Narrow the range down to the desired passage
-    await dialog.getByLabel('End Chapter').selectOption('1');
-    await dialog.getByLabel('End Verse').selectOption('10');
 
     // Passage preview reflects the selection
     await expect(page.getByTestId('log-entry-editor-preview')).toHaveText(/Genesis 1:1-10/);
@@ -68,7 +62,7 @@ test.describe('Today page', () => {
 
     const dialog = page.getByRole('dialog');
     await expect(dialog.locator('.mbl-modal__title')).toHaveText('Edit Entry');
-    await dialog.getByLabel('End Verse').selectOption('15');
+    await changeVerses(page, [1, 15]);
     await page.getByTestId('log-entry-editor-submit').click();
 
     await expect(page.getByTestId('log-entries').getByTestId('log-entry-passage')).toHaveText(/Genesis 1:1-15/);

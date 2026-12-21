@@ -140,3 +140,14 @@ export const updateDate = (model: LogEntryEditorModel, date: string): LogEntryEd
   }
   return { ...model, date };
 };
+
+/** Replaces the passage with a complete verse range, e.g. from the passage picker. */
+export const setVerseRange = (
+  model: LogEntryEditorModel,
+  range: { startVerseId: number; endVerseId: number },
+): LogEntryEditorModel => ({
+  ...model,
+  book: Bible.parseVerseId(range.startVerseId).book,
+  startVerseId: range.startVerseId,
+  endVerseId: range.endVerseId,
+});

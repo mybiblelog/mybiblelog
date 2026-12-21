@@ -105,16 +105,17 @@
       </template>
     </app-modal>
 
-    <!-- Multi-verse picker (PassageSelector) -->
-    <passage-selector
-      v-if="multiVerse"
-      :key="passageSelectorKey"
-      ref="passageSelectorRef"
-      class="verse-input__hidden-passage-selector"
-      :populate-with="passageSelectorPopulateWith"
-      :auto-advance="true"
-      @change="onPassageSelectorChange"
-    />
+    <!-- Multi-verse picker -->
+    <app-modal v-if="multiVerse" :open="multiPickerOpen" :title="t('pick_passage')" @close="multiPickerOpen = false">
+      <template #content>
+        <passage-picker
+          v-if="multiPickerOpen"
+          :initial="multiPickerInitial"
+          @commit="onPassagePickerCommit"
+          @cancel="multiPickerOpen = false"
+        />
+      </template>
+    </app-modal>
   </div>
 </template>
 
@@ -131,7 +132,7 @@ import {
 import AppModal from '~/components/popups/AppModal.vue';
 import GridSelector from '~/components/forms/GridSelector.vue';
 import TapRangeSelector from '~/components/forms/TapRangeSelector.vue';
-import PassageSelector from '~/components/forms/PassageSelector.vue';
+import PassagePicker from '~/components/forms/PassagePicker.vue';
 import { useUserSettingsStore } from '~/stores/user-settings';
 
 const props = withDefaults(defineProps<{
@@ -171,10 +172,8 @@ const selectedTestament = ref<'old' | 'new'>('old');
 const bookSortOrder = ref<'numerical' | 'alphabetical'>('numerical');
 const singleSelectionTarget = ref<SingleSelection>(null);
 const singleSelected = ref(PassageSelection.emptySingleVerseSelection());
-const passageSelectorKey = ref(0);
-type PassageSeed = { empty: true } | { empty?: false; startVerseId: number; endVerseId: number };
-const passageSelectorPopulateWith = ref<PassageSeed>({ empty: true });
-const passageSelectorRef = ref<{ openSelectBook: () => void } | null>(null);
+const multiPickerOpen = ref(false);
+const multiPickerInitial = ref<{ startVerseId: number; endVerseId: number } | null>(null);
 
 const valueRange = computed(() => coerceVerseRange(props.modelValue));
 
@@ -345,14 +344,12 @@ function finalizeSingleSelection(verseId: number | null) {
 
 function openMultiPicker() {
   const range = valueRange.value || parsedRangeFromText.value;
-  passageSelectorPopulateWith.value = range ? { ...range } : { empty: true };
-  passageSelectorKey.value += 1;
-  nextTick(() => {
-    passageSelectorRef.value?.openSelectBook();
-  });
+  multiPickerInitial.value = range ? { ...range } : null;
+  multiPickerOpen.value = true;
 }
 
-function onPassageSelectorChange({ startVerseId, endVerseId }: { startVerseId: number; endVerseId: number }) {
+function onPassagePickerCommit({ startVerseId, endVerseId }: { startVerseId: number; endVerseId: number }) {
+  multiPickerOpen.value = false;
   localText.value = formatVerseRange({ startVerseId, endVerseId }, locale.value);
   isEditing.value = false;
   emit('update:modelValue', { startVerseId, endVerseId });
@@ -369,6 +366,7 @@ function onPassageSelectorChange({ startVerseId, endVerseId }: { startVerseId: n
     "select_chapter": "Select Chapter",
     "select_verse": "Select Verse",
     "pick": "Pick",
+    "pick_passage": "Choose a passage",
     "aria_clear": "Clear",
     "aria_pick": "Pick verse",
     "old_testament_short": "OT",
@@ -382,6 +380,7 @@ function onPassageSelectorChange({ startVerseId, endVerseId }: { startVerseId: n
     "select_chapter": "Wähle Kapitel",
     "select_verse": "Wähle Vers",
     "pick": "Auswählen",
+    "pick_passage": "Abschnitt wählen",
     "aria_clear": "Leeren",
     "aria_pick": "Vers auswählen",
     "old_testament_short": "AT",
@@ -395,6 +394,7 @@ function onPassageSelectorChange({ startVerseId, endVerseId }: { startVerseId: n
     "select_chapter": "Seleccionar Capítulo",
     "select_verse": "Seleccionar Versículo",
     "pick": "Elegir",
+    "pick_passage": "Elegir un pasaje",
     "aria_clear": "Borrar",
     "aria_pick": "Elegir versículo",
     "old_testament_short": "AT",
@@ -408,6 +408,7 @@ function onPassageSelectorChange({ startVerseId, endVerseId }: { startVerseId: n
     "select_chapter": "Sélectionner le chapitre",
     "select_verse": "Sélectionner le verset",
     "pick": "Choisir",
+    "pick_passage": "Choisir un passage",
     "aria_clear": "Effacer",
     "aria_pick": "Choisir un verset",
     "old_testament_short": "AT",
@@ -421,6 +422,7 @@ function onPassageSelectorChange({ startVerseId, endVerseId }: { startVerseId: n
     "select_chapter": "장 선택",
     "select_verse": "절 선택",
     "pick": "선택",
+    "pick_passage": "본문 선택",
     "aria_clear": "지우기",
     "aria_pick": "절 선택",
     "old_testament_short": "구약",
@@ -434,6 +436,7 @@ function onPassageSelectorChange({ startVerseId, endVerseId }: { startVerseId: n
     "select_chapter": "Selecionar Capítulo",
     "select_verse": "Selecionar Versículo",
     "pick": "Selecionar",
+    "pick_passage": "Escolher uma passagem",
     "aria_clear": "Limpar",
     "aria_pick": "Selecionar versículo",
     "old_testament_short": "AT",
@@ -447,6 +450,7 @@ function onPassageSelectorChange({ startVerseId, endVerseId }: { startVerseId: n
     "select_chapter": "Виберіть розділ",
     "select_verse": "Виберіть вірш",
     "pick": "Вибрати",
+    "pick_passage": "Виберіть уривок",
     "aria_clear": "Очистити",
     "aria_pick": "Вибрати вірш",
     "old_testament_short": "СТ",
@@ -479,17 +483,6 @@ function onPassageSelectorChange({ startVerseId, endVerseId }: { startVerseId: n
 
 .verse-input__help { margin-top: var(--mbl-space-xs); }
 .verse-input__pick-button { white-space: nowrap; }
-
-.verse-input__hidden-passage-selector {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
 
 .book-selector-controls {
   display: flex;

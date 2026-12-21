@@ -218,7 +218,7 @@ test.describe('Bible Books pages', () => {
     const editor = page.getByTestId('note-editor');
     await expect(editor).toBeVisible();
     const expectedRange = displayVerseRange(verseId(BOOK.GENESIS, 1, 1), verseId(BOOK.GENESIS, 1, chapterVerseCount(BOOK.GENESIS, 1)));
-    await expect(editor.locator('.passage-list')).toContainText(expectedRange);
+    await expect(editor.getByTestId('note-editor-passage-0')).toHaveText(expectedRange);
   });
 
   test('viewing notes for a chapter navigates to /notes filtered to that chapter', async ({ page }) => {
