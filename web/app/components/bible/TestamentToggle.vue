@@ -94,6 +94,15 @@ const options = computed<Array<{ value: TestamentFilter; label: string; shortLab
   font-size: 0.9rem;
 }
 
+/* Touch screens: the buttons reach into the track's padding (negative margin),
+   so the whole 44px track is tappable without making the toolbar taller. */
+@media (pointer: coarse) {
+  .testament-toggle--button {
+    min-height: calc(var(--mbl-touch-target) - 2px);
+    margin: calc(-1 * var(--mbl-space-2xs)) 0;
+  }
+}
+
 .testament-toggle--button:hover {
   color: var(--mbl-text);
 }
