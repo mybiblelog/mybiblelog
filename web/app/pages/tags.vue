@@ -230,6 +230,13 @@ function deleteErrorMessage(error: unknown): string {
   border-radius: var(--mbl-radius-button);
 }
 
+/* Matches the touch-screen height of the sort addons beside it. */
+@media (pointer: coarse) {
+  .tag-search .mbl-input {
+    min-height: var(--mbl-touch-target);
+  }
+}
+
 @mixin mbl-mobile {
   .tag-sort-row {
     gap: var(--mbl-space-xs);

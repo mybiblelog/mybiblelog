@@ -301,6 +301,7 @@
 
   .mbl-select--sm select {
     font-size: 1rem;
+    min-height: var(--mbl-touch-target);
   }
 
   input[type="checkbox"],
