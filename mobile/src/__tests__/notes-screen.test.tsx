@@ -23,6 +23,7 @@ import { act, fireEvent, renderWithProviders, waitFor } from "@/src/test-utils/r
 import { fetchNotesPage } from "@/src/api/notesApi";
 import { fetchTags } from "@/src/api/tagsApi";
 import { initialNotesQuery, notesActions, useNotesStore } from "@/src/stores/passageNotes";
+import { useConnectivityStore } from "@/src/stores/connectivity";
 import { useTagsStore } from "@/src/stores/passageNoteTags";
 import Notes from "@/app/(tabs)/notes/index";
 
@@ -82,6 +83,25 @@ describe("Notes screen", () => {
       getByText("Can't reach the server. Please check your connection and try again.")
     ).toBeTruthy();
     expect(getByText("Retry")).toBeTruthy();
+  });
+
+  it("keeps an open draft while the list reloads or the connection changes", async () => {
+    setNotes([]);
+    const { getByTestId } = await renderWithProviders(<Notes />);
+    await fireEvent.press(getByTestId("notes.new"));
+    await fireEvent.changeText(getByTestId("note-editor.content"), "Unsaved");
+
+    const transitions = [
+      () => useNotesStore.setState({ state: { status: "loading" } }),
+      () => useNotesStore.setState({ state: { status: "error", code: "network_error" } }),
+      () => useConnectivityStore.setState({ isOnline: false }),
+      () => useConnectivityStore.setState({ isOnline: null }),
+      () => setNotes([]),
+    ];
+    for (const transition of transitions) {
+      await act(async () => transition());
+      expect(getByTestId("note-editor.content").props.value).toBe("Unsaved");
+    }
   });
 
   it("opens the note editor from the New button", async () => {

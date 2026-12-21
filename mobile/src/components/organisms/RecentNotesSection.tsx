@@ -102,17 +102,11 @@ export function RecentNotesSection() {
       <NoteEditorModal
         visible={isAddOpen}
         onClose={() => setIsAddOpen(false)}
-        onSubmit={(input) => {
-          if (showLocalView) {
-            void offlineNoteActions.createNote(input).then((created) => {
-              if (!created) showToast({ type: "error", message: t("note_could_not_save") });
-              else showToast({ type: "success", message: t("note_saved_offline") });
-            });
-            return;
-          }
-          void notesActions.create(input).then((created) => {
-            if (!created) showToast({ type: "error", message: t("note_could_not_save") });
-          });
+        onSubmit={async (input) => {
+          if (!showLocalView) return (await notesActions.create(input)) !== null;
+          const created = await offlineNoteActions.createNote(input);
+          if (created) showToast({ type: "success", message: t("note_saved_offline") });
+          return created !== null;
         }}
       />
 
@@ -120,18 +114,12 @@ export function RecentNotesSection() {
         visible={editingNote !== null}
         initialNote={editingNote}
         onClose={() => setEditingNote(null)}
-        onSubmit={(input) => {
-          if (!editingNote) return;
-          if (showLocalView) {
-            void offlineNoteActions.updateNote(editingNote.id, input).then((saved) => {
-              if (!saved) showToast({ type: "error", message: t("note_could_not_save") });
-            });
-          } else {
-            void notesActions.update({ ...input, id: editingNote.id }).then((saved) => {
-              if (!saved) showToast({ type: "error", message: t("note_could_not_save") });
-            });
-          }
-          setEditingNote(null);
+        onSubmit={async (input) => {
+          if (!editingNote) return false;
+          const saved = showLocalView
+            ? await offlineNoteActions.updateNote(editingNote.id, input)
+            : await notesActions.update({ ...input, id: editingNote.id });
+          return saved !== null;
         }}
       />
 

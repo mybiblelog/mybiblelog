@@ -275,11 +275,7 @@ export default function BibleBookScreen() {
         visible={noteEditorPassages !== null}
         initialPassages={noteEditorPassages ?? undefined}
         onClose={() => setNoteEditorPassages(null)}
-        onSubmit={(input) => {
-          void notesActions.create(input).then((created) => {
-            if (!created) showToast({ type: "error", message: t("note_could_not_save") });
-          });
-        }}
+        onSubmit={async (input) => (await notesActions.create(input)) !== null}
       />
 
       <LogEntryEditorModal

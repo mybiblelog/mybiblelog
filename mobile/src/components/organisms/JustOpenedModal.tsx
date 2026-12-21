@@ -8,7 +8,6 @@ import { justOpenedActions, useJustOpened } from "@/src/stores/justOpened";
 import { logEntryActions } from "@/src/stores/logEntries";
 import { notesActions } from "@/src/stores/passageNotes";
 import { tagActions } from "@/src/stores/passageNoteTags";
-import { useToast } from "@/src/toast/ToastProvider";
 import type { LogEntry } from "@/src/types/log-entry";
 import { Button } from "../atoms/Button";
 import { Text } from "../atoms/Text";
@@ -25,7 +24,6 @@ import { NoteEditorModal } from "./NoteEditorModal";
 export function JustOpenedModal() {
   const t = useT();
   const { locale } = useLocale();
-  const { showToast } = useToast();
   const { open, startVerseId, endVerseId } = useJustOpened();
 
   // Passage to log, captured when "Log Reading" is tapped so the editor keeps
@@ -102,12 +100,7 @@ export function JustOpenedModal() {
         visible={notePassages !== null}
         initialPassages={notePassages ?? undefined}
         onClose={() => setNotePassages(null)}
-        onSubmit={(input) => {
-          void notesActions.create(input).then((created) => {
-            if (!created) showToast({ type: "error", message: t("note_could_not_save") });
-          });
-          setNotePassages(null);
-        }}
+        onSubmit={async (input) => (await notesActions.create(input)) !== null}
       />
     </>
   );

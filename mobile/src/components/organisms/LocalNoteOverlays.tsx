@@ -48,24 +48,17 @@ export function useLocalNoteOverlays(): LocalNoteOverlaysApi {
       <NoteEditorModal
         visible={isAddOpen}
         onClose={() => setIsAddOpen(false)}
-        onSubmit={(input) => {
-          void offlineNoteActions.createNote(toInput(input)).then((created) => {
-            if (!created) showToast({ type: "error", message: t("note_could_not_save") });
-          });
-        }}
+        onSubmit={async (input) => (await offlineNoteActions.createNote(toInput(input))) !== null}
       />
 
       <NoteEditorModal
         visible={editingNote !== null}
         initialNote={editingNote}
         onClose={() => setEditingNote(null)}
-        onSubmit={(input) => {
-          if (!editingNote) return;
-          void offlineNoteActions.updateNote(editingNote.id, toInput(input)).then((saved) => {
-            if (!saved) showToast({ type: "error", message: t("note_could_not_save") });
-          });
-          setEditingNote(null);
-        }}
+        onSubmit={async (input) =>
+          !!editingNote &&
+          (await offlineNoteActions.updateNote(editingNote.id, toInput(input))) !== null
+        }
       />
 
       <MenuSheet
