@@ -1,16 +1,16 @@
 ---
-dateModified: "2026-09-29"
+dateModified: "2026-12-18"
 seo:
   title: "Die Bibel in 6 Monaten lesen: Kapitel und Minuten pro Tag"
-  description: "Die ganze Bibel in 6 Monaten lesen – mit etwa 6 bis 7 Kapiteln oder 17 bis 25 Minuten pro Tag. Tagesziele, ein Beispielplan nach Monaten und Tipps, um im Tempo zu bleiben."
+  description: "Die ganze Bibel in 6 Monaten lesen – mit etwa 6 bis 7 Kapiteln oder etwa 23 Minuten pro Tag. Tagesziele, ein Beispielplan nach Monaten und Tipps, um im Tempo zu bleiben."
 og:
   title: "Die Bibel in 6 Monaten lesen: Kapitel und Minuten pro Tag"
-  description: "Die ganze Bibel in 6 Monaten lesen – mit etwa 6 bis 7 Kapiteln oder 17 bis 25 Minuten pro Tag. Tagesziele, ein Beispielplan nach Monaten und Tipps, um im Tempo zu bleiben."
+  description: "Die ganze Bibel in 6 Monaten lesen – mit etwa 6 bis 7 Kapiteln oder etwa 23 Minuten pro Tag. Tagesziele, ein Beispielplan nach Monaten und Tipps, um im Tempo zu bleiben."
 ---
 
 # So lesen Sie die Bibel in 6 Monaten
 
-**Um die ganze Bibel in 6 Monaten zu lesen, lesen Sie jeden Tag etwa 6½ Kapitel – rund 171 Verse oder 17 bis 25 Minuten.** Das ist das doppelte Tempo eines Einjahresplans und etwa so lang wie eine Fernsehfolge pro Tag.
+**Um die ganze Bibel in 6 Monaten zu lesen, lesen Sie jeden Tag etwa 6½ Kapitel – rund 171 Verse oder etwa 23 Minuten.** Das ist das doppelte Tempo eines Einjahresplans und etwa so lang wie eine Fernsehfolge pro Tag.
 
 Die Bibel in sechs Monaten zu lesen ist eine gute Herausforderung, wenn Sie die Bibel schon einmal durchgelesen haben, ihre große Geschichte klarer sehen möchten oder eine Zeit mit mehr Raum zum Lesen haben – etwa ein Sabbatjahr, einen Sommer oder die Zeit von der Passionszeit bis in den Herbst.
 
@@ -20,9 +20,9 @@ Die Bibel in sechs Monaten zu lesen ist eine gute Herausforderung, wenn Sie die 
 |---|---:|
 | Kapitel | etwa 6½ am Tag (46 pro Woche) |
 | Verse | etwa 171 am Tag |
-| Zeit | etwa 17–25 Minuten am Tag |
+| Zeit | etwa 23 Minuten am Tag |
 
-Die Bibel hat 1.189 Kapitel und 31.102 Verse. Bei einer durchschnittlichen Lesegeschwindigkeit Erwachsener von 238 Wörtern pro Minute dauert die ganze Bibel etwa 51 Stunden. In einem typischeren, nachdenklicheren Tempo sind es etwa 74 Stunden. Eine Aufschlüsselung Buch für Buch finden Sie unter [Wie lange dauert es, die Bibel zu lesen?](/de/about/guide--how-long-does-it-take-to-read-the-bible) Diese Schätzungen beruhen auf englischem Text und können in deutschen Übersetzungen abweichen.
+Die Bibel hat 1.189 Kapitel und 31.102 Verse. Bei einer durchschnittlichen Lesegeschwindigkeit Erwachsener von 238 Wörtern pro Minute und einer Pause von 1 Minute nach jedem Kapitel dauert die ganze Bibel etwa 71 Stunden. Eine Aufschlüsselung Buch für Buch finden Sie unter [Wie lange dauert es, die Bibel zu lesen?](/de/about/guide--how-long-does-it-take-to-read-the-bible) Diese Schätzungen beruhen auf englischem Text und können in deutschen Übersetzungen abweichen.
 
 Da Kapitel so unterschiedlich lang sind, ergibt ein tägliches **Versziel** von etwa 171 eine gleichmäßigere Lesezeit als das Zählen von Kapiteln.
 
@@ -58,7 +58,7 @@ note: Völlig kostenlos. Keine Werbung. Mit E-Mail oder Google anmelden.
 
 ## Tipps für die Bibel in 6 Monaten
 
-* **Teilen Sie Ihr Lesen auf.** Zwei Einheiten von je 10 Minuten (morgens und abends) sind oft leichter als ein Block von 20 Minuten.
+* **Teilen Sie Ihr Lesen auf.** Zwei Einheiten von je 12 Minuten (morgens und abends) sind oft leichter als ein Block von 25 Minuten.
 * **Hören Sie an vollen Tagen zu.** Eine Hörbibel auf dem Arbeitsweg oder beim Sport hält Sie im Tempo. Tragen Sie ein, was Sie gehört haben, damit es zählt.
 * **Setzen Sie ein Wochenziel.** Peilen Sie etwa 46 Kapitel (oder 1.200 Verse) pro Woche an, sodass ein voller Tag am Wochenende nachgeholt werden kann.
 * **Bleiben Sie bei schwierigen Abschnitten in Bewegung.** Lange Stammbäume und Gesetzesabschnitte gehen schneller, als man denkt. Notieren Sie Fragen und kommen Sie später darauf zurück.

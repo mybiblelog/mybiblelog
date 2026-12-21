@@ -1,16 +1,16 @@
 ---
-dateModified: "2026-09-24"
+dateModified: "2026-12-18"
 seo:
   title: "How to Read the New Testament in 90 Days (Schedule & Tips)"
-  description: "Read the whole New Testament in 90 days with about 3 chapters and 10 minutes a day. Includes a 13-week schedule, tips for staying on track, and a free way to track your progress."
+  description: "Read the whole New Testament in 90 days with about 3 chapters and 11 minutes a day. Includes a 13-week schedule, tips for staying on track, and a free way to track your progress."
 og:
   title: "How to Read the New Testament in 90 Days (Schedule & Tips)"
-  description: "Read the whole New Testament in 90 days with about 3 chapters and 10 minutes a day. Includes a 13-week schedule, tips for staying on track, and a free way to track your progress."
+  description: "Read the whole New Testament in 90 days with about 3 chapters and 11 minutes a day. Includes a 13-week schedule, tips for staying on track, and a free way to track your progress."
 ---
 
 # How to Read the New Testament in 90 Days
 
-**You can read the entire New Testament in 90 days by reading about 3 chapters — roughly 8 to 12 minutes — each day.** The New Testament has 27 books, 260 chapters, and 7,957 verses, which makes it one of the most achievable Bible reading goals you can set.
+**You can read the entire New Testament in 90 days by reading about 3 chapters — roughly 11 minutes — each day.** The New Testament has 27 books, 260 chapters, and 7,957 verses, which makes it one of the most achievable Bible reading goals you can set.
 
 If reading the whole Bible in a year feels like too much right now, the New Testament in 90 days is a great place to start. It covers the life of Jesus, the birth of the church, and the letters that shaped Christian faith — and you'll finish in about three months.
 
@@ -22,11 +22,11 @@ If reading the whole Bible in a year feels like too much right now, the New Test
 | Chapters | 260 |
 | Verses | 7,957 |
 | Words (Berean Standard Bible) | about 172,000 |
-| Total reading time | about 12–18 hours |
+| Total reading time | about 16 hours |
 
-At an average adult reading speed of 238 words per minute, the New Testament takes about 12 hours to read. Many people read Scripture more slowly and reflectively than that — Crossway's estimate for the average reader works out to roughly 45% more time — so plan on 12 to 18 hours in total.
+At an average adult reading speed of 238 words per minute, with a 1-minute pause after each chapter to reflect, the New Testament takes about 16 hours to read.
 
-Spread over 90 days, that's **about 8 to 12 minutes a day**.
+Spread over 90 days, that's **about 11 minutes a day**.
 
 ## How many chapters a day to read the New Testament in 90 days?
 
@@ -75,7 +75,7 @@ Most people start with **Matthew** and read straight through to Revelation. That
 
 If you'd like a gentler start, begin with the Gospel of **Mark** — it's short and fast-paced — or with **Luke** followed immediately by **Acts**, which was written as its sequel.
 
-You can read a short overview of every book on our [Books of the Bible](/books-of-the-bible) pages, including how long each one takes to read. For example, [Mark](/books-of-the-bible/mark) takes about an hour, and [Philippians](/books-of-the-bible/philippians) about 10 minutes.
+You can read a short overview of every book on our [Books of the Bible](/books-of-the-bible) pages, including how long each one takes to read. For example, [Mark](/books-of-the-bible/mark) takes about an hour and a quarter, and [Philippians](/books-of-the-bible/philippians) under 15 minutes.
 
 ## Tips for finishing in 90 days
 

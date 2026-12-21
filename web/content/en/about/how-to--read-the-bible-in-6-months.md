@@ -1,16 +1,16 @@
 ---
-dateModified: "2026-09-24"
+dateModified: "2026-12-18"
 seo:
   title: "How to Read the Bible in 6 Months: Chapters & Minutes Per Day"
-  description: "Read the whole Bible in 6 months with about 6 to 7 chapters, or 17 to 25 minutes, a day. Daily targets, a sample monthly schedule, and tips for keeping pace."
+  description: "Read the whole Bible in 6 months with about 6 to 7 chapters, or about 23 minutes, a day. Daily targets, a sample monthly schedule, and tips for keeping pace."
 og:
   title: "How to Read the Bible in 6 Months: Chapters & Minutes Per Day"
-  description: "Read the whole Bible in 6 months with about 6 to 7 chapters, or 17 to 25 minutes, a day. Daily targets, a sample monthly schedule, and tips for keeping pace."
+  description: "Read the whole Bible in 6 months with about 6 to 7 chapters, or about 23 minutes, a day. Daily targets, a sample monthly schedule, and tips for keeping pace."
 ---
 
 # How to Read the Bible in 6 Months
 
-**To read the whole Bible in 6 months, read about 6½ chapters — roughly 171 verses, or 17 to 25 minutes — every day.** That's twice the pace of a one-year plan, and about as long as a TV episode each day.
+**To read the whole Bible in 6 months, read about 6½ chapters — roughly 171 verses, or about 23 minutes — every day.** That's twice the pace of a one-year plan, and about as long as a TV episode each day.
 
 Reading the Bible in six months is a great challenge if you've read through the Bible before, want to see its big story more clearly, or have a season with more time to read, like a sabbatical, a summer, or Lent through autumn.
 
@@ -20,9 +20,9 @@ Reading the Bible in six months is a great challenge if you've read through the 
 |---|---:|
 | Chapters | about 6½ a day (46 a week) |
 | Verses | about 171 a day |
-| Time | about 17–25 minutes a day |
+| Time | about 23 minutes a day |
 
-The Bible has 1,189 chapters and 31,102 verses. At an average adult reading speed of 238 words per minute, the whole Bible takes about 51 hours. A more typical, reflective pace takes about 74 hours. See [How Long Does It Take to Read the Bible?](/about/guide--how-long-does-it-take-to-read-the-bible) for a book-by-book breakdown.
+The Bible has 1,189 chapters and 31,102 verses. At an average adult reading speed of 238 words per minute, with a 1-minute pause after each chapter, the whole Bible takes about 71 hours. See [How Long Does It Take to Read the Bible?](/about/guide--how-long-does-it-take-to-read-the-bible) for a book-by-book breakdown.
 
 Because chapters vary so much in length, a daily **verse** goal of about 171 gives you a steadier reading time than counting chapters.
 
@@ -56,7 +56,7 @@ image-alt: My Bible Log progress page predicting the date a user will finish the
 
 ## Tips for reading the Bible in 6 months
 
-* **Split your reading.** Two 10-minute sessions (morning and evening) are often easier than one 20-minute block.
+* **Split your reading.** Two 12-minute sessions (morning and evening) are often easier than one 25-minute block.
 * **Listen on busy days.** An audio Bible during a commute or workout keeps you on pace. Log what you listened to so it counts.
 * **Use a weekly target.** Aim for about 46 chapters (or 1,200 verses) a week, so a busy day can be made up on the weekend.
 * **Keep moving through hard sections.** Long genealogies and legal sections go faster than you expect. Note questions and come back to them later.

@@ -1,16 +1,16 @@
 ---
-dateModified: "2026-09-29"
+dateModified: "2026-12-18"
 seo:
   title: "Lire la Bible en 2 ans : un rythme quotidien tout en douceur"
-  description: "Lisez toute la Bible en 2 ans, à raison d'environ 1½ chapitre (4 à 6 minutes) par jour. Un plan réaliste pour les personnes occupées, avec objectifs, exemple de programme et conseils."
+  description: "Lisez toute la Bible en 2 ans, à raison d'environ 1½ chapitre (environ 6 minutes) par jour. Un plan réaliste pour les personnes occupées, avec objectifs, exemple de programme et conseils."
 og:
   title: "Lire la Bible en 2 ans : un rythme quotidien tout en douceur"
-  description: "Lisez toute la Bible en 2 ans, à raison d'environ 1½ chapitre (4 à 6 minutes) par jour. Un plan réaliste pour les personnes occupées, avec objectifs, exemple de programme et conseils."
+  description: "Lisez toute la Bible en 2 ans, à raison d'environ 1½ chapitre (environ 6 minutes) par jour. Un plan réaliste pour les personnes occupées, avec objectifs, exemple de programme et conseils."
 ---
 
 # Comment lire la Bible en 2 ans
 
-**Pour lire toute la Bible en 2 ans, lisez environ 1½ chapitre — à peu près 43 versets, soit 4 à 6 minutes — par jour.** C'est un rythme réaliste et durable pour les périodes chargées, pour les nouveaux lecteurs et pour tous ceux qui veulent prendre le temps de ralentir et de réfléchir.
+**Pour lire toute la Bible en 2 ans, lisez environ 1½ chapitre — à peu près 43 versets, soit environ 6 minutes — par jour.** C'est un rythme réaliste et durable pour les périodes chargées, pour les nouveaux lecteurs et pour tous ceux qui veulent prendre le temps de ralentir et de réfléchir.
 
 Un plan d'un an demande 3 à 4 chapitres par jour. Si vous avez essayé et pris du retard, un plan sur deux ans est peut-être exactement ce qu'il vous faut. La régularité compte plus que la vitesse : les recherches du Center for Bible Engagement associent la lecture de la Bible **quatre jours ou plus par semaine** à l'impact le plus marqué sur la vie, et une lecture quotidienne plus courte est plus facile à tenir.
 
@@ -20,7 +20,7 @@ Un plan d'un an demande 3 à 4 chapitres par jour. Si vous avez essayé et pris 
 |---|---:|
 | Chapitres | environ 1½ par jour (environ 11 par semaine) |
 | Versets | environ 43 par jour |
-| Temps | environ 4 à 6 minutes par jour |
+| Temps | environ 6 minutes par jour |
 
 Vous ne lisez que cinq jours par semaine ? Lisez environ 2¼ chapitres (60 versets) chaque jour de lecture, et vous terminerez tout de même en deux ans. Ces durées reposent sur un texte anglais et peuvent varier dans les traductions françaises.
 
@@ -59,7 +59,7 @@ note: Entièrement gratuit. Sans publicité. Inscription par e-mail ou avec Goog
 
 ## Pourquoi un plan sur 2 ans fonctionne
 
-* **Plus de temps pour réfléchir.** Avec environ 5 minutes par jour, vous avez le temps de relire un verset, d'écrire une note ou de prier au sujet de ce que vous avez lu.
+* **Plus de temps pour réfléchir.** Avec environ 6 minutes par jour, vous avez le temps de relire un verset, d'écrire une note ou de prier au sujet de ce que vous avez lu.
 * **Plus facile de rattraper son retard.** Un ou deux jours de retard ne coûtent que quelques minutes à rattraper.
 * **Installe une habitude durable.** C'est ainsi que se forment les habitudes : une petite action répétable dans un contexte constant. Pour en savoir plus, lisez [Comment ancrer durablement l'habitude de lire la Bible](/fr/about/how-to--build-a-strong-bible-reading-habit).
 

@@ -1,5 +1,5 @@
 ---
-dateModified: "2026-09-29"
+dateModified: "2026-12-18"
 seo:
   title: "Como ler o Novo Testamento em 90 dias (plano e dicas)"
   description: "Leia todo o Novo Testamento em 90 dias com cerca de 3 capítulos por dia. Plano de 13 semanas, dicas para não desistir e uma forma gratuita de acompanhar seu progresso."
@@ -10,7 +10,7 @@ og:
 
 # Como ler o Novo Testamento em 90 dias
 
-**Você pode ler todo o Novo Testamento em 90 dias lendo cerca de 3 capítulos — aproximadamente 8 a 12 minutos — por dia.** O Novo Testamento tem 27 livros, 260 capítulos e 7.957 versículos, o que o torna uma das metas de leitura bíblica mais alcançáveis.
+**Você pode ler todo o Novo Testamento em 90 dias lendo cerca de 3 capítulos — cerca de 11 minutos — por dia.** O Novo Testamento tem 27 livros, 260 capítulos e 7.957 versículos, o que o torna uma das metas de leitura bíblica mais alcançáveis.
 
 Se ler a Bíblia inteira em um ano parece demais por enquanto, o Novo Testamento em 90 dias é um ótimo ponto de partida. Ele percorre a vida de Jesus, o nascimento da igreja e as cartas que moldaram a fé cristã — e você termina em cerca de três meses.
 
@@ -22,11 +22,11 @@ Se ler a Bíblia inteira em um ano parece demais por enquanto, o Novo Testamento
 | Capítulos | 260 |
 | Versículos | 7.957 |
 | Palavras (Berean Standard Bible) | cerca de 172.000 |
-| Tempo total de leitura | cerca de 12 a 18 horas |
+| Tempo total de leitura | cerca de 16 horas |
 
-Na velocidade média de leitura de um adulto, de 238 palavras por minuto, o Novo Testamento leva cerca de 12 horas. Muita gente lê a Escritura mais devagar e com mais reflexão — a estimativa da Crossway para o leitor médio dá cerca de 45% a mais de tempo —, então conte com 12 a 18 horas no total. Essas estimativas se baseiam em texto em inglês (Berean Standard Bible) e em 238 palavras por minuto; em outros idiomas e traduções podem variar.
+Na velocidade média de leitura de um adulto, de 238 palavras por minuto, com uma pausa de 1 minuto para refletir após cada capítulo, o Novo Testamento leva cerca de 16 horas. Essas estimativas se baseiam em texto em inglês (Berean Standard Bible) e em 238 palavras por minuto; em outros idiomas e traduções podem variar.
 
-Distribuído em 90 dias, isso dá **cerca de 8 a 12 minutos por dia**.
+Distribuído em 90 dias, isso dá **cerca de 11 minutos por dia**.
 
 ## Quantos capítulos por dia para ler o Novo Testamento em 90 dias?
 
@@ -77,7 +77,7 @@ A maioria das pessoas começa por **Mateus** e lê direto até o Apocalipse. Ess
 
 Se você prefere um começo mais suave, comece pelo Evangelho de **Marcos** — curto e de ritmo rápido — ou por **Lucas** seguido logo de **Atos**, que foi escrito como sua continuação.
 
-Nas nossas páginas de [Livros da Bíblia](/pt/books-of-the-bible) você encontra um resumo de cada livro, com o tempo que leva para lê-lo. Por exemplo, [Marcos](/pt/books-of-the-bible/mark) leva cerca de uma hora, e [Filipenses](/pt/books-of-the-bible/philippians), cerca de 10 minutos.
+Nas nossas páginas de [Livros da Bíblia](/pt/books-of-the-bible) você encontra um resumo de cada livro, com o tempo que leva para lê-lo. Por exemplo, [Marcos](/pt/books-of-the-bible/mark) leva cerca de uma hora e quinze, e [Filipenses](/pt/books-of-the-bible/philippians), menos de 15 minutos.
 
 ## Dicas para terminar em 90 dias
 

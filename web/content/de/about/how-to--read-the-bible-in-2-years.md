@@ -1,16 +1,16 @@
 ---
-dateModified: "2026-09-29"
+dateModified: "2026-12-18"
 seo:
   title: "Die Bibel in 2 Jahren lesen: ein sanftes Tempo für jeden Tag"
-  description: "Die ganze Bibel in 2 Jahren lesen – mit etwa 1½ Kapiteln oder 4 bis 6 Minuten pro Tag. Ein realistischer Plan für Vielbeschäftigte mit Tagesziel, Beispielplan und Tipps."
+  description: "Die ganze Bibel in 2 Jahren lesen – mit etwa 1½ Kapiteln oder etwa 6 Minuten pro Tag. Ein realistischer Plan für Vielbeschäftigte mit Tagesziel, Beispielplan und Tipps."
 og:
   title: "Die Bibel in 2 Jahren lesen: ein sanftes Tempo für jeden Tag"
-  description: "Die ganze Bibel in 2 Jahren lesen – mit etwa 1½ Kapiteln oder 4 bis 6 Minuten pro Tag. Ein realistischer Plan für Vielbeschäftigte mit Tagesziel, Beispielplan und Tipps."
+  description: "Die ganze Bibel in 2 Jahren lesen – mit etwa 1½ Kapiteln oder etwa 6 Minuten pro Tag. Ein realistischer Plan für Vielbeschäftigte mit Tagesziel, Beispielplan und Tipps."
 ---
 
 # So lesen Sie die Bibel in 2 Jahren
 
-**Um die ganze Bibel in 2 Jahren zu lesen, lesen Sie täglich etwa 1½ Kapitel – rund 43 Verse oder 4 bis 6 Minuten.** Das ist ein realistisches, nachhaltiges Tempo für stressige Zeiten, für neue Leser und für alle, die sich Zeit zum Innehalten und Nachdenken nehmen möchten.
+**Um die ganze Bibel in 2 Jahren zu lesen, lesen Sie täglich etwa 1½ Kapitel – rund 43 Verse oder etwa 6 Minuten.** Das ist ein realistisches, nachhaltiges Tempo für stressige Zeiten, für neue Leser und für alle, die sich Zeit zum Innehalten und Nachdenken nehmen möchten.
 
 Ein Einjahresplan verlangt 3 bis 4 Kapitel am Tag. Wenn Sie das schon versucht haben und zurückgefallen sind, ist ein Zweijahresplan vielleicht genau das Richtige. Beständigkeit ist wichtiger als Tempo: Die Forschung des Center for Bible Engagement bringt das Bibellesen an **vier oder mehr Tagen pro Woche** mit der größten Wirkung auf das Leben in Verbindung, und eine kürzere tägliche Lesung lässt sich leichter durchhalten.
 
@@ -20,7 +20,7 @@ Ein Einjahresplan verlangt 3 bis 4 Kapitel am Tag. Wenn Sie das schon versucht h
 |---|---:|
 | Kapitel | etwa 1½ am Tag (etwa 11 pro Woche) |
 | Verse | etwa 43 am Tag |
-| Zeit | etwa 4–6 Minuten am Tag |
+| Zeit | etwa 6 Minuten am Tag |
 
 Sie lesen nur an fünf Tagen pro Woche? Lesen Sie an jedem Lesetag etwa 2¼ Kapitel (60 Verse), und Sie sind trotzdem in zwei Jahren fertig. Diese Zeitangaben beruhen auf englischem Text und können in deutschen Übersetzungen abweichen.
 
@@ -59,7 +59,7 @@ note: Völlig kostenlos. Keine Werbung. Mit E-Mail oder Google anmelden.
 
 ## Warum ein Zweijahresplan funktioniert
 
-* **Mehr Zeit zum Nachdenken.** Bei etwa 5 Minuten am Tag bleibt Zeit, einen Vers noch einmal zu lesen, eine Notiz zu schreiben oder über das Gelesene zu beten.
+* **Mehr Zeit zum Nachdenken.** Bei etwa 6 Minuten am Tag bleibt Zeit, einen Vers noch einmal zu lesen, eine Notiz zu schreiben oder über das Gelesene zu beten.
 * **Leichter aufzuholen.** Ein oder zwei Tage im Rückstand kosten nur ein paar Minuten, um sie nachzuholen.
 * **Baut eine dauerhafte Gewohnheit auf.** So entstehen Gewohnheiten: eine kleine, wiederholbare Handlung in einem gleichbleibenden Kontext. Mehr dazu unter [So entwickeln Sie eine feste Gewohnheit beim Bibellesen](/de/about/how-to--build-a-strong-bible-reading-habit).
 

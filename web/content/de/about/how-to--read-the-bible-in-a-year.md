@@ -1,5 +1,5 @@
 ---
-dateModified: "2026-09-29"
+dateModified: "2026-12-18"
 seo:
   title: "Die Bibel in einem Jahr lesen: Kapitel pro Tag & Tipps"
   description: "Die Bibel in einem Jahr lesen: wie viele Kapitel und Verse pro Tag, wo Sie anfangen, in welcher Reihenfolge Sie lesen und wie Sie Ihren Fortschritt festhalten."
@@ -26,7 +26,7 @@ Insgesamt enthält die Bibel 31.102 Verse. Die Wortzahl hängt von der Übersetz
 
 Das klingt nach viel. Zum Vergleich: Die Harry-Potter-Reihe kommt auf über 1.000.000 Wörter – gut 30 Prozent mehr – und unzählige Menschen haben alle sieben Bände gelesen, viele davon in einem einzigen Jahr.
 
-In diesem Licht betrachtet ist die Bibel zwar lang, aber sie in einem Jahr zu lesen ist alles andere als abwegig. Insgesamt dauert das Lesen der ganzen Bibel für die meisten etwa 51 bis 75 Stunden – eine Aufschlüsselung aller 66 Bücher finden Sie unter [Wie lange dauert es, die Bibel zu lesen?](/de/about/guide--how-long-does-it-take-to-read-the-bible)
+In diesem Licht betrachtet ist die Bibel zwar lang, aber sie in einem Jahr zu lesen ist alles andere als abwegig. Insgesamt dauert das Lesen der ganzen Bibel bei ruhigem, nachdenklichem Tempo etwa 71 Stunden – eine Aufschlüsselung aller 66 Bücher finden Sie unter [Wie lange dauert es, die Bibel zu lesen?](/de/about/guide--how-long-does-it-take-to-read-the-bible)
 
 ## Wie viel sollte ich täglich lesen?
 

@@ -1,16 +1,16 @@
 ---
-dateModified: "2026-09-29"
+dateModified: "2026-12-18"
 seo:
   title: "Cómo leer la Biblia en 2 años: un ritmo diario suave"
-  description: "Lee toda la Biblia en 2 años con unos 1½ capítulos, o de 4 a 6 minutos, al día. Un plan realista para personas ocupadas, con metas diarias, un plan de ejemplo y consejos."
+  description: "Lee toda la Biblia en 2 años con unos 1½ capítulos, o unos 6 minutos, al día. Un plan realista para personas ocupadas, con metas diarias, un plan de ejemplo y consejos."
 og:
   title: "Cómo leer la Biblia en 2 años: un ritmo diario suave"
-  description: "Lee toda la Biblia en 2 años con unos 1½ capítulos, o de 4 a 6 minutos, al día. Un plan realista para personas ocupadas, con metas diarias, un plan de ejemplo y consejos."
+  description: "Lee toda la Biblia en 2 años con unos 1½ capítulos, o unos 6 minutos, al día. Un plan realista para personas ocupadas, con metas diarias, un plan de ejemplo y consejos."
 ---
 
 # Cómo leer la Biblia en 2 años
 
-**Para leer toda la Biblia en 2 años, lee unos 1½ capítulos al día: aproximadamente 43 versículos, o de 4 a 6 minutos.** Es un ritmo realista y sostenible para épocas ocupadas, para quienes empiezan a leer y para cualquiera que quiera tiempo para ir más despacio y reflexionar.
+**Para leer toda la Biblia en 2 años, lee unos 1½ capítulos al día: aproximadamente 43 versículos, o unos 6 minutos.** Es un ritmo realista y sostenible para épocas ocupadas, para quienes empiezan a leer y para cualquiera que quiera tiempo para ir más despacio y reflexionar.
 
 Un plan de un año pide de 3 a 4 capítulos al día. Si lo has intentado y te has quedado atrás, quizá un plan de dos años sea justo lo que necesitas. La constancia importa más que la velocidad: la investigación del Center for Bible Engagement asocia el hecho de leer la Biblia **cuatro o más días a la semana** con el mayor efecto en la vida, y una lectura diaria más corta hace que sea más fácil mantenerla.
 
@@ -20,7 +20,7 @@ Un plan de un año pide de 3 a 4 capítulos al día. Si lo has intentado y te ha
 |---|---:|
 | Capítulos | unos 1½ al día (unos 11 a la semana) |
 | Versículos | unos 43 al día |
-| Tiempo | de 4 a 6 minutos al día |
+| Tiempo | unos 6 minutos al día |
 
 ¿Solo lees cinco días a la semana? Lee unos 2¼ capítulos (60 versículos) cada día que leas y aun así terminarás en dos años. Estos tiempos se basan en un texto en inglés y pueden variar en las traducciones al español.
 
@@ -59,7 +59,7 @@ note: Totalmente gratis. Sin anuncios. Regístrate con correo o con Google.
 
 ## Por qué funciona un plan de 2 años
 
-* **Más tiempo para reflexionar.** Con unos 5 minutos al día, tienes tiempo para releer un versículo, escribir una nota u orar por lo que leíste.
+* **Más tiempo para reflexionar.** Con unos 6 minutos al día, tienes tiempo para releer un versículo, escribir una nota u orar por lo que leíste.
 * **Más fácil ponerse al día.** Quedarse uno o dos días atrás cuesta solo unos minutos de recuperar.
 * **Crea un hábito duradero.** Así se forman los hábitos: con una acción pequeña y repetible en un contexto constante. Más información en [Cómo formar un hábito sólido de lectura bíblica](/es/about/how-to--build-a-strong-bible-reading-habit).
 
