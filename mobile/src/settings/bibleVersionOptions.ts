@@ -1,7 +1,9 @@
 import {
   bibleVersionNames,
+  getSupportedVersions,
   localeVersionGroups,
   locales,
+  type BibleApp,
   type LocaleCode,
 } from "@mybiblelog/shared";
 import type { SelectSection } from "@/src/components";
@@ -22,8 +24,14 @@ export const bibleVersionOptions: { value: string; label: string }[] = Object.en
  * per-language sections (labeled with each language's native name) for the
  * picker's sectioned sheet — mirrors the `<optgroup>`s on web. The caller's
  * locale group is sorted first; the rest keep their existing relative order.
+ * With an `app`, only the translations that app offers are listed, and
+ * languages left with none are dropped.
  */
-export function getBibleVersionSections(locale: LocaleCode): SelectSection<string>[] {
+export function getBibleVersionSections(
+  locale: LocaleCode,
+  app?: BibleApp
+): SelectSection<string>[] {
+  const offered = app ? new Set<string>(getSupportedVersions(app)) : null;
   const localeNames = new Map(locales.map((l) => [l.code, l.name]));
   const localeCodes = Object.keys(localeVersionGroups) as LocaleCode[];
 
@@ -35,9 +43,12 @@ export function getBibleVersionSections(locale: LocaleCode): SelectSection<strin
     })
     .map((localeCode) => ({
       label: localeNames.get(localeCode) ?? localeCode,
-      options: localeVersionGroups[localeCode].map((value) => ({
-        value,
-        label: bibleVersionNames[value as keyof typeof bibleVersionNames],
-      })),
-    }));
+      options: localeVersionGroups[localeCode]
+        .filter((value) => !offered || offered.has(value))
+        .map((value) => ({
+          value,
+          label: bibleVersionNames[value as keyof typeof bibleVersionNames],
+        })),
+    }))
+    .filter((section) => section.options.length > 0);
 }

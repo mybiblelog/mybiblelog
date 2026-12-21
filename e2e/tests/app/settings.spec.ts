@@ -18,18 +18,30 @@ test.describe('Settings', () => {
     await expect(page.getByTestId('daily-goal-summary')).toHaveAttribute('data-goal', '120');
   });
 
-  test('user can update the preferred Bible version', async ({ page, api }) => {
+  test('user can save a reading app and translation together', async ({ page, api }) => {
     await page.goto('/settings/reading');
-    const select = page.getByTestId('settings-bible-version-select');
-    await select.selectOption({ index: 2 });
-    const chosen = await select.inputValue();
-    await page.getByTestId('settings-bible-version-save').click();
+    await waitForHydration(page);
+    await page.getByTestId('reading-app-select').selectOption('BLUELETTERBIBLE');
+    await page.getByTestId('reading-version-select').selectOption('KJV');
+    await page.getByTestId('settings-reading-links-save').click();
 
     await expect(async () => {
       const response = await api.get('/api/settings');
       const { data } = await response.json();
-      expect(data.preferredBibleVersion).toBe(chosen);
+      expect(data.preferredBibleApp).toBe('BLUELETTERBIBLE');
+      expect(data.preferredBibleVersion).toBe('KJV');
     }).toPass();
+  });
+
+  test('the translation list only offers what the chosen app has', async ({ page }) => {
+    await page.goto('/settings/reading');
+    await waitForHydration(page);
+    await page.getByTestId('reading-app-select').selectOption('BLUELETTERBIBLE');
+    const versions = page.getByTestId('reading-version-select');
+    await expect(versions.locator('option[value="NABRE"]')).toHaveCount(0);
+
+    await page.getByTestId('reading-app-select').selectOption('BIBLEGATEWAY');
+    await expect(versions.locator('option[value="NABRE"]')).toHaveCount(1);
   });
 
   test('user can update the start page setting', async ({ page, api }) => {
@@ -92,7 +104,8 @@ test.describe('Settings', () => {
       const page = await ctx.newPage();
       await page.goto('/de/settings/reading');
 
-      const select = page.getByTestId('settings-bible-version-select');
+      await waitForHydration(page);
+      const select = page.getByTestId('reading-version-select');
       // nth(0) is the disabled placeholder; nth(1) is the first real option
       const firstOption = select.locator('option').nth(1);
       await expect(firstOption).toHaveAttribute('value', 'LUT');

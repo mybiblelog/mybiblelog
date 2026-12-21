@@ -13,6 +13,8 @@ export interface UserSettingsDocument {
   dailyVerseCountGoal: number;
   lookBackDate: string;
   preferredBibleVersion: string;
+  /** Absent on documents saved before the app was stored on the server; `null` until the reader chooses one. */
+  preferredBibleApp?: string | null;
   startPage: string;
   passageNoteTagSortOrder: string;
   locale: string;

@@ -68,22 +68,24 @@ tags:
 # state, so re-entering via Back+Next would lose them — test navigation
 # before picking, not after) ---------------------------------------------
 - assertVisible:
-    id: "onboarding.bible-version-select"
+    id: "onboarding.app-select"
 - tapOn: "Back"
 - assertVisible:
     id: "onboarding.goal-next"
 - tapOn:
     id: "onboarding.goal-next"
 
-# Pick a translation + reading app, then proceed.
+# Pick a reading app, then a translation it offers, then proceed.
 - assertVisible:
-    id: "onboarding.bible-version-select"
+    id: "onboarding.app-select"
 - tapOn:
-    id: "onboarding.bible-version-select"
-- tapOn: "English Standard Version (ESV)"
+    id: "onboarding.app-select"
 - tapOn:
-    id: "onboarding.bible-app-select"
-- tapOn: "Bible Gateway"
+    id: "onboarding.app-option-BIBLEGATEWAY"
+- tapOn:
+    id: "onboarding.version-select"
+- tapOn:
+    id: "onboarding.version-option-ESV"
 - tapOn:
     id: "onboarding.bible-next"
 

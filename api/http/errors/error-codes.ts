@@ -49,6 +49,7 @@ export const ApiErrorDetailCode = {
   VerificationCodeExpired: 'verification_code_expired',
   AdminCannotDeleteOwnAccount: 'admin_cannot_delete_own_account',
   TagInUse: 'tag_in_use',
+  VersionNotOfferedByApp: 'version_not_offered_by_app', // properties.preferredBibleApp, properties.preferredBibleVersion
 };
 
 export type ApiErrorDetailCode = typeof ApiErrorDetailCode[keyof typeof ApiErrorDetailCode];

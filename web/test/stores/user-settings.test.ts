@@ -67,4 +67,56 @@ describe('user-settings store', () => {
     expect(typeof url).toBe('string');
     expect(url.length).toBeGreaterThan(0);
   });
+
+  it('loadServerSettings takes the reading app from the server', async () => {
+    vi.stubGlobal('useNuxtApp', () => ({
+      $http: {
+        get: vi.fn().mockResolvedValue({ data: { preferredBibleVersion: 'NIV', preferredBibleApp: 'LOGOS' } }),
+        patch: vi.fn(),
+      },
+    }));
+    const store = useUserSettingsStore();
+    store.applySettingsUpdate({ preferredBibleApp: 'BIBLEGATEWAY' });
+
+    await store.loadServerSettings();
+
+    expect(store.settings.preferredBibleApp).toBe('LOGOS');
+  });
+
+  it('loadServerSettings uploads an app chosen on this device before the server stored it', async () => {
+    const patch = vi.fn().mockResolvedValue({ data: {} });
+    vi.stubGlobal('useNuxtApp', () => ({
+      $http: { get: vi.fn().mockResolvedValue({ data: { preferredBibleVersion: 'NIV', preferredBibleApp: null } }), patch },
+    }));
+    const store = useUserSettingsStore();
+    store.applySettingsUpdate({ preferredBibleApp: 'BLUELETTERBIBLE' });
+
+    await store.loadServerSettings();
+
+    expect(store.settings.preferredBibleApp).toBe('BLUELETTERBIBLE');
+    expect(patch).toHaveBeenCalledWith('/api/settings', { settings: { preferredBibleApp: 'BLUELETTERBIBLE' } });
+  });
+
+  it('updateSettings sends the reading app to the server', async () => {
+    const patch = vi.fn().mockResolvedValue({ data: {} });
+    vi.stubGlobal('useNuxtApp', () => ({ $http: { patch } }));
+    const store = useUserSettingsStore();
+
+    await store.updateSettings({ preferredBibleApp: 'BIBLECOM', preferredBibleVersion: 'KRV' });
+
+    expect(patch.mock.calls[0]![1].settings).toMatchObject({ preferredBibleApp: 'BIBLECOM', preferredBibleVersion: 'KRV' });
+    expect(store.settings.preferredBibleApp).toBe('BIBLECOM');
+  });
+
+  it('getReadingLink keeps the translation and reports a substitution for an unsupported pair', () => {
+    const store = useUserSettingsStore();
+    store.applySettingsUpdate({ preferredBibleApp: 'BLUELETTERBIBLE', preferredBibleVersion: 'NABRE' });
+
+    const link = store.getReadingLink(43, 3);
+
+    expect(link.version).toBe('NABRE');
+    expect(link.app).toBe('BIBLEGATEWAY');
+    expect(link.substitution?.reason).toBe('version-unsupported');
+    expect(store.getReadingUrl(43, 3)).toBe(link.url);
+  });
 });

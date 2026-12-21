@@ -139,11 +139,12 @@ describe("pushing the wizard's settings on sign-in", () => {
       await store.userSettingsActions.setLocalSettingsWithPendingSync({ dailyVerseCountGoal: 40 });
       await store.userSettingsActions.setLocalSettingsWithPendingSync({
         preferredBibleVersion: "NIV",
-        preferredBibleApp: "youversion",
+        preferredBibleApp: "BLUELETTERBIBLE",
       });
       expect(JSON.parse((await AsyncStorage.getItem(PENDING_PUSH_KEY))!)).toEqual([
         "dailyVerseCountGoal",
         "preferredBibleVersion",
+        "preferredBibleApp",
       ]);
 
       mockAuthStatus = "authenticated";
@@ -151,9 +152,11 @@ describe("pushing the wizard's settings on sign-in", () => {
       await flush();
 
       expect(mockUpdateSettings).toHaveBeenCalledTimes(1);
+      // The app and translation go together, so the server checks the pair.
       expect(mockUpdateSettings).toHaveBeenCalledWith({
         dailyVerseCountGoal: 40,
         preferredBibleVersion: "NIV",
+        preferredBibleApp: "BLUELETTERBIBLE",
       });
       expect(mockGetSettings).not.toHaveBeenCalled();
       expect(await AsyncStorage.getItem(PENDING_PUSH_KEY)).toBeNull();

@@ -31,6 +31,7 @@ export { useLocalNoteOverlays } from "./LocalNoteOverlays";
 export { OfflineNotesView } from "./OfflineNotesView";
 export { NotesQuerySheet } from "./NotesQuerySheet";
 export { PassageRangeSheet } from "./PassageRangeSheet";
+export { ReadingAppPicker } from "./ReadingAppPicker";
 export { ReadingSuggestionsSection } from "./ReadingSuggestionsSection";
 export { ReadingTrackerResetCard } from "./ReadingTrackerResetCard";
 export { RecentNotesSection } from "./RecentNotesSection";

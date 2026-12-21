@@ -1,5 +1,11 @@
 import Bible from './index.ts';
-import { bibleVersions, BibleVersions } from './translations.ts';
+import {
+  bibleVersions,
+  BibleVersions,
+  defaultLocaleBibleVersions,
+  getDefaultBibleVersion,
+  isBibleVersionKey,
+} from './translations.ts';
 import { getMobileOperatingSystem, isMobileOperatingSystem } from '../platform/device.ts';
 import type { LocaleCode } from '../platform/i18n.ts';
 
@@ -13,11 +19,7 @@ export {
   getDefaultBibleVersion,
 } from './translations.ts';
 
-const defaultBibleVersion: keyof typeof BibleVersions = BibleVersions.NASB2020;
-
 const getYouVersionReadingURL = (version: keyof typeof BibleVersions, bookIndex: number, chapterIndex: number) => {
-  // Map version to YouVersion accepted values
-  version = BibleVersions[version] || defaultBibleVersion;
   const bookUsfmCode = Bible.getBookUsfmCode(bookIndex);
   const url = `youversion://bible?reference=${bookUsfmCode}.${chapterIndex}.${version}`;
   return url;
@@ -25,9 +27,7 @@ const getYouVersionReadingURL = (version: keyof typeof BibleVersions, bookIndex:
 
 const getBibleComReadingURL = (version: keyof typeof BibleVersions, bookIndex: number, chapterIndex: number) => {
   // Example: https://www.bible.com/bible/1/GEN.1.KJV
-  // Map version to Bible.com accepted values
-  version = BibleVersions[version] || defaultBibleVersion;
-  const versionId = bibleVersions[version]?.apps.bibleComVersionId ?? bibleVersions[defaultBibleVersion].apps.bibleComVersionId;
+  const versionId = bibleVersions[version].apps.bibleComVersionId!;
   const bookUsfmCode = Bible.getBookUsfmCode(bookIndex);
   const url = `https://www.bible.com/bible/${versionId}/${bookUsfmCode}.${chapterIndex}.${version}`;
   return url;
@@ -35,8 +35,7 @@ const getBibleComReadingURL = (version: keyof typeof BibleVersions, bookIndex: n
 
 const getBlueLetterBibleReadingURL = (version: keyof typeof BibleVersions, bookIndex: number, chapterIndex: number) => {
   // Example: https://www.blueletterbible.org/nasb20/1jo/3/1/s_1162001
-  // Map version to Blue Letter Bible accepted values
-  const versionCode = bibleVersions[version]?.apps.blueLetterBible ?? bibleVersions[defaultBibleVersion].apps.blueLetterBible;
+  const versionCode = bibleVersions[version].apps.blueLetterBible!;
   // Get app-specific book code
   const bookCode = Bible.getBookBlbCode(bookIndex);
   const url = `https://www.blueletterbible.org/${versionCode}/${bookCode}/${chapterIndex}/1`;
@@ -45,8 +44,7 @@ const getBlueLetterBibleReadingURL = (version: keyof typeof BibleVersions, bookI
 
 const getBibleGatewayReadingURL = (version: keyof typeof BibleVersions, bookIndex: number, chapterIndex: number) => {
   // Example: https://www.biblegateway.com/passage/?search=John+3&version=NIV
-  // Map version to Bible Gateway accepted values
-  const versionCode = bibleVersions[version]?.apps.bibleGateway ?? bibleVersions[defaultBibleVersion].apps.bibleGateway;
+  const versionCode = bibleVersions[version].apps.bibleGateway!;
   const bookName = Bible.getBookName(bookIndex, 'en');
   const chapterReference = `${bookName} ${chapterIndex}`;
   const url = encodeURI(`https://www.biblegateway.com/passage/?version=${versionCode}&search=${chapterReference}`);
@@ -61,7 +59,7 @@ const getLogosReadingURL = (version: keyof typeof BibleVersions, bookIndex: numb
   // Example: https://ref.ly/Romans%208;NIV
   // ref.ly is Logos's reference-link service; it redirects into the Logos web
   // app (app.logos.com), resolving the resource edition + Logos book number.
-  const versionCode = bibleVersions[version]?.apps.logos ?? bibleVersions[defaultBibleVersion].apps.logos;
+  const versionCode = bibleVersions[version].apps.logos!;
   const bookName = Bible.getBookName(bookIndex, 'en');
   // Full book name, space-separated from the chapter, URL-encoded.
   // e.g. "Song of Songs 2" -> "Song%20of%20Songs%202" (do NOT glue -- glued
@@ -203,9 +201,189 @@ const getDeuterocanonicalReadingUrl = (app: keyof typeof BibleApps, bookIndex: n
   }
 };
 
-export const getAppReadingUrl = (app: keyof typeof BibleApps, version: keyof typeof BibleVersions, bookIndex: number, chapterIndex: number) => {
+export type BibleApp = keyof typeof BibleApps;
+export type BibleVersion = keyof typeof BibleVersions;
+
+export const isBibleAppKey = (s: string): s is BibleApp =>
+  Object.prototype.hasOwnProperty.call(BibleApps, s);
+
+/** Where a reading link is opened from, which decides which apps can open it. */
+export type ReadingPlatform = 'web-desktop' | 'web-mobile' | 'android' | 'ios';
+
+const ALL_PLATFORMS: readonly ReadingPlatform[] = ['web-desktop', 'web-mobile', 'android', 'ios'];
+const MOBILE_PLATFORMS: readonly ReadingPlatform[] = ['web-mobile', 'android', 'ios'];
+
+/**
+ * How an app treats the reader's translation:
+ * - `selectable`: the link names the translation, so only translations the app offers can be paired with it.
+ * - `fixed`: the site offers a single edition (`fixedEditionName`) and ignores the translation.
+ * - `in-app`: the link can't name a translation; the app opens the one chosen inside it.
+ */
+export type BibleAppVersionMode = 'selectable' | 'fixed' | 'in-app';
+
+export interface BibleAppDefinition {
+  name: string;
+  versionMode: BibleAppVersionMode;
+  /** The only edition a `fixed` app opens. */
+  fixedEditionName?: string;
+  /** Where the app's links work. A deep link to a native app does nothing in a desktop browser. */
+  platforms: readonly ReadingPlatform[];
+  /** A website with the same translations, used where the app can't open. */
+  webEquivalent?: BibleApp;
+}
+
+export const bibleApps: Record<BibleApp, BibleAppDefinition> = {
+  [BibleApps.BIBLEGATEWAY]: { name: 'Bible Gateway', versionMode: 'selectable', platforms: ALL_PLATFORMS },
+  [BibleApps.YOUVERSIONAPP]: {
+    name: 'YouVersion App',
+    versionMode: 'selectable',
+    platforms: MOBILE_PLATFORMS,
+    webEquivalent: BibleApps.BIBLECOM,
+  },
+  [BibleApps.BIBLECOM]: { name: 'Bible.com (YouVersion)', versionMode: 'selectable', platforms: ALL_PLATFORMS },
+  [BibleApps.BLUELETTERBIBLE]: { name: 'Blue Letter Bible', versionMode: 'selectable', platforms: ALL_PLATFORMS },
+  [BibleApps.OLIVETREE]: { name: 'Olive Tree App', versionMode: 'in-app', platforms: MOBILE_PLATFORMS },
+  [BibleApps.LOGOS]: { name: 'Logos', versionMode: 'selectable', platforms: ALL_PLATFORMS },
+  [BibleApps.JWORG]: {
+    name: 'JW.org',
+    versionMode: 'fixed',
+    fixedEditionName: 'New World Translation',
+    platforms: ALL_PLATFORMS,
+  },
+  [BibleApps.USCCB]: {
+    name: 'USCCB',
+    versionMode: 'fixed',
+    fixedEditionName: 'New American Bible Revised Edition',
+    platforms: ALL_PLATFORMS,
+  },
+};
+
+/**
+ * Whether a link to `app` opens `version` itself. `fixed` and `in-app` apps
+ * accept any translation, because their links don't carry one: the settings
+ * screens say which edition they open instead.
+ */
+export const isVersionSupportedByApp = (app: string, version: string): boolean => {
+  if (!isBibleAppKey(app) || !isBibleVersionKey(version)) { return false; }
+  if (bibleApps[app].versionMode !== 'selectable') { return true; }
+  const codes = bibleVersions[version].apps;
+  switch (app) {
+  case BibleApps.YOUVERSIONAPP:
+  case BibleApps.BIBLECOM:
+    return codes.bibleComVersionId !== undefined;
+  case BibleApps.BLUELETTERBIBLE:
+    return codes.blueLetterBible !== undefined;
+  case BibleApps.BIBLEGATEWAY:
+    return codes.bibleGateway !== undefined;
+  case BibleApps.LOGOS:
+    return codes.logos !== undefined;
+  default:
+    return false;
+  }
+};
+
+/** The translations a link to `app` can open, in `BibleVersions` order. */
+export const getSupportedVersions = (app: BibleApp): BibleVersion[] =>
+  (Object.keys(BibleVersions) as BibleVersion[]).filter(version => isVersionSupportedByApp(app, version));
+
+export const isAppAvailableOnPlatform = (app: BibleApp, platform: ReadingPlatform): boolean =>
+  bibleApps[app].platforms.includes(platform);
+
+/** The apps that work on `platform`, in display order. */
+export const getAvailableApps = (platform: ReadingPlatform): BibleApp[] =>
+  (Object.keys(bibleApps) as BibleApp[]).filter(app => isAppAvailableOnPlatform(app, platform));
+
+/** Sites tried, in order, when the reader's app can't open their translation here. */
+const SUBSTITUTE_APP_ORDER: readonly BibleApp[] = [
+  BibleApps.BIBLEGATEWAY,
+  BibleApps.BIBLECOM,
+  BibleApps.LOGOS,
+  BibleApps.BLUELETTERBIBLE,
+];
+
+const findSubstituteApp = (version: BibleVersion, platform: ReadingPlatform, preferred?: BibleApp): BibleApp | undefined =>
+  [...(preferred ? [preferred] : []), ...SUBSTITUTE_APP_ORDER].find(app =>
+    isAppAvailableOnPlatform(app, platform) && isVersionSupportedByApp(app, version));
+
+/** The platform the current JavaScript runtime is, for web callers. Native callers pass their own. */
+export const getCurrentReadingPlatform = (): ReadingPlatform =>
+  (isMobileOperatingSystem() ? 'web-mobile' : 'web-desktop');
+
+/**
+ * Gets the Bible app to use when the reader hasn't chosen one: the YouVersion
+ * app on Android, where its deep link opens reliably, Bible Gateway elsewhere.
+ * With a `version`, an app that offers it is chosen instead of one that doesn't.
+ */
+export const getDefaultBibleApp = (platform: ReadingPlatform = getCurrentReadingPlatform(), version?: string): BibleApp => {
+  const onAndroid = platform === 'android' || (platform === 'web-mobile' && getMobileOperatingSystem() === 'Android');
+  const preferred: BibleApp = onAndroid ? BibleApps.YOUVERSIONAPP : BibleApps.BIBLEGATEWAY;
+  if (!version || !isBibleVersionKey(version)) { return preferred; }
+  return findSubstituteApp(version, platform, preferred) ?? preferred;
+};
+
+export type ReadingSubstitution = {
+  /**
+   * - `app-unavailable-on-platform`: the app can't open here (e.g. a native app in a desktop browser).
+   * - `version-unsupported`: the app doesn't offer the translation, so another site opens it.
+   * - `version-unavailable`: no reading app offers the translation, so another translation opens.
+   */
+  reason: 'app-unavailable-on-platform' | 'version-unsupported' | 'version-unavailable';
+  requestedApp: BibleApp;
+  requestedVersion: BibleVersion;
+};
+
+export type ReadingTarget = {
+  app: BibleApp;
+  version: BibleVersion;
+  /** Set whenever the link doesn't open exactly the reader's app and translation, so the UI can say so. */
+  substitution?: ReadingSubstitution;
+};
+
+/**
+ * Decides which app and translation a reading link opens, given the reader's
+ * settings. The translation is kept wherever any site offers it: when the
+ * reader's app can't open it here, another site that has it is used, and
+ * `substitution` says why. Values that aren't app or translation keys (unset
+ * or stale settings) are replaced by the defaults without a substitution.
+ */
+export const resolveReadingTarget = (app: string | undefined, version: string | undefined, platform: ReadingPlatform): ReadingTarget => {
+  const requestedVersion: BibleVersion = version && isBibleVersionKey(version) ? version : getDefaultBibleVersion();
+  const requestedApp: BibleApp = app && isBibleAppKey(app) ? app : getDefaultBibleApp(platform, requestedVersion);
+
+  const availableHere = isAppAvailableOnPlatform(requestedApp, platform);
+  if (availableHere && isVersionSupportedByApp(requestedApp, requestedVersion)) {
+    return { app: requestedApp, version: requestedVersion };
+  }
+
+  const reason: ReadingSubstitution['reason'] = availableHere ? 'version-unsupported' : 'app-unavailable-on-platform';
+  const substituteApp = findSubstituteApp(requestedVersion, platform, bibleApps[requestedApp].webEquivalent);
+  if (substituteApp) {
+    return { app: substituteApp, version: requestedVersion, substitution: { reason, requestedApp, requestedVersion } };
+  }
+
+  // No site offers this translation: open the same language's default translation, and say so.
+  const fallbackApp = availableHere ? requestedApp : BibleApps.BIBLEGATEWAY;
+  const localeDefault = defaultLocaleBibleVersions[bibleVersions[requestedVersion].locale];
+  const fallbackVersion = isVersionSupportedByApp(fallbackApp, localeDefault) ? localeDefault : getDefaultBibleVersion();
+  return {
+    app: fallbackApp,
+    version: fallbackVersion,
+    substitution: { reason: 'version-unavailable', requestedApp, requestedVersion },
+  };
+};
+
+/**
+ * Builds the URL that opens a chapter in `app`, in `version`. The pair must be
+ * supported (see {@link isVersionSupportedByApp}); go through
+ * {@link getReadingLink} to resolve the reader's settings first.
+ * Deuterocanonical chapters open in a fixed edition whatever the version.
+ */
+export const getAppReadingUrl = (app: BibleApp, version: BibleVersion, bookIndex: number, chapterIndex: number) => {
   if (Bible.isDeuterocanonical(bookIndex)) {
     return getDeuterocanonicalReadingUrl(app, bookIndex, chapterIndex);
+  }
+  if (!isVersionSupportedByApp(app, version)) {
+    throw new Error(`${app} does not offer ${version}`);
   }
   switch (app) {
   case BibleApps.YOUVERSIONAPP:
@@ -228,26 +406,29 @@ export const getAppReadingUrl = (app: keyof typeof BibleApps, version: keyof typ
   }
 };
 
+export type ReadingLink = ReadingTarget & { url: string };
+
 /**
- * Gets the default Bible app to use if no user preference is available.
- * This is based on whether the OS supports opening the YouVersion directly.
+ * Resolves the reader's settings (see {@link resolveReadingTarget}) and builds
+ * the chapter's URL. Deuterocanonical chapters open in a fixed edition in any
+ * app that can open here, so the translation never causes a substitution for them.
  */
-export const getDefaultBibleApp = () => {
-  if (isMobileOperatingSystem() && getMobileOperatingSystem() === 'Android') {
-    return BibleApps.YOUVERSIONAPP;
+export const getReadingLink = (
+  app: string | undefined,
+  version: string | undefined,
+  bookIndex: number,
+  chapterIndex: number,
+  platform: ReadingPlatform,
+): ReadingLink => {
+  let target = resolveReadingTarget(app, version, platform);
+  if (Bible.isDeuterocanonical(bookIndex) && target.substitution && target.substitution.reason !== 'app-unavailable-on-platform') {
+    target = { app: target.substitution.requestedApp, version: target.substitution.requestedVersion };
   }
-  return BibleApps.BIBLEGATEWAY;
+  return { ...target, url: getAppReadingUrl(target.app, target.version, bookIndex, chapterIndex) };
 };
 
-export const bibleAppNames: Record<typeof BibleApps[keyof typeof BibleApps], string> = {
-  [BibleApps.BIBLEGATEWAY]: 'Bible Gateway',
-  [BibleApps.YOUVERSIONAPP]: 'YouVersion App',
-  [BibleApps.BIBLECOM]: 'Bible.com (YouVersion)',
-  [BibleApps.BLUELETTERBIBLE]: 'Blue Letter Bible',
-  [BibleApps.OLIVETREE]: 'Olive Tree App',
-  [BibleApps.LOGOS]: 'Logos',
-  [BibleApps.JWORG]: 'JW.org (New World Translation)',
-  [BibleApps.USCCB]: 'USCCB (New American Bible Revised Edition)',
-};
+export const bibleAppNames = Object.fromEntries(
+  Object.entries(bibleApps).map(([key, def]) => [key, def.name]),
+) as Record<BibleApp, string>;
 
 export const bibleAppOptions = Object.entries(bibleAppNames).map(([value, text]) => ({ text, value }));

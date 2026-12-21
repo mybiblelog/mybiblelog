@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useIsAuthenticated } from "@/src/stores/auth";
 import {
   Button,
   DailyReminderSection,
   InputField,
+  ReadingAppPicker,
   Screen,
   ScreenHeader,
   SelectRow,
@@ -12,8 +13,7 @@ import {
   Text,
 } from "@/src/components";
 import { spacing } from "@/src/design";
-import { useLocale, useT } from "@/src/i18n/LocaleProvider";
-import { bibleVersionOptions, getBibleVersionSections } from "@/src/settings/bibleVersionOptions";
+import { useT } from "@/src/i18n/LocaleProvider";
 import { DAILY_GOAL_RANGE } from "@/src/settings/dailyGoalRange";
 import type { LocalUserSettings } from "@/src/settings/userSettingsStorage";
 import {
@@ -22,8 +22,8 @@ import {
   useUserSettingsStore,
 } from "@/src/stores/userSettings";
 import { useToast } from "@/src/toast/ToastProvider";
-import { bibleAppNames } from "@mybiblelog/shared";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { getDefaultBibleApp, isVersionSupportedByApp } from "@mybiblelog/shared";
+import { Platform, ScrollView, StyleSheet, View } from "react-native";
 
 /**
  * Reading settings are edited as drafts and only written when the user presses
@@ -54,7 +54,13 @@ function toDrafts(settings: LocalUserSettings): Drafts {
     dailyVerseCountGoal: String(settings.dailyVerseCountGoal),
     lookBackDate: settings.lookBackDate,
     preferredBibleVersion: settings.preferredBibleVersion,
-    preferredBibleApp: settings.preferredBibleApp,
+    // Before the reader picks an app, show the one this device opens by default.
+    preferredBibleApp:
+      settings.preferredBibleApp ||
+      getDefaultBibleApp(
+        Platform.OS === "android" ? "android" : "ios",
+        settings.preferredBibleVersion
+      ),
   };
 }
 
@@ -85,14 +91,11 @@ export default function ReadingSettings() {
 
 function ReadingSettingsForm({ settings }: { settings: LocalUserSettings }) {
   const t = useT();
-  const { locale } = useLocale();
   const isAuthenticated = useIsAuthenticated();
   const { setLocalSettings, updateServerSettings } = userSettingsActions;
   const { showToast } = useToast();
 
   const [canonOpen, setCanonOpen] = useState(false);
-  const [bibleVersionOpen, setBibleVersionOpen] = useState(false);
-  const [bibleAppOpen, setBibleAppOpen] = useState(false);
   const [savingField, setSavingField] = useState<SettingField | null>(null);
   const [errors, setErrors] = useState<Partial<Record<SettingField, string>>>({});
 
@@ -124,25 +127,11 @@ function ReadingSettingsForm({ settings }: { settings: LocalUserSettings }) {
     []
   );
 
-  const bibleAppOptions = useMemo(
-    () => Object.entries(bibleAppNames).map(([value, label]) => ({ value, label })),
-    []
-  );
-
-  const bibleVersionSections = useMemo(() => getBibleVersionSections(locale), [locale]);
-
   const canonOptions: { value: Canon; label: string }[] = [
     { value: "common", label: t("settings_reading_canon_common") },
     { value: "deuterocanonical", label: t("settings_reading_canon_deuterocanonical") },
   ];
   const canonLabel = canonOptions.find((o) => o.value === drafts.includeDeuterocanonical)?.label;
-
-  const bibleVersionLabel =
-    bibleVersionOptions.find((o) => o.value === drafts.preferredBibleVersion)?.label ??
-    drafts.preferredBibleVersion;
-  const bibleAppLabel =
-    bibleAppOptions.find((o) => o.value === drafts.preferredBibleApp)?.label ??
-    drafts.preferredBibleApp;
 
   function setFieldError(field: SettingField, message: string | undefined) {
     setErrors((prev) => ({ ...prev, [field]: message }));
@@ -206,23 +195,18 @@ function ReadingSettingsForm({ settings }: { settings: LocalUserSettings }) {
     await commit("lookBackDate", { lookBackDate: value }, { syncToServer: true });
   }
 
-  async function savePreferredBibleVersion() {
-    const value = drafts.preferredBibleVersion;
-    if (!value) {
-      setFieldError("preferredBibleVersion", t("settings_save_invalid"));
-      return;
-    }
-    await commit("preferredBibleVersion", { preferredBibleVersion: value }, { syncToServer: true });
-  }
-
-  async function savePreferredBibleApp() {
-    const value = drafts.preferredBibleApp;
-    if (!value) {
+  /** The app and translation are saved together, so a pair the app can't open is never stored. */
+  async function saveReadingLinks() {
+    const { preferredBibleApp, preferredBibleVersion } = drafts;
+    if (!isVersionSupportedByApp(preferredBibleApp, preferredBibleVersion)) {
       setFieldError("preferredBibleApp", t("settings_save_invalid"));
       return;
     }
-    // Device-only (the API does not currently store this).
-    await commit("preferredBibleApp", { preferredBibleApp: value }, { syncToServer: false });
+    await commit(
+      "preferredBibleApp",
+      { preferredBibleApp, preferredBibleVersion },
+      { syncToServer: true }
+    );
   }
 
   return (
@@ -286,36 +270,29 @@ function ReadingSettingsForm({ settings }: { settings: LocalUserSettings }) {
         </SettingSection>
 
         <SettingSection
-          title={t("settings_reading_preferred_bible_version_title")}
-          dirty={drafts.preferredBibleVersion !== saved.preferredBibleVersion}
-          saving={savingField === "preferredBibleVersion"}
-          onSave={() => void savePreferredBibleVersion()}
-          onDiscard={() => setDraft("preferredBibleVersion", saved.preferredBibleVersion)}
-          testIDPrefix="settings-reading.bible-version"
-          error={errors.preferredBibleVersion}
-        >
-          <SelectRow
-            value={bibleVersionLabel}
-            placeholder={t("settings_select_option")}
-            onPress={() => setBibleVersionOpen(true)}
-            testID="settings-reading.bible-version-select"
-          />
-        </SettingSection>
-
-        <SettingSection
-          title={t("settings_reading_preferred_bible_app_title")}
-          dirty={drafts.preferredBibleApp !== saved.preferredBibleApp}
+          title={t("settings_reading_links_title")}
+          dirty={
+            drafts.preferredBibleApp !== saved.preferredBibleApp ||
+            drafts.preferredBibleVersion !== saved.preferredBibleVersion
+          }
           saving={savingField === "preferredBibleApp"}
-          onSave={() => void savePreferredBibleApp()}
-          onDiscard={() => setDraft("preferredBibleApp", saved.preferredBibleApp)}
-          testIDPrefix="settings-reading.bible-app"
+          onSave={() => void saveReadingLinks()}
+          onDiscard={() => {
+            setDraft("preferredBibleApp", saved.preferredBibleApp);
+            setDraft("preferredBibleVersion", saved.preferredBibleVersion);
+          }}
+          testIDPrefix="settings-reading.reading-links"
           error={errors.preferredBibleApp}
         >
-          <SelectRow
-            value={bibleAppLabel}
-            placeholder={t("settings_select_option")}
-            onPress={() => setBibleAppOpen(true)}
-            testID="settings-reading.bible-app-select"
+          <Text variant="caption" color="mutedText">
+            {t("settings_reading_links_info")}
+          </Text>
+          <ReadingAppPicker
+            app={drafts.preferredBibleApp}
+            version={drafts.preferredBibleVersion}
+            onChangeApp={(v) => setDraft("preferredBibleApp", v)}
+            onChangeVersion={(v) => setDraft("preferredBibleVersion", v)}
+            testIDPrefix="settings-reading"
           />
         </SettingSection>
 
@@ -336,24 +313,6 @@ function ReadingSettingsForm({ settings }: { settings: LocalUserSettings }) {
         onSelect={(v) => setDraft("includeDeuterocanonical", String(v))}
         onClose={() => setCanonOpen(false)}
         optionTestIDPrefix="settings-reading.canon-option"
-      />
-
-      <SelectSheet
-        visible={bibleVersionOpen}
-        title={t("settings_reading_preferred_bible_version_title")}
-        sections={bibleVersionSections}
-        selectedValue={drafts.preferredBibleVersion || null}
-        onSelect={(v) => setDraft("preferredBibleVersion", String(v))}
-        onClose={() => setBibleVersionOpen(false)}
-      />
-
-      <SelectSheet
-        visible={bibleAppOpen}
-        title={t("settings_reading_preferred_bible_app_title")}
-        options={bibleAppOptions}
-        selectedValue={drafts.preferredBibleApp || null}
-        onSelect={(v) => setDraft("preferredBibleApp", String(v))}
-        onClose={() => setBibleAppOpen(false)}
       />
     </Screen>
   );

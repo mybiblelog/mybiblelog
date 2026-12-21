@@ -1,5 +1,5 @@
 ---
-dateModified: "2026-10-12"
+dateModified: "2026-12-13"
 seo:
   title: "Configurações: meta diária, lembretes e exportação"
   description: "Defina sua meta diária de leitura, escolha sua tradução e seu app de Bíblia preferidos, ative e-mails de lembrete e exporte ou importe seu registro de leitura."
@@ -47,19 +47,15 @@ Se terminou a Bíblia inteira e quer recomeçar do zero, é só colocar a Data d
 
 Nada é apagado. Todos os seus registros continuam lá e podem ser vistos a qualquer momento pela página Calendário.
 
-### Versão preferida da Bíblia
+### Links de leitura
 
-Você pode escolher a tradução que prefere usar na leitura. Os links de leitura vão abrir exatamente essa tradução no seu aplicativo.
+Escolha o aplicativo ou site que abre ao tocar em um link de leitura e, em seguida, uma tradução. A lista mostra apenas as traduções que esse aplicativo oferece, então um link sempre abre a tradução escolhida.
 
-Não encontrou a tradução que você usa? Peça por [este formulário](/pt/feedback).
+Alguns aplicativos abrem uma única edição (USCCB abre a New American Bible Revised Edition, JW.org a Tradução do Novo Mundo), e o Olive Tree abre a tradução escolhida dentro do aplicativo. Com eles, não há tradução para escolher. Os livros deuterocanônicos abrem em uma edição que os inclui.
 
-### Aplicativo de Bíblia preferido
+Sua escolha é salva na sua conta, então vale para todos os seus dispositivos. Se um aplicativo não puder ser aberto em um dispositivo (por exemplo, o aplicativo YouVersion no navegador de um computador), os links ali abrem o site dele ou outro site com a sua tradução, e um aviso rápido informa isso.
 
-Você pode escolher qual aplicativo ou site abre quando você clica em um link de leitura.
-
-Esse ajuste fica salvo no aparelho, e não na sua conta, então dá para usar um aplicativo no celular e outro no computador.
-
-Não encontrou o aplicativo ou site que você usa? Peça por [este formulário](/pt/feedback).
+Se faltar uma tradução, aplicativo ou site que você queira usar, peça com [este formulário](/pt/feedback).
 
 ## E-mails de lembrete diário
 
