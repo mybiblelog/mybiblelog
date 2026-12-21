@@ -256,6 +256,7 @@ export default defineNuxtConfig({
     // imports it (shared/ uses `.js` suffixes; app code mostly does not).
     optimizeDeps: {
       include: [
+        '@formatjs/icu-messageformat-parser',
         '@vue/devtools-core',
         '@vue/devtools-kit',
         'dayjs',
@@ -271,6 +272,7 @@ export default defineNuxtConfig({
         'dayjs/plugin/relativeTime',
         'dayjs/plugin/relativeTime.js',
         'dayjs/plugin/weekday.js',
+        'intl-messageformat',
         'workbox-window',
       ],
     },

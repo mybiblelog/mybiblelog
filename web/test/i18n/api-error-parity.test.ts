@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_API_ERROR_CODES, getLocaleCodes, loadLocaleMessages } from '@mybiblelog/shared';
+import { ALL_API_ERROR_CODES, getLocaleCodes } from '@mybiblelog/shared';
+import { loadLocaleMessages } from '../../../shared/i18n/index';
 
 describe('API error message parity', () => {
   it.each(getLocaleCodes())('every API error code has an errors.api_error message in %s', async (locale) => {
