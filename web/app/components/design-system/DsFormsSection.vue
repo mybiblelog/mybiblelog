@@ -146,6 +146,7 @@
 </template>
 
 <script setup lang="ts">
+import { Bible } from '@mybiblelog/shared';
 import LogEntryEditorForm from '~/components/forms/LogEntryEditorForm.vue';
 import { useLogEntryEditorStore } from '~/stores/log-entry-editor';
 
@@ -154,7 +155,10 @@ const logEntryEditorStore = useLogEntryEditorStore();
 
 onMounted(() => {
   if (logEntryEditorStore.open) { return; }
-  logEntryEditorStore.selectBook(JOHN);
+  logEntryEditorStore.setPassage({
+    startVerseId: Bible.makeVerseId(JOHN, 3, 1),
+    endVerseId: Bible.makeVerseId(JOHN, 3, 36),
+  });
   logEntryEditorStore.updateDate('2026-12-11');
 });
 onBeforeUnmount(() => logEntryEditorStore.$reset());

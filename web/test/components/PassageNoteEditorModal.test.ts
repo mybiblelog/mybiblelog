@@ -4,10 +4,9 @@ import { ref } from 'vue';
 import { mount, flushPromises } from '@vue/test-utils';
 import { setActivePinia, createPinia } from 'pinia';
 import PassageNoteEditorModal from '~/components/popups/PassageNoteEditorModal.vue';
-import PassageSelector from '~/components/forms/PassageSelector.vue';
+import PassagePicker from '~/components/forms/PassagePicker.vue';
 import PassageNoteManageTagsModal from '~/components/popups/PassageNoteManageTagsModal.vue';
 import { usePassageNoteEditorStore } from '~/stores/passage-note-editor';
-import { useDialogStore } from '~/stores/dialog';
 import { ApiError } from '~/helpers/api-error';
 import { Bible } from '@mybiblelog/shared';
 
@@ -39,7 +38,7 @@ function stubNuxtApp(postResult: Promise<unknown>) {
 const mountModal = () =>
   mount(PassageNoteEditorModal, {
     global: {
-      stubs: { teleport: true, PassageSelector: true, PassageNoteManageTagsModal: true },
+      stubs: { teleport: true, PassagePicker: true, PassageNoteManageTagsModal: true },
     },
   });
 
@@ -111,36 +110,32 @@ describe('PassageNoteEditorModal', () => {
       stubNuxtApp(Promise.resolve({ data: [] }));
     });
 
-    it('adds a passage, edits it via PassageSelector, and clears editing state on Done', async () => {
+    const genesis1v1 = Bible.makeVerseId(1, 1, 1);
+    const genesis1v2 = Bible.makeVerseId(1, 1, 2);
+    const picker = (wrapper: ReturnType<typeof mountModal>) => wrapper.findComponent(PassagePicker);
+
+    it('adds a passage through the picker, which replaces the form until it commits', async () => {
       usePassageNoteEditorStore().openEditor({ content: 'A note' });
       const wrapper = mountModal();
       const store = usePassageNoteEditorStore();
 
       await wrapper.get('[data-testid="note-editor-add-passage"]').trigger('click');
 
-      expect(store.passageNote.passages).toHaveLength(1);
-      expect(store.passageNote.passages[0]).toEqual({ empty: true });
+      expect(picker(wrapper).exists()).toBe(true);
+      expect(picker(wrapper).props('initial')).toBeNull();
+      expect(picker(wrapper).props('removable')).toBe(false);
+      expect(wrapper.find('[data-testid="note-editor"]').exists()).toBe(false);
+      expect(wrapper.find('[data-testid="note-editor-submit"]').exists()).toBe(false);
 
-      const selector = wrapper.findComponent(PassageSelector);
-      expect(selector.exists()).toBe(true);
-      const genesis1v1 = Bible.makeVerseId(1, 1, 1);
-      selector.vm.$emit('change', { startVerseId: genesis1v1, endVerseId: genesis1v1 });
-      await wrapper.vm.$nextTick();
+      picker(wrapper).vm.$emit('commit', { startVerseId: genesis1v1, endVerseId: genesis1v2 });
+      await flushPromises();
 
-      expect(store.passageNote.passages[0]).toEqual({ startVerseId: genesis1v1, endVerseId: genesis1v1 });
-
-      const doneButton = wrapper.findAll('button').find(b => b.text() === 'done');
-      expect(doneButton).toBeTruthy();
-      await doneButton!.trigger('click');
-
-      // Editing state clears: the passage is now rendered as a button showing
-      // the display range rather than the PassageSelector.
-      expect(wrapper.findComponent(PassageSelector).exists()).toBe(false);
+      expect(store.passageNote.passages).toEqual([{ startVerseId: genesis1v1, endVerseId: genesis1v2 }]);
+      expect(picker(wrapper).exists()).toBe(false);
+      expect(wrapper.get('[data-testid="note-editor-passage-0"]').text()).toBe('Genesis 1:1-2');
     });
 
-    it('edits an existing passage via startEditPassage, then discards the edit on Cancel', async () => {
-      const genesis1v1 = Bible.makeVerseId(1, 1, 1);
-      const genesis1v2 = Bible.makeVerseId(1, 1, 2);
+    it('edits an existing passage from its chip, and leaves it alone on cancel', async () => {
       usePassageNoteEditorStore().openEditor({
         content: 'A note',
         passages: [{ startVerseId: genesis1v1, endVerseId: genesis1v1 }],
@@ -148,48 +143,51 @@ describe('PassageNoteEditorModal', () => {
       const wrapper = mountModal();
       const store = usePassageNoteEditorStore();
 
-      const editButton = wrapper.get('.passage-line .passage button');
-      await editButton.trigger('click');
+      await wrapper.get('[data-testid="note-editor-passage-0"]').trigger('click');
+      expect(picker(wrapper).props('initial')).toEqual({ startVerseId: genesis1v1, endVerseId: genesis1v1 });
+      expect(picker(wrapper).props('removable')).toBe(true);
 
-      expect(wrapper.findComponent(PassageSelector).exists()).toBe(true);
-
-      const selector = wrapper.findComponent(PassageSelector);
-      await selector.vm.$emit('change', { startVerseId: genesis1v2, endVerseId: genesis1v2 });
-      expect(store.passageNote.passages[0]).toEqual({ startVerseId: genesis1v2, endVerseId: genesis1v2 });
-
-      const cancelButton = wrapper.findAll('button').find(b => b.text() === 'cancel');
-      expect(cancelButton).toBeTruthy();
-      await cancelButton!.trigger('click');
-
-      // Cancelling restores the original passage value and exits edit mode.
+      picker(wrapper).vm.$emit('cancel');
+      await flushPromises();
+      expect(picker(wrapper).exists()).toBe(false);
       expect(store.passageNote.passages[0]).toEqual({ startVerseId: genesis1v1, endVerseId: genesis1v1 });
-      expect(wrapper.findComponent(PassageSelector).exists()).toBe(false);
+
+      await wrapper.get('[data-testid="note-editor-passage-0"]').trigger('click');
+      picker(wrapper).vm.$emit('commit', { startVerseId: genesis1v2, endVerseId: genesis1v2 });
+      await flushPromises();
+      expect(store.passageNote.passages).toEqual([{ startVerseId: genesis1v2, endVerseId: genesis1v2 }]);
     });
 
-    it('blocks removal when the confirm dialog is cancelled, and allows it when confirmed', async () => {
-      const genesis1v1 = Bible.makeVerseId(1, 1, 1);
+    it('removes a passage from inside the picker', async () => {
       usePassageNoteEditorStore().openEditor({
         content: 'A note',
-        passages: [{ startVerseId: genesis1v1, endVerseId: genesis1v1 }],
+        passages: [
+          { startVerseId: genesis1v1, endVerseId: genesis1v1 },
+          { startVerseId: genesis1v2, endVerseId: genesis1v2 },
+        ],
       });
       const wrapper = mountModal();
       const store = usePassageNoteEditorStore();
 
-      const confirmSpy = vi.spyOn(useDialogStore(), 'confirm').mockResolvedValueOnce(false);
-      const removeButton = wrapper.findAll('button').find(b => b.text() === 'remove')!;
-      expect(removeButton).toBeTruthy();
-      await removeButton.trigger('click');
+      await wrapper.get('[data-testid="note-editor-passage-0"]').trigger('click');
+      picker(wrapper).vm.$emit('remove');
       await flushPromises();
 
-      expect(confirmSpy).toHaveBeenCalledTimes(1);
-      expect(store.passageNote.passages).toHaveLength(1);
+      expect(store.passageNote.passages).toEqual([{ startVerseId: genesis1v2, endVerseId: genesis1v2 }]);
+      expect(picker(wrapper).exists()).toBe(false);
+    });
 
-      confirmSpy.mockResolvedValueOnce(true);
-      await removeButton.trigger('click');
+    it('closing the modal while picking backs out of the picker only', async () => {
+      usePassageNoteEditorStore().openEditor({ content: 'A note' });
+      const wrapper = mountModal();
+      const store = usePassageNoteEditorStore();
+
+      await wrapper.get('[data-testid="note-editor-add-passage"]').trigger('click');
+      await wrapper.get('[data-testid="modal-close"]').trigger('click');
       await flushPromises();
 
-      expect(confirmSpy).toHaveBeenCalledTimes(2);
-      expect(store.passageNote.passages).toHaveLength(0);
+      expect(picker(wrapper).exists()).toBe(false);
+      expect(store.open).toBe(true);
     });
   });
 
