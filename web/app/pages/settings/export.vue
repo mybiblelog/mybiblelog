@@ -58,7 +58,7 @@ import { useAppInitStore } from '~/stores/app-init';
 
 definePageMeta({ middleware: ['auth'] });
 const { t, locale } = useI18n();
-useHead({ title: () => t('export'), meta: [{ name: 'robots', content: 'noindex' }] });
+useHead({ title: () => t('export') });
 
 const logEntriesStore = useLogEntriesStore();
 const { $http } = useNuxtApp();

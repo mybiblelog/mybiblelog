@@ -4,11 +4,13 @@
  * locale suffix) that light up each tab, so sub-pages keep their section's
  * tab active: a single book under Bible, tags under Notes, and so on.
  */
+import type { RouteNamedMapI18n } from 'vue-router/auto-routes';
+
 export type MobileTabKey = 'today' | 'bible' | 'checklist' | 'notes' | 'settings';
 
 export interface MobileTab {
   key: MobileTabKey;
-  to: string;
+  to: keyof RouteNamedMapI18n;
   routes: readonly string[];
   routePrefix?: string;
 }

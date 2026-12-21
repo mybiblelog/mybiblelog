@@ -32,7 +32,7 @@ import { postAuthEvent } from '~/composables/auth-channel';
 // authenticated and unauthenticated users.
 
 const { t } = useI18n();
-useHead({ title: () => t('change_email'), meta: [{ name: 'robots', content: 'noindex' }] });
+useHead({ title: () => t('change_email') });
 
 const localePath = useLocalePath();
 const router = useRouter();

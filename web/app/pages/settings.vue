@@ -77,7 +77,6 @@
 <script setup lang="ts">
 
 definePageMeta({ middleware: ['auth'] });
-useHead({ meta: [{ name: 'robots', content: 'noindex' }] });
 
 const { t } = useI18n();
 const localePath = useLocalePath();
