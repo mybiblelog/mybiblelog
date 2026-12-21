@@ -67,7 +67,7 @@
     </div>
 
     <!-- Books -->
-    <div v-if="state.screen === 'books'" class="passage-picker__body">
+    <div v-if="state.screen === 'books'" class="passage-picker__body passage-picker__body--books">
       <div class="passage-picker__type">
         <input
           ref="typeInputRef"
@@ -97,11 +97,8 @@
         <template v-if="typedRange">
           {{ describe(typedRange) }}
         </template>
-        <template v-else-if="typedParse.hasText">
-          {{ t('no_match') }}
-        </template>
       </p>
-      <book-name-grid :current="state.book" @select="onOpenBook" />
+      <book-name-grid :current="state.book" :filter="typedText" @select="onOpenBook" />
     </div>
 
     <!-- Chapters -->
@@ -422,7 +419,6 @@ onMounted(() => {
     "currently": "Currently {passage}",
     "type_placeholder": "Type e.g. {example}",
     "type_aria": "Type a passage",
-    "no_match": "No matching passage",
     "add": "Add",
     "update": "Update",
     "done": "Done",
@@ -459,7 +455,6 @@ onMounted(() => {
     "currently": "Aktuell {passage}",
     "type_placeholder": "z.B. {example}",
     "type_aria": "Bibelstelle eingeben",
-    "no_match": "Keine passende Stelle",
     "add": "Hinzufügen",
     "update": "Aktualisieren",
     "done": "Fertig",
@@ -496,7 +491,6 @@ onMounted(() => {
     "currently": "Actual: {passage}",
     "type_placeholder": "p. ej. {example}",
     "type_aria": "Escribe un pasaje",
-    "no_match": "Ningún pasaje coincide",
     "add": "Añadir",
     "update": "Actualizar",
     "done": "Listo",
@@ -533,7 +527,6 @@ onMounted(() => {
     "currently": "Actuellement {passage}",
     "type_placeholder": "p. ex. {example}",
     "type_aria": "Saisir un passage",
-    "no_match": "Aucun passage correspondant",
     "add": "Ajouter",
     "update": "Mettre à jour",
     "done": "Terminé",
@@ -570,7 +563,6 @@ onMounted(() => {
     "currently": "현재 {passage}",
     "type_placeholder": "예: {example}",
     "type_aria": "본문 입력",
-    "no_match": "일치하는 본문이 없습니다",
     "add": "추가",
     "update": "업데이트",
     "done": "완료",
@@ -607,7 +599,6 @@ onMounted(() => {
     "currently": "Atual: {passage}",
     "type_placeholder": "ex. {example}",
     "type_aria": "Digite uma passagem",
-    "no_match": "Nenhuma passagem corresponde",
     "add": "Adicionar",
     "update": "Atualizar",
     "done": "Pronto",
@@ -644,7 +635,6 @@ onMounted(() => {
     "currently": "Зараз {passage}",
     "type_placeholder": "напр. {example}",
     "type_aria": "Введіть уривок",
-    "no_match": "Немає відповідного уривка",
     "add": "Додати",
     "update": "Оновити",
     "done": "Готово",
@@ -762,6 +752,11 @@ onMounted(() => {
 
 .passage-picker__body {
   padding-top: var(--mbl-space-sm);
+}
+
+/* Holds the modal's height while typing filters the book list. */
+.passage-picker__body--books {
+  min-height: min(70vh, 40rem);
 }
 
 .passage-picker__type {
