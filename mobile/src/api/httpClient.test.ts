@@ -3,12 +3,16 @@ import { ApiError } from "./apiError";
 // Control the auth token the client injects.
 jest.mock("@/src/stores/auth", () => ({ getAuthToken: jest.fn(), reportUnauthorized: jest.fn() }));
 jest.mock("@/src/stores/connectivity", () => ({ reportApiReachability: jest.fn() }));
+jest.mock("@/src/stores/emailVerification", () => ({
+  reportEmailVerificationRequired: jest.fn(),
+}));
 jest.mock("@/src/api/appSupportApi", () => ({
   getPlatform: () => "android",
   getAppVersion: () => "1.2.3",
 }));
 import { getAuthToken, reportUnauthorized } from "@/src/stores/auth";
 import { reportApiReachability } from "@/src/stores/connectivity";
+import { reportEmailVerificationRequired } from "@/src/stores/emailVerification";
 import { createHttpClient, httpClient } from "./httpClient";
 
 function mockFetchOnce(body: unknown, ok = true, status = 200) {
@@ -85,6 +89,30 @@ describe("httpClient", () => {
     const client = createHttpClient({ useSession: false, token: "t" });
     await expect(client.get("/api/me")).rejects.toMatchObject({ name: "ApiError" });
     expect(reportUnauthorized).not.toHaveBeenCalled();
+  });
+
+  describe("when the API refuses an unverified account", () => {
+    const refusal = { error: { code: "unauthorized", errors: [{ code: "verify_email" }] } };
+
+    beforeEach(() => {
+      (reportEmailVerificationRequired as jest.Mock).mockClear();
+      (getAuthToken as jest.Mock).mockReturnValue("tok");
+    });
+
+    it("reports the refused session's token", async () => {
+      mockFetchOnce(refusal, false, 403);
+      await expect(httpClient.get("/api/log-entries")).rejects.toMatchObject({ status: 403 });
+      expect(reportEmailVerificationRequired).toHaveBeenCalledWith("tok");
+    });
+
+    it("ignores other 403s and non-session clients", async () => {
+      mockFetchOnce({ error: { code: "unauthorized", errors: [] } }, false, 403);
+      await expect(httpClient.get("/api/x")).rejects.toMatchObject({ status: 403 });
+      mockFetchOnce(refusal, false, 403);
+      const client = createHttpClient({ useSession: false, token: "tok" });
+      await expect(client.post("/api/auth/login")).rejects.toMatchObject({ status: 403 });
+      expect(reportEmailVerificationRequired).not.toHaveBeenCalled();
+    });
   });
 
   it("throws an ApiError parsed from a non-OK body", async () => {

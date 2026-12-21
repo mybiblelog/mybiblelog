@@ -14,6 +14,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
 import { durations, easings, radius, spacing, useTheme } from "@/src/design";
 import { useT } from "@/src/i18n/LocaleProvider";
+import { useEmailVerificationStatus } from "@/src/stores/emailVerification";
 import { AnimatedPressable } from "../atoms/AnimatedPressable";
 
 type Props = {
@@ -45,7 +46,7 @@ const DISMISS_DISTANCE = 80;
  * timing so the exit animation always plays before the modal tears down.
  */
 export function BottomSheet({
-  visible,
+  visible: requestedVisible,
   onClose,
   children,
   variant = "sheet",
@@ -56,6 +57,9 @@ export function BottomSheet({
   const { colors, shadows } = useTheme();
   const t = useT();
   const insets = useSafeAreaInsets();
+  // A Modal sits above everything, including EmailVerificationGate. Step aside
+  // for it; the caller's state is untouched, so the sheet returns afterwards.
+  const visible = useEmailVerificationStatus() !== "overdue" && requestedVisible;
   const [mounted, setMounted] = useState(visible);
   const [keyboardHeight, setKeyboardHeight] = useState(0);
   const progress = useSharedValue(0);
@@ -107,6 +111,8 @@ export function BottomSheet({
     return () => {
       show.remove();
       hide.remove();
+      // The hide event can land after this, and a reopened sheet would keep the gap.
+      setKeyboardHeight(0);
     };
   }, [mounted]);
 

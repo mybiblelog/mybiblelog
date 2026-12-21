@@ -14,18 +14,28 @@ import { getAuthToken, useAuthStore } from "@/src/stores/auth";
  */
 type EmailVerificationState = {
   deadline: string | null | undefined;
+  /**
+   * The API refused a request because the deadline has passed. Its clock
+   * decides, and the app may have been open since before the deadline.
+   */
+  refusedByApi: boolean;
 };
 
 export const useEmailVerificationStore = create<EmailVerificationState>(() => ({
   deadline: undefined,
+  refusedByApi: false,
 }));
+
+/** Called by the HTTP adapter with the token whose request was refused. */
+export function reportEmailVerificationRequired(token: string): void {
+  // A late answer to a previous session's request says nothing about this one.
+  if (getAuthToken() !== token) return;
+  useEmailVerificationStore.setState({ refusedByApi: true });
+}
 
 export async function refreshEmailVerification(): Promise<void> {
   const token = getAuthToken();
-  if (!token) {
-    useEmailVerificationStore.setState({ deadline: undefined });
-    return;
-  }
+  if (!token) return;
   try {
     const user = await fetchAuthUser(httpClient);
     // The session may have changed while the request was in flight.
@@ -47,12 +57,15 @@ export function initEmailVerification(): void {
     const token = getAuthToken();
     if (token === lastToken) return;
     lastToken = token;
+    useEmailVerificationStore.setState({ deadline: undefined, refusedByApi: false });
     void refreshEmailVerification();
   });
 }
 
 export function useEmailVerificationStatus(): EmailVerificationStatus {
   const deadline = useEmailVerificationStore((s) => s.deadline);
+  const refusedByApi = useEmailVerificationStore((s) => s.refusedByApi);
+  if (refusedByApi) return "overdue";
   return getEmailVerificationStatus({ emailVerificationDeadline: deadline ?? null });
 }
 
