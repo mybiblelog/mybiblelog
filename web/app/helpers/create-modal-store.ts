@@ -1,6 +1,6 @@
 /**
  * Shared shell for the simple modal/dialog stores (`dialog`, `action-sheet`,
- * `achievements`, `feedback-modal`). Each duplicated the same open / close /
+ * `achievements`). Each duplicated the same open / close /
  * `$reset` triad around an `open` flag plus a bag of payload fields.
  *
  * This factory owns that triad once. Payload fields are flattened into state

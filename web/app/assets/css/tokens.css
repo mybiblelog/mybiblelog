@@ -16,7 +16,8 @@
   --z-index-popup: 41;
   --z-index-modal: 40;
   --z-index-action-menu: 39;
-  --z-index-action-button: 38;
+  --z-index-floating-notice: 38;
+  --z-index-tab-bar: 34;
   --z-index-busy-bar: 29;
 
   --header-height: calc(1rem + 1.618rem + 3px);
@@ -129,15 +130,15 @@
   --mbl-text-lead: clamp(1rem, 0.89rem + 0.49vw, 1.125rem); /* 16 → 18px, marketing lead copy */
 
   /*
-   * Floating action button footprint (FloatingFeedbackButton.vue). The button
-   * is fixed, so anything that scrolls to the bottom of the viewport must
-   * reserve --mbl-fab-clearance or its last row ends up underneath the button.
-   * This one is deliberately NOT fluid — it is a hard geometric requirement.
+   * Phone tab bar (MobileTabBar.vue). It is fixed to the bottom edge, so
+   * `body.has-mobile-tab-bar` (global.css) pads the page by
+   * --mbl-bottom-chrome, which is 0 wherever the bar isn't shown. Other fixed
+   * bottom-anchored UI offsets itself by --mbl-bottom-chrome to sit above it.
+   * Deliberately NOT fluid — it is a hard geometric requirement.
    */
-  --mbl-fab-size: 56px;
-  --mbl-fab-offset: var(--mbl-space-2xl);
-  --mbl-fab-clearance: calc(var(--mbl-fab-offset) + var(--mbl-fab-size));
-  --mbl-page-bottom: var(--mbl-fab-clearance);
+  --mbl-tab-bar-height: 56px;
+  --mbl-bottom-chrome: 0px;
+  --mbl-page-bottom: var(--mbl-space-3xl);
 
   /*
    * Minimum hit area for controls on touch screens (WCAG 2.5.5 / Apple HIG).
@@ -224,7 +225,7 @@
    *      --mbl-shadow-card-pressed    interactive card :active
    *      --mbl-shadow-popover         transient layer over content —
    *                                   dropdowns, menus, tooltips, toasts
-   *      --mbl-shadow-floating        persistent floating chrome — FAB,
+   *      --mbl-shadow-floating        persistent floating chrome —
    *                                   install prompt
    *      --mbl-shadow-modal           centered modal card
    *      --mbl-shadow-panel           edge-anchored overlay — action sheet,

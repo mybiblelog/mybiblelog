@@ -44,7 +44,7 @@ const spaceTokens = computed(() => matching(/^--mbl-space-/)
   .sort((a, b) => parseFloat(a.resolved) - parseFloat(b.resolved)));
 
 const groups = computed(() => [
-  { label: 'Page layout', tokens: matching(/^--(mbl-(page|box|content|fab)-|modal-margin|header-height|site-nav-height)/) },
+  { label: 'Page layout', tokens: matching(/^--(mbl-(page|box|content|tab-bar|bottom)-|modal-margin|header-height|site-nav-height)/) },
   { label: 'Motion', tokens: matching(/^--(transition-|modal-scale)/) },
   {
     label: 'Stacking, topmost first',

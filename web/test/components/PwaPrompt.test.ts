@@ -95,6 +95,52 @@ describe('PwaPrompt', () => {
     expect(pwa.cancelPrompt).toHaveBeenCalledOnce();
   });
 
+  it('dismisses the offline-ready notice on its own after a few seconds', () => {
+    vi.useFakeTimers();
+    try {
+      const pwa = makePwa({ offlineReady: true });
+      mountPrompt(pwa);
+
+      vi.advanceTimersByTime(4999);
+      expect(pwa.cancelPrompt).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(1);
+      expect(pwa.cancelPrompt).toHaveBeenCalledOnce();
+    }
+    finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('does not auto-dismiss the refresh or install prompts', () => {
+    vi.useFakeTimers();
+    try {
+      const pwa = makePwa({ showInstallPrompt: true });
+      mountPrompt(pwa);
+      vi.advanceTimersByTime(60_000);
+      expect(pwa.cancelPrompt).not.toHaveBeenCalled();
+      expect(pwa.cancelInstall).not.toHaveBeenCalled();
+    }
+    finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('cancels the auto-dismiss when the notice gives way to another prompt', async () => {
+    vi.useFakeTimers();
+    try {
+      const pwa = makePwa({ offlineReady: true });
+      const wrapper = mountPrompt(pwa);
+      pwa.offlineReady = false;
+      pwa.showInstallPrompt = true;
+      await wrapper.vm.$nextTick();
+      vi.advanceTimersByTime(10_000);
+      expect(pwa.cancelPrompt).not.toHaveBeenCalled();
+    }
+    finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('prioritizes the offline-ready notice over the install prompt', () => {
     const pwa = makePwa({ offlineReady: true, showInstallPrompt: true });
     const wrapper = mountPrompt(pwa);

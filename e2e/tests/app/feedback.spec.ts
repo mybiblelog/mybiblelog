@@ -47,28 +47,29 @@ test.describe('/feedback page', () => {
   });
 });
 
-test.describe('Floating feedback button', () => {
-  test('is hidden for anonymous visitors', async ({ browser }) => {
+test.describe('Feedback link in the account menu', () => {
+  test('is absent for anonymous visitors', async ({ browser }) => {
     const anonContext = await browser.newContext();
     await anonContext.addCookies([{ name: 'i18n_redirected', value: 'en', url: env.siteUrl }]);
     const anonPage = await anonContext.newPage();
 
     await anonPage.goto(env.siteUrl + '/');
     await expect(anonPage.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(anonPage.getByTestId('floating-feedback-button')).toHaveCount(0);
+    // The marketing footer has its own feedback link; the account menu's is what's under test.
+    await expect(anonPage.getByRole('navigation', { name: 'main navigation' }).getByRole('link', { name: 'Give Feedback' })).toHaveCount(0);
 
     await anonContext.close();
   });
 
-  test('is visible for logged-in users and submits feedback', async ({ page }) => {
+  test('opens the feedback page for logged-in users, who can submit feedback', async ({ page }) => {
     await page.goto('/today');
+    await waitForHydration(page);
 
-    const fab = page.getByTestId('floating-feedback-button');
-    await expect(fab).toBeVisible();
-    await fab.click();
-
-    const form = page.getByTestId('feedback-form');
-    await expect(form).toBeVisible();
+    const accountButton = page.getByRole('button', { name: 'Account' });
+    await accountButton.click();
+    await page.getByRole('menuitem', { name: 'Give Feedback' }).click();
+    await expect(page).toHaveURL(/\/feedback$/);
+    await waitForHydration(page);
 
     // Email is pre-filled and locked for logged-in users
     await expect(page.getByTestId('feedback-email')).toBeDisabled();
@@ -81,26 +82,17 @@ test.describe('Floating feedback button', () => {
     await page.getByTestId('feedback-submit').click();
     const response = await responsePromise;
     expect(response.ok()).toBe(true);
-
-    await expect(page.getByText('Feedback submitted successfully. Thank you!')).toBeVisible();
-    await page.getByTestId('dialog-ok').click();
   });
 
-  test('closing a dirty feedback form asks for confirmation', async ({ page }) => {
+  test('is in the account section of the mobile drawer', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/today');
-    await page.getByTestId('floating-feedback-button').click();
-    await page.getByTestId('feedback-message').fill('unsaved draft');
+    await waitForHydration(page);
 
-    await page.getByTestId('modal-close').click();
-    await expect(page.getByTestId('dialog-confirm')).toBeVisible();
-
-    // Cancel keeps the modal and the draft
-    await page.getByTestId('dialog-cancel').click();
-    await expect(page.getByTestId('feedback-message')).toHaveValue('unsaved draft');
-
-    // Confirm closes the modal
-    await page.getByTestId('modal-close').click();
-    await page.getByTestId('dialog-confirm').click();
-    await expect(page.getByTestId('feedback-form')).not.toBeVisible();
+    // exact: the log-entry action toggles are labelled "Open menu"
+    await page.getByRole('button', { name: 'Menu', exact: true }).click();
+    await page.locator('#site-nav-drawer').getByRole('link', { name: 'Give Feedback' }).click();
+    await expect(page).toHaveURL(/\/feedback$/);
+    await expect(page.getByTestId('feedback-form')).toBeVisible();
   });
 });

@@ -6,7 +6,7 @@ import { today } from '../../helpers/dates';
 test.describe('Today page', () => {
   test('shows empty state and reading suggestions for a new user', async ({ page }) => {
     await page.goto('/today');
-    await expect(page.getByText('No Entries')).toBeVisible();
+    await expect(page.getByText('Nothing logged yet today.')).toBeVisible();
 
     const suggestions = page.getByTestId('reading-suggestions').getByRole('listitem');
     await expect(suggestions).toHaveCount(3);
@@ -94,7 +94,7 @@ test.describe('Today page', () => {
     await entry.getByTestId('action-menu-toggle').click();
     await page.getByTestId('action-menu-item').filter({ hasText: 'Delete' }).click();
     await page.getByTestId('dialog-confirm').click();
-    await expect(page.getByText('No Entries')).toBeVisible();
+    await expect(page.getByText('Nothing logged yet today.')).toBeVisible();
   });
 
   test('reading suggestion can be tracked and the list refreshes', async ({ page }) => {
@@ -105,8 +105,7 @@ test.describe('Today page', () => {
     const firstSuggestionText = await suggestions.first().textContent();
 
     // Track the first suggestion: the editor opens pre-filled and valid
-    await suggestions.first().getByTestId('action-menu-toggle').click();
-    await page.getByTestId('action-menu-item').filter({ hasText: 'Log Reading' }).click();
+    await suggestions.first().getByRole('button', { name: 'Log Reading' }).click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await expect(page.getByTestId('log-entry-editor-submit')).toBeEnabled();

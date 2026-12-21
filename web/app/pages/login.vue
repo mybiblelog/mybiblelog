@@ -23,11 +23,11 @@
         v-if="showResendVerification"
         :email="email || ''"
       />
-      <form @submit.prevent="onSubmit">
+      <form novalidate @submit.prevent="onSubmit">
         <div class="mbl-field">
           <label class="mbl-label">{{ t('email') }}</label>
           <div class="mbl-control">
-            <input v-model="email" class="mbl-input" type="text" :placeholder="t('email')" :class="{ 'mbl-input--danger': errors.email }">
+            <input v-model="email" class="mbl-input" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" :placeholder="t('email')" :class="{ 'mbl-input--danger': errors.email }">
           </div>
           <p v-if="errors.email" class="mbl-help mbl-help--danger">
             {{ $terr(errors.email) }}
@@ -36,7 +36,7 @@
         <div class="mbl-field">
           <label class="mbl-label">{{ t('password') }}</label>
           <div class="mbl-control">
-            <input v-model="password" class="mbl-input" type="password" :placeholder="t('password')" :class="{ 'mbl-input--danger': errors.password }">
+            <input v-model="password" class="mbl-input" type="password" autocomplete="current-password" :placeholder="t('password')" :class="{ 'mbl-input--danger': errors.password }">
             <p v-if="errors.password" class="mbl-help mbl-help--danger">
               {{ $terr(errors.password) }}
             </p>
@@ -105,7 +105,7 @@ let preFillEmail = '';
 let preFillPassword = '';
 if (import.meta.client) {
   const form = document.querySelector('form');
-  preFillEmail = (form?.querySelector('input[type="text"]') as HTMLInputElement | null)?.value ?? '';
+  preFillEmail = (form?.querySelector('input[type="email"]') as HTMLInputElement | null)?.value ?? '';
   preFillPassword = (form?.querySelector('input[type="password"]') as HTMLInputElement | null)?.value ?? '';
 }
 

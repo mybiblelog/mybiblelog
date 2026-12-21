@@ -51,7 +51,7 @@
           v-if="!loadingLogEntries && !logEntriesForToday.length"
           key="no-entries"
           role="listitem"
-          :message="t('no_entries')"
+          :message="t('no_entries_today')"
         />
         <template #fallback>
           <skeleton-loader />
@@ -72,6 +72,7 @@
             :message="passage.suggestionContext"
             :passage="passage"
             :actions="actionsForReadingSuggestionPassage(passage)"
+            :primary-action="{ label: t('log_short'), ariaLabel: t('log_reading'), callback: () => trackPassage(passage) }"
           />
           <skeleton-loader
             v-if="loadingReadingSuggestions && !readingSuggestions.length"
@@ -211,7 +212,6 @@ const { actionsForLogEntry: actionsForTodayLogEntry } = useLogEntryActions(t, {
 
 const actionsForReadingSuggestionPassage = (passage: ReadingSuggestionPassage) => [
   { label: t('open_bible'), callback: () => openPassageInBible(passage) },
-  { label: t('log_reading'), callback: () => trackPassage(passage) },
 ];
 
 const openAddEntryForm = () => {
@@ -294,12 +294,13 @@ onMounted(async () => {
     "delete": "Delete",
     "take_note": "Take Note",
     "view_notes": "View Notes",
-    "no_entries": "No Entries",
+    "no_entries_today": "Nothing logged yet today. After you read, tap Add Entry or log one of the suggestions below.",
     "view_all_reading": "View All Reading",
     "reading_suggestions": "Reading Suggestions",
     "open_bible": "Open Bible",
     "continue_reading": "Continue Reading",
     "log_reading": "Log Reading",
+    "log_short": "Log",
     "no_suggestions": "No Suggestions",
     "are_you_sure_you_want_to_delete_this_entry": "Are you sure you want to delete this entry?",
     "the_log_entry_could_not_be_deleted": "The log entry could not be deleted.",
@@ -319,12 +320,13 @@ onMounted(async () => {
     "delete": "Löschen",
     "take_note": "Notiz hinzufügen",
     "view_notes": "Notizen ansehen",
-    "no_entries": "Keine Einträge",
+    "no_entries_today": "Heute noch nichts eingetragen. Tippen Sie nach dem Lesen auf „Eintrag hinzufügen“ oder tragen Sie einen der Vorschläge unten ein.",
     "view_all_reading": "Alle Lesungen ansehen",
     "reading_suggestions": "Lesevorschläge",
     "open_bible": "Bibel öffnen",
     "continue_reading": "Weiterlesen",
     "log_reading": "Lesung hinzufügen",
+    "log_short": "Eintragen",
     "no_suggestions": "Keine Vorschläge",
     "are_you_sure_you_want_to_delete_this_entry": "Sind Sie sicher, dass Sie diesen Eintrag löschen möchten?",
     "the_log_entry_could_not_be_deleted": "Der Eintrag konnte nicht gelöscht werden.",
@@ -344,12 +346,13 @@ onMounted(async () => {
     "delete": "Borrar",
     "take_note": "Tomar nota",
     "view_notes": "Ver notas",
-    "no_entries": "No hay entradas",
+    "no_entries_today": "Todavía no has registrado nada hoy. Después de leer, toca «Añadir entrada» o registra una de las sugerencias de abajo.",
     "view_all_reading": "Ver toda la lectura",
     "reading_suggestions": "Sugerencias de Lectura",
     "open_bible": "Abrir en la Biblia",
     "continue_reading": "Seguir leyendo",
     "log_reading": "Agregar lectura",
+    "log_short": "Registrar",
     "no_suggestions": "No hay sugerencias",
     "are_you_sure_you_want_to_delete_this_entry": "¿Estás seguro de que quieres borrar esta entrada?",
     "the_log_entry_could_not_be_deleted": "No se pudo borrar la entrada del registro.",
@@ -369,12 +372,13 @@ onMounted(async () => {
     "delete": "Supprimer",
     "take_note": "Prendre note",
     "view_notes": "Voir les notes",
-    "no_entries": "Pas d'entrées",
+    "no_entries_today": "Rien d'enregistré aujourd'hui. Après votre lecture, touchez « Ajouter une entrée » ou enregistrez l'une des suggestions ci-dessous.",
     "view_all_reading": "Voir toute la lecture",
     "reading_suggestions": "Suggestions de Lecture",
     "open_bible": "Ouvrir dans la Bible",
     "continue_reading": "Continuer la lecture",
     "log_reading": "Ajouter une lecture",
+    "log_short": "Noter",
     "no_suggestions": "Aucune suggestion",
     "are_you_sure_you_want_to_delete_this_entry": "Êtes-vous sûr de vouloir supprimer cette entrée?",
     "the_log_entry_could_not_be_deleted": "L'entrée du journal n'a pas pu être supprimée.",
@@ -394,12 +398,13 @@ onMounted(async () => {
     "delete": "삭제",
     "take_note": "노트 작성",
     "view_notes": "노트 보기",
-    "no_entries": "항목 없음",
+    "no_entries_today": "오늘은 아직 기록이 없습니다. 읽은 후 '기록 추가'를 누르거나 아래 읽기 제안 중 하나를 기록하세요.",
     "view_all_reading": "모든 기록 보기",
     "reading_suggestions": "읽기 제안",
     "open_bible": "성경 열기",
     "continue_reading": "이어서 읽기",
     "log_reading": "기록 추가",
+    "log_short": "기록",
     "no_suggestions": "제안 없음",
     "are_you_sure_you_want_to_delete_this_entry": "해당 항목을 삭제할까요?",
     "the_log_entry_could_not_be_deleted": "읽기 기록을 삭제할 수 없습니다.",
@@ -419,12 +424,13 @@ onMounted(async () => {
     "delete": "Excluir",
     "take_note": "Tomar nota",
     "view_notes": "Ver notas",
-    "no_entries": "Sem Entradas",
+    "no_entries_today": "Nada registrado hoje ainda. Depois de ler, toque em “Adicionar Entrada” ou registre uma das sugestões abaixo.",
     "view_all_reading": "Ver toda a leitura",
     "reading_suggestions": "Sugestões de Leitura",
     "open_bible": "Ler na Biblia",
     "continue_reading": "Continuar lendo",
     "log_reading": "Adicionar uma leitura",
+    "log_short": "Registrar",
     "no_suggestions": "Sem sugestões",
     "are_you_sure_you_want_to_delete_this_entry": "Tem certeza de que deseja excluir esta entrada?",
     "the_log_entry_could_not_be_deleted": "A entrada do registro não pôde ser excluída.",
@@ -444,12 +450,13 @@ onMounted(async () => {
     "delete": "Видалити",
     "take_note": "Записати",
     "view_notes": "Переглянути записи",
-    "no_entries": "Немає записів",
+    "no_entries_today": "Сьогодні ще нічого не записано. Після читання натисніть «Додати запис» або запишіть одну з пропозицій нижче.",
     "view_all_reading": "Переглянути все читання",
     "reading_suggestions": "Рекомендації для Читання",
     "open_bible": "Читати в Біблії",
     "continue_reading": "Продовжити читання",
     "log_reading": "Додати читання",
+    "log_short": "Записати",
     "no_suggestions": "Немає рекомендацій",
     "are_you_sure_you_want_to_delete_this_entry": "Ви впевнені, що хочете видалити цей запис?",
     "the_log_entry_could_not_be_deleted": "Не вдалося видалити запис.",

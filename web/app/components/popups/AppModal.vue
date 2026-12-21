@@ -37,11 +37,7 @@ const emit = defineEmits<{ close: [] }>();
 
 useEscapeKey(() => emit('close'), toRef(props, 'open'));
 
-watch(() => props.open, (newValue) => {
-  if (import.meta.client) {
-    document.body.style.overflow = newValue ? 'hidden' : '';
-  }
-});
+useBodyScrollLock(toRef(props, 'open'));
 </script>
 
 <style scoped>
