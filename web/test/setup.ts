@@ -84,6 +84,7 @@ function installNuxtDefaults() {
   vi.stubGlobal('useBodyScrollLock', useBodyScrollLock);
   vi.stubGlobal('useSlideDrawerTransition', useSlideDrawerTransition);
   vi.stubGlobal('useHttp', useHttp);
+  vi.stubGlobal('useLocalizedDate', () => (date: string) => date);
 }
 
 installNuxtDefaults();

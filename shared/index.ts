@@ -196,6 +196,7 @@ export {
   type AuthSession,
   type ResendVerificationResult,
 } from './auth/api.ts';
+export * from './reading-goals/index.ts';
 export type { HttpClient, ApiResponse } from './platform/http-client.ts';
 export { identityTranslator, type Translator } from './platform/translator.ts';
 

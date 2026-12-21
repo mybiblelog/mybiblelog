@@ -5,6 +5,7 @@ import { authRoutes } from './routes/auth';
 import { logEntryRoutes } from './routes/log-entries';
 import { passageNoteRoutes } from './routes/passage-notes';
 import { passageNoteTagRoutes } from './routes/passage-note-tags';
+import { readingGoalRoutes } from './routes/reading-goals';
 import { settingsRoutes } from './routes/settings';
 import { reminderRoutes } from './routes/reminders';
 import { feedbackRoutes } from './routes/feedback';
@@ -30,6 +31,7 @@ registerRoutes(apiRouter, [
   ...logEntryRoutes,
   ...passageNoteRoutes,
   ...passageNoteTagRoutes,
+  ...readingGoalRoutes,
   ...settingsRoutes,
   ...reminderRoutes,
   ...feedbackRoutes,
