@@ -5,6 +5,7 @@ import { usePassageNoteTagsStore } from '~/stores/passage-note-tags';
 import { usePassageNotesStore } from '~/stores/passage-notes';
 import { useDateVerseCountsStore } from '~/stores/date-verse-counts';
 import { useReadingSuggestionsStore } from '~/stores/reading-suggestions';
+import { useReadingGoalsStore } from '~/stores/reading-goals';
 
 export const useAppInitStore = defineStore('app-init', {
   actions: {
@@ -16,6 +17,7 @@ export const useAppInitStore = defineStore('app-init', {
       await Promise.all([
         logEntriesStore.loadLogEntries(),
         passageNoteTagsStore.loadPassageNoteTags(),
+        useReadingGoalsStore().loadReadingGoals(),
       ]);
     },
 
@@ -29,6 +31,7 @@ export const useAppInitStore = defineStore('app-init', {
       usePassageNotesStore().$reset();
       useDateVerseCountsStore().$reset();
       useReadingSuggestionsStore().$reset();
+      useReadingGoalsStore().$reset();
     },
   },
 });

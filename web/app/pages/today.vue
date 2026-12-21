@@ -59,6 +59,25 @@
       </ClientOnly>
     </div>
     <br>
+    <div v-if="todayGoals.length" class="today-page__goals-section" data-testid="reading-goals-section">
+      <div class="today-page__goals-header">
+        <h3 class="mbl-title mbl-title--5">
+          {{ t('goals') }}
+        </h3>
+        <NuxtLink :to="localePath('goals')" data-testid="reading-goals-all">
+          {{ t('all_goals') }}
+        </NuxtLink>
+      </div>
+      <div class="today-page__goals" role="list" data-testid="reading-goals">
+        <reading-goal-card
+          v-for="{ goal, progress } of todayGoals"
+          :key="goal.id"
+          role="listitem"
+          :goal="goal"
+          :progress="progress"
+        />
+      </div>
+    </div>
     <div data-testid="reading-suggestions-section">
       <h3 class="mbl-title mbl-title--5">
         {{ t('reading_suggestions') }}
@@ -156,6 +175,7 @@ import DoubleProgressBar from '~/components/ui/DoubleProgressBar.vue';
 import ReadingTrackerResetCard from '~/components/ui/ReadingTrackerResetCard.vue';
 import SkeletonLoader from '~/components/ui/SkeletonLoader.vue';
 import LogEntry from '~/components/log/LogEntry.vue';
+import ReadingGoalCard from '~/components/goals/ReadingGoalCard.vue';
 import PassageNote from '~/components/notes/PassageNote.vue';
 import CaretRightIcon from '~/components/svg/CaretRightIcon.vue';
 import { useAppInitStore } from '~/stores/app-init';
@@ -166,6 +186,7 @@ import type { ReadingSuggestionPassage } from '~/stores/reading-suggestions';
 import { usePassageNotesStore, type PassageNote as PassageNoteRecord } from '~/stores/passage-notes';
 import { usePassageNoteEditorStore } from '~/stores/passage-note-editor';
 import { useUserSettingsStore } from '~/stores/user-settings';
+import { useReadingGoalsStore } from '~/stores/reading-goals';
 import { useDialogStore } from '~/stores/dialog';
 import { useToastStore } from '~/stores/toast';
 
@@ -191,6 +212,8 @@ const loadingLogEntries = ref(true);
 const loadingReadingSuggestions = ref(true);
 
 const userSettings = computed(() => userSettingsStore.settings);
+const readingGoalsStore = useReadingGoalsStore();
+const todayGoals = computed(() => readingGoalsStore.todayGoals);
 const readingSuggestions = computed(() => readingSuggestionsStore.passages);
 const recentNotes = computed(() => passageNotesStore.passageNotes.slice(0, 3));
 
@@ -273,6 +296,27 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+.today-page__goals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mbl-space-sm);
+}
+
+.today-page__goals-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--mbl-space-md);
+}
+
+.today-page__goals-header a {
+  font-size: 0.9rem;
+}
+
+.today-page__goals-section {
+  margin-bottom: var(--mbl-space-xl);
+}
+
 .today-page__progress-bar-container {
   margin-top: calc(-1 * var(--mbl-space-md));
   margin-bottom: var(--mbl-space-xl);
@@ -296,6 +340,8 @@ onMounted(async () => {
     "view_notes": "View Notes",
     "no_entries_today": "Nothing logged yet today. After you read, tap Add Entry or log one of the suggestions below.",
     "view_all_reading": "View All Reading",
+    "goals": "Goals",
+    "all_goals": "All goals",
     "reading_suggestions": "Reading Suggestions",
     "open_bible": "Open Bible",
     "continue_reading": "Continue Reading",
@@ -322,6 +368,8 @@ onMounted(async () => {
     "view_notes": "Notizen ansehen",
     "no_entries_today": "Heute noch nichts eingetragen. Tippen Sie nach dem Lesen auf „Eintrag hinzufügen“ oder tragen Sie einen der Vorschläge unten ein.",
     "view_all_reading": "Alle Lesungen ansehen",
+    "goals": "Ziele",
+    "all_goals": "Alle Ziele",
     "reading_suggestions": "Lesevorschläge",
     "open_bible": "Bibel öffnen",
     "continue_reading": "Weiterlesen",
@@ -348,6 +396,8 @@ onMounted(async () => {
     "view_notes": "Ver notas",
     "no_entries_today": "Todavía no has registrado nada hoy. Después de leer, toca «Añadir entrada» o registra una de las sugerencias de abajo.",
     "view_all_reading": "Ver toda la lectura",
+    "goals": "Metas",
+    "all_goals": "Todas las metas",
     "reading_suggestions": "Sugerencias de Lectura",
     "open_bible": "Abrir en la Biblia",
     "continue_reading": "Seguir leyendo",
@@ -374,6 +424,8 @@ onMounted(async () => {
     "view_notes": "Voir les notes",
     "no_entries_today": "Rien d'enregistré aujourd'hui. Après votre lecture, touchez « Ajouter une entrée » ou enregistrez l'une des suggestions ci-dessous.",
     "view_all_reading": "Voir toute la lecture",
+    "goals": "Objectifs",
+    "all_goals": "Tous les objectifs",
     "reading_suggestions": "Suggestions de Lecture",
     "open_bible": "Ouvrir dans la Bible",
     "continue_reading": "Continuer la lecture",
@@ -400,6 +452,8 @@ onMounted(async () => {
     "view_notes": "노트 보기",
     "no_entries_today": "오늘은 아직 기록이 없습니다. 읽은 후 '기록 추가'를 누르거나 아래 읽기 제안 중 하나를 기록하세요.",
     "view_all_reading": "모든 기록 보기",
+    "goals": "목표",
+    "all_goals": "모든 목표",
     "reading_suggestions": "읽기 제안",
     "open_bible": "성경 열기",
     "continue_reading": "이어서 읽기",
@@ -426,6 +480,8 @@ onMounted(async () => {
     "view_notes": "Ver notas",
     "no_entries_today": "Nada registrado hoje ainda. Depois de ler, toque em “Adicionar Entrada” ou registre uma das sugestões abaixo.",
     "view_all_reading": "Ver toda a leitura",
+    "goals": "Metas",
+    "all_goals": "Todas as metas",
     "reading_suggestions": "Sugestões de Leitura",
     "open_bible": "Ler na Biblia",
     "continue_reading": "Continuar lendo",
@@ -452,6 +508,8 @@ onMounted(async () => {
     "view_notes": "Переглянути записи",
     "no_entries_today": "Сьогодні ще нічого не записано. Після читання натисніть «Додати запис» або запишіть одну з пропозицій нижче.",
     "view_all_reading": "Переглянути все читання",
+    "goals": "Цілі",
+    "all_goals": "Усі цілі",
     "reading_suggestions": "Рекомендації для Читання",
     "open_bible": "Читати в Біблії",
     "continue_reading": "Продовжити читання",
