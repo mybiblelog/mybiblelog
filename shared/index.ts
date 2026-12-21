@@ -365,7 +365,7 @@ export type {
 // i18n exports
 export * from './platform/i18n.ts';
 export { ApiErrorCode, ApiErrorDetailCode, ALL_API_ERROR_CODES } from './platform/api-error-codes.ts';
-export { loadLocaleMessages, namespaces, type Namespace, type Resources } from './i18n/index.ts';
+export type { Namespace, Resources } from './i18n/resources.ts';
 export { apiErrorKey, translateApiError, describeReadingSuggestion } from './i18n/describe.ts';
 
 // Scripture passage types (provider-neutral)

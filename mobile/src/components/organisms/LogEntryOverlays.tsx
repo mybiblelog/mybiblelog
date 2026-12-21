@@ -90,7 +90,7 @@ export function useLogEntryOverlays({ entries, presetDate }: Options): LogEntryO
   };
 
   // Continue reading from the verse after this entry's end, through the end of
-  // that chapter (web parity, via shared). Only offered when a next verse
+  // that chapter. Only offered when a next verse
   // exists (i.e. not the final verse of the reader's canon).
   const continueRange = menuEntry
     ? getContinueReadingRange(menuEntry.endVerseId, includeDeuterocanonical)
