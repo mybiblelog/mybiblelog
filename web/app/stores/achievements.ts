@@ -5,13 +5,14 @@ export const ACHIEVEMENT = {
   BOOK_COMPLETE: 'BOOK_COMPLETE',
   BIBLE_COMPLETE: 'BIBLE_COMPLETE',
   GOAL_COMPLETE: 'GOAL_COMPLETE',
+  PLAN_COMPLETE: 'PLAN_COMPLETE',
 } as const;
 
 export type AchievementType = (typeof ACHIEVEMENT)[keyof typeof ACHIEVEMENT];
 
 export type AchievementsPayload = {
   achievementType: AchievementType | null;
-  /** Book index for BOOK_COMPLETE; goal title for GOAL_COMPLETE. */
+  /** Book index for BOOK_COMPLETE; goal title for GOAL_COMPLETE; plan id for PLAN_COMPLETE. */
   achievementData: number | string | null;
 };
 
@@ -37,6 +38,10 @@ const useAchievementsStore = defineStore('achievements', {
 
     showGoalCompleteAchievement(goalTitle: string): void {
       this.openModal({ achievementType: ACHIEVEMENT.GOAL_COMPLETE, achievementData: goalTitle });
+    },
+
+    showPlanCompleteAchievement(planId: string): void {
+      this.openModal({ achievementType: ACHIEVEMENT.PLAN_COMPLETE, achievementData: planId });
     },
 
     closeAchievement(): void {

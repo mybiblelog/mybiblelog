@@ -4,8 +4,8 @@ import { useUserSettingsStore } from '~/stores/user-settings';
 import { usePassageNoteTagsStore } from '~/stores/passage-note-tags';
 import { usePassageNotesStore } from '~/stores/passage-notes';
 import { useDateVerseCountsStore } from '~/stores/date-verse-counts';
-import { useReadingSuggestionsStore } from '~/stores/reading-suggestions';
 import { useReadingGoalsStore } from '~/stores/reading-goals';
+import { useReadingPlansStore } from '~/stores/reading-plans';
 
 export const useAppInitStore = defineStore('app-init', {
   actions: {
@@ -18,6 +18,7 @@ export const useAppInitStore = defineStore('app-init', {
         logEntriesStore.loadLogEntries(),
         passageNoteTagsStore.loadPassageNoteTags(),
         useReadingGoalsStore().loadReadingGoals(),
+        useReadingPlansStore().loadEnrollments(),
       ]);
     },
 
@@ -30,8 +31,8 @@ export const useAppInitStore = defineStore('app-init', {
       usePassageNoteTagsStore().$reset();
       usePassageNotesStore().$reset();
       useDateVerseCountsStore().$reset();
-      useReadingSuggestionsStore().$reset();
       useReadingGoalsStore().$reset();
+      useReadingPlansStore().$reset();
     },
   },
 });

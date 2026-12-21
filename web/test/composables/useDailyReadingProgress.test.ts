@@ -4,7 +4,6 @@ import dayjs from 'dayjs';
 import { Bible } from '@mybiblelog/shared';
 import { useDailyReadingProgress } from '~/composables/useDailyReadingProgress';
 import { useLogEntriesStore } from '~/stores/log-entries';
-import { useReadingSuggestionsStore } from '~/stores/reading-suggestions';
 import { useUserSettingsStore } from '~/stores/user-settings';
 
 const today = dayjs().format('YYYY-MM-DD');
@@ -28,12 +27,6 @@ describe('useDailyReadingProgress', () => {
     const { logEntriesForToday } = useDailyReadingProgress();
     expect(logEntriesForToday.value).toHaveLength(1);
     expect(logEntriesForToday.value[0]!.newVerseCount).toBe(5);
-  });
-
-  it('counts suggestion verses not read through today as new', () => {
-    useReadingSuggestionsStore().passages = [range(11, 20)] as never;
-    const { readingSuggestionsWithNewVerseCounts } = useDailyReadingProgress();
-    expect(readingSuggestionsWithNewVerseCounts.value[0]!.newVerseCount).toBe(5);
   });
 
   it("reports today's verses as a rounded percentage of the daily goal", () => {

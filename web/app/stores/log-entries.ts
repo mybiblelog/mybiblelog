@@ -3,6 +3,7 @@ import {
   deleteLogEntryRequest,
   evaluateAchievement,
   evaluateGoalCompletions,
+  evaluatePlanCompletions,
   fetchLogEntries,
   getBookIndexFromVerseId,
   isBibleComplete,
@@ -23,28 +24,26 @@ const refreshDateVerseCounts = async (): Promise<void> => {
   useDateVerseCountsStore().cacheDateVerseCounts();
 };
 
-const refreshReadingSuggestions = async (): Promise<void> => {
-  const { useReadingSuggestionsStore } = await import('~/stores/reading-suggestions');
-  useReadingSuggestionsStore().refreshReadingSuggestions();
-};
-
 const applyAchievement = async (
   bookIndex: number,
   before: { all: LogEntry[]; current: LogEntry[] },
   after: { all: LogEntry[]; current: LogEntry[] },
 ): Promise<void> => {
-  // Only one modal shows at a time; a completed reading goal wins over a
-  // completed book or Bible. Goals count every entry (they have their own
-  // start date), while book/Bible completion honors the tracker reset date.
+  // Only one modal shows at a time: a completed reading goal wins, then a
+  // completed reading plan, then a completed book or Bible. Goals and plans
+  // count every entry (they have their own start dates), while book/Bible
+  // completion honors the tracker reset date.
+  const today = dayjs().format('YYYY-MM-DD');
   const { useReadingGoalsStore } = await import('~/stores/reading-goals');
-  const completedGoals = evaluateGoalCompletions(
-    useReadingGoalsStore().goals,
-    before.all,
-    after.all,
-    dayjs().format('YYYY-MM-DD'),
-  );
+  const completedGoals = evaluateGoalCompletions(useReadingGoalsStore().goals, before.all, after.all, today);
   if (completedGoals.length) {
     useAchievementsStore().showGoalCompleteAchievement(completedGoals[0]!.title);
+    return;
+  }
+  const { useReadingPlansStore } = await import('~/stores/reading-plans');
+  const completedPlans = evaluatePlanCompletions(useReadingPlansStore().enrollments, before.all, after.all, today);
+  if (completedPlans.length) {
+    useAchievementsStore().showPlanCompleteAchievement(completedPlans[0]!.planId);
     return;
   }
 
@@ -102,7 +101,6 @@ export const useLogEntriesStore = defineStore('log-entries', {
 
       await applyAchievement(bookIndex, before, { all: this.logEntries, current: this.currentLogEntries });
 
-      await refreshReadingSuggestions();
       refreshDateVerseCounts();
 
       return created;
@@ -127,7 +125,6 @@ export const useLogEntriesStore = defineStore('log-entries', {
 
       await applyAchievement(bookIndex, before, { all: this.logEntries, current: this.currentLogEntries });
 
-      await refreshReadingSuggestions();
       refreshDateVerseCounts();
 
       return updated;
@@ -145,7 +142,6 @@ export const useLogEntriesStore = defineStore('log-entries', {
 
       this.logEntries = this.logEntries.filter(le => le.id !== logEntryId);
 
-      await refreshReadingSuggestions();
       if (date) {
         refreshDateVerseCounts();
       }

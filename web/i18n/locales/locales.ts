@@ -35,6 +35,33 @@ const locales: Locales = {
       wisdom: 'Read something new in the Wisdom books',
       date_you_read_passage: '{display_date} you read {passage}',
     },
+    bible_tracker: 'Bible tracker',
+    reading_plan: {
+      sermon_on_the_mount_3: {
+        title: 'The Sermon on the Mount in 3 Days',
+        description: 'Jesus\' longest sermon, one chapter a day (Matthew 5–7).',
+      },
+      psalms_of_comfort_7: {
+        title: 'Psalms of Comfort in 7 Days',
+        description: 'Seven psalms for hard seasons, one each day.',
+      },
+      mark_16: {
+        title: 'Mark in 16 Days',
+        description: 'The shortest Gospel, one chapter a day.',
+      },
+      gospels_30: {
+        title: 'The Gospels in 30 Days',
+        description: 'Matthew, Mark, Luke and John in a month, about three chapters a day.',
+      },
+      new_testament_90: {
+        title: 'The New Testament in 90 Days',
+        description: 'Matthew through Revelation in three months.',
+      },
+      bible_in_a_year_365: {
+        title: 'The Bible in a Year',
+        description: 'Genesis through Revelation, in order, in 365 days.',
+      },
+    },
   },
   de: {
     my_bible_log: 'My Bible Log',
@@ -69,6 +96,33 @@ const locales: Locales = {
       old_testament: 'Lese etwas Neues im Alten Testament',
       wisdom: 'Lese etwas Neues in den Weisheitsbüchern',
       date_you_read_passage: '{display_date} haben Sie {passage} gelesen',
+    },
+    bible_tracker: 'Bibel-Tracker',
+    reading_plan: {
+      sermon_on_the_mount_3: {
+        title: 'Die Bergpredigt in 3 Tagen',
+        description: 'Jesu längste Predigt, ein Kapitel pro Tag (Matthäus 5–7).',
+      },
+      psalms_of_comfort_7: {
+        title: 'Trostpsalmen in 7 Tagen',
+        description: 'Sieben Psalmen für schwere Zeiten, einer pro Tag.',
+      },
+      mark_16: {
+        title: 'Markus in 16 Tagen',
+        description: 'Das kürzeste Evangelium, ein Kapitel pro Tag.',
+      },
+      gospels_30: {
+        title: 'Die Evangelien in 30 Tagen',
+        description: 'Matthäus, Markus, Lukas und Johannes in einem Monat, etwa drei Kapitel pro Tag.',
+      },
+      new_testament_90: {
+        title: 'Das Neue Testament in 90 Tagen',
+        description: 'Von Matthäus bis zur Offenbarung in drei Monaten.',
+      },
+      bible_in_a_year_365: {
+        title: 'Die Bibel in einem Jahr',
+        description: 'Von Genesis bis zur Offenbarung der Reihe nach in 365 Tagen.',
+      },
     },
   },
   es: {
@@ -105,6 +159,33 @@ const locales: Locales = {
       wisdom: 'Lee algo nuevo en los libros de Sabiduría',
       date_you_read_passage: '{display_date} leíste {passage}',
     },
+    bible_tracker: 'Seguimiento bíblico',
+    reading_plan: {
+      sermon_on_the_mount_3: {
+        title: 'El Sermón del Monte en 3 días',
+        description: 'El sermón más largo de Jesús, un capítulo al día (Mateo 5–7).',
+      },
+      psalms_of_comfort_7: {
+        title: 'Salmos de consuelo en 7 días',
+        description: 'Siete salmos para tiempos difíciles, uno cada día.',
+      },
+      mark_16: {
+        title: 'Marcos en 16 días',
+        description: 'El Evangelio más corto, un capítulo al día.',
+      },
+      gospels_30: {
+        title: 'Los Evangelios en 30 días',
+        description: 'Mateo, Marcos, Lucas y Juan en un mes, unos tres capítulos al día.',
+      },
+      new_testament_90: {
+        title: 'El Nuevo Testamento en 90 días',
+        description: 'De Mateo a Apocalipsis en tres meses.',
+      },
+      bible_in_a_year_365: {
+        title: 'La Biblia en un año',
+        description: 'De Génesis a Apocalipsis, en orden, en 365 días.',
+      },
+    },
   },
   fr: {
     my_bible_log: 'My Bible Log',
@@ -139,6 +220,33 @@ const locales: Locales = {
       old_testament: 'Lisez quelque chose de nouveau dans l\'Ancien Testament',
       wisdom: 'Lisez quelque chose de nouveau dans les livres de Sagesse',
       date_you_read_passage: '{display_date} vous avez lu {passage}',
+    },
+    bible_tracker: 'Suivi de la Bible',
+    reading_plan: {
+      sermon_on_the_mount_3: {
+        title: 'Le Sermon sur la montagne en 3 jours',
+        description: 'Le plus long sermon de Jésus, un chapitre par jour (Matthieu 5–7).',
+      },
+      psalms_of_comfort_7: {
+        title: 'Psaumes de réconfort en 7 jours',
+        description: 'Sept psaumes pour les temps difficiles, un par jour.',
+      },
+      mark_16: {
+        title: 'Marc en 16 jours',
+        description: 'L\'Évangile le plus court, un chapitre par jour.',
+      },
+      gospels_30: {
+        title: 'Les Évangiles en 30 jours',
+        description: 'Matthieu, Marc, Luc et Jean en un mois, environ trois chapitres par jour.',
+      },
+      new_testament_90: {
+        title: 'Le Nouveau Testament en 90 jours',
+        description: 'De Matthieu à l\'Apocalypse en trois mois.',
+      },
+      bible_in_a_year_365: {
+        title: 'La Bible en un an',
+        description: 'De la Genèse à l\'Apocalypse, dans l\'ordre, en 365 jours.',
+      },
     },
   },
   ko: {
@@ -175,6 +283,33 @@ const locales: Locales = {
       wisdom: '지혜서에서 새로운 내용을 읽어보세요',
       date_you_read_passage: '{display_date}에 {passage}을 읽었습니다',
     },
+    bible_tracker: '성경 진도',
+    reading_plan: {
+      sermon_on_the_mount_3: {
+        title: '3일 산상수훈',
+        description: '예수님의 가장 긴 설교를 하루 한 장씩 읽습니다 (마태복음 5–7장).',
+      },
+      psalms_of_comfort_7: {
+        title: '7일 위로의 시편',
+        description: '힘든 시기를 위한 일곱 편의 시편을 하루 한 편씩 읽습니다.',
+      },
+      mark_16: {
+        title: '16일 마가복음',
+        description: '가장 짧은 복음서를 하루 한 장씩 읽습니다.',
+      },
+      gospels_30: {
+        title: '30일 사복음서',
+        description: '마태, 마가, 누가, 요한복음을 한 달 동안 하루 약 세 장씩 읽습니다.',
+      },
+      new_testament_90: {
+        title: '90일 신약',
+        description: '마태복음부터 요한계시록까지 세 달 동안 읽습니다.',
+      },
+      bible_in_a_year_365: {
+        title: '1년 성경 통독',
+        description: '창세기부터 요한계시록까지 365일 동안 차례로 읽습니다.',
+      },
+    },
   },
   pt: {
     my_bible_log: 'My Bible Log',
@@ -210,6 +345,33 @@ const locales: Locales = {
       wisdom: 'Leia algo novo nos livros de Sabedoria',
       date_you_read_passage: '{display_date} você leu {passage}',
     },
+    bible_tracker: 'Acompanhamento bíblico',
+    reading_plan: {
+      sermon_on_the_mount_3: {
+        title: 'O Sermão do Monte em 3 dias',
+        description: 'O sermão mais longo de Jesus, um capítulo por dia (Mateus 5–7).',
+      },
+      psalms_of_comfort_7: {
+        title: 'Salmos de consolo em 7 dias',
+        description: 'Sete salmos para tempos difíceis, um por dia.',
+      },
+      mark_16: {
+        title: 'Marcos em 16 dias',
+        description: 'O Evangelho mais curto, um capítulo por dia.',
+      },
+      gospels_30: {
+        title: 'Os Evangelhos em 30 dias',
+        description: 'Mateus, Marcos, Lucas e João em um mês, cerca de três capítulos por dia.',
+      },
+      new_testament_90: {
+        title: 'O Novo Testamento em 90 dias',
+        description: 'De Mateus a Apocalipse em três meses.',
+      },
+      bible_in_a_year_365: {
+        title: 'A Bíblia em um ano',
+        description: 'De Gênesis a Apocalipse, em ordem, em 365 dias.',
+      },
+    },
   },
   uk: {
     my_bible_log: 'My Bible Log',
@@ -244,6 +406,33 @@ const locales: Locales = {
       old_testament: 'Прочитайте щось нове в Старому Заповіті',
       wisdom: 'Прочитайте щось нове в книгах Премудрость',
       date_you_read_passage: '{display_date} ви читали {passage}',
+    },
+    bible_tracker: 'Трекер Біблії',
+    reading_plan: {
+      sermon_on_the_mount_3: {
+        title: 'Нагірна проповідь за 3 дні',
+        description: 'Найдовша проповідь Ісуса, по розділу на день (Матвія 5–7).',
+      },
+      psalms_of_comfort_7: {
+        title: 'Псалми розради за 7 днів',
+        description: 'Сім псалмів для важких часів, по одному щодня.',
+      },
+      mark_16: {
+        title: 'Марка за 16 днів',
+        description: 'Найкоротша Євангелія, по розділу на день.',
+      },
+      gospels_30: {
+        title: 'Євангелії за 30 днів',
+        description: 'Матвія, Марка, Луки та Івана за місяць, приблизно по три розділи на день.',
+      },
+      new_testament_90: {
+        title: 'Новий Завіт за 90 днів',
+        description: 'Від Матвія до Об\'явлення за три місяці.',
+      },
+      bible_in_a_year_365: {
+        title: 'Біблія за рік',
+        description: 'Від Буття до Об\'явлення по порядку за 365 днів.',
+      },
     },
   },
 };

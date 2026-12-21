@@ -29,6 +29,7 @@
 </template>
 
 <script setup lang="ts">
+import { useReadingPlanText } from '~/composables/useReadingPlanText';
 import { Bible } from '@mybiblelog/shared';
 import { ACHIEVEMENT, useAchievementsStore } from '~/stores/achievements';
 import StarIcon from '~/components/svg/StarIcon.vue';
@@ -36,6 +37,7 @@ import ShimmerStarIcon from '~/components/svg/ShimmerStarIcon.vue';
 import ParticleBurst from '~/components/ui/ParticleBurst.vue';
 
 const { t, locale } = useI18n();
+const { planTitle } = useReadingPlanText();
 const achievement = useAchievementsStore();
 
 const starStamped = ref(false);
@@ -61,6 +63,9 @@ const achievementTitle = computed(() => {
   if (achievement.achievementType === ACHIEVEMENT.GOAL_COMPLETE) {
     return t('achievement.goal_complete.title');
   }
+  if (achievement.achievementType === ACHIEVEMENT.PLAN_COMPLETE) {
+    return t('achievement.plan_complete.title');
+  }
   return '';
 });
 
@@ -74,6 +79,9 @@ const achievementMessage = computed(() => {
   }
   if (achievement.achievementType === ACHIEVEMENT.GOAL_COMPLETE) {
     return t('achievement.goal_complete.message', { goalTitle: achievement.achievementData as string });
+  }
+  if (achievement.achievementType === ACHIEVEMENT.PLAN_COMPLETE) {
+    return t('achievement.plan_complete.message', { planTitle: planTitle(achievement.achievementData as string) });
   }
   return '';
 });
@@ -153,6 +161,10 @@ const _close = () => {
       "goal_complete": {
         "title": "Goal Complete!",
         "message": "Congratulations! You have completed your reading goal: {goalTitle}!"
+      },
+      "plan_complete": {
+        "title": "Plan Complete!",
+        "message": "Congratulations! You have finished the reading plan: {planTitle}!"
       }
     }
   },
@@ -170,6 +182,10 @@ const _close = () => {
       "goal_complete": {
         "title": "Ziel erreicht!",
         "message": "Glückwunsch! Sie haben Ihr Leseziel erreicht: {goalTitle}!"
+      },
+      "plan_complete": {
+        "title": "Plan abgeschlossen!",
+        "message": "Glückwunsch! Sie haben den Leseplan abgeschlossen: {planTitle}!"
       }
     }
   },
@@ -187,6 +203,10 @@ const _close = () => {
       "goal_complete": {
         "title": "¡Meta cumplida!",
         "message": "¡Felicitaciones! Has completado tu meta de lectura: {goalTitle}!"
+      },
+      "plan_complete": {
+        "title": "¡Plan completado!",
+        "message": "¡Felicitaciones! Has terminado el plan de lectura: {planTitle}!"
       }
     }
   },
@@ -204,6 +224,10 @@ const _close = () => {
       "goal_complete": {
         "title": "Objectif atteint!",
         "message": "Félicitations! Vous avez atteint votre objectif de lecture : {goalTitle}!"
+      },
+      "plan_complete": {
+        "title": "Plan terminé !",
+        "message": "Félicitations ! Vous avez terminé le plan de lecture : {planTitle} !"
       }
     }
   },
@@ -221,6 +245,10 @@ const _close = () => {
       "goal_complete": {
         "title": "목표 달성!",
         "message": "축하드립니다! 읽기 목표를 달성하셨군요: {goalTitle}!"
+      },
+      "plan_complete": {
+        "title": "계획 완료!",
+        "message": "축하드립니다! 읽기 계획을 마치셨군요: {planTitle}!"
       }
     }
   },
@@ -238,6 +266,10 @@ const _close = () => {
       "goal_complete": {
         "title": "Meta concluída!",
         "message": "Parabéns! Você concluiu sua meta de leitura: {goalTitle}!"
+      },
+      "plan_complete": {
+        "title": "Plano concluído!",
+        "message": "Parabéns! Você concluiu o plano de leitura: {planTitle}!"
       }
     }
   },
@@ -255,6 +287,10 @@ const _close = () => {
       "goal_complete": {
         "title": "Мету досягнуто!",
         "message": "Вітаємо! Ви досягли своєї мети читання: {goalTitle}!"
+      },
+      "plan_complete": {
+        "title": "План завершено!",
+        "message": "Вітаємо! Ви завершили план читання: {planTitle}!"
       }
     }
   }
