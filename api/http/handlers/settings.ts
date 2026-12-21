@@ -34,7 +34,7 @@ export const updateSettings: RouteHandler = async (req, deps) => {
 
 // DELETE /settings/account - Delete the account and all associated data
 export const deleteUserAccount: RouteHandler = async (req, deps) => {
-  const currentUser = await deps.authenticate(req);
+  const currentUser = await deps.authenticate(req, { allowUnverified: true });
   const success = await deleteAccount(currentUser.email);
   if (!success) {
     throw new InternalError();

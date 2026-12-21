@@ -42,7 +42,7 @@ $ npm run start
 
 ## Email Verification
 
-Email signups are signed in right away and get `EMAIL_VERIFICATION_GRACE_DAYS` (default 7) to verify. After that, login and the apps send them to a verify-or-sign-out screen; their data is kept. Accounts still unverified after `UNVERIFIED_ACCOUNT_TTL_DAYS` (default 30, `0` disables) are deleted with their data by an hourly job.
+Email signups are signed in right away and get `EMAIL_VERIFICATION_GRACE_DAYS` (default 7) to verify. After that, login and every authenticated route return 403 `verify_email` (checked once, in `authCurrentUser`), and the apps show a verify-or-sign-out screen; their data is kept. Only the routes needed to sign out, change the email or delete the account opt out, with `allowUnverified`. Accounts still unverified after `UNVERIFIED_ACCOUNT_TTL_DAYS` (default 30, `0` disables) are deleted with their data by an hourly job.
 
 Why this shape, rather than verify-before-login or a username option:
 

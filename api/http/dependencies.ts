@@ -6,7 +6,7 @@ import { trackClientActivity } from './helpers/platform';
 import { type UserRecord } from '../repositories/helpers/types';
 import { type HttpRequest, type RouteDependencies } from './types';
 
-type AuthenticateOptions = { optional?: boolean; adminOnly?: boolean };
+type AuthenticateOptions = { optional?: boolean; adminOnly?: boolean; allowUnverified?: boolean };
 
 /**
  * Default production wiring of `RouteDependencies`. Resolves the repository and
