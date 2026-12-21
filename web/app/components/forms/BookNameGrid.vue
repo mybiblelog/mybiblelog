@@ -1,21 +1,32 @@
 <template>
   <div class="book-name-grid">
-    <div class="book-name-grid__jump">
+    <div class="book-name-grid__tabs" role="tablist">
       <button
         v-for="group in groups"
+        :id="`book-name-grid-tab-${group.testament}`"
         :key="group.testament"
         type="button"
-        class="book-name-grid__jump-button"
-        :data-testid="`passage-picker-jump-${group.testament}`"
-        @click="jumpTo(group.testament)"
+        role="tab"
+        class="book-name-grid__tab"
+        :class="{ 'is-selected': group.testament === testament }"
+        :aria-selected="group.testament === testament"
+        :aria-controls="`book-name-grid-panel-${group.testament}`"
+        :data-testid="`passage-picker-testament-${group.testament}`"
+        @click="testament = group.testament"
       >
-        {{ testamentName(group.testament) }} <span aria-hidden="true">↓</span>
+        {{ group.testament === 'old' ? t('old_testament') : t('new_testament') }}
       </button>
     </div>
-    <section v-for="group in groups" :key="group.testament" class="book-name-grid__testament">
-      <h3 :ref="el => setHeading(group.testament, el)" class="book-name-grid__heading">
-        {{ testamentName(group.testament) }}
-      </h3>
+    <!-- v-show keeps every book in the DOM, so a hidden testament's buttons stay findable. -->
+    <section
+      v-for="group in groups"
+      v-show="group.testament === testament"
+      :id="`book-name-grid-panel-${group.testament}`"
+      :key="group.testament"
+      role="tabpanel"
+      :aria-labelledby="`book-name-grid-tab-${group.testament}`"
+      class="book-name-grid__testament"
+    >
       <div class="book-name-grid__flow">
         <button
           v-for="book in group.books"
@@ -61,17 +72,10 @@ const groups = computed(() => getBookGroups(
   books: group.runs.flatMap(run => run.books),
 })));
 
-const testamentName = (testament: string) => (testament === 'old' ? t('old_testament') : t('new_testament'));
-
-const headings = new Map<string, HTMLElement>();
-function setHeading(testament: string, el: unknown) {
-  if (el instanceof HTMLElement) { headings.set(testament, el); }
-  else { headings.delete(testament); }
-}
-
-function jumpTo(testament: string) {
-  headings.get(testament)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-}
+// Open on the testament of the passage being edited, if any.
+const testament = ref<'old' | 'new'>(
+  groups.value.find(group => group.books.some(book => book.value === props.current))?.testament ?? 'old',
+);
 </script>
 
 <i18n lang="json">
@@ -108,43 +112,42 @@ function jumpTo(testament: string) {
 </i18n>
 
 <style scoped>
-.book-name-grid__testament + .book-name-grid__testament {
-  margin-top: var(--mbl-space-md);
-}
-
-.book-name-grid__jump {
+.book-name-grid__tabs {
   display: flex;
-  gap: var(--mbl-space-xs);
-  margin-bottom: var(--mbl-space-md);
+  gap: var(--mbl-space-3xs);
+  margin-bottom: var(--mbl-space-sm);
+  padding: var(--mbl-space-3xs);
+  border-radius: var(--mbl-radius-pill);
+  background: var(--mbl-bg-muted);
 }
 
-.book-name-grid__jump-button {
+.book-name-grid__tab {
   flex: 1;
-  padding: 0.4em 0.85em;
-  border: 1px solid var(--mbl-border);
+  padding: 0.45em 0.85em;
+  border: 0;
   border-radius: var(--mbl-radius-pill);
-  background: var(--mbl-bg);
-  color: var(--mbl-text-strong);
+  background: none;
+  color: var(--mbl-text-muted);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
 }
 
-.book-name-grid__jump-button:hover {
-  border-color: var(--mbl-range-border);
+.book-name-grid__tab:hover {
+  color: var(--mbl-text-strong);
 }
 
-.book-name-grid__heading {
-  /* Clears the picker's sticky header when a jump button scrolls here. */
-  scroll-margin-top: 6rem;
-  margin: 0 0 var(--mbl-space-xs);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--mbl-text-muted);
+.book-name-grid__tab.is-selected {
+  background: var(--mbl-bg);
+  color: var(--mbl-text-strong);
+  box-shadow: var(--mbl-shadow-1);
+}
+
+.book-name-grid__tab:focus-visible {
+  outline: none;
+  box-shadow: var(--mbl-focus-ring);
 }
 
 .book-name-grid__flow {
@@ -176,7 +179,7 @@ function jumpTo(testament: string) {
 
 .book-name-grid__book:focus-visible {
   outline: none;
-  box-shadow: inset var(--mbl-focus-ring);
+  box-shadow: var(--mbl-focus-ring);
 }
 
 .book-name-grid__book.is-deuterocanonical {
@@ -188,8 +191,8 @@ function jumpTo(testament: string) {
 }
 
 .book-name-grid__book.is-current {
+  border-left: 3px solid var(--mbl-range-end-bg);
   background: var(--mbl-range-bg);
-  box-shadow: inset 3px 0 0 var(--mbl-range-end-bg);
   font-weight: 600;
 }
 </style>
