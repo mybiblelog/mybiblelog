@@ -1,5 +1,5 @@
 import dayjs from "dayjs";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { memo, useCallback, useMemo, useState } from "react";
 import { Pressable, StyleSheet, View, useWindowDimensions } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -57,6 +57,7 @@ const ChapterTile = memo(function ChapterTile({
         pressed && styles.pressed,
       ]}
       accessibilityRole="button"
+      testID={`bible.chapter-tile-${chapter.chapterIndex}`}
       accessibilityLabel={t(chapter.complete ? "chapter_read_a11y" : "chapter_unread_a11y", {
         book: bookName,
         chapter: chapter.chapterIndex,
@@ -207,6 +208,10 @@ export default function BibleBookScreen() {
         visible={selectedChapter !== undefined}
         onClose={() => setSelectedChapterIndex(null)}
         title={selectedChapter ? `${bookName} ${selectedChapter.chapterIndex}` : ""}
+        onRead={() => {
+          if (!selectedChapter) return;
+          router.push(`/bible/read/${bookIndex}/${selectedChapter.chapterIndex}`);
+        }}
         onOpenInBible={() => {
           if (!selectedChapter) return;
           const { startVerseId, endVerseId } = selectedChapter;

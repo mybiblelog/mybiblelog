@@ -136,3 +136,12 @@ Permanent design decisions and constraints don't belong here, even when they're 
 - **Check:** `git grep -n "mbl-control-height" web/app/assets/css/tokens.css` finds a match once it has been applied.
 - **Tracking:** none filed yet.
 - **Added:** 2026-12-19
+
+### reader-offline-text
+
+- **Where:** `mobile/src/reader/useChapterReader.ts`, `mobile/src/components/organisms/PassagePreviewSheet.tsx`
+- **Why:** the in-app reader and the note passage sheet fetch chapter text on every open, so on mobile they show an error offline (the sheet falls back to the external Bible app). An on-device cache keyed by translation and chapter was deferred until usage shows it's worth adding; it needs an AsyncStorage key and a schema-version step per `mobile/docs/offline-storage.md`.
+- **Remove when:** mobile caches chapter text, or offline reading is ruled out.
+- **Check:** `git grep -n "TECH-DEBT(reader-offline-text)"`.
+- **Tracking:** none.
+- **Added:** 2026-12-17

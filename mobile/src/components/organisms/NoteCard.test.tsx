@@ -1,11 +1,7 @@
-jest.mock("@/src/bible/openInBible", () => ({
-  openPassageInBible: jest.fn(),
-}));
-
 import { Bible, type PassageNote } from "@mybiblelog/shared";
 import { StyleSheet } from "react-native";
-import { openPassageInBible } from "@/src/bible/openInBible";
-import { fireEvent, renderWithProviders, waitFor } from "@/src/test-utils/renderWithProviders";
+import { usePassagePreviewStore } from "@/src/stores/passagePreview";
+import { fireEvent, renderWithProviders } from "@/src/test-utils/renderWithProviders";
 import { NoteCard } from "./NoteCard";
 
 const note: PassageNote = {
@@ -21,21 +17,14 @@ const note: PassageNote = {
 };
 
 describe("NoteCard", () => {
-  it("opens a passage in the Bible app when pressed", async () => {
-    (openPassageInBible as jest.Mock).mockResolvedValue(true);
+  it("opens the note's passages in the passage sheet when pressed", async () => {
     const { getByRole } = await renderWithProviders(
       <NoteCard note={note} onPressMenu={jest.fn()} />
     );
 
     await fireEvent.press(getByRole("link"));
 
-    await waitFor(() =>
-      expect(openPassageInBible).toHaveBeenCalledWith(
-        Bible.makeVerseId(1, 1, 1),
-        Bible.makeVerseId(1, 1, 5),
-        expect.any(Object)
-      )
-    );
+    expect(usePassagePreviewStore.getState()).toEqual({ note, activePassageIndex: 0 });
   });
 
   it("still opens the note menu from the menu button", async () => {

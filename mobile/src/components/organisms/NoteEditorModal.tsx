@@ -29,6 +29,8 @@ type Props = {
   initialNote?: PassageNote | null;
   /** Pre-fill a new note with these passages (ignored when editing). */
   initialPassages?: NotePassage[];
+  /** Pre-fill a new note's content, e.g. a draft started elsewhere (ignored when editing). */
+  initialContent?: string;
   onClose: () => void;
   onSubmit: (input: PassageNoteInput & { id?: string }) => void;
 };
@@ -56,6 +58,7 @@ export function NoteEditorModal({
   visible,
   initialNote,
   initialPassages,
+  initialContent,
   onClose,
   onSubmit,
 }: Props) {
@@ -78,7 +81,8 @@ export function NoteEditorModal({
       const next = initialNote
         ? draftFromNote(initialNote)
         : { ...emptyDraft(), passages: (initialPassages ?? []).map((p) => ({ ...p })) };
-      setDraft(next);
+      setDraft(initialNote ? next : { ...next, content: initialContent ?? "" });
+      // A carried-over draft counts as unsaved, so closing still asks first.
       setCleanJson(JSON.stringify(next));
       setEditingPassage(null);
       setChoosingTags(false);
@@ -86,7 +90,7 @@ export function NoteEditorModal({
       setConfirmRemoveIndex(null);
     }
     wasVisible.current = visible;
-  }, [visible, initialNote, initialPassages]);
+  }, [visible, initialNote, initialPassages, initialContent]);
 
   const isDirty = JSON.stringify(draft) !== cleanJson;
   // Mirrors the server rule: a note needs content or at least one passage.

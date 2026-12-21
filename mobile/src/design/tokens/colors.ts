@@ -88,6 +88,12 @@ export type ThemeColors = {
   messageSuccessBg: string;
   messageSuccessFg: string;
   messageSuccessAccent: string;
+  /** Words of Jesus in scripture text (web `--mbl-scripture-words-of-jesus`). */
+  scriptureWordsOfJesus: string;
+  /** Verses a note covers, when the reader picks the note (web `--mbl-scripture-highlight`). */
+  scriptureHighlight: string;
+  /** Verses the reader has selected (web `--mbl-secondary-soft-20`). */
+  scriptureSelection: string;
   /** Gold used for "fully read" stars (web `--mbl-star-earned`). */
   starGold: string;
   /** Unearned star fill (web `--mbl-star-unearned`). */
@@ -147,6 +153,9 @@ export const colorsByScheme: Record<ColorSchemeName, ThemeColors> = {
     messageSuccessBg: "#e9f9ee",
     messageSuccessFg: "#1a6634",
     messageSuccessAccent: "#48c774",
+    scriptureWordsOfJesus: "#8a2c1d",
+    scriptureHighlight: "#fff1c2",
+    scriptureSelection: "rgba(9,101,247,0.2)",
     starGold: "#ffd700",
     starUnearned: "#eeeeee",
     starParticle: "#7ab8e8",
@@ -197,6 +206,9 @@ export const colorsByScheme: Record<ColorSchemeName, ThemeColors> = {
     messageSuccessBg: "#0d2118",
     messageSuccessFg: "#b8f5cc",
     messageSuccessAccent: "#3a9e5c",
+    scriptureWordsOfJesus: "#e08a73",
+    scriptureHighlight: "#4a3c12",
+    scriptureSelection: "rgba(9,101,247,0.2)",
     starGold: "#d08a2f",
     starUnearned: "#6e6e6e",
     starParticle: "#5b8db8",

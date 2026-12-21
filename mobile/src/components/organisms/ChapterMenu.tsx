@@ -5,6 +5,7 @@ type Props = {
   visible: boolean;
   onClose: () => void;
   title: string;
+  onRead: () => void;
   onOpenInBible: () => void;
   onLogReading: () => void;
   onTakeNote: () => void;
@@ -16,6 +17,7 @@ export function ChapterMenu({
   visible,
   onClose,
   title,
+  onRead,
   onOpenInBible,
   onLogReading,
   onTakeNote,
@@ -29,6 +31,12 @@ export function ChapterMenu({
       title={title}
       cancelLabel={t("cancel")}
       actions={[
+        {
+          label: t("menu_read"),
+          icon: "reader-outline",
+          onPress: onRead,
+          testID: "chapter-menu.read",
+        },
         { label: t("menu_open_in_bible"), icon: "book-outline", onPress: onOpenInBible },
         { label: t("menu_log_reading"), icon: "add-circle-outline", onPress: onLogReading },
         { label: t("menu_take_note"), icon: "create-outline", onPress: onTakeNote },
