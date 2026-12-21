@@ -158,6 +158,17 @@ test.describe('SiteNav — mobile bottom nav', () => {
     await expect(sheet).not.toBeVisible();
   });
 
+  test('does not cover the end of a page', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/today');
+    await waitForHydration(page);
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+
+    const barTop = (await page.locator('.site-bottom-nav').boundingBox())!.y;
+    const content = (await page.locator('.content-column').first().boundingBox())!;
+    expect(content.y + content.height).toBeLessThanOrEqual(barTop + 1);
+  });
+
   test('the bottom nav is hidden on desktop', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/today');

@@ -84,14 +84,13 @@ test.describe('Feedback link in the account menu', () => {
     expect(response.ok()).toBe(true);
   });
 
-  test('is in the account section of the mobile drawer', async ({ page }) => {
+  test('is in the account section of the mobile More sheet', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/today');
     await waitForHydration(page);
 
-    // exact: the log-entry action toggles are labelled "Open menu"
-    await page.getByRole('button', { name: 'Menu', exact: true }).click();
-    await page.locator('#site-nav-drawer').getByRole('link', { name: 'Give Feedback' }).click();
+    await page.getByTestId('bottom-nav-more').click();
+    await page.locator('#site-nav-more-sheet').getByRole('link', { name: 'Give Feedback' }).click();
     await expect(page).toHaveURL(/\/feedback$/);
     await expect(page.getByTestId('feedback-form')).toBeVisible();
   });
