@@ -1,5 +1,5 @@
-import { Bible } from '@mybiblelog/shared';
-import bibleBookWordCounts from '~/helpers/bible-book-word-counts';
+import Bible from './index.ts';
+import bibleBookWordCounts from './static/book-word-counts.ts';
 
 // Average adult silent reading rate for non-fiction (Brysbaert, 2019,
 // Journal of Memory and Language meta-analysis of 190 studies).

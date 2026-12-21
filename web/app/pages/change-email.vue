@@ -21,9 +21,7 @@
 </template>
 
 <script setup lang="ts">
-import { completeEmailChange } from '@mybiblelog/shared';
-import { ApiError, UnknownApiError } from '~/helpers/api-error';
-import mapFormErrors from '~/helpers/map-form-errors';
+import { completeEmailChange, ApiError, UnknownApiError, mapFormErrors } from '@mybiblelog/shared';
 import { useToastStore } from '~/stores/toast';
 import { useAuthStore } from '~/stores/auth';
 import { postAuthEvent } from '~/composables/auth-channel';

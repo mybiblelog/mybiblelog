@@ -137,10 +137,14 @@
 </template>
 
 <script setup lang="ts">
-import { displayDate as sharedDisplayDate } from '@mybiblelog/shared';
-import { decodeLogEntriesRouteQuery, encodeLogEntriesQueryToRoute, defaultLogEntriesQuery } from '~/helpers/log-entries-route-query';
-import { buildResultsSummary } from '~/helpers/results-summary';
-import type { LogEntriesQuery } from '~/helpers/log-entries-route-query';
+import {
+  displayDate as sharedDisplayDate,
+  decodeLogEntriesRouteQuery,
+  encodeLogEntriesQueryToRoute,
+  defaultLogEntriesQuery,
+  buildResultsSummary,
+  type LogEntriesQuery,
+} from '@mybiblelog/shared';
 import LogEntry from '~/components/log/LogEntry.vue';
 import LogEntriesQueryManager from '~/components/log/LogEntriesQueryManager.vue';
 import AppModal from '~/components/popups/AppModal.vue';

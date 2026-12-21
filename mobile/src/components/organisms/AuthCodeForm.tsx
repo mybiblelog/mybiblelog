@@ -1,6 +1,6 @@
+import { mapFormErrors } from "@mybiblelog/shared";
 import { useRef, useState } from "react";
 import { StyleSheet, View, type TextInputInstance } from "react-native";
-import { mapFormErrors } from "@/src/api/apiError";
 import {
   changeEmailWithCode,
   resetPasswordWithCode,

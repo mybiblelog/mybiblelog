@@ -1,3 +1,4 @@
+import type { ApiErrorPayload } from "@mybiblelog/shared";
 import { AppState } from "react-native";
 import { create } from "zustand";
 import {
@@ -11,7 +12,6 @@ import {
 } from "@/src/auth/authStorage";
 import { isApiAnswer, probeStoredToken } from "@/src/auth/tokenValidation";
 import { getApiBaseUrl } from "@/src/api/apiBase";
-import type { ApiErrorPayload } from "@/src/api/apiError";
 import { fetchWithTimeout } from "@/src/api/fetchWithTimeout";
 import { emailPasswordLogin, googleIdTokenLogin } from "@/src/api/authApi";
 import { signOutGoogle } from "@/src/auth/googleSignIn";

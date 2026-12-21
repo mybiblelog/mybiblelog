@@ -3,9 +3,9 @@
 // under the default project (see vitest.config.ts / vitest.client.config.ts
 // for why this file runs under a separate config with the flags flipped:
 // `import.meta.client: true` / `import.meta.server: false`).
+import { ApiError } from '@mybiblelog/shared';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { HttpClient } from '@mybiblelog/shared';
-import { ApiError } from '~/helpers/api-error';
 
 const logoutMock = vi.fn().mockResolvedValue(undefined);
 let authState = { loggedIn: true };

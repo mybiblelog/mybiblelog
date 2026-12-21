@@ -49,10 +49,14 @@
 </template>
 
 <script setup lang="ts">
-import { completePasswordReset, validatePasswordResetCode } from '@mybiblelog/shared';
-import { ApiError, UnknownApiError } from '~/helpers/api-error';
-import type { ApiErrorDetail } from '~/helpers/api-error';
-import mapFormErrors from '~/helpers/map-form-errors';
+import {
+  completePasswordReset,
+  validatePasswordResetCode,
+  ApiError,
+  UnknownApiError,
+  type ApiErrorDetail,
+  mapFormErrors,
+} from '@mybiblelog/shared';
 import { useAuthStore } from '~/stores/auth';
 import { postAuthEvent } from '~/composables/auth-channel';
 

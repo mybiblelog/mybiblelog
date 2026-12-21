@@ -4,9 +4,9 @@ import {
   type PassageNoteTag,
   type PassageNoteTagInput,
   type PassageNoteTagSortOrder,
+  toApiErrorCode,
 } from "@mybiblelog/shared";
 import { create } from "zustand";
-import { toApiErrorCode } from "@/src/api/apiError";
 import { createTag, deleteTag, fetchTags, updateTag } from "@/src/api/tagsApi";
 import { reportHandledError } from "@/src/observability/sentry";
 import { userSettingsActions, useUserSettingsStore } from "@/src/stores/userSettings";

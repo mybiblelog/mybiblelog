@@ -134,18 +134,20 @@
 </template>
 
 <script setup lang="ts">
-import { Bible } from '@mybiblelog/shared';
-import ContentPageFooter from '~/components/content/PageFooter.vue';
-import ContentAppCallout from '~/components/content/ContentAppCallout.vue';
-import { formatKeyPassage, getBookGuide, loadBookOverviews } from '~/helpers/bible-book-content';
 import {
+  Bible,
+  formatKeyPassage,
+  getBookGuide,
   WORDS_PER_MINUTE,
   formatReadingTime,
   getBookReadingMinutes,
   getBookWordCount,
   getDaysAtChaptersPerDay,
   getDaysAtMinutesPerDay,
-} from '~/helpers/bible-reading-time';
+} from '@mybiblelog/shared';
+import ContentPageFooter from '~/components/content/PageFooter.vue';
+import ContentAppCallout from '~/components/content/ContentAppCallout.vue';
+import { loadBookOverviews } from '~/helpers/bible-book-content';
 
 definePageMeta({ contentPage: true });
 

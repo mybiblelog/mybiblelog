@@ -3,7 +3,7 @@ import {
   decodeLogEntriesRouteQuery,
   encodeLogEntriesQueryToRoute,
   defaultLogEntriesQuery,
-} from '~/helpers/log-entries-route-query';
+} from './route-query.ts';
 
 describe('decodeLogEntriesRouteQuery', () => {
   it('returns defaults for an empty query', () => {
@@ -35,9 +35,15 @@ describe('decodeLogEntriesRouteQuery', () => {
   it('keeps valid YYYY-MM-DD dates and drops invalid ones', () => {
     expect(decodeLogEntriesRouteQuery({ startDate: '2026-06-28' }).startDate).toBe('2026-06-28');
     expect(decodeLogEntriesRouteQuery({ startDate: 'not-a-date' }).startDate).toBe('');
+  });
+
+  it('rejects loosely formatted or impossible dates without any dayjs plugin', () => {
+    expect(decodeLogEntriesRouteQuery({ startDate: '2026-6-28' }).startDate).toBe('');
+    expect(decodeLogEntriesRouteQuery({ startDate: '2026/06/28' }).startDate).toBe('');
+    expect(decodeLogEntriesRouteQuery({ startDate: '2026-02-30' }).startDate).toBe('');
+    expect(decodeLogEntriesRouteQuery({ endDate: '2024-02-29' }).endDate).toBe('2024-02-29');
     expect(decodeLogEntriesRouteQuery({ endDate: '06/28/2026' }).endDate).toBe('');
     expect(decodeLogEntriesRouteQuery({ startDate: '2024-02-30' }).startDate).toBe('');
-    expect(decodeLogEntriesRouteQuery({ startDate: '2026-6-28' }).startDate).toBe('');
   });
 
   it('requires both passage verse ids or zeroes both', () => {

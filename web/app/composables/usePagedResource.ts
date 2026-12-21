@@ -1,4 +1,4 @@
-import { buildResultsSummary } from '~/helpers/results-summary';
+import { buildResultsSummary } from '@mybiblelog/shared';
 
 /**
  * Manages fixed-page-size pagination for a server-backed list: current page,
