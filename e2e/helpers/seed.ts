@@ -89,3 +89,8 @@ export async function seedReadingGoal(api: APIRequestContext, goal: SeedReadingG
   const response = await ensureOk(await api.post('/api/reading-goals', { data: goal }), 'seed reading goal');
   return dataOf(response);
 }
+
+export async function seedReadingPlanEnrollment(api: APIRequestContext, enrollment: { planId: string; startDate: string; active?: boolean }) {
+  const response = await ensureOk(await api.post('/api/reading-plan-enrollments', { data: enrollment }), 'seed reading plan enrollment');
+  return dataOf(response);
+}
