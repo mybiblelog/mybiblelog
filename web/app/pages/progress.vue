@@ -9,6 +9,9 @@
         <caret-right-icon style="margin-left: 0.2rem;" />
       </NuxtLink>
     </header>
+    <p class="progress-intro" data-testid="progress-tracker-intro">
+      {{ t('tracker_intro') }}
+    </p>
     <busy-bar :busy="dateVerseCountsBusy" />
     <article class="mbl-box progress-section">
       <div class="mbl-content">
@@ -348,6 +351,10 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+.progress-intro {
+  color: var(--mbl-text-muted);
+}
+
 .progress-section + .progress-section {
   margin-top: var(--mbl-space-xl);
 }
@@ -408,7 +415,8 @@ td:nth-child(2) {
       "days_to_finish_by_goal": "Days to Finish by Goal",
       "verses_required_each_day": "Verses Required Each Day"
     },
-    "never": "Never"
+    "never": "Never",
+    "tracker_intro": "Your Bible tracker: progress through the whole Bible since your Tracker Start Date. Reading goals and plans keep their own progress in My Reading."
   },
   "de": {
     "progress": "Fortschritt",
@@ -459,7 +467,8 @@ td:nth-child(2) {
       "days_to_finish_by_goal": "Tage bis zum Erreichen des Ziels",
       "verses_required_each_day": "Verszahl pro Tag"
     },
-    "never": "Nie"
+    "never": "Nie",
+    "tracker_intro": "Ihr Bibel-Tracker: Fortschritt durch die ganze Bibel seit Ihrem Tracker-Startdatum. Leseziele und Lesepläne haben ihren eigenen Fortschritt unter „Meine Lesepläne“."
   },
   "es": {
     "progress": "Progreso",
@@ -510,7 +519,8 @@ td:nth-child(2) {
       "days_to_finish_by_goal": "Días para Terminar por Meta",
       "verses_required_each_day": "Versos Requeridos Cada Día"
     },
-    "never": "Nunca"
+    "never": "Nunca",
+    "tracker_intro": "Tu registro bíblico: el avance por toda la Biblia desde tu fecha de inicio del registro. Las metas y los planes de lectura llevan su propio avance en Mi lectura."
   },
   "fr": {
     "progress": "Progrès",
@@ -561,7 +571,8 @@ td:nth-child(2) {
       "days_to_finish_by_goal": "Jours pour terminer avant l'objectif",
       "verses_required_each_day": "Versets requis chaque jour"
     },
-    "never": "Jamais"
+    "never": "Jamais",
+    "tracker_intro": "Votre suivi biblique : votre progression dans toute la Bible depuis la date de début du suivi. Les objectifs et plans de lecture ont leur propre progression dans Ma lecture."
   },
   "ko": {
     "progress": "진도",
@@ -612,7 +623,8 @@ td:nth-child(2) {
       "days_to_finish_by_goal": "목표까지 남은 일수",
       "verses_required_each_day": "매일 읽어야 할 구절 수"
     },
-    "never": "해당 없음"
+    "never": "해당 없음",
+    "tracker_intro": "성경 트래커: 트래커 시작일 이후 성경 전체를 읽은 진행 상황입니다. 읽기 목표와 계획은 내 읽기에서 각자의 진행 상황을 보여 줍니다."
   },
   "pt": {
     "progress": "Progress",
@@ -663,7 +675,8 @@ td:nth-child(2) {
       "days_to_finish_by_goal": "Dias para Concluir até o Objetivo",
       "verses_required_each_day": "Versículos Requeridos por Dia"
     },
-    "never": "Nunca"
+    "never": "Nunca",
+    "tracker_intro": "Seu rastreador da Bíblia: o progresso por toda a Bíblia desde a data de início do rastreador. Metas e planos de leitura têm seu próprio progresso em Minha leitura."
   },
   "uk": {
     "progress": "Прогрес",
@@ -714,7 +727,8 @@ td:nth-child(2) {
       "days_to_finish_by_goal": "Днів до завершення за ціллю",
       "verses_required_each_day": "Віршів потрібно щодня"
     },
-    "never": "Ніколи"
+    "never": "Ніколи",
+    "tracker_intro": "Ваш трекер Біблії: прогрес читання всієї Біблії від дати початку трекера. Цілі та плани читання мають власний прогрес у розділі «Моє читання»."
   }
 }
 </i18n>

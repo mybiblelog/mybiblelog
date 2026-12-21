@@ -30,6 +30,7 @@ for (const name of vueGlobals) {
 // --- Default Nuxt composable stubs (reinstalled fresh before each test) ---
 function installNuxtDefaults() {
   vi.stubGlobal('useI18n', () => ({
+    n: (value: number) => String(value),
     t: (key: string) => key,
     te: () => true,
     locale: Vue.ref('en'),
