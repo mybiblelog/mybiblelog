@@ -1,70 +1,66 @@
 <template>
   <main>
     <div class="content-column">
-      <div class="mbl-level">
-        <div class="mbl-level-left">
-          <h1 class="mbl-title">
-            {{ t('sign_in') }}
-          </h1>
-        </div>
-        <div class="mbl-level-right">
-          <NuxtLink :to="localePath('register')">
-            {{ t('need_an_account') }}
-          </NuxtLink>
-        </div>
-      </div>
-      <div v-if="route.query.reason === 'session_expired'" class="mbl-notification mbl-notification--warning">
-        {{ t('session_expired') }}
-      </div>
-      <div v-if="errors._form" class="mbl-help mbl-help--danger">
-        {{ $terr(errors._form) }}
-      </div>
-      <resend-verification-email
-        v-if="showResendVerification"
-        :email="email || ''"
-      />
-      <form novalidate @submit.prevent="onSubmit">
-        <div class="mbl-field">
-          <label class="mbl-label">{{ t('email') }}</label>
-          <div class="mbl-control">
-            <input v-model="email" class="mbl-input" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" :placeholder="t('email')" :class="{ 'mbl-input--danger': errors.email }">
+      <auth-card :title="t('sign_in')" :google-oauth2-url="googleOauth2Url">
+        <template #notices>
+          <div v-if="route.query.reason === 'session_expired'" class="mbl-notification mbl-notification--warning">
+            {{ t('session_expired') }}
           </div>
-          <p v-if="errors.email" class="mbl-help mbl-help--danger">
-            {{ $terr(errors.email) }}
-          </p>
-        </div>
-        <div class="mbl-field">
-          <label class="mbl-label">{{ t('password') }}</label>
-          <div class="mbl-control">
-            <input v-model="password" class="mbl-input" type="password" autocomplete="current-password" :placeholder="t('password')" :class="{ 'mbl-input--danger': errors.password }">
-            <p v-if="errors.password" class="mbl-help mbl-help--danger">
-              {{ $terr(errors.password) }}
+          <div v-if="errors._form" class="mbl-help mbl-help--danger">
+            {{ $terr(errors._form) }}
+          </div>
+          <resend-verification-email
+            v-if="showResendVerification"
+            :email="email || ''"
+          />
+        </template>
+        <form novalidate @submit.prevent="onSubmit">
+          <div class="mbl-field">
+            <label class="mbl-label" for="login-email">{{ t('email') }}</label>
+            <div class="mbl-control">
+              <input id="login-email" v-model="email" class="mbl-input" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" :class="{ 'mbl-input--danger': errors.email }">
+            </div>
+            <p v-if="errors.email" class="mbl-help mbl-help--danger">
+              {{ $terr(errors.email) }}
             </p>
           </div>
-        </div>
-        <div class="mbl-button-group">
-          <button :disabled="!mounted || submitting" class="mbl-button mbl-button--primary">
+          <div class="mbl-field">
+            <label class="mbl-label" for="login-password">{{ t('password') }}</label>
+            <div class="mbl-control">
+              <input id="login-password" v-model="password" class="mbl-input" type="password" autocomplete="current-password" :class="{ 'mbl-input--danger': errors.password }">
+              <p v-if="errors.password" class="mbl-help mbl-help--danger">
+                {{ $terr(errors.password) }}
+              </p>
+            </div>
+            <div class="forgot-password">
+              <button
+                type="button"
+                :disabled="!mounted || submitting"
+                class="forgot-password__button"
+                :class="{ 'forgot-password__button--emphasized': failedLoginAttempt }"
+                @click="openPasswordReset"
+              >
+                {{ t('forgot_your_password') }}
+              </button>
+            </div>
+          </div>
+          <button :disabled="!mounted || submitting" class="mbl-button mbl-button--primary auth-card__submit">
             {{ t('sign_in') }}
           </button>
-          <button
-            :disabled="!mounted || submitting"
-            class="mbl-button"
-            :class="{ 'mbl-button--text': !failedLoginAttempt, 'mbl-button--primary': failedLoginAttempt }"
-            @click.prevent="openPasswordReset"
-          >
-            {{ t('forgot_your_password') }}
-          </button>
-        </div>
-      </form>
-      <div class="mbl-flex google-login-button-container">
-        <google-login-button v-if="googleOauth2Url" :google-oauth2-url="googleOauth2Url" />
-      </div>
+        </form>
+        <template #footer>
+          {{ t('need_an_account') }}
+          <NuxtLink :to="localePath('register')">
+            {{ t('sign_up') }}
+          </NuxtLink>
+        </template>
+      </auth-card>
     </div>
   </main>
 </template>
 
 <script setup lang="ts">
-import GoogleLoginButton from '~/components/forms/GoogleLoginButton.vue';
+import AuthCard from '~/components/ui/AuthCard.vue';
 import ResendVerificationEmail from '~/components/ui/ResendVerificationEmail.vue';
 import { ApiError, UnknownApiError } from '~/helpers/api-error';
 import type { ApiErrorDetail } from '~/helpers/api-error';
@@ -154,8 +150,28 @@ const openPasswordReset = () => {
 </script>
 
 <style scoped>
-.google-login-button-container {
-  margin-top: var(--mbl-space-xl);
+.forgot-password {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--mbl-space-2xs);
+}
+
+.forgot-password__button {
+  background: none;
+  border: 0;
+  color: var(--mbl-link);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
+  padding: 0;
+}
+
+.forgot-password__button:hover {
+  text-decoration: underline;
+}
+
+.forgot-password__button--emphasized {
+  font-weight: 700;
 }
 </style>
 
@@ -167,7 +183,8 @@ const openPasswordReset = () => {
     "email": "Email",
     "password": "Password",
     "forgot_your_password": "I forgot my password",
-    "session_expired": "Your session has expired. Please sign in again."
+    "session_expired": "Your session has expired. Please sign in again.",
+    "sign_up": "Sign Up"
   },
   "de": {
     "sign_in": "Anmelden",
@@ -175,7 +192,8 @@ const openPasswordReset = () => {
     "email": "E-Mail",
     "password": "Passwort",
     "forgot_your_password": "Ich habe mein Passwort vergessen",
-    "session_expired": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an."
+    "session_expired": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
+    "sign_up": "Registrieren"
   },
   "es": {
     "sign_in": "Iniciar sesión",
@@ -183,7 +201,8 @@ const openPasswordReset = () => {
     "email": "Correo electrónico",
     "password": "Contraseña",
     "forgot_your_password": "Olvidé mi contraseña",
-    "session_expired": "Tu sesión ha expirado. Por favor, inicia sesión de nuevo."
+    "session_expired": "Tu sesión ha expirado. Por favor, inicia sesión de nuevo.",
+    "sign_up": "Registrarse"
   },
   "fr": {
     "sign_in": "Se connecter",
@@ -191,7 +210,8 @@ const openPasswordReset = () => {
     "email": "Email",
     "password": "Mot de passe",
     "forgot_your_password": "J'ai oublié mon mot de passe",
-    "session_expired": "Votre session a expiré. Veuillez vous reconnecter."
+    "session_expired": "Votre session a expiré. Veuillez vous reconnecter.",
+    "sign_up": "S'inscrire"
   },
   "ko": {
     "sign_in": "로그인",
@@ -199,7 +219,8 @@ const openPasswordReset = () => {
     "email": "이메일",
     "password": "비밀번호",
     "forgot_your_password": "비밀번호를 잊어버렸어요",
-    "session_expired": "세션이 만료되었습니다. 다시 로그인해 주세요."
+    "session_expired": "세션이 만료되었습니다. 다시 로그인해 주세요.",
+    "sign_up": "회원가입"
   },
   "pt": {
     "sign_in": "Entrar",
@@ -207,7 +228,8 @@ const openPasswordReset = () => {
     "email": "E-mail",
     "password": "Senha",
     "forgot_your_password": "Esqueci minha senha",
-    "session_expired": "Sua sessão expirou. Por favor, faça login novamente."
+    "session_expired": "Sua sessão expirou. Por favor, faça login novamente.",
+    "sign_up": "Inscrever-se"
   },
   "uk": {
     "sign_in": "Увійти",
@@ -215,7 +237,8 @@ const openPasswordReset = () => {
     "email": "Електронна пошта",
     "password": "Пароль",
     "forgot_your_password": "Я забув пароль",
-    "session_expired": "Термін дії вашого сеансу закінчився. Будь ласка, увійдіть знову."
+    "session_expired": "Термін дії вашого сеансу закінчився. Будь ласка, увійдіть знову.",
+    "sign_up": "Зареєструватися"
   }
 }
 </i18n>

@@ -1,57 +1,50 @@
 <template>
   <main>
     <div class="content-column">
-      <div class="mbl-level">
-        <div class="mbl-level-left">
-          <h1 class="mbl-title">
-            {{ t('sign_up') }}
-          </h1>
-        </div>
-        <div class="mbl-level-right">
-          <NuxtLink :to="localePath('login')">
-            {{ t('have_an_account') }}
-          </NuxtLink>
-        </div>
-      </div>
-      <template v-if="formSubmitted">
-        <div class="mbl-content">
-          <p>{{ t('registration_submitted') }}</p>
-        </div>
-      </template>
-      <template v-else>
-        <form novalidate @submit.prevent="onSubmit">
-          <div class="mbl-field">
-            <label class="mbl-label">{{ t('email') }}</label>
-            <div class="mbl-control">
-              <input v-model="email" class="mbl-input" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" :placeholder="t('email')" :class="{ 'mbl-input--danger': errors.email }">
-            </div>
-            <p v-if="errors.email" class="mbl-help mbl-help--danger">
-              {{ $terr(errors.email) }}
-            </p>
+      <auth-card :title="t('sign_up')" :google-oauth2-url="formSubmitted ? null : googleOauth2Url">
+        <template v-if="formSubmitted">
+          <div class="mbl-content">
+            <p>{{ t('registration_submitted') }}</p>
           </div>
-          <div class="mbl-field">
-            <label class="mbl-label">{{ t('password') }}</label>
-            <div class="mbl-control">
-              <input v-model="password" class="mbl-input" type="password" autocomplete="new-password" :placeholder="t('password')" :class="{ 'mbl-input--danger': errors.password }">
-              <p v-if="errors.password" class="mbl-help mbl-help--danger">
-                {{ $terr(errors.password) }}
+        </template>
+        <template v-else>
+          <form novalidate @submit.prevent="onSubmit">
+            <div class="mbl-field">
+              <label class="mbl-label" for="register-email">{{ t('email') }}</label>
+              <div class="mbl-control">
+                <input id="register-email" v-model="email" class="mbl-input" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" :class="{ 'mbl-input--danger': errors.email }">
+              </div>
+              <p v-if="errors.email" class="mbl-help mbl-help--danger">
+                {{ $terr(errors.email) }}
               </p>
             </div>
-          </div>
-          <button :disabled="!mounted || submitting" class="mbl-button mbl-button--primary">
-            {{ t('sign_up') }}
-          </button>
-        </form>
-      </template>
-      <div class="mbl-flex google-login-button-container">
-        <google-login-button v-if="googleOauth2Url" :google-oauth2-url="googleOauth2Url" />
-      </div>
+            <div class="mbl-field">
+              <label class="mbl-label" for="register-password">{{ t('password') }}</label>
+              <div class="mbl-control">
+                <input id="register-password" v-model="password" class="mbl-input" type="password" autocomplete="new-password" :class="{ 'mbl-input--danger': errors.password }">
+                <p v-if="errors.password" class="mbl-help mbl-help--danger">
+                  {{ $terr(errors.password) }}
+                </p>
+              </div>
+            </div>
+            <button :disabled="!mounted || submitting" class="mbl-button mbl-button--primary auth-card__submit">
+              {{ t('sign_up') }}
+            </button>
+          </form>
+        </template>
+        <template #footer>
+          {{ t('have_an_account') }}
+          <NuxtLink :to="localePath('login')">
+            {{ t('sign_in') }}
+          </NuxtLink>
+        </template>
+      </auth-card>
     </div>
   </main>
 </template>
 
 <script setup lang="ts">
-import GoogleLoginButton from '~/components/forms/GoogleLoginButton.vue';
+import AuthCard from '~/components/ui/AuthCard.vue';
 import { register } from '@mybiblelog/shared';
 import { ApiError, UnknownApiError } from '~/helpers/api-error';
 import type { ApiErrorDetail } from '~/helpers/api-error';
@@ -137,12 +130,6 @@ const onSubmit = async () => {
 };
 </script>
 
-<style scoped>
-.google-login-button-container {
-  margin-top: var(--mbl-space-xl);
-}
-</style>
-
 <i18n lang="json">
 {
   "en": {
@@ -150,49 +137,56 @@ const onSubmit = async () => {
     "have_an_account": "Have an account?",
     "registration_submitted": "Registration submitted! Please check your email for a verification link.",
     "email": "Email",
-    "password": "Password"
+    "password": "Password",
+    "sign_in": "Sign In"
   },
   "de": {
     "sign_up": "Registrieren",
     "have_an_account": "Haben Sie bereits ein Konto?",
     "registration_submitted": "Registrierung erfolgreich! Bitte überprüfen Sie Ihre E-Mail für einen Bestätigungslink.",
     "email": "E-Mail",
-    "password": "Passwort"
+    "password": "Passwort",
+    "sign_in": "Anmelden"
   },
   "es": {
     "sign_up": "Registrarse",
     "have_an_account": "¿Ya tienes una cuenta?",
     "registration_submitted": "¡Registro enviado! Por favor, revisa tu correo electrónico para obtener el enlace de verificación.",
     "email": "Correo electrónico",
-    "password": "Contraseña"
+    "password": "Contraseña",
+    "sign_in": "Iniciar sesión"
   },
   "fr": {
     "sign_up": "S'inscrire",
     "have_an_account": "Vous avez un compte?",
     "registration_submitted": "Inscription soumise! Veuillez vérifier votre e-mail pour un lien de vérification.",
     "email": "E-mail",
-    "password": "Mot de passe"
+    "password": "Mot de passe",
+    "sign_in": "Se connecter"
   },
   "ko": {
     "sign_up": "회원가입",
     "have_an_account": "이미 계정이 있으신가요?",
     "registration_submitted": "계정 생성 요청이 접수되었습니다. 이메일로 발송된 인증 링크를 확인해 주세요.",
     "email": "이메일",
-    "password": "비밀번호"
+    "password": "비밀번호",
+    "sign_in": "로그인"
   },
   "pt": {
     "sign_up": "Inscrever-se",
     "have_an_account": "Já tem uma conta?",
     "registration_submitted": "Inscrição enviada! Por favor, verifique seu e-mail para um link de verificação.",
     "email": "E-mail",
-    "password": "Senha"
+    "password": "Senha",
+    "sign_in": "Entrar"
   },
   "uk": {
     "sign_up": "Зареєструватися",
     "have_an_account": "Вже маєте обліковий запис?",
     "registration_submitted": "Реєстрація надіслана! Будь ласка, перевірте свою електронну пошту на наявність посилання для підтвердження.",
     "email": "Електронна пошта",
-    "password": "Пароль"
+    "password": "Пароль",
+    "sign_in": "Увійти"
   }
 }
 </i18n>
