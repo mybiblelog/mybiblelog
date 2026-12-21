@@ -6,6 +6,7 @@ How to add support for a new Bible **translation** or a new Bible **reading app 
 
 1. Add it to the `BibleVersions` constant in [`shared/bible/translations.ts`](../shared/bible/translations.ts).
 1. Add its entry to `bibleVersions` in the same file: display name, locale, HelloAO id, and each app's code for it (the comment above `bibleVersions` says where to find each provider's codes). TypeScript flags the missing entry.
+1. If HelloAO has no text for it and you point `helloaoId` at a different translation, set `helloaoSubstitute: true`, so the in-app reader tells users they aren't seeing their version. Pointing at the default (BSB) needs no flag.
 
 ## Adding support for a new Bible reading app or website
 

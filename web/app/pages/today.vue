@@ -130,7 +130,6 @@
             :key="note.id"
             :note="note"
             :actions="actionsForRecentNote(note)"
-            :get-reading-url="userSettingsStore.getReadingUrl"
             role="listitem"
             data-testid="recent-note"
           />
