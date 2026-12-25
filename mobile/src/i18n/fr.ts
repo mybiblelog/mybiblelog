@@ -266,9 +266,8 @@ export const fr = {
 
   // Code-based email-auth flows (register, verify, reset, change email)
   auth_verify_needed_hint:
-    "Saisissez le code que nous vous avons envoyé par e-mail pour vérifier votre compte, ou appuyez sur le lien dans cet e-mail.",
-  auth_code_instructions:
-    "Saisissez le code reçu par e-mail, ou appuyez sur le lien dans l'e-mail pour vérifier instantanément.",
+    "Saisissez le code que nous vous avons envoyé par e-mail pour vérifier votre compte.",
+  auth_code_instructions: "Saisissez le code reçu par e-mail.",
   auth_code_label: "Code de vérification",
   auth_code_continue: "Continuer",
   auth_code_submit: "Soumettre",

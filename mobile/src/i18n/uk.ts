@@ -264,9 +264,8 @@ export const uk = {
 
   // Code-based email-auth flows (register, verify, reset, change email)
   auth_verify_needed_hint:
-    "Введіть код, який ми надіслали вам електронною поштою, щоб підтвердити обліковий запис, або натисніть посилання в тому листі.",
-  auth_code_instructions:
-    "Введіть код із вашого листа або натисніть посилання в листі, щоб миттєво підтвердити.",
+    "Введіть код, який ми надіслали вам електронною поштою, щоб підтвердити обліковий запис.",
+  auth_code_instructions: "Введіть код із вашого листа.",
   auth_code_label: "Код підтвердження",
   auth_code_continue: "Продовжити",
   auth_code_submit: "Надіслати",

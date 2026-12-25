@@ -258,10 +258,8 @@ export const ko = {
   login_create_account: "계정 만들기",
 
   // Code-based email-auth flows (register, verify, reset, change email)
-  auth_verify_needed_hint:
-    "계정을 인증하려면 이메일로 보낸 코드를 입력하거나 이메일의 링크를 누르세요.",
-  auth_code_instructions:
-    "이메일에 있는 코드를 입력하거나, 이메일의 링크를 누르면 즉시 인증됩니다.",
+  auth_verify_needed_hint: "계정을 인증하려면 이메일로 보낸 코드를 입력하세요.",
+  auth_code_instructions: "이메일에 있는 코드를 입력하세요.",
   auth_code_label: "인증 코드",
   auth_code_continue: "계속",
   auth_code_submit: "제출",

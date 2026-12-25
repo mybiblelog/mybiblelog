@@ -7,9 +7,11 @@ type RenderEmailVerificationParams = {
   locale: LocaleCode;
   email: string;
   emailVerificationCode: string;
+  /** Leave out the magic link, for requests made in the mobile app. */
+  codeOnly?: boolean;
 };
 
-const render = ({ locale, email, emailVerificationCode }: RenderEmailVerificationParams) => {
+const render = ({ locale, email, emailVerificationCode, codeOnly = false }: RenderEmailVerificationParams) => {
   const t = locales[locale].email_verification;
   // The link carries both the code and the account email so the same
   // email-scoped endpoint validates it, exactly as the typed code does.
@@ -21,7 +23,7 @@ const render = ({ locale, email, emailVerificationCode }: RenderEmailVerificatio
     subject: substitute(t.subject, { code: emailVerificationCode }),
     code: emailVerificationCode,
     codeIntro: t.code_intro,
-    after: [substitute(t.click_to_verify, { link })],
+    after: [codeOnly ? t.enter_in_app : substitute(t.click_to_verify, { link })],
   });
 };
 

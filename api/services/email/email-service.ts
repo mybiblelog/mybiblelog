@@ -16,14 +16,19 @@ import { getConfig } from '../../config';
 
 type Attachment = NonNullable<SendEmailParams['attachments']>[number];
 
+type CodeEmailOptions = {
+  /** Leave out the magic link, for requests made in the mobile app. */
+  codeOnly?: boolean;
+};
+
 export type EmailService = {
   send: (params: QueueEmailParams) => void;
   // The `queue*` helpers only enqueue an email and return synchronously; the
   // actual send happens off the queue (see `createQueue`/`sendFn`). They are
   // intentionally not async — callers do not wait for delivery.
-  queueUserEmailVerification: (email: string, emailVerificationCode: string, locale: LocaleCode) => void;
-  queuePasswordResetLink: (email: string, passwordResetCode: string, locale: LocaleCode) => void;
-  queueEmailUpdateLink: (currentEmail: string, newEmail: string, newEmailVerificationCode: string, locale: LocaleCode) => void;
+  queueUserEmailVerification: (email: string, emailVerificationCode: string, locale: LocaleCode, options?: CodeEmailOptions) => void;
+  queuePasswordResetLink: (email: string, passwordResetCode: string, locale: LocaleCode, options?: CodeEmailOptions) => void;
+  queueEmailUpdateLink: (currentEmail: string, newEmail: string, newEmailVerificationCode: string, locale: LocaleCode, options?: CodeEmailOptions) => void;
   queueExistingAccountNotice: (email: string, locale: LocaleCode) => void;
   queueNewFeedbackNotification: (adminEmail: string, feedback: { kind: string; email: string; message: string }) => void;
 };
@@ -111,8 +116,8 @@ const init = async () => {
     enqueue(normalized);
   };
 
-  const queueUserEmailVerification = (email: string, emailVerificationCode: string, locale: LocaleCode = 'en'): void => {
-    const { subject, html, text, headers } = renderEmailVerification({ locale, email, emailVerificationCode });
+  const queueUserEmailVerification = (email: string, emailVerificationCode: string, locale: LocaleCode = 'en', { codeOnly }: CodeEmailOptions = {}): void => {
+    const { subject, html, text, headers } = renderEmailVerification({ locale, email, emailVerificationCode, codeOnly });
 
     queueEmail({
       from: defaultFromEmailAddress,
@@ -124,8 +129,8 @@ const init = async () => {
     });
   };
 
-  const queuePasswordResetLink = (email: string, passwordResetCode: string, locale: LocaleCode = 'en'): void => {
-    const { subject, html, text, headers } = renderPasswordResetLink({ locale, email, passwordResetCode });
+  const queuePasswordResetLink = (email: string, passwordResetCode: string, locale: LocaleCode = 'en', { codeOnly }: CodeEmailOptions = {}): void => {
+    const { subject, html, text, headers } = renderPasswordResetLink({ locale, email, passwordResetCode, codeOnly });
 
     queueEmail({
       from: defaultFromEmailAddress,
@@ -137,8 +142,8 @@ const init = async () => {
     });
   };
 
-  const queueEmailUpdateLink = (currentEmail: string, newEmail: string, newEmailVerificationCode: string, locale: LocaleCode = 'en'): void => {
-    const { subject, html, text, headers } = renderEmailUpdate({ locale, currentEmail, newEmail, newEmailVerificationCode });
+  const queueEmailUpdateLink = (currentEmail: string, newEmail: string, newEmailVerificationCode: string, locale: LocaleCode = 'en', { codeOnly }: CodeEmailOptions = {}): void => {
+    const { subject, html, text, headers } = renderEmailUpdate({ locale, currentEmail, newEmail, newEmailVerificationCode, codeOnly });
 
     queueEmail({
       from: defaultFromEmailAddress,

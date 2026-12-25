@@ -4,7 +4,7 @@ import { ValidationError } from '../../errors/validation-errors';
 import { generateUserJWT, isCodeValid } from '../../../repositories/helpers/user-auth';
 import { LocaleCode } from '@mybiblelog/shared';
 import { authCookie } from '../../helpers/auth-cookie';
-import { isWebClient } from '../../helpers/platform';
+import { isWebClient, wantsCodeOnlyEmail } from '../../helpers/platform';
 import { type RouteHandler } from '../../types';
 import { asRecord } from './shared';
 
@@ -88,7 +88,7 @@ export const resendEmailVerification: RouteHandler = async (req, deps) => {
 
   const localeFromBody = body.locale;
   const locale = (user.settings?.locale as LocaleCode) || (localeFromBody as LocaleCode) || 'en';
-  deps.emailService.queueUserEmailVerification(updatedUser.email, updatedUser.emailVerificationCode, locale);
+  deps.emailService.queueUserEmailVerification(updatedUser.email, updatedUser.emailVerificationCode, locale, { codeOnly: wantsCodeOnlyEmail(req) });
 
   return { status: 200, body: { data: { success: true, secondsUntilCanRetry: defaultSecondsUntilCanRetry } } };
 };

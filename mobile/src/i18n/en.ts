@@ -255,10 +255,8 @@ export const en = {
   login_create_account: "Create account",
 
   // Code-based email-auth flows (register, verify, reset, change email)
-  auth_verify_needed_hint:
-    "Enter the code we emailed you to verify your account, or tap the link in that email.",
-  auth_code_instructions:
-    "Enter the code from your email, or tap the link in the email to verify instantly.",
+  auth_verify_needed_hint: "Enter the code we emailed you to verify your account.",
+  auth_code_instructions: "Enter the code from your email.",
   auth_code_label: "Verification code",
   auth_code_continue: "Continue",
   auth_code_submit: "Submit",

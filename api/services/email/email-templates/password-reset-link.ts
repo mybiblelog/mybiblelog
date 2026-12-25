@@ -7,12 +7,15 @@ type RenderPasswordResetLinkParams = {
   locale: LocaleCode;
   email: string;
   passwordResetCode: string;
+  /** Leave out the magic link, for requests made in the mobile app. */
+  codeOnly?: boolean;
 };
 
 const render = ({
   locale,
   email,
   passwordResetCode,
+  codeOnly = false,
 }: RenderPasswordResetLinkParams) => {
   const t = locales[locale].password_reset;
   const link = getLocaleBaseUrl(locale)
@@ -23,7 +26,7 @@ const render = ({
     subject: substitute(t.subject, { code: passwordResetCode }),
     code: passwordResetCode,
     codeIntro: t.code_intro,
-    after: [substitute(t.click_to_reset, { link })],
+    after: [codeOnly ? t.enter_in_app : substitute(t.click_to_reset, { link })],
   });
 };
 

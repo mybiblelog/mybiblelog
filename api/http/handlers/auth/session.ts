@@ -8,7 +8,7 @@ import { validate } from '../../../validation/validate';
 import { registerBodySchema } from '../../../validation/schemas/auth';
 import { LocaleCode } from '@mybiblelog/shared';
 import { authCookie, clearAuthCookie } from '../../helpers/auth-cookie';
-import { isWebClient, trackClientActivity } from '../../helpers/platform';
+import { isWebClient, trackClientActivity, wantsCodeOnlyEmail } from '../../helpers/platform';
 import { type RouteHandler } from '../../types';
 import { asRecord } from './shared';
 
@@ -102,7 +102,7 @@ export const register: RouteHandler = async (req, deps) => {
     const user = await users.create(input);
     await trackClientActivity(users, req, user, { force: true });
     // Enqueue a verification email (returns immediately; send happens off-queue).
-    deps.emailService.queueUserEmailVerification(email, user.emailVerificationCode, locale as LocaleCode);
+    deps.emailService.queueUserEmailVerification(email, user.emailVerificationCode, locale as LocaleCode, { codeOnly: wantsCodeOnlyEmail(req) });
   }
   catch (error) {
     if (!isEmailInUseError(error)) {

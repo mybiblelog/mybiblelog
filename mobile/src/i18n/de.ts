@@ -267,9 +267,8 @@ export const de = {
 
   // Code-based email-auth flows (register, verify, reset, change email)
   auth_verify_needed_hint:
-    "Geben Sie den Code ein, den wir Ihnen per E-Mail gesendet haben, oder tippen Sie auf den Link in der E-Mail.",
-  auth_code_instructions:
-    "Geben Sie den Code aus Ihrer E-Mail ein oder tippen Sie auf den Link in der E-Mail, um sich sofort zu verifizieren.",
+    "Geben Sie den Code ein, den wir Ihnen per E-Mail gesendet haben, um Ihr Konto zu bestätigen.",
+  auth_code_instructions: "Geben Sie den Code aus Ihrer E-Mail ein.",
   auth_code_label: "Bestätigungscode",
   auth_code_continue: "Weiter",
   auth_code_submit: "Absenden",
