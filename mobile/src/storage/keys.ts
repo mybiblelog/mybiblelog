@@ -52,6 +52,8 @@ export const appStorage = createTypedStorage(
     settingsPendingServerPush: defineKey<PendingServerPushField[]>(
       "userSettings.pendingServerPush.v2"
     ),
+    /** Earlier tracker start date offered after sign-in. See `stores/userSettings.ts`. */
+    trackerStartOffer: defineKey<string>("userSettings.trackerStartOffer.v1"),
     onboarding: defineKey<OnboardingState>("onboarding.v1"),
     themeMode: defineKey<ThemeMode>("themeMode.v1"),
     locale: defineKey<SupportedLocale>("locale.v1"),

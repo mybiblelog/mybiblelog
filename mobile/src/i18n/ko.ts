@@ -641,4 +641,9 @@ export const ko = {
   guest_backup_text: "무료 계정을 만들어 백업하면 휴대폰을 바꾸거나 초기화해도 기록이 유지됩니다.",
   sync_changes_not_saved_one: "변경 사항 1개를 계정에 저장하지 못했습니다.",
   sync_changes_not_saved_other: "변경 사항 %{count}개를 계정에 저장하지 못했습니다.",
+  tracker_start_offer_title: "일부 읽기 기록이 진행 상황에 포함되지 않았습니다",
+  tracker_start_offer_text:
+    "이 기기에 기록한 항목 중 계정의 추적기 시작일보다 이전인 항목이 있습니다. 시작일을 %{date}(으)로 옮겨 진행 상황에 포함할까요?",
+  tracker_start_offer_accept: "시작일 변경",
+  tracker_start_offer_keep: "현재 날짜 유지",
 } as const satisfies Record<keyof typeof en, string>;

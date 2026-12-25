@@ -69,6 +69,16 @@ hydration default, and that would overwrite a returning user's tracker start and
 hide their prior progress. The v1 boolean pushed every field, which is why
 migration 0003 replaced it. See `stores/userSettings.ts`.
 
+**The tracker start date is settled before the first upload.** A new account's
+`lookBackDate` defaults to the day it was created, so letting the server win
+would hide everything a guest read before signing up. Nothing in a sign-in says
+whether the account is new, so the app infers it: an account with no log entries
+is new, and takes the guest's date. That only works while the guest's own
+entries are still on the device, which is why the log queue waits for
+`ensureTrackerStartSettled()` before it uploads. An account that already has
+entries keeps its date, since that may be a deliberate fresh start, and Today
+offers the earlier one (`userSettings.trackerStartOffer.v1`).
+
 **Settings with nothing stored are anchored, then persisted on first hydrate.**
 If `userSettings.v1` is absent or corrupt, the store derives defaults whose
 `lookBackDate` is the earliest logged entry (or today, when the log is empty),

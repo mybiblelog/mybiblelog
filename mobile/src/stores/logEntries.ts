@@ -38,7 +38,7 @@ import { achievementActions } from "@/src/stores/achievements";
 import { useAuthStore } from "@/src/stores/auth";
 import { getIsOnline, useConnectivityStore } from "@/src/stores/connectivity";
 import { reportDroppedChanges } from "@/src/stores/syncNotices";
-import { useUserSettingsStore } from "@/src/stores/userSettings";
+import { ensureTrackerStartSettled, useUserSettingsStore } from "@/src/stores/userSettings";
 
 /**
  * Log-entries store (Zustand).
@@ -159,6 +159,14 @@ export const useLogEntriesStore = create<LogEntriesStore>((set, get) => {
 
           mutations = mutations.sort((a, b) => a.ts - b.ts);
           await savePendingLogEntryMutations(mutations);
+
+          // Uploading makes a new account look like an established one, so its
+          // tracker start date has to be settled first. The queue is saved, so
+          // if that can't happen yet the next sync picks it up.
+          const addsEntries = mutations.some(
+            (m) => m.type === "create" || (m.type === "update" && !m.id)
+          );
+          if (addsEntries && !(await ensureTrackerStartSettled())) return;
 
           // Apply mutations to the API. Transient failures (network, 5xx,
           // auth) stay queued for the next sync; permanent 4xx failures are

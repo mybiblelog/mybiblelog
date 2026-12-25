@@ -644,4 +644,9 @@ export const en = {
     "Create a free account to back it up, so you keep it if you change or reset your phone.",
   sync_changes_not_saved_one: "1 change couldn’t be saved to your account.",
   sync_changes_not_saved_other: "%{count} changes couldn’t be saved to your account.",
+  tracker_start_offer_title: "Some of your reading isn’t being counted",
+  tracker_start_offer_text:
+    "Entries you logged on this device are from before your account’s Tracker Start Date. Move the date to %{date} to count them in your progress?",
+  tracker_start_offer_accept: "Move Start Date",
+  tracker_start_offer_keep: "Keep Current Date",
 } as const;

@@ -667,4 +667,9 @@ export const es = {
     "Crea una cuenta gratuita para respaldarlo y no perderlo si cambias o restableces tu teléfono.",
   sync_changes_not_saved_one: "No se pudo guardar 1 cambio en tu cuenta.",
   sync_changes_not_saved_other: "No se pudieron guardar %{count} cambios en tu cuenta.",
+  tracker_start_offer_title: "Parte de tu lectura no se está contando",
+  tracker_start_offer_text:
+    "Registraste entradas en este dispositivo anteriores a la Fecha de Inicio del Rastreador de tu cuenta. ¿Quieres cambiar la fecha a %{date} para contarlas en tu progreso?",
+  tracker_start_offer_accept: "Cambiar fecha de inicio",
+  tracker_start_offer_keep: "Mantener fecha actual",
 } as const satisfies Record<keyof typeof en, string>;

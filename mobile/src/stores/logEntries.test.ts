@@ -9,6 +9,8 @@ jest.mock("@mybiblelog/shared", () => ({
   deleteLogEntryRequest: jest.fn(),
 }));
 jest.mock("@/src/api/httpClient", () => ({ httpClient: {} }));
+// Uploads wait for the sign-in settings sync; let it succeed with nothing to apply.
+jest.mock("@/src/api/settingsApi", () => ({ getSettings: async () => ({}) }));
 jest.mock("@/src/stores/auth", () => ({
   useAuthStore: {
     getState: jest.fn(() => ({ state: { status: "authenticated" } })),
@@ -39,6 +41,7 @@ import {
 import { ApiError } from "@/src/api/apiError";
 import { achievementActions } from "@/src/stores/achievements";
 import { getIsOnline } from "@/src/stores/connectivity";
+import { DEFAULT_LOCAL_USER_SETTINGS } from "@/src/settings/userSettingsStorage";
 import { useUserSettingsStore } from "@/src/stores/userSettings";
 import {
   loadLogEntries,
@@ -66,6 +69,13 @@ function setReady(entries: StoredLogEntry[] = []) {
 beforeEach(async () => {
   await AsyncStorage.clear();
   setReady();
+  useUserSettingsStore.setState({
+    state: {
+      status: "ready",
+      settings: DEFAULT_LOCAL_USER_SETTINGS,
+      isRefreshingFromServer: false,
+    },
+  });
 });
 
 describe("createEntry (offline)", () => {

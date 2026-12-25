@@ -1,4 +1,4 @@
-import { isBibleVersionKey, type ServerUserSettings } from "@mybiblelog/shared";
+import { fetchLogEntries, isBibleVersionKey, type ServerUserSettings } from "@mybiblelog/shared";
 import { create } from "zustand";
 import {
   DEFAULT_LOCAL_USER_SETTINGS,
@@ -7,7 +7,9 @@ import {
   readLocalUserSettings,
   saveLocalUserSettings,
 } from "@/src/settings/userSettingsStorage";
+import { httpClient } from "@/src/api/httpClient";
 import { getSettings, updateSettings } from "@/src/api/settingsApi";
+import { isPermanentMutationError } from "@/src/log-entries/sync";
 import { reportHandledError } from "@/src/observability/sentry";
 import { appStorage } from "@/src/storage/keys";
 import { readLogEntries } from "@/src/storage/logEntries";
@@ -39,10 +41,19 @@ type UserSettingsStore = {
    * something that only needs to survive the current session.
    */
   readingTrackerResetDelayed: boolean;
-  refreshFromServer: () => Promise<void>;
+  /**
+   * An earlier tracker start date to offer after signing in to an account that
+   * already had entries: the date of the oldest entry this device brought along
+   * that the account's own date hides. Persisted, since it can't be recomputed
+   * once those entries are uploaded.
+   */
+  trackerStartOffer: string | null;
+  /** Resolves true once the server's settings were applied. */
+  refreshFromServer: () => Promise<boolean>;
   setLocalSettings: (partial: Partial<LocalUserSettings>) => Promise<void>;
   updateServerSettings: (partial: Partial<ServerUserSettings>) => Promise<boolean>;
   dismissReadingTrackerReset: () => void;
+  dismissTrackerStartOffer: () => Promise<void>;
 };
 
 function applyServerTruth(local: LocalUserSettings, server: ServerUserSettings): LocalUserSettings {
@@ -129,11 +140,126 @@ async function persistSettings(settings: LocalUserSettings): Promise<void> {
   for (const key of written) dirtyFields.delete(key);
 }
 
-let refreshInFlight: Promise<void> | null = null;
+/**
+ * Whether this session's tracker start date has been settled against the
+ * account's. Until it has, the local date is the only record of the one a guest
+ * was using, and their entries must not be uploaded: an account with no entries
+ * is how `settleTrackerStart` recognizes a new one.
+ */
+let trackerStartSettled = false;
+
+/** Bumped when a session ends, so a late response can't touch the next one. */
+let sessionEpoch = 0;
+
+async function setTrackerStartOffer(offer: string | null): Promise<void> {
+  if (useUserSettingsStore.getState().trackerStartOffer === offer) return;
+  useUserSettingsStore.setState({ trackerStartOffer: offer });
+  if (offer) await appStorage.set("trackerStartOffer", offer);
+  else await appStorage.remove("trackerStartOffer");
+}
+
+/**
+ * Decide whose tracker start date wins at sign-in, returning the server
+ * settings to apply.
+ *
+ * A new account's date defaults to the day it was created, so taking it as-is
+ * hides everything a guest read before signing up. When entries waiting to
+ * upload would be hidden that way, an account with no entries of its own takes
+ * the guest's date. One that has entries keeps its date, which may be a
+ * deliberate fresh start, and the user is offered the earlier one instead.
+ *
+ * Throws when it can't tell (network, unreadable storage); the caller then
+ * leaves everything as it was, to be settled on a later attempt.
+ */
+async function settleTrackerStart(
+  localDate: string,
+  server: ServerUserSettings
+): Promise<{ server: ServerUserSettings; offer: string | null }> {
+  const serverDate = server.lookBackDate;
+  if (!serverDate || localDate >= serverDate) return { server, offer: null };
+
+  const stored = await readLogEntries();
+  if (stored.status === "unreadable") throw new Error("log_entries_unreadable");
+  const hiddenDates = (stored.status === "ok" ? stored.value : [])
+    .filter((e) => !e.id && e.date >= localDate && e.date < serverDate)
+    .map((e) => e.date)
+    .sort();
+  const earliest = hiddenDates[0];
+  if (!earliest) return { server, offer: null };
+
+  const remote: unknown = await fetchLogEntries(httpClient);
+  if (!Array.isArray(remote)) throw new Error("log_entries_unexpected_payload");
+  if (remote.length === 0) {
+    try {
+      return { server: await updateSettings({ lookBackDate: localDate }), offer: null };
+    } catch (err) {
+      // A date the server will never accept must not block the upload forever.
+      if (!isPermanentMutationError(err)) throw err;
+      reportHandledError(err, { op: "userSettings.keepTrackerStart" });
+    }
+  }
+  return { server, offer: earliest };
+}
+
+let refreshInFlight: Promise<boolean> | null = null;
+
+/**
+ * Fetch the account's settings with `load` and apply them over the local ones.
+ * Resolves false, changing nothing, when that wasn't possible; rethrows only a
+ * permanent rejection, which retrying `load` can't fix.
+ */
+async function applyFromServer(load: () => Promise<ServerUserSettings>): Promise<boolean> {
+  if (refreshInFlight) return refreshInFlight;
+  if (!isAuthenticated() || getIsOnline() !== true) return false;
+  const { getState: get, setState: set } = useUserSettingsStore;
+  const ready = get().state;
+  if (ready.status !== "ready") return false;
+
+  const epoch = sessionEpoch;
+  const run: Promise<boolean> = (async () => {
+    set({ state: { ...ready, isRefreshingFromServer: true } });
+    try {
+      let server = await load();
+      if (epoch !== sessionEpoch) return false;
+      if (!trackerStartSettled) {
+        const settled = await settleTrackerStart(ready.settings.lookBackDate, server);
+        if (epoch !== sessionEpoch) return false;
+        server = settled.server;
+        if (settled.offer) await setTrackerStartOffer(settled.offer);
+        trackerStartSettled = true;
+      }
+      const before = get().state;
+      if (before.status === "ready") {
+        const next = applyServerTruth(before.settings, server);
+        if (!shallowEqualReadingSettings(next, before.settings)) {
+          markDirty(changedFields(before.settings, next));
+          set({ state: { ...before, settings: next } });
+          await persistSettings(next);
+        }
+      }
+      return true;
+    } catch (err) {
+      // Network or API error: keep local settings, fail gracefully.
+      reportHandledError(err, { op: "userSettings.refreshFromServer" });
+      if (isPermanentMutationError(err)) throw err;
+      return false;
+    } finally {
+      const after = get().state;
+      if (after.status === "ready") set({ state: { ...after, isRefreshingFromServer: false } });
+    }
+  })().finally(() => {
+    if (refreshInFlight === run) refreshInFlight = null;
+  });
+  refreshInFlight = run;
+  return run;
+}
 
 export const useUserSettingsStore = create<UserSettingsStore>((set, get) => ({
   state: { status: "loading" },
   readingTrackerResetDelayed: false,
+  trackerStartOffer: null,
+
+  dismissTrackerStartOffer: () => setTrackerStartOffer(null),
 
   dismissReadingTrackerReset() {
     set({ readingTrackerResetDelayed: true });
@@ -151,35 +277,14 @@ export const useUserSettingsStore = create<UserSettingsStore>((set, get) => ({
   },
 
   async refreshFromServer() {
-    if (refreshInFlight) return refreshInFlight;
-    if (!isAuthenticated() || getIsOnline() !== true) return;
-    if (get().state.status !== "ready") return;
-
-    refreshInFlight = (async () => {
-      const ready = get().state;
-      if (ready.status === "ready") set({ state: { ...ready, isRefreshingFromServer: true } });
-      try {
-        const server = await getSettings();
-        const before = get().state;
-        if (before.status === "ready") {
-          const next = applyServerTruth(before.settings, server);
-          if (!shallowEqualReadingSettings(next, before.settings)) {
-            markDirty(changedFields(before.settings, next));
-            set({ state: { ...before, settings: next } });
-            await persistSettings(next);
-          }
-        }
-      } catch (err) {
-        // Network or API error: keep local settings, fail gracefully.
-        reportHandledError(err, { op: "userSettings.refreshFromServer" });
-      } finally {
-        const after = get().state;
-        if (after.status === "ready") set({ state: { ...after, isRefreshingFromServer: false } });
-        refreshInFlight = null;
-      }
-    })();
-
-    return refreshInFlight;
+    if (get().state.status !== "ready") return false;
+    // The first pull of a session has more to settle than settings alone.
+    if (!trackerStartSettled) return ensureTrackerStartSettled();
+    try {
+      return await applyFromServer(getSettings);
+    } catch {
+      return false; // already reported
+    }
   },
 
   async updateServerSettings(partial) {
@@ -189,6 +294,13 @@ export const useUserSettingsStore = create<UserSettingsStore>((set, get) => ({
     try {
       const updated = await updateSettings(partial);
       const next = applyServerTruth(current.settings, updated);
+      if (partial.lookBackDate !== undefined) {
+        // The user just chose a date, which answers any outstanding offer.
+        await setTrackerStartOffer(null);
+      } else if (!trackerStartSettled) {
+        // The response carries the account's date too; see `trackerStartSettled`.
+        next.lookBackDate = current.settings.lookBackDate;
+      }
       markDirty(changedFields(current.settings, next));
       set({ state: { status: "ready", settings: next, isRefreshingFromServer: false } });
       await persistSettings(next);
@@ -271,6 +383,74 @@ async function hydrateLocalSettings(): Promise<LocalUserSettings> {
   return settings;
 }
 
+/**
+ * A brand-new account's server defaults would otherwise arrive a moment after
+ * sign-in and silently overwrite whatever the "I'm New" wizard staged locally
+ * (`refreshFromServer` is server-wins). Pushing first, and applying the push's
+ * response in place of that pull, makes the user's real choices the ones that
+ * land. A push that fails in transit stays staged for the next attempt.
+ */
+async function pushPendingSettingsOrRefresh(): Promise<boolean> {
+  const pending = await loadPendingServerPush();
+  const current = useUserSettingsStore.getState().state;
+  if (pending.length > 0 && current.status === "ready") {
+    // Only what the wizard staged. Never `lookBackDate` (see
+    // `PendingServerPushField`), and never `preferredBibleApp`, which the
+    // server schema doesn't accept.
+    const partial: Partial<ServerUserSettings> = Object.fromEntries(
+      pending.map((field) => [field, current.settings[field]])
+    );
+    try {
+      if (!(await applyFromServer(() => updateSettings(partial)))) return false;
+      await appStorage.remove("settingsPendingServerPush");
+      return true;
+    } catch {
+      // Rejected for good (already reported): give up on it and pull instead.
+      await appStorage.remove("settingsPendingServerPush");
+    }
+  }
+  return applyFromServer(getSettings);
+}
+
+let settleInFlight: Promise<boolean> | null = null;
+
+/**
+ * Resolves true once this session's tracker start date is settled, doing the
+ * sign-in settings sync first if it hasn't happened. The log-entry queue awaits
+ * this before uploading (see `trackerStartSettled`); on false it must hold off.
+ */
+export async function ensureTrackerStartSettled(): Promise<boolean> {
+  if (trackerStartSettled) return true;
+  if (!isAuthenticated() || getIsOnline() !== true) return false;
+  if (settleInFlight) return settleInFlight;
+
+  const run: Promise<boolean> = (async () => {
+    try {
+      await settingsHydrated();
+      await pushPendingSettingsOrRefresh();
+      return trackerStartSettled;
+    } catch {
+      return false; // already reported
+    }
+  })().finally(() => {
+    if (settleInFlight === run) settleInFlight = null;
+  });
+  settleInFlight = run;
+  return run;
+}
+
+/** On launch the log store is often ready to sync before settings have loaded. */
+function settingsHydrated(): Promise<void> {
+  if (useUserSettingsStore.getState().state.status === "ready") return Promise.resolve();
+  return new Promise((resolve) => {
+    const unsubscribe = useUserSettingsStore.subscribe((s) => {
+      if (s.state.status !== "ready") return;
+      unsubscribe();
+      resolve();
+    });
+  });
+}
+
 let initialized = false;
 
 /** Hydrate local settings, then refresh from server when authenticated + online. */
@@ -282,47 +462,23 @@ export function initUserSettings(): void {
 
   void (async () => {
     const local = await hydrateLocalSettings();
+    const offer = await appStorage.get("trackerStartOffer");
     useUserSettingsStore.setState({
+      trackerStartOffer: typeof offer === "string" ? offer : null,
       state: { status: "ready", settings: local, isRefreshingFromServer: false },
     });
     // Covers the app being killed between account creation and the push
     // landing: a cold boot straight into `authenticated` sees no live
     // unauthenticated→authenticated transition, so it must make this same
     // push-vs-pull check itself rather than pulling unconditionally.
-    void pushPendingSettingsOrRefresh();
+    void ensureTrackerStartSettled();
   })();
 
   const tryRefresh = () => {
-    if (isAuthenticated() && getIsOnline() === true) {
-      void useUserSettingsStore.getState().refreshFromServer();
-    }
+    if (!isAuthenticated() || getIsOnline() !== true) return;
+    if (trackerStartSettled) void useUserSettingsStore.getState().refreshFromServer();
+    else void ensureTrackerStartSettled();
   };
-
-  /**
-   * A brand-new account's server defaults would otherwise arrive a moment
-   * after sign-in and silently overwrite whatever the "I'm New" wizard staged
-   * locally (`refreshFromServer` is server-wins). Pushing first — and
-   * skipping that pull for this transition — makes the user's real choices
-   * the ones that land.
-   */
-  async function pushPendingSettingsOrRefresh(): Promise<void> {
-    const pending = await loadPendingServerPush();
-    if (pending.length > 0) {
-      const current = useUserSettingsStore.getState().state;
-      if (current.status === "ready") {
-        // Only what the wizard staged. Never `lookBackDate` (see
-        // `PendingServerPushField`), and never `preferredBibleApp`, which the
-        // server schema doesn't accept.
-        const partial: Partial<ServerUserSettings> = Object.fromEntries(
-          pending.map((field) => [field, current.settings[field]])
-        );
-        await useUserSettingsStore.getState().updateServerSettings(partial);
-      }
-      await appStorage.remove("settingsPendingServerPush");
-      return;
-    }
-    tryRefresh();
-  }
 
   let wasOnline = getIsOnline();
   useConnectivityStore.subscribe((s) => {
@@ -339,11 +495,14 @@ export function initUserSettings(): void {
       // an app restart, and must not inherit unsaved fields that were never
       // theirs.
       dirtyFields.clear();
+      trackerStartSettled = false;
+      sessionEpoch += 1;
+      refreshInFlight = null;
+      settleInFlight = null;
+      void setTrackerStartOffer(null);
     }
-    const justAuthenticated = !wasAuthenticated && nowAuthenticated;
     wasAuthenticated = nowAuthenticated;
-    if (justAuthenticated) void pushPendingSettingsOrRefresh();
-    else tryRefresh();
+    tryRefresh();
   });
 }
 
@@ -406,6 +565,7 @@ export const userSettingsActions = {
     useUserSettingsStore.getState().updateServerSettings(partial),
   refreshFromServer: () => useUserSettingsStore.getState().refreshFromServer(),
   dismissReadingTrackerReset: () => useUserSettingsStore.getState().dismissReadingTrackerReset(),
+  dismissTrackerStartOffer: () => useUserSettingsStore.getState().dismissTrackerStartOffer(),
 };
 
 export function getDefaultLocalUserSettingsForTest(): LocalUserSettings {

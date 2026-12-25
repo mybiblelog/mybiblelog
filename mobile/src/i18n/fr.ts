@@ -672,4 +672,9 @@ export const fr = {
   sync_changes_not_saved_one: "1 modification n’a pas pu être enregistrée dans votre compte.",
   sync_changes_not_saved_other:
     "%{count} modifications n’ont pas pu être enregistrées dans votre compte.",
+  tracker_start_offer_title: "Une partie de votre lecture n’est pas comptée",
+  tracker_start_offer_text:
+    "Des entrées enregistrées sur cet appareil sont antérieures à la Date de Début du Suivi de votre compte. Déplacer cette date au %{date} pour les compter dans votre progression ?",
+  tracker_start_offer_accept: "Modifier la date de début",
+  tracker_start_offer_keep: "Garder la date actuelle",
 } as const satisfies Record<keyof typeof en, string>;
