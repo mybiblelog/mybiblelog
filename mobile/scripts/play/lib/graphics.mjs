@@ -43,11 +43,19 @@ export function loadLayout(layoutPath = LAYOUT_PATH) {
     if (!(slide.size?.width > 0 && slide.size?.height > 0)) {
       throw new Error(`${layoutPath}: slide "${slide.id}" needs a "size" with width and height.`);
     }
+    if (slide.safeArea !== undefined && !fitsWithin(slide.safeArea, slide.size)) {
+      throw new Error(`${layoutPath}: slide "${slide.id}" needs a "safeArea" with x, y, width and height inside its size.`);
+    }
   }
   if (layout.slides.filter((slide) => slide.kind === "feature").length > 1) {
     throw new Error(`${layoutPath}: only one "feature" slide is allowed.`);
   }
   return layout;
+}
+
+function fitsWithin(area, size) {
+  const { x, y, width, height } = area ?? {};
+  return x >= 0 && y >= 0 && width > 0 && height > 0 && x + width <= size.width && y + height <= size.height;
 }
 
 export const phoneSlides = (layout) => layout.slides.filter((slide) => slide.kind === "phone");

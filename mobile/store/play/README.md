@@ -70,6 +70,12 @@ published.
   `mobile/screenshots/<app-locale>/`; `asset` takes a repo-relative image path
   instead. A text box is positioned by its top-left and wraps within `width`.
   Give it a `height` and the font shrinks until the text fits.
+  A slide's optional `safeArea` (`x`, `y`, `width`, `height`) fails the render if
+  any text or `asset` image falls outside it, in any locale. The feature graphic
+  needs one because Play centre-crops it to different ratios depending on the
+  surface: a 16:9 crop alone removes 68px from each side. Its safe area is the
+  middle 500px, so the logo and words survive even a square crop, and only the
+  phones get cut. `--serve` outlines the safe area and the common crops.
 - `listings/<play-locale>/graphics.json`: the copy, a flat map of the `key`s that
   `layout.json` uses. English must cover every key. Any other locale falls back
   to English for a missing key, with a warning. The non-English headlines come

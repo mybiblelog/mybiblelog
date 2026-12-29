@@ -20,6 +20,12 @@
   const onlySlide = params.get("slide");
 
   const MIN_FIT_RATIO = 0.5;
+  // Centre crops outlined in the preview of a slide with a `safeArea`.
+  const PREVIEW_CROPS = [
+    ["16:9", 16 / 9],
+    ["4:3", 4 / 3],
+    ["1:1", 1],
+  ];
 
   main().catch((error) => {
     report.errors.push(String(error && error.message ? error.message : error));
@@ -73,6 +79,9 @@
         img.decode().catch(() => report.errors.push(`Could not load ${decodeURI(img.getAttribute("src"))}`))
       )
     );
+
+    // After decoding: an image has no height, so no bounds, until then.
+    for (const { slide, el } of built) if (slide.safeArea) checkSafeArea(slide, el);
 
     finish();
   }
@@ -195,8 +204,10 @@
     const width = image.width;
 
     const img = document.createElement("img");
-    if (image.asset) img.src = `/repo/${image.asset}`;
-    else img.src = `/shots/${encodeURIComponent(ctx.app)}/${encodeURIComponent(image.src)}.png`;
+    if (image.asset) {
+      img.src = `/repo/${image.asset}`;
+      el.dataset.asset = image.asset;
+    } else img.src = `/shots/${encodeURIComponent(ctx.app)}/${encodeURIComponent(image.src)}.png`;
 
     Object.assign(el.style, {
       left: px(image.x),
@@ -280,6 +291,54 @@
     }
   }
 
+  /**
+   * Store surfaces crop the image, so words and logos (`asset` images) must stay
+   * inside `safeArea`. App captures are decoration and may be cut.
+   */
+  function checkSafeArea(slide, el) {
+    const { x, y, width, height } = slide.safeArea;
+    const origin = el.getBoundingClientRect();
+    const scale = origin.width / slide.size.width; // the preview scales slides down
+
+    const check = (name, rect) => {
+      const left = (rect.left - origin.left) / scale;
+      const top = (rect.top - origin.top) / scale;
+      const right = left + rect.width / scale;
+      const bottom = top + rect.height / scale;
+      const over = Math.max(x - left, y - top, right - (x + width), bottom - (y + height));
+      if (over > 0.5) {
+        report.errors.push(`${locale}: "${name}" is ${Math.ceil(over)}px outside the safe area of "${slide.id}".`);
+      }
+    };
+
+    for (const text of el.querySelectorAll(".text")) {
+      // The rendered lines, not the box: the box may be wider than its words.
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      check(text.dataset.key, range.getBoundingClientRect());
+    }
+    for (const image of el.querySelectorAll(".image[data-asset]")) {
+      check(image.dataset.asset, image.getBoundingClientRect());
+    }
+  }
+
+  function buildGuides({ size, safeArea }) {
+    const guides = PREVIEW_CROPS.map(([label, ratio]) => {
+      const width = Math.min(size.width, size.height * ratio);
+      const height = Math.min(size.height, size.width / ratio);
+      return { label, x: (size.width - width) / 2, y: (size.height - height) / 2, width, height };
+    });
+    guides.push({ label: "safe area", className: "safe", ...safeArea });
+
+    return guides.map(({ label, className, x, y, width, height }) => {
+      const el = document.createElement("div");
+      el.className = `guide ${className ?? ""}`;
+      el.textContent = label;
+      Object.assign(el.style, { left: px(x), top: px(y), width: px(width), height: px(height) });
+      return el;
+    });
+  }
+
   function centred(item) {
     const parts = ["translate(-50%, -50%)"];
     if (item.rotateX || item.rotateY) {
@@ -331,6 +390,7 @@
       scaler.className = "scaler";
       scaler.style.transform = `scale(${scale})`;
       scaler.append(el);
+      if (slide.safeArea) el.append(...buildGuides(slide));
       box.append(scaler);
       const caption = document.createElement("figcaption");
       caption.textContent = `${slide.id} — ${slide.size.width}×${slide.size.height}`;
