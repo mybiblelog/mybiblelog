@@ -162,6 +162,22 @@ describe("a guest creating a new account", () => {
     });
   });
 
+  it("keeps settings the guest changed after onboarding", async () => {
+    await onDevice(guestLog, async (device) => {
+      await device.settings.userSettingsActions.setLocalSettingsWithPendingSync({
+        preferredBibleVersion: "ESV",
+      });
+      mockAccount.settings.preferredBibleVersion = "NASB2020";
+
+      await device.signIn();
+
+      expect(mockAccount.settings.preferredBibleVersion).toBe("ESV");
+      const { state } = device.settings.useUserSettingsStore.getState();
+      expect(state.status === "ready" && state.settings.preferredBibleVersion).toBe("ESV");
+      expect(mockAccount.settings.lookBackDate).toBe(daysAgo(30));
+    });
+  });
+
   it("keeps a start date the guest had moved past their older entries", async () => {
     const storage = {
       ...guestLog,

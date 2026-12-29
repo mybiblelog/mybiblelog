@@ -87,7 +87,8 @@ function ReadingSettingsForm({ settings }: { settings: LocalUserSettings }) {
   const t = useT();
   const { locale } = useLocale();
   const isAuthenticated = useIsAuthenticated();
-  const { setLocalSettings, updateServerSettings } = userSettingsActions;
+  const { setLocalSettings, setLocalSettingsWithPendingSync, updateServerSettings } =
+    userSettingsActions;
   const { showToast } = useToast();
 
   const [canonOpen, setCanonOpen] = useState(false);
@@ -156,7 +157,8 @@ function ReadingSettingsForm({ settings }: { settings: LocalUserSettings }) {
 
   /**
    * Persist one setting. Server-backed fields go to the API when possible and
-   * fall back to device storage when signed out, offline, or the request fails.
+   * fall back to device storage when offline or the request fails. Signed out,
+   * they are also staged, so the next sign-in doesn't replace them.
    */
   async function commit(
     field: SettingField,
@@ -173,7 +175,8 @@ function ReadingSettingsForm({ settings }: { settings: LocalUserSettings }) {
           return;
         }
       }
-      await setLocalSettings(patch);
+      if (syncToServer && !isAuthenticated) await setLocalSettingsWithPendingSync(patch);
+      else await setLocalSettings(patch);
       showToast({ type: "success", message: t("settings_saved_successfully") });
     } finally {
       setSavingField(null);

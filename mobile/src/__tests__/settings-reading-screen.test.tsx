@@ -13,6 +13,7 @@ jest.mock("@/src/api/settingsApi", () => ({
 }));
 
 import ReadingSettings from "@/app/(tabs)/settings/reading";
+import { appStorage } from "@/src/storage/keys";
 import { useAuthStore } from "@/src/stores/auth";
 import { useConnectivityStore } from "@/src/stores/connectivity";
 import { useUserSettingsStore } from "@/src/stores/userSettings";
@@ -187,6 +188,32 @@ describe("Reading settings screen", () => {
     expect(mockSaveLocalUserSettings).toHaveBeenCalledWith(
       expect.objectContaining({ dailyVerseCountGoal: 120 })
     );
+  });
+
+  it.each([
+    ["stages a signed-out edit for the next sign-in", false, "daily-goal", "120", true],
+    ["never stages the tracker start date", false, "look-back-date", "2026-02-01", false],
+    [
+      "does not stage a signed-in edit that fails to reach the server",
+      true,
+      "daily-goal",
+      "120",
+      false,
+    ],
+  ])("%s", async (_name, authenticated, field, value, staged) => {
+    seed({ authenticated });
+    mockUpdateSettings.mockRejectedValue(new Error("network"));
+    await appStorage.remove("settingsPendingServerPush");
+    const { getByTestId } = await renderWithProviders(<ReadingSettings />);
+
+    await fireEvent.changeText(getByTestId(`settings-reading.${field}-input`), value);
+    await act(async () => {
+      await fireEvent.press(getByTestId(`settings-reading.${field}-save`));
+    });
+
+    const pending = (await appStorage.get("settingsPendingServerPush")) ?? [];
+    expect(pending).toEqual(staged ? ["dailyVerseCountGoal"] : []);
+    expect(mockSaveLocalUserSettings).toHaveBeenCalled();
   });
 
   it("keeps an in-progress edit when settings refresh underneath it", async () => {

@@ -313,10 +313,10 @@ export const useUserSettingsStore = create<UserSettingsStore>((set, get) => ({
 }));
 
 /**
- * The server-backed settings the onboarding wizard can stage. `lookBackDate`
- * is deliberately absent: the wizard never asks for it, so the only value it
- * could push is the hydration default — and pushing that over an existing
- * account's tracker start hides all of that account's prior progress.
+ * The server-backed settings a signed-out user can stage. `lookBackDate` is
+ * deliberately absent: pushing it over an existing account's tracker start
+ * could hide that account's prior progress, so `settleTrackerStart` decides
+ * whose date wins instead.
  */
 export type PendingServerPushField =
   "dailyVerseCountGoal" | "preferredBibleVersion" | "includeDeuterocanonical";
@@ -337,15 +337,14 @@ async function loadPendingServerPush(): Promise<PendingServerPushField[]> {
 }
 
 /**
- * Stage a setting chosen before an account exists (the onboarding wizard's
- * "I'm New" path) and record it to be pushed — not overwritten — the next time
- * this device signs in. Kept distinct from `setLocalSettings` so ordinary
- * signed-in-device edits (`reading.tsx`) are unaffected by construction; only
- * the wizard calls this one.
+ * Stage a setting chosen while signed out (in the onboarding wizard or the
+ * Reading settings screen) and record it to be pushed — not overwritten — the
+ * next time this device signs in. Kept distinct from `setLocalSettings` so
+ * signed-in edits are unaffected by construction.
  *
  * Not a repurposing of `dirtyFields`: that set is cleared the instant a value
  * lands on disk and exists only for crash-safe recovery across a storage
- * outage, not for surviving from "wizard completed" to "account created days
+ * outage, not for surviving from "chosen as a guest" to "account created days
  * later." This uses its own disk-persisted field list instead.
  */
 async function setLocalSettingsWithPendingSync(partial: Partial<LocalUserSettings>): Promise<void> {
@@ -385,7 +384,7 @@ async function hydrateLocalSettings(): Promise<LocalUserSettings> {
 
 /**
  * A brand-new account's server defaults would otherwise arrive a moment after
- * sign-in and silently overwrite whatever the "I'm New" wizard staged locally
+ * sign-in and silently overwrite whatever the user staged while signed out
  * (`refreshFromServer` is server-wins). Pushing first, and applying the push's
  * response in place of that pull, makes the user's real choices the ones that
  * land. A push that fails in transit stays staged for the next attempt.
@@ -394,7 +393,7 @@ async function pushPendingSettingsOrRefresh(): Promise<boolean> {
   const pending = await loadPendingServerPush();
   const current = useUserSettingsStore.getState().state;
   if (pending.length > 0 && current.status === "ready") {
-    // Only what the wizard staged. Never `lookBackDate` (see
+    // Only what was staged. Never `lookBackDate` (see
     // `PendingServerPushField`), and never `preferredBibleApp`, which the
     // server schema doesn't accept.
     const partial: Partial<ServerUserSettings> = Object.fromEntries(

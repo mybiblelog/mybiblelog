@@ -46,7 +46,7 @@ export const appStorage = createTypedStorage(
     userSettings: defineKey<LocalUserSettings>("userSettings.v1"),
     /**
      * The fields chosen locally before an account exists (the onboarding
-     * wizard's "I'm New" path), removed once they've been pushed to the server
+     * wizard or Reading settings), removed once they've been pushed to the server
      * on the next successful sign-in. See `stores/userSettings.ts`.
      */
     settingsPendingServerPush: defineKey<PendingServerPushField[]>(
