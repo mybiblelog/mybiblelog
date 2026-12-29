@@ -365,7 +365,12 @@ describe('auth handlers (unit)', () => {
   });
 
   describe('register', () => {
-    it('creates the user and enqueues a verification email', async () => {
+    it.each([
+      ['web', false],
+      ['android', true],
+      ['ios', true],
+      [undefined, true],
+    ])('creates the user and enqueues a verification email (platform %s, code only: %s)', async (platform, codeOnly) => {
       const created = { ...verifiedUser, emailVerificationCode: 'CODE123' } as UserRecord;
       const create = vi.fn(async () => created);
       const queueUserEmailVerification = vi.fn();
@@ -375,13 +380,13 @@ describe('auth handlers (unit)', () => {
       });
 
       const result = await register(
-        makeRequest({ body: { email: 'new@example.com', password: 'password123', locale: 'en' } }),
+        makeRequest({ headers: platform ? { 'x-platform': platform } : {}, body: { email: 'new@example.com', password: 'password123', locale: 'en' } }),
         deps,
       );
 
       expect(result.body).toEqual({ data: { success: true } });
       expect(create).toHaveBeenCalledWith({ email: 'new@example.com', password: 'password123', locale: 'en' });
-      expect(queueUserEmailVerification).toHaveBeenCalledWith('new@example.com', 'CODE123', 'en');
+      expect(queueUserEmailVerification).toHaveBeenCalledWith('new@example.com', 'CODE123', 'en', { codeOnly });
     });
 
     it('records an allowed X-Platform header against the newly created user', async () => {
@@ -527,7 +532,12 @@ describe('auth handlers (unit)', () => {
       expect(queueUserEmailVerification).not.toHaveBeenCalled();
     });
 
-    it('queues a verification email for an unverified user when REQUIRE_EMAIL_VERIFICATION is on', async () => {
+    it.each([
+      ['web', false],
+      ['android', true],
+      ['ios', true],
+      [undefined, true],
+    ])('queues a verification email for an unverified user when REQUIRE_EMAIL_VERIFICATION is on (platform %s, code only: %s)', async (platform, codeOnly) => {
       withEnvConfig({ REQUIRE_EMAIL_VERIFICATION: 'true' });
       const refreshed = { ...unverifiedUser, emailVerificationCode: 'NEWCODE' } as UserRecord;
       const queueUserEmailVerification = vi.fn();
@@ -539,10 +549,10 @@ describe('auth handlers (unit)', () => {
         emailService: { queueUserEmailVerification },
       });
 
-      const result = await resendEmailVerification(makeRequest({ body: { email: 'user@example.com' } }), deps);
+      const result = await resendEmailVerification(makeRequest({ headers: platform ? { 'x-platform': platform } : {}, body: { email: 'user@example.com' } }), deps);
 
       expect(result.body?.data).toMatchObject({ success: true });
-      expect(queueUserEmailVerification).toHaveBeenCalledWith('user@example.com', 'NEWCODE', 'en');
+      expect(queueUserEmailVerification).toHaveBeenCalledWith('user@example.com', 'NEWCODE', 'en', { codeOnly });
     });
   });
 
@@ -623,16 +633,21 @@ describe('auth handlers (unit)', () => {
       expect(queuePasswordResetLink).not.toHaveBeenCalled();
     });
 
-    it('enqueues a reset link for a known address', async () => {
+    it.each([
+      ['web', false],
+      ['android', true],
+      ['ios', true],
+      [undefined, true],
+    ])('enqueues a reset link for a known address (platform %s, code only: %s)', async (platform, codeOnly) => {
       const resetUser = { ...verifiedUser, passwordResetCode: 'RESET', settings: { locale: 'en' } } as unknown as UserRecord;
       const queuePasswordResetLink = vi.fn();
       const deps = makeDeps({
         users: { findByEmail: async () => verifiedUser, beginPasswordReset: async () => resetUser },
         emailService: { queuePasswordResetLink },
       });
-      const result = await beginPasswordReset(makeRequest({ body: { email: 'user@example.com' } }), deps);
+      const result = await beginPasswordReset(makeRequest({ headers: platform ? { 'x-platform': platform } : {}, body: { email: 'user@example.com' } }), deps);
       expect(result.body).toEqual({ data: { success: true } });
-      expect(queuePasswordResetLink).toHaveBeenCalledWith('user@example.com', 'RESET', 'en');
+      expect(queuePasswordResetLink).toHaveBeenCalledWith('user@example.com', 'RESET', 'en', { codeOnly });
     });
   });
 
@@ -825,7 +840,12 @@ describe('auth handlers (unit)', () => {
       ).rejects.toBeInstanceOf(ValidationError);
     });
 
-    it('begins the change and enqueues the confirmation email', async () => {
+    it.each([
+      ['web', false],
+      ['android', true],
+      ['ios', true],
+      [undefined, true],
+    ])('begins the change and enqueues the confirmation email (platform %s, code only: %s)', async (platform, codeOnly) => {
       const currentUser = { ...verifiedUser, settings: { locale: 'en' } } as unknown as UserRecord;
       const updated = { ...currentUser, newEmailVerificationCode: 'NEWCODE' } as unknown as UserRecord;
       const queueEmailUpdateLink = vi.fn();
@@ -835,11 +855,11 @@ describe('auth handlers (unit)', () => {
         emailService: { queueEmailUpdateLink },
       });
       const result = await beginEmailChange(
-        makeRequest({ body: { newEmail: 'new@example.com', password: 'pw' } }),
+        makeRequest({ headers: platform ? { 'x-platform': platform } : {}, body: { newEmail: 'new@example.com', password: 'pw' } }),
         deps,
       );
       expect(result.body).toEqual({ data: { success: true } });
-      expect(queueEmailUpdateLink).toHaveBeenCalledWith('user@example.com', 'new@example.com', 'NEWCODE', 'en');
+      expect(queueEmailUpdateLink).toHaveBeenCalledWith('user@example.com', 'new@example.com', 'NEWCODE', 'en', { codeOnly });
     });
   });
 

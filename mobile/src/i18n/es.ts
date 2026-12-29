@@ -264,9 +264,8 @@ export const es = {
 
   // Code-based email-auth flows (register, verify, reset, change email)
   auth_verify_needed_hint:
-    "Introduce el código que te enviamos por correo para verificar tu cuenta, o toca el enlace de ese correo.",
-  auth_code_instructions:
-    "Introduce el código de tu correo electrónico, o toca el enlace del correo para verificar al instante.",
+    "Introduce el código que te enviamos por correo para verificar tu cuenta.",
+  auth_code_instructions: "Introduce el código de tu correo electrónico.",
   auth_code_label: "Código de verificación",
   auth_code_continue: "Continuar",
   auth_code_submit: "Enviar",
@@ -667,4 +666,9 @@ export const es = {
     "Crea una cuenta gratuita para respaldarlo y no perderlo si cambias o restableces tu teléfono.",
   sync_changes_not_saved_one: "No se pudo guardar 1 cambio en tu cuenta.",
   sync_changes_not_saved_other: "No se pudieron guardar %{count} cambios en tu cuenta.",
+  tracker_start_offer_title: "Parte de tu lectura no se está contando",
+  tracker_start_offer_text:
+    "Registraste entradas en este dispositivo anteriores a la Fecha de Inicio del Rastreador de tu cuenta. ¿Quieres cambiar la fecha a %{date} para contarlas en tu progreso?",
+  tracker_start_offer_accept: "Cambiar fecha de inicio",
+  tracker_start_offer_keep: "Mantener fecha actual",
 } as const satisfies Record<keyof typeof en, string>;

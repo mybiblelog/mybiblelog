@@ -9,7 +9,7 @@ import {
 } from '../../../validation/schemas/auth';
 import { LocaleCode } from '@mybiblelog/shared';
 import { authCookie } from '../../helpers/auth-cookie';
-import { isWebClient } from '../../helpers/platform';
+import { isWebClient, wantsCodeOnlyEmail } from '../../helpers/platform';
 import { type RouteHandler } from '../../types';
 import { asRecord } from './shared';
 
@@ -82,6 +82,7 @@ export const beginPasswordReset: RouteHandler = async (req, deps) => {
     updatedUser.email,
     updatedUser.passwordResetCode,
     updatedUser.settings.locale as LocaleCode,
+    { codeOnly: wantsCodeOnlyEmail(req) },
   );
 
   return { status: 200, body: { data: { success: true } } };

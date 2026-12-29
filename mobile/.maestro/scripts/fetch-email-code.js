@@ -24,9 +24,9 @@ while (code === null && attempts < 80) {
   if (response && response.ok) {
     var body = json(response.body);
     if (body && body.data && body.data.length > 0) {
-      var email = body.data[0];
-      var content = email.html || email.text || '';
-      var match = content.match(/code=([0-9]{6})/);
+      // Every code email leads its subject with the code; the ones sent to the
+      // app carry no link to read it from.
+      var match = (body.data[0].subject || '').match(/^([0-9]{6}) /);
       if (match) {
         code = match[1];
       }

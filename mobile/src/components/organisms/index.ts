@@ -33,6 +33,7 @@ export { NotesQuerySheet } from "./NotesQuerySheet";
 export { PassageRangeSheet } from "./PassageRangeSheet";
 export { ReadingSuggestionsSection } from "./ReadingSuggestionsSection";
 export { ReadingTrackerResetCard } from "./ReadingTrackerResetCard";
+export { TrackerStartOfferCard } from "./TrackerStartOfferCard";
 export { RecentNotesSection } from "./RecentNotesSection";
 export { TagCreationNotice, useCanCreateTags } from "./TagCreationGate";
 export { TagEditorSheet } from "./TagEditorSheet";

@@ -65,7 +65,8 @@ export async function createTestUser({ locale = 'en' }: CreateTestUserOptions = 
   const ctx = await request.newContext({ baseURL: env.apiUrl });
   try {
     const registerResponse = await ctx.post('/api/auth/register', {
-      headers: { 'x-test-bypass-secret': env.bypassSecret },
+      // Web sign-ups get the magic link in their email; other clients get only the code.
+      headers: { 'x-test-bypass-secret': env.bypassSecret, 'x-platform': 'web' },
       data: { email, password, locale },
     });
     if (!registerResponse.ok()) {

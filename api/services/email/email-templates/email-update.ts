@@ -8,6 +8,8 @@ type RenderEmailUpdateParams = {
   currentEmail: string;
   newEmail: string;
   newEmailVerificationCode: string;
+  /** Leave out the magic link, for requests made in the mobile app. */
+  codeOnly?: boolean;
 };
 
 const render = ({
@@ -15,6 +17,7 @@ const render = ({
   currentEmail,
   newEmail,
   newEmailVerificationCode,
+  codeOnly = false,
 }: RenderEmailUpdateParams) => {
   const t = locales[locale].email_update;
   // Completion looks the account up by its CURRENT email (which holds the
@@ -29,7 +32,7 @@ const render = ({
     codeIntro: t.code_intro,
     before: [substitute(t.email_update_requested, { currentEmail, newEmail })],
     after: [
-      substitute(t.click_to_confirm, { link, newEmail }),
+      codeOnly ? substitute(t.enter_in_app, { newEmail }) : substitute(t.click_to_confirm, { link, newEmail }),
       t.if_you_did_not_request,
     ],
   });

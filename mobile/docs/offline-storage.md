@@ -56,18 +56,27 @@ means solving clientId→serverId remapping for queued notes that reference a ta
 that hasn't synced yet — deferred, not overlooked.
 
 **User settings sync is normally pull-only (server wins on every sign-in) — with
-one deliberate exception.** The onboarding wizard's "I'm New" path lets a
-signed-out user choose real settings (goal, translation) before any account
-exists. If the ordinary pull ran unconditionally, a newly created account's
+one deliberate exception.** The onboarding wizard and the Reading settings
+screen let a signed-out user choose real settings (goal, translation, canon)
+before any account exists. If the ordinary pull ran unconditionally, a newly created account's
 server defaults would land a moment after sign-in and silently overwrite those
 choices. `settingsPendingServerPush` (`userSettings.pendingServerPush.v2`) covers
-exactly that case. It lists the fields the wizard staged (`dailyVerseCountGoal`,
-`preferredBibleVersion`), is checked before the pull on the next sign-in, and is
+exactly that case. It lists the fields the user set while signed out
+(`dailyVerseCountGoal`, `preferredBibleVersion`, `includeDeuterocanonical`), is checked before the pull on the next sign-in, and is
 removed once pushed. Only the listed fields are pushed. `lookBackDate` is never
-one of them: the wizard doesn't ask for it, so all it could push is the
-hydration default, and that would overwrite a returning user's tracker start and
-hide their prior progress. The v1 boolean pushed every field, which is why
+one of them: pushing it could overwrite a returning user's tracker start and
+hide their prior progress, so it is settled separately (below). The v1 boolean pushed every field, which is why
 migration 0003 replaced it. See `stores/userSettings.ts`.
+
+**The tracker start date is settled before the first upload.** A new account's
+`lookBackDate` defaults to the day it was created, so letting the server win
+would hide everything a guest read before signing up. Nothing in a sign-in says
+whether the account is new, so the app infers it: an account with no log entries
+is new, and takes the guest's date. That only works while the guest's own
+entries are still on the device, which is why the log queue waits for
+`ensureTrackerStartSettled()` before it uploads. An account that already has
+entries keeps its date, since that may be a deliberate fresh start, and Today
+offers the earlier one (`userSettings.trackerStartOffer.v1`).
 
 **Settings with nothing stored are anchored, then persisted on first hydrate.**
 If `userSettings.v1` is absent or corrupt, the store derives defaults whose

@@ -262,10 +262,8 @@ export const pt = {
   login_create_account: "Criar conta",
 
   // Code-based email-auth flows (register, verify, reset, change email)
-  auth_verify_needed_hint:
-    "Insira o código que enviamos por e-mail para verificar sua conta, ou toque no link desse e-mail.",
-  auth_code_instructions:
-    "Insira o código do seu e-mail ou toque no link no e-mail para verificar instantaneamente.",
+  auth_verify_needed_hint: "Insira o código que enviamos por e-mail para verificar sua conta.",
+  auth_code_instructions: "Insira o código do seu e-mail.",
   auth_code_label: "Código de verificação",
   auth_code_continue: "Continuar",
   auth_code_submit: "Enviar",
@@ -662,4 +660,9 @@ export const pt = {
     "Crie uma conta gratuita para fazer backup e não perdê-lo se trocar ou redefinir seu telefone.",
   sync_changes_not_saved_one: "1 alteração não pôde ser salva na sua conta.",
   sync_changes_not_saved_other: "%{count} alterações não puderam ser salvas na sua conta.",
+  tracker_start_offer_title: "Parte da sua leitura não está sendo contada",
+  tracker_start_offer_text:
+    "Há entradas registradas neste dispositivo anteriores à Data de Início do Rastreador da sua conta. Mudar a data para %{date} para contá-las no seu progresso?",
+  tracker_start_offer_accept: "Mudar data de início",
+  tracker_start_offer_keep: "Manter data atual",
 } as const satisfies Record<keyof typeof en, string>;

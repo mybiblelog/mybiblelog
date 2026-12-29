@@ -70,6 +70,18 @@ export function isWebClient(req: HttpRequest): boolean {
 }
 
 /**
+ * Whether a one-time-code email for this request should leave out its magic
+ * link. The link opens the website, which signs the user in there and leaves
+ * the mobile app, and any reading log on the device, signed out.
+ *
+ * Like `isWebClient`, this excludes web rather than matching `android`/`ios`:
+ * app versions before 1.0.3 send no `X-Platform` on auth requests.
+ */
+export function wantsCodeOnlyEmail(req: HttpRequest): boolean {
+  return !isWebClient(req);
+}
+
+/**
  * Reads and validates the `X-App-Version` header against `APP_VERSION_PATTERN`.
  * Returns `null` when missing or malformed.
  */

@@ -258,10 +258,8 @@ export const ko = {
   login_create_account: "계정 만들기",
 
   // Code-based email-auth flows (register, verify, reset, change email)
-  auth_verify_needed_hint:
-    "계정을 인증하려면 이메일로 보낸 코드를 입력하거나 이메일의 링크를 누르세요.",
-  auth_code_instructions:
-    "이메일에 있는 코드를 입력하거나, 이메일의 링크를 누르면 즉시 인증됩니다.",
+  auth_verify_needed_hint: "계정을 인증하려면 이메일로 보낸 코드를 입력하세요.",
+  auth_code_instructions: "이메일에 있는 코드를 입력하세요.",
   auth_code_label: "인증 코드",
   auth_code_continue: "계속",
   auth_code_submit: "제출",
@@ -641,4 +639,9 @@ export const ko = {
   guest_backup_text: "무료 계정을 만들어 백업하면 휴대폰을 바꾸거나 초기화해도 기록이 유지됩니다.",
   sync_changes_not_saved_one: "변경 사항 1개를 계정에 저장하지 못했습니다.",
   sync_changes_not_saved_other: "변경 사항 %{count}개를 계정에 저장하지 못했습니다.",
+  tracker_start_offer_title: "일부 읽기 기록이 진행 상황에 포함되지 않았습니다",
+  tracker_start_offer_text:
+    "이 기기에 기록한 항목 중 계정의 추적기 시작일보다 이전인 항목이 있습니다. 시작일을 %{date}(으)로 옮겨 진행 상황에 포함할까요?",
+  tracker_start_offer_accept: "시작일 변경",
+  tracker_start_offer_keep: "현재 날짜 유지",
 } as const satisfies Record<keyof typeof en, string>;

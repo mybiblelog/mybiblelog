@@ -12,6 +12,7 @@ import {
   LogEntryRow,
   ReadingSuggestionsSection,
   ReadingTrackerResetCard,
+  TrackerStartOfferCard,
   RecentNotesSection,
   Screen,
   ScreenHeader,
@@ -121,6 +122,7 @@ export default function Index() {
         </View>
       </View>
 
+      <TrackerStartOfferCard />
       <ReadingTrackerResetCard hasEntriesToday={todayEntries.length > 0} />
       <GuestBackupAlert hasEntries={(entries?.length ?? 0) > 0} />
       <DailyReminderPromptCard hasEntries={(entries?.length ?? 0) > 0} />
