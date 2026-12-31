@@ -140,6 +140,12 @@
   --mbl-bottom-chrome: 0px;
   --mbl-page-bottom: var(--mbl-space-3xl);
 
+  /*
+   * Minimum hit area for controls on touch screens (WCAG 2.5.5 / Apple HIG).
+   * Applied under (pointer: coarse) so desktop density is unchanged.
+   */
+  --mbl-touch-target: 44px;
+
   /* Content column widths */
   --mbl-content-width: 708px;
   --mbl-content-width-wide: 1100px;

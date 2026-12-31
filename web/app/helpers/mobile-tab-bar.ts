@@ -1,3 +1,5 @@
+import type { RouteNamedMapI18n } from 'vue-router/auto-routes';
+
 /**
  * Phone bottom tab bar destinations, mirroring the native app's tabs
  * (mobile/app/(tabs)/_layout.tsx). `routes` are the base route names (no
@@ -8,7 +10,7 @@ export type MobileTabKey = 'today' | 'bible' | 'checklist' | 'notes' | 'settings
 
 export interface MobileTab {
   key: MobileTabKey;
-  to: string;
+  to: keyof RouteNamedMapI18n;
   routes: readonly string[];
   routePrefix?: string;
 }
