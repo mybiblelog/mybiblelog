@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import bibleBookWordCounts from '~/helpers/bible-book-word-counts';
+import bibleBookWordCounts from './static/book-word-counts.ts';
 import {
   formatReadingTime,
   getBookReadingMinutes,
@@ -7,7 +7,7 @@ import {
   getDaysAtChaptersPerDay,
   getDaysAtMinutesPerDay,
   getTotalWordCount,
-} from '~/helpers/bible-reading-time';
+} from './reading-time.ts';
 
 describe('bible reading time', () => {
   it('has a word count for every book', () => {

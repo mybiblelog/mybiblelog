@@ -22,7 +22,7 @@ import type { StoredLogEntry, PendingLogEntryMutation } from "@/src/storage/logE
 import type { StoredLocalNote, PendingNoteMutation } from "@/src/storage/passageNotes";
 import type { AuthSession } from "@/src/auth/authStorage";
 import type { ReviewPromptState } from "@/src/review/reviewPrompt";
-import type { BookListPrefs } from "@/src/stores/bookListPrefs";
+import type { BookListPrefs } from "@mybiblelog/shared";
 import type { DailyReminderSettings } from "@/src/notifications/dailyReminder";
 import type { DailyReminderPromptState } from "@/src/notifications/dailyReminderPrompt";
 import { createTypedStorage, defineKey } from "./typedStorage";

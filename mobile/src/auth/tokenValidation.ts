@@ -1,5 +1,5 @@
+import { parseApiErrorBody } from "@mybiblelog/shared";
 import { getApiBaseUrl } from "@/src/api/apiBase";
-import { parseApiErrorBody } from "@/src/api/apiError";
 import { fetchWithTimeout } from "@/src/api/fetchWithTimeout";
 
 /**

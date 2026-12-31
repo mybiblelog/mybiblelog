@@ -1,4 +1,4 @@
-import type { ApiErrorDetail } from '~/helpers/api-error';
+import type { ApiErrorDetail } from '@mybiblelog/shared';
 
 export type TranslateApiError = string | ApiErrorDetail;
 export type Terr = (error: TranslateApiError, componentProperties?: Record<string, unknown>) => string;

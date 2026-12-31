@@ -43,7 +43,7 @@
 </template>
 
 <script setup lang="ts">
-import { ApiError } from '~/helpers/api-error';
+import { ApiError } from '@mybiblelog/shared';
 
 useHead({ meta: [{ name: 'robots', content: 'noindex' }] });
 

@@ -1,5 +1,5 @@
+import { ApiError } from "@mybiblelog/shared";
 import type { PendingLogEntryMutation } from "@/src/storage/logEntries";
-import { ApiError } from "@/src/api/apiError";
 import {
   coalesceCreate,
   coalesceDelete,

@@ -34,21 +34,6 @@ beforeEach(() => {
   mockSet.mockResolvedValue(true);
 });
 
-describe("normalizeBookListPrefs", () => {
-  it("keeps valid values and falls back per field", () => {
-    const { normalizeBookListPrefs } = require("./bookListPrefs") as PrefsModule;
-    expect(normalizeBookListPrefs({ testament: "new", sortOrder: "alphabetical" })).toEqual({
-      testament: "new",
-      sortOrder: "alphabetical",
-    });
-    expect(normalizeBookListPrefs({ testament: "apocrypha", sortOrder: "alphabetical" })).toEqual({
-      testament: "all",
-      sortOrder: "alphabetical",
-    });
-    expect(normalizeBookListPrefs(null)).toEqual({ testament: "all", sortOrder: "numerical" });
-  });
-});
-
 describe("store", () => {
   it("hydrates stored prefs", async () => {
     mockGet.mockResolvedValue({ testament: "old", sortOrder: "alphabetical" });

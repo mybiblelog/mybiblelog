@@ -1,4 +1,4 @@
-import { mapFormErrors } from "@/src/api/apiError";
+import { mapFormErrors } from "@mybiblelog/shared";
 import { registerAccount } from "@/src/api/authApi";
 import { useAuth } from "@/src/stores/auth";
 import { useCanReachServer } from "@/src/stores/connectivity";

@@ -1,5 +1,10 @@
-import { FEEDBACK_MESSAGE_MAX_LENGTH, type FeedbackKind } from "@mybiblelog/shared";
-import { ApiError, mapFormErrors } from "@/src/api/apiError";
+import {
+  FEEDBACK_MESSAGE_MAX_LENGTH,
+  type FeedbackKind,
+  ApiError,
+  mapFormErrors,
+  validateFeedbackForm,
+} from "@mybiblelog/shared";
 import { submitFeedback } from "@/src/api/feedbackApi";
 import { useAuth } from "@/src/stores/auth";
 import { useCanReachServer } from "@/src/stores/connectivity";
@@ -19,8 +24,6 @@ import {
 import { router } from "expo-router";
 import { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
-
-const EMAIL_PATTERN = /^\S+@\S+\.\S+$/;
 
 export default function Feedback() {
   const t = useT();
@@ -54,16 +57,16 @@ export default function Feedback() {
 
     const trimmedEmail = email.trim();
     const trimmedMessage = message.trim();
-    let hasFieldError = false;
-    if (!EMAIL_PATTERN.test(trimmedEmail)) {
-      setEmailError(t("feedback_email_invalid"));
-      hasFieldError = true;
+    const fieldErrors = validateFeedbackForm({ email: trimmedEmail, message: trimmedMessage });
+    if (fieldErrors.email) setEmailError(t("feedback_email_invalid"));
+    if (fieldErrors.message) {
+      setMessageError(
+        fieldErrors.message.code === "required"
+          ? t("feedback_message_required")
+          : translateApiError(t, fieldErrors.message)
+      );
     }
-    if (!trimmedMessage) {
-      setMessageError(t("feedback_message_required"));
-      hasFieldError = true;
-    }
-    if (hasFieldError) return;
+    if (fieldErrors.email || fieldErrors.message) return;
 
     setIsSubmitting(true);
     try {

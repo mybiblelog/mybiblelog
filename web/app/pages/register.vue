@@ -52,10 +52,13 @@
 
 <script setup lang="ts">
 import GoogleLoginButton from '~/components/forms/GoogleLoginButton.vue';
-import { register } from '@mybiblelog/shared';
-import { ApiError, UnknownApiError } from '~/helpers/api-error';
-import type { ApiErrorDetail } from '~/helpers/api-error';
-import mapFormErrors from '~/helpers/map-form-errors';
+import {
+  register,
+  ApiError,
+  UnknownApiError,
+  type ApiErrorDetail,
+  mapFormErrors,
+} from '@mybiblelog/shared';
 import { useAuthStore } from '~/stores/auth';
 import { useAuthCodeStore } from '~/stores/auth-code';
 

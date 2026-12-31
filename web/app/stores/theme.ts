@@ -1,39 +1,16 @@
 import { defineStore } from 'pinia';
+import {
+  normalizeThemeMode,
+  parseCookieHeader,
+  resolveTheme,
+  type ResolvedTheme,
+  type ThemeMode,
+} from '@mybiblelog/shared';
 
 export const THEME_COOKIE_NAME = 'mbl_theme';
 export const THEME_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 365;
 
-export type ThemeMode = 'system' | 'light' | 'dark';
-type ResolvedTheme = 'light' | 'dark';
-
-const VALID_MODES: ThemeMode[] = ['system', 'light', 'dark'];
-
-const parseCookieHeader = (cookieHeader: string): Record<string, string> => {
-  const out: Record<string, string> = {};
-  for (const part of cookieHeader.split(';')) {
-    const trimmed = part.trim();
-    if (!trimmed) { continue; }
-    const eqIdx = trimmed.indexOf('=');
-    if (eqIdx <= 0) { continue; }
-    const name = trimmed.slice(0, eqIdx).trim();
-    const rawValue = trimmed.slice(eqIdx + 1);
-    if (!name) { continue; }
-    try {
-      out[name] = decodeURIComponent(rawValue);
-    }
-    catch {
-      out[name] = rawValue;
-    }
-  }
-  return out;
-};
-
-const normalizeThemeMode = (mode: unknown): ThemeMode => {
-  if (typeof mode === 'string' && VALID_MODES.includes(mode as ThemeMode)) {
-    return mode as ThemeMode;
-  }
-  return 'system';
-};
+export type { ThemeMode };
 
 export const useThemeStore = defineStore('theme', {
   state: () => ({
@@ -42,7 +19,7 @@ export const useThemeStore = defineStore('theme', {
   }),
   getters: {
     resolvedTheme(state): ResolvedTheme {
-      return state.mode === 'system' ? state.systemTheme : state.mode;
+      return resolveTheme(state.mode, state.systemTheme);
     },
   },
   actions: {

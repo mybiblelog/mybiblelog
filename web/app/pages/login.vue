@@ -64,11 +64,9 @@
 </template>
 
 <script setup lang="ts">
+import { ApiError, UnknownApiError, type ApiErrorDetail, mapFormErrors } from '@mybiblelog/shared';
 import GoogleLoginButton from '~/components/forms/GoogleLoginButton.vue';
 import ResendVerificationEmail from '~/components/ui/ResendVerificationEmail.vue';
-import { ApiError, UnknownApiError } from '~/helpers/api-error';
-import type { ApiErrorDetail } from '~/helpers/api-error';
-import mapFormErrors from '~/helpers/map-form-errors';
 import { localStore } from '~/helpers/app-storage';
 import { useAuthStore } from '~/stores/auth';
 import { useAuthCodeStore } from '~/stores/auth-code';

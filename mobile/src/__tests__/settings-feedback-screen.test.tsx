@@ -4,9 +4,9 @@ jest.mock("@/src/api/feedbackApi", () => ({
   ...jest.requireActual("@/src/api/feedbackApi"),
   submitFeedback: jest.fn(),
 }));
+import { ApiError } from "@mybiblelog/shared";
 import { fireEvent, waitFor } from "@testing-library/react-native";
 import { renderWithProviders } from "@/src/test-utils/renderWithProviders";
-import { ApiError } from "@/src/api/apiError";
 import { submitFeedback } from "@/src/api/feedbackApi";
 import { useAuthStore } from "@/src/stores/auth";
 import { useConnectivityStore } from "@/src/stores/connectivity";

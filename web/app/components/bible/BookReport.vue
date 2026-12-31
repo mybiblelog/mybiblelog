@@ -48,9 +48,7 @@
 
 <script setup lang="ts">
 import dayjs from 'dayjs';
-import { Bible, withSegmentPercentages } from '@mybiblelog/shared';
-import { encodePassageNotesQueryToRoute } from '~/helpers/passage-notes-route-query';
-import { encodeLogEntriesQueryToRoute } from '~/helpers/log-entries-route-query';
+import { Bible, withSegmentPercentages, encodePassageNotesQueryToRoute, encodeLogEntriesQueryToRoute } from '@mybiblelog/shared';
 import ChapterReport from '~/components/bible/ChapterReport.vue';
 import SegmentBar from '~/components/bible/SegmentBar.vue';
 import CaretRightIcon from '~/components/svg/CaretRightIcon.vue';
