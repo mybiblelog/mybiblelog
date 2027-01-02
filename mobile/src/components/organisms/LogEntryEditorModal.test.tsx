@@ -3,6 +3,10 @@ import { Platform } from "react-native";
 import { act, fireEvent, renderWithProviders } from "@/src/test-utils/renderWithProviders";
 import type { LogEntry } from "@/src/types/log-entry";
 import { formatLongDate } from "@/src/i18n/date";
+import { en } from "@/src/i18n/en";
+import { DEFAULT_LOCAL_USER_SETTINGS } from "@/src/settings/userSettingsStorage";
+import { useAuthStore } from "@/src/stores/auth";
+import { useUserSettingsStore } from "@/src/stores/userSettings";
 import { LogEntryEditorModal } from "./LogEntryEditorModal";
 
 // The native Android dialog can't run under Jest — stub it so `openDatePicker`
@@ -190,5 +194,95 @@ describe("LogEntryEditorModal — reset on open", () => {
     expect(queryByText(Bible.getBookName(43, "en"))).toBeNull();
     expect(getByText(formatLongDate("2025-06-01", "en"))).toBeTruthy();
     expect(getByText("Choose Book")).toBeTruthy();
+  });
+});
+
+describe("LogEntryEditorModal — entry before the tracker start date", () => {
+  const entryOn = (date: string): LogEntry => ({
+    startVerseId: Bible.makeVerseId(55, 1, 1),
+    endVerseId: Bible.makeVerseId(55, 1, 18),
+    date,
+  });
+  const setLocalSettings = jest.fn(async () => {});
+  const updateServerSettings = jest.fn(async () => true);
+  const initialSettings = useUserSettingsStore.getState();
+  const initialAuth = useAuthStore.getState();
+
+  beforeEach(() => {
+    setLocalSettings.mockClear();
+    updateServerSettings.mockClear();
+    useUserSettingsStore.setState({
+      state: {
+        status: "ready",
+        settings: { ...DEFAULT_LOCAL_USER_SETTINGS, lookBackDate: "2026-01-10" },
+        isRefreshingFromServer: false,
+      },
+      setLocalSettings,
+      updateServerSettings,
+    });
+  });
+
+  afterEach(() => {
+    useUserSettingsStore.setState(initialSettings, true);
+    useAuthStore.setState(initialAuth, true);
+  });
+
+  it("closes without asking for an entry on the start date itself", async () => {
+    const { getByTestId, queryByText, onSubmit, onClose } = await setup({
+      initialEntry: entryOn("2026-01-10"),
+    });
+    await fireEvent.press(getByTestId("entry-editor.save"));
+
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(queryByText(en.entry_before_tracker_start_title)).toBeNull();
+  });
+
+  it("saves the entry right away, and leaves the start date alone if declined", async () => {
+    const { getByTestId, getByText, onSubmit, onClose } = await setup({
+      initialEntry: entryOn("2026-01-09"),
+    });
+    await fireEvent.press(getByTestId("entry-editor.save"));
+
+    expect(onSubmit).toHaveBeenCalledWith(entryOn("2026-01-09"));
+    expect(getByText(en.entry_before_tracker_start_title)).toBeTruthy();
+    expect(onClose).not.toHaveBeenCalled();
+
+    await fireEvent.press(getByText(en.tracker_start_offer_keep));
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(setLocalSettings).not.toHaveBeenCalled();
+    expect(updateServerSettings).not.toHaveBeenCalled();
+  });
+
+  it("moves a guest's start date on the device", async () => {
+    const { getByTestId, getByText, onClose } = await setup({
+      initialEntry: entryOn("2026-01-09"),
+    });
+    await fireEvent.press(getByTestId("entry-editor.save"));
+    await fireEvent.press(getByText(en.tracker_start_offer_accept));
+
+    expect(setLocalSettings).toHaveBeenCalledWith({ lookBackDate: "2026-01-09" });
+    expect(updateServerSettings).not.toHaveBeenCalled();
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("moves a signed-in user's start date on the account, reporting failure", async () => {
+    useAuthStore.setState({
+      state: {
+        status: "authenticated",
+        session: { token: "t", user: { email: "a@example.com" } },
+      },
+    } as never);
+    updateServerSettings.mockResolvedValueOnce(false);
+    const { getByTestId, getByText, findByText } = await setup({
+      initialEntry: entryOn("2026-01-09"),
+    });
+    await fireEvent.press(getByTestId("entry-editor.save"));
+    await fireEvent.press(getByText(en.tracker_start_offer_accept));
+
+    expect(updateServerSettings).toHaveBeenCalledWith({ lookBackDate: "2026-01-09" });
+    expect(setLocalSettings).not.toHaveBeenCalled();
+    expect(await findByText(en.auth_generic_error)).toBeTruthy();
   });
 });

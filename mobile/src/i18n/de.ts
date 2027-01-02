@@ -682,4 +682,7 @@ export const de = {
     "Einträge, die Sie auf diesem Gerät erfasst haben, liegen vor dem Tracker-Startdatum Ihres Kontos. Startdatum auf %{date} verschieben, um sie in Ihrem Fortschritt zu zählen?",
   tracker_start_offer_accept: "Startdatum verschieben",
   tracker_start_offer_keep: "Aktuelles Datum behalten",
+  entry_before_tracker_start_title: "Diese Lesung wird noch nicht gezählt",
+  entry_before_tracker_start_text:
+    "Ihr Eintrag wurde gespeichert, liegt aber vor Ihrem Tracker-Startdatum und erscheint daher nicht in Ihrem Fortschritt oder Ihrer Checkliste. Startdatum auf %{date} verschieben, um alle Lesungen ab diesem Tag zu zählen?",
 } as const satisfies Record<keyof typeof en, string>;

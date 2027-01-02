@@ -671,4 +671,7 @@ export const es = {
     "Registraste entradas en este dispositivo anteriores a la Fecha de Inicio del Rastreador de tu cuenta. ¿Quieres cambiar la fecha a %{date} para contarlas en tu progreso?",
   tracker_start_offer_accept: "Cambiar fecha de inicio",
   tracker_start_offer_keep: "Mantener fecha actual",
+  entry_before_tracker_start_title: "Esta lectura aún no se contará",
+  entry_before_tracker_start_text:
+    "Tu entrada se guardó, pero es anterior a tu Fecha de Inicio del Rastreador, así que no aparecerá en tu progreso ni en tu lista de capítulos. ¿Quieres cambiar la fecha a %{date} para contar toda la lectura desde ese día?",
 } as const satisfies Record<keyof typeof en, string>;

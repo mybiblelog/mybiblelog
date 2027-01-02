@@ -676,4 +676,7 @@ export const fr = {
     "Des entrées enregistrées sur cet appareil sont antérieures à la Date de Début du Suivi de votre compte. Déplacer cette date au %{date} pour les compter dans votre progression ?",
   tracker_start_offer_accept: "Modifier la date de début",
   tracker_start_offer_keep: "Garder la date actuelle",
+  entry_before_tracker_start_title: "Cette lecture ne sera pas encore comptée",
+  entry_before_tracker_start_text:
+    "Votre entrée a été enregistrée, mais elle est antérieure à votre Date de Début du Suivi et n’apparaîtra donc pas dans votre progression ni dans votre liste de chapitres. Déplacer cette date au %{date} pour compter toutes les lectures à partir de ce jour ?",
 } as const satisfies Record<keyof typeof en, string>;

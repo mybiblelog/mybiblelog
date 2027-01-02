@@ -7,6 +7,9 @@ import { formatLongDate, parseYmdToDate } from "@/src/i18n/date";
 import { useLocale, useT } from "@/src/i18n/LocaleProvider";
 import { radius, spacing, useTheme } from "@/src/design";
 import { useLogEntryEditor } from "@/src/log-entry-editor/useLogEntryEditor";
+import { useIsAuthenticated } from "@/src/stores/auth";
+import { userSettingsActions, useSettingsValue } from "@/src/stores/userSettings";
+import { useToast } from "@/src/toast/ToastProvider";
 import { Button } from "../atoms/Button";
 import { Text } from "../atoms/Text";
 import { InputField } from "../molecules/InputField";
@@ -33,6 +36,8 @@ type Props = {
   /** Optional date preset for "new entry" flows (YYYY-MM-DD). */
   presetDate?: string;
   onClose: () => void;
+  /** Save the entry. Leave closing to `onClose`: the editor may stay open to
+   * ask about an entry dated before the tracker start. */
   onSubmit: (entry: LogEntry) => void;
 };
 
@@ -49,6 +54,9 @@ export function LogEntryEditorModal({
   const t = useT();
   const { locale } = useLocale();
   const { colors } = useTheme();
+  const { showToast } = useToast();
+  const isAuthenticated = useIsAuthenticated();
+  const lookBackDate = useSettingsValue()?.lookBackDate;
 
   const editor = useLogEntryEditor(initialEntry ?? undefined);
   const { reset } = editor;
@@ -61,6 +69,9 @@ export function LogEntryEditorModal({
   const [endVerseOpen, setEndVerseOpen] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);
   const [datePickerOpen, setDatePickerOpen] = useState(false);
+  // Date of a just-saved entry that falls before the tracker start; non-null
+  // while asking whether to move the start back.
+  const [uncountedDate, setUncountedDate] = useState<string | null>(null);
 
   const selectedDate = useMemo(
     () => parseYmdToDate(editor.value.date) ?? new Date(),
@@ -123,15 +134,39 @@ export function LogEntryEditorModal({
       setEndVerseOpen(false);
       setDiscardOpen(false);
       setDatePickerOpen(false);
+      setUncountedDate(null);
     }
     wasVisible.current = visible;
   }, [visible, initialEntry, presetDate, reset]);
 
   function handleSubmit() {
     const entry = editor.toLogEntry();
-    if (!entry) return;
+    if (!entry || uncountedDate) return;
     onSubmit(entry);
+    // Progress only counts entries from the tracker start on, so without this
+    // the saved reading would just never show up on the checklist.
+    if (lookBackDate && entry.date < lookBackDate) {
+      setUncountedDate(entry.date);
+      return;
+    }
     onClose();
+  }
+
+  async function moveTrackerStart(date: string) {
+    onClose();
+    // No local fallback when signed in: the next refresh would restore the
+    // account's date and silently uncount the entry again.
+    let saved = true;
+    if (isAuthenticated) {
+      saved = await userSettingsActions.updateServerSettings({ lookBackDate: date });
+    } else {
+      await userSettingsActions.setLocalSettings({ lookBackDate: date });
+    }
+    showToast(
+      saved
+        ? { type: "success", message: t("settings_saved_successfully") }
+        : { type: "error", message: t("auth_generic_error") }
+    );
   }
 
   const canSubmit = editor.derived.isValid;
@@ -294,6 +329,21 @@ export function LogEntryEditorModal({
         onConfirm={() => {
           setDiscardOpen(false);
           onClose();
+        }}
+      />
+
+      <ConfirmDialog
+        visible={uncountedDate !== null}
+        title={t("entry_before_tracker_start_title")}
+        message={t("entry_before_tracker_start_text", {
+          date: formatLongDate(uncountedDate ?? editor.value.date, locale),
+        })}
+        cancelLabel={t("tracker_start_offer_keep")}
+        confirmLabel={t("tracker_start_offer_accept")}
+        destructive={false}
+        onCancel={onClose}
+        onConfirm={() => {
+          if (uncountedDate) void moveTrackerStart(uncountedDate);
         }}
       />
     </>

@@ -644,4 +644,7 @@ export const ko = {
     "이 기기에 기록한 항목 중 계정의 추적기 시작일보다 이전인 항목이 있습니다. 시작일을 %{date}(으)로 옮겨 진행 상황에 포함할까요?",
   tracker_start_offer_accept: "시작일 변경",
   tracker_start_offer_keep: "현재 날짜 유지",
+  entry_before_tracker_start_title: "이 읽기 기록은 아직 진행 상황에 포함되지 않습니다",
+  entry_before_tracker_start_text:
+    "기록은 저장되었지만 추적기 시작일 이전의 날짜라서 진행 상황과 체크리스트에 표시되지 않습니다. 시작일을 %{date}(으)로 옮겨 그날부터의 모든 읽기를 포함할까요?",
 } as const satisfies Record<keyof typeof en, string>;

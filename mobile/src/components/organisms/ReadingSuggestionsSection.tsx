@@ -129,7 +129,6 @@ export function ReadingSuggestionsSection({ suggestions, today, loading = false 
         }
         onSubmit={(entry) => {
           void logEntryActions.createEntry(entry);
-          setLoggingSuggestion(null);
         }}
       />
     </View>

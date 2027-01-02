@@ -139,7 +139,6 @@ export function useLogEntryOverlays({ entries, presetDate }: Options): LogEntryO
         onSubmit={(entry) => {
           if (!editingEntry) return;
           void logEntryActions.updateEntry(editingEntry.clientId, entry);
-          setEditingClientId(null);
         }}
       />
 

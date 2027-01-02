@@ -94,7 +94,6 @@ export function JustOpenedModal() {
         initialEntry={logging ?? undefined}
         onSubmit={(entry) => {
           void logEntryActions.createEntry(entry);
-          setLogging(null);
         }}
       />
 

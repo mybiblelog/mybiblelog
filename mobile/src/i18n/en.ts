@@ -647,4 +647,7 @@ export const en = {
     "Entries you logged on this device are from before your account’s Tracker Start Date. Move the date to %{date} to count them in your progress?",
   tracker_start_offer_accept: "Move Start Date",
   tracker_start_offer_keep: "Keep Current Date",
+  entry_before_tracker_start_title: "This reading won’t be counted yet",
+  entry_before_tracker_start_text:
+    "Your entry was saved, but it’s from before your Tracker Start Date, so it won’t show in your progress or checklist. Move the date to %{date} to count all reading from that day on?",
 } as const;
